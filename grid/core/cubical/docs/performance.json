@@ -1,0 +1,156 @@
+{
+  "runs": [
+    {
+      "label": "Original Rocq core",
+      "receipt": "frozen/ordinary-rocq-four-structural-with-evidence.tar.gz",
+      "archive_member": "ordinary-rocq-four/evidence/receipt.json",
+      "receipt_sha256": "5032aeb80770e6568b1242f272a54725b55cf7cf9873ac6ed2d18886bad34715",
+      "scope": "Real, complex, quaternionic and octonionic ordinary-HoTT sphere H-spaces and their Hopf fibrations",
+      "result": "passed",
+      "seconds": 2565.069182606996,
+      "jobs": 6,
+      "sampled_rss_kib": 2266640,
+      "sampled_swap_kib": 0
+    },
+    {
+      "label": "Original Agda core",
+      "receipt": "frozen/cubical-agda-four-with-evidence.tar.gz",
+      "archive_member": "cubical-agda-four/laptop-evidence/receipt.json",
+      "receipt_sha256": "6faf8eecf79156972b569ae9852fcd1cbb29bfc94a09aca1c62f50679968b7af",
+      "scope": "Four finite spherical Hopf fibrations in safe one-level Cubical Agda",
+      "result": "passed",
+      "seconds": 4844.97430776502,
+      "jobs": 3,
+      "sampled_rss_kib": 18236052,
+      "sampled_swap_kib": 0
+    },
+    {
+      "label": "Repeat Rocq core plus supplements",
+      "receipt": "frozen/ordinary-rocq-four-and-manuscript-source-and-evidence.tar.gz",
+      "archive_member": "ordinary-rocq-four-and-manuscript/evidence/receipt.json",
+      "receipt_sha256": "6b22a25fe52f01a6a3e60ccb5e5047f104db2d683540cc66b4341f05becf9a27",
+      "scope": "Source-only four ordinary spherical Hopf rows and every retained manuscript supplement",
+      "result": "passed",
+      "seconds": 3170.305754461908,
+      "jobs": 6,
+      "sampled_rss_kib": 2287280,
+      "sampled_swap_kib": 0
+    },
+    {
+      "label": "agda-20261120T190907Z",
+      "receipt": "validation/agda-20261120T190907Z/evidence/receipt.json",
+      "archive_member": null,
+      "receipt_sha256": "40bbffdb8a0214ac5ae18c5e5565e4b1ca72169f8b65ebb011ca69a8e24b76fd",
+      "scope": "Four finite spherical Hopf fibrations in safe one-level Cubical Agda",
+      "result": "passed",
+      "seconds": 5251.40048012801,
+      "jobs": 3,
+      "sampled_rss_kib": 18239268,
+      "sampled_swap_kib": 0
+    },
+    {
+      "label": "agda-names-20261120T203654Z",
+      "receipt": "validation/agda-names-20261120T203654Z/evidence/receipt.json",
+      "archive_member": null,
+      "receipt_sha256": "a169da01c2ee03c70e92c13a01efa8167a16e6e89dc9084a8adc994892b243b4",
+      "scope": "Four finite spherical Hopf fibrations in safe one-level Cubical Agda",
+      "result": "passed",
+      "seconds": 4808.796809953987,
+      "jobs": 3,
+      "sampled_rss_kib": 16029348,
+      "sampled_swap_kib": 0
+    },
+    {
+      "label": "dune-20261120T194353Z",
+      "receipt": "validation/dune-20261120T194353Z/result.json",
+      "archive_member": null,
+      "receipt_sha256": "71ad5e667d68090b26ca2ef50bbd5c3d8cb7072be78782c1cbc29342c60b3210",
+      "scope": "Fresh Dune compile of the same sources; recursive acceptance audit is separate.",
+      "result": "compile-only passed",
+      "seconds": 1475.686084330082,
+      "jobs": 2,
+      "sampled_rss_kib": null,
+      "sampled_swap_kib": null
+    },
+    {
+      "label": "dune-names-20261120T201602Z",
+      "receipt": "validation/dune-names-20261120T201602Z/result.json",
+      "archive_member": null,
+      "receipt_sha256": "429fd81b0ed99722ef2e6b5f2a3cf4db5e7e0ff938f408c0155efd30c65d2560",
+      "scope": "Fresh Dune compile of the same sources; recursive acceptance audit is separate.",
+      "result": "compile-only passed",
+      "seconds": 1467.9908023480093,
+      "jobs": 2,
+      "sampled_rss_kib": null,
+      "sampled_swap_kib": null
+    },
+    {
+      "label": "rocq-20261120T192317Z",
+      "receipt": "validation/rocq-20261120T192317Z/evidence/receipt.json",
+      "archive_member": null,
+      "receipt_sha256": "1930bf648239679ae85f098b8431444f68bf897df09510e43e9a5ef9079ff9cb",
+      "scope": "Real, complex, quaternionic and octonionic ordinary-HoTT sphere H-spaces and their Hopf fibrations",
+      "result": "passed",
+      "seconds": 2508.5960886599496,
+      "jobs": 6,
+      "sampled_rss_kib": 2299812,
+      "sampled_swap_kib": 0
+    },
+    {
+      "label": "rocq-names-20261120T200211Z",
+      "receipt": "validation/rocq-names-20261120T200211Z/evidence/receipt.json",
+      "archive_member": null,
+      "receipt_sha256": "f4228b6a988fbd4c0fe7d53b2a283564e15a136c9beeb3d7cda65b9885f3a913",
+      "scope": "Real, complex, quaternionic and octonionic ordinary-HoTT sphere H-spaces and their Hopf fibrations",
+      "result": "passed",
+      "seconds": 2508.1434974248987,
+      "jobs": 6,
+      "sampled_rss_kib": 2291176,
+      "sampled_swap_kib": 0
+    },
+    {
+      "label": "supplement-names-20261120T210840Z",
+      "receipt": "validation/supplement-names-20261120T210840Z/evidence/receipt.json",
+      "archive_member": null,
+      "receipt_sha256": "ba90b138d51b298f64a46707122e1067022f233d678341cd3f8b2c5a7c3a251f",
+      "scope": "Warm validated ordinary four-row core; fresh optional sources and clients; full recursive check",
+      "result": "passed",
+      "seconds": 1032.3047300799517,
+      "jobs": 1,
+      "sampled_rss_kib": 417920,
+      "sampled_swap_kib": 0
+    }
+  ],
+  "other_attempts": [
+    {
+      "label": "dune-20261120T194232Z",
+      "state": "failed",
+      "exit_code": 1,
+      "result": "validation/dune-20261120T194232Z/result.json"
+    },
+    {
+      "label": "rocq-20261120T190907Z",
+      "receipt": "validation/rocq-20261120T190907Z/evidence/receipt.json",
+      "archive_member": null,
+      "receipt_sha256": "8329eb07184db28ca36e4737a19e54b8e083ae3c5344c2d00895da5ef1480919",
+      "scope": "Real, complex, quaternionic and octonionic ordinary-HoTT sphere H-spaces and their Hopf fibrations",
+      "result": "failed",
+      "seconds": 0.07299220107961446,
+      "jobs": 6,
+      "sampled_rss_kib": 47748,
+      "sampled_swap_kib": 0
+    },
+    {
+      "label": "rocq-20261120T191020Z",
+      "receipt": "validation/rocq-20261120T191020Z/evidence/receipt.json",
+      "archive_member": null,
+      "receipt_sha256": "60296eb4ec90c253289877113e4f6b256ee1afe3c82ed7157bc796e15c345774",
+      "scope": "Real, complex, quaternionic and octonionic ordinary-HoTT sphere H-spaces and their Hopf fibrations",
+      "result": "failed",
+      "seconds": 442.9688158889767,
+      "jobs": 6,
+      "sampled_rss_kib": 2137040,
+      "sampled_swap_kib": 0
+    }
+  ]
+}

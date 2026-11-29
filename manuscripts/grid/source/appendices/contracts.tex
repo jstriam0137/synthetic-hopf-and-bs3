@@ -1,0 +1,144 @@
+\section{Exact endpoint contracts and conventions}\label{app:contracts}
+
+\subsection{Three operations that must not be conflated}
+
+For an algebra tag \(a\), write \(m_a\) for the raw finite multiplication,
+\(\widehat\mu_a\) for its unit normalization at the working point, and
+\(\mu_a\) for the public pointed-sphere operation. The last operation
+includes the pointed transfer to the library's standard sphere point.
+Rocq's normalization is initially based at the south pole and then uses
+the pole-exchange equivalence. This is an equivalence, not a path
+between the two points of \(\Sphere^0\).
+
+The raw operation is the one used by the direct ternary endpoint
+comparison. The record \code{finite_quaternion_associator} concerns the
+public normalized operation, with convention
+\[
+       \mu(x,\mu(y,z))=\mu(\mu(x,y),z).
+\]
+The retained theorem \code{finite_quaternion_associator_of_raw}
+performs the passage from a raw associator to this public one. A
+coordinate formula for the raw multiplication is therefore not
+automatically a formula for the public operation.
+
+\subsection{The spherical Hopf record}
+
+For a fixed natural \(d\), the ordinary record has the following content.
+Here \(M\) is an H-space record on the standard pointed sphere, and
+\(\mu\) is its multiplication:
+\begin{align*}
+&F:\Sphere^{d+1}\to\UU,\\
+&c_N:\Sphere^d\simeq F(N),\qquad c_S:\Sphere^d\simeq F(S),\\
+&\operatorname{transport}_F(\operatorname{merid}(x),c_N(y))
+                         =c_S(\mu(x,y)),\\
+&E:\left(\sum_zF(z)\right)\simeq\Sphere^{2d+1},\qquad
+p:\Sphere^{2d+1}\to\Sphere^{d+1},\\
+&p(E(u))=u.1,\qquad
+\chi_z:\hfib(p,z)\simeq F(z),\\
+&\prod_z\trunc{\hfib(p,z)\simeq\Sphere^d}.
+\end{align*}
+The actual total-sphere index is written in the library as
+\(\bigl((d+1)+(d+1)\bigr)-1\) with its truncation-index convention.
+The displayed numerical instances are \(1,3,7,15\).
+
+\source{ordinary/rocq/project/Homotopy/SphericalHopfData.v}
+
+\begin{longtable}{@{}p{.43\linewidth}p{.52\linewidth}@{}}
+\toprule
+Rocq public declaration & Mathematical content\\
+\midrule\endhead
+\code{finite_multiplication a} & Raw carrier operation \(m_a\).\\
+\code{isequiv_finite_left_translation a},
+\code{isequiv_finite_right_translation a} & Both division directions for
+every raw translation.\\
+\code{sphere_hspace a},
+\code{sphere_unit_coherence a} & Public H-space and agreement of the two
+specified unit paths at the unit.\\
+\code{sphere_hopf a},
+\code{sphere_hopf_product a} & Full Hopf record and equality of its
+H-space field with the constructed H-space.\\
+\code{hopf_family a},
+\code{equiv_hopf_total_sphere a} & \(F_a\) and \(E_a\).\\
+\code{hopf_projection a},
+\code{hopf_projection_total a} & \(p_a\) and compatibility with the
+family projection.\\
+\code{hopf_meridian a} & The specified clutching equation.\\
+\code{equiv_hopf_fiber a z},
+\code{merely_spherical_hopf_fibers a z} & Actual comparison with \(F_a(z)\),
+then truncated comparison with the model sphere.\\
+\bottomrule
+\end{longtable}
+
+The analogous Agda exports are the module \code{At a} of
+\code{Hopf.Spheres.HopfSpheres}, with \code{hspace},
+\code{multiply}, \code{leftUnit}, \code{rightUnit}, \code{coherent},
+\code{family}, \code{totalEquiv}, \code{projection},
+\code{projectionTotal}, \code{fiberChart}, \code{fibersMerely},
+\code{northChart}, \code{southChart} and
+\code{meridianTransport}. Its public producer supplies its own
+coherent evaluation data to the parameterized factory.
+
+Agda's displayed clutching convention is
+\[
+ \operatorname{transport}_F(\operatorname{merid}(x),c_N(y))
+                         =c_S(\mu(y,x)).
+\]
+Both conventions are valid. Comparing the two implementations'
+specific maps would require a theorem accounting for the operation,
+charts, factor order and total-sphere equivalence.
+
+\subsection{The total-space and fibre comparisons}
+
+In the right-translation convention, define the family by the two
+pole fibres \(A\) and the univalence path of \(a\mapsto\mu(a,b)\)
+on the meridian indexed by \(b\). Its total space is equivalent to
+the pushout \(P\) of
+\[
+A\xleftarrow{\mathsf{pr}_1}A\times A\xrightarrow{\mu}A.
+\]
+The gluing path at \((a,b)\) is the dependent path whose endpoints
+are \(a\) and \(\mu(a,b)\); the univalence transport computation
+provides it. The round-trip homotopies for \(P\simeq\sum F\)
+include the required endpoint correction.
+
+The fibrewise equivalence
+\[
+       (a,b)\longmapsto(a,\mu(a,b))
+\]
+converts this span to the two projections, so \(P\simeq A*A\).
+Its inverse uses left division in the second coordinate.
+No associator is needed. The Rocq construction uses the corresponding
+opposite convention in its established Hopf library.
+
+For \(E:(\sum_bF(b))\simeq T\), put \(p=\mathsf{pr}_1E^{-1}\).
+A homotopy-fibre point \((t,q)\), with \(q:p(t)=b\), maps to
+\[
+       \operatorname{transport}_F\bigl(q,(E^{-1}t).2\bigr)\in F(b).
+\]
+Conversely, \(x:F(b)\) maps to \(E(b,x)\), together with the path
+obtained by applying the first projection to the inverse law
+\(E^{-1}E(b,x)=(b,x)\). The equivalence triangle laws give both
+round trips. Proposition-valued suspension induction then gives
+the merely spherical statement from the two chosen pole charts.
+
+\subsection{The independent continuation client}
+
+The supplied \code{FiniteCheckpointClient.v} checks nine final terms:
+the endpoint-calibration record, ternary comparison, normalized
+associator, nullity of the aligned ninth defect, projective-stage
+record, projection from \(\Sphere^{11}\), doubled H-space on
+\(\Sphere^7\), doubled Hopf record, and projection
+\(\Sphere^{15}\to\Sphere^8\).
+
+Its only ambient context is univalence. In particular it has no
+calibration argument. Nevertheless its final status is determined by
+an actual check of this client and its dependencies. A separately
+checked conditional doubling consumer does not establish that the
+newly supplied associator is accepted.
+
+The defect in this client is
+\code{stage2_quaternion_ninth_defect}. The source deliberately
+aligns its coefficient universes. It does not identify this alias
+with the earlier independently instantiated defect declaration.
+The projective base is the project's specified cofiber construction;
+an external identification with classical \(\HH P^2\) is separate.

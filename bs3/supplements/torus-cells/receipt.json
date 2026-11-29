@@ -1,0 +1,52 @@
+{
+  "scope": "original maximal torus and projective cell quotients on the validated BS3 core",
+  "core_archive_sha256": "1da1dc45ced03fe385a9d8379fe19a519bffbe56ddb29197d726763fae814a53",
+  "supplement_archive_sha256": "6def2eff8930c07402dceca2fd824a9c3b7d30d7aff454a7f7b45f53c5a63448",
+  "core_validation_sha256": "f4e1976d2d7e8a00544b794f1b67a8ddf41a0b2fee1748aa87ae457bcc6cbd46",
+  "driver_sha256": "5b57808ee3d36260a85b158d6e631fa1007ab98a3d00ff93e7b346289c9d3803",
+  "version": "The Rocq Prover, version 9.0.1\ncompiled with OCaml 4.14.2\n",
+  "compiler": {
+    "rocq": "c31c6cab59e5ced247e8d4846bfc6425a47f639f22b1562d5ed257acfb9b4c7d",
+    "rocqchk": "f61e2493add610b4669fc8eac7cdd1bddd41016ddc44030fa0ef04968eccb855",
+    "rocqworker": "e5461bba79fdde1327c4e1b978db77c7f0930af503c1432b580ee096433c4a45"
+  },
+  "roots": {
+    "clients/TorusAndCells.v": "TorusCellSupplement.TorusAndCells"
+  },
+  "compiled": 5,
+  "imported": 816,
+  "checked": 821,
+  "union_sha256": "86630f74894383a71c9d7735cdea56aa09ef5889bcc911d14e1a9d8eb7c4b4d0",
+  "kernel_log_sha256": "442de0e02fc3bf173ff5ea0c7eb47ffdb584ee56d0aa0269bf8319d2ab12651e",
+  "kernel_axioms": [
+    "HoTT.Axioms.Univalence.univalence_axiom",
+    "HoTT.Basics.Overture.Funext",
+    "HoTT.Basics.Overture.PropResizing",
+    "HoTT.Basics.Overture.isequiv_apD10",
+    "HoTT.Basics.Overture.issmall_hprop",
+    "HoTT.Colimits.GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue",
+    "HoTT.Colimits.GraphQuotient.GraphQuotient.gqglue",
+    "HoTT.Homotopy.ClassifyingSpace.ClassifyingSpace.ClassifyingSpace_ind_beta_bloop",
+    "HoTT.Homotopy.ClassifyingSpace.ClassifyingSpace.bloop",
+    "HoTT.Homotopy.ClassifyingSpace.ClassifyingSpace.bloop_pp",
+    "HoTT.Homotopy.ClassifyingSpace.ClassifyingSpace.istrunc_ClassifyingSpace",
+    "HoTT.Modalities.Localization.LocalizationHIT.Localize_ind_islocal_localize_beta",
+    "HoTT.Modalities.Localization.LocalizationHIT.islocal_localize",
+    "HoTT.Spaces.TwoSphere.TwoSphere.TwoSphere_ind_beta_surf",
+    "HoTT.Spaces.TwoSphere.TwoSphere.surf",
+    "HoTT.Truncations.Core.Trunc.istrunc_truncation",
+    "HoTT.Types.Universe.Univalence",
+    "HoTT.Types.Universe.Univalence_implies_Funext",
+    "HoTT.Types.Universe.isequiv_equiv_path"
+  ],
+  "seconds": 1722.782701641001,
+  "endpoint_assumptions_sha256": "ce651b88987db601088a3aa3df0fd157fe669b8fc63cca517a5bfe718db5f16c",
+  "user_seconds": 1711.862207,
+  "system_seconds": 8.190088,
+  "aggregate_rss_peak_kib": 3469776,
+  "aggregate_swap_peak_kib": 0,
+  "passed": true,
+  "wrapper_sha256": "91fdbe39ce6fa0bac04764138b279617ad555bdf432f0b490591bcccc4e059f3",
+  "source_review_sha256": "7a8e0d332b6035a89d3618bbf2cee36126c84bacd884e9d51499e77774053f54",
+  "steps_sha256": "c58e3f4c7fffda9b3ad5ee32a666229a4bec27c591b3446c1729be82f0eb8a1c"
+}

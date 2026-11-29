@@ -1,0 +1,246 @@
+Chars 146 - 294 [From~HoTT~Require~Import~Basic...] 0.076 secs (0.058u,0.018s)
+Chars 295 - 966 [From~SyntheticHopf~Require~Imp...] 0.094 secs (0.085u,0.008s)
+Chars 967 - 990 [Unset~Allow~StrictProp.] 0. secs (0.u,0.s)
+Chars 991 - 1029 [#[local]~Set~Universe~Minimiza...] 0. secs (0.u,0.s)
+Chars 1030 - 1058 [#[local]~Open~Scope~path_scope.] 0. secs (0.u,0.s)
+Chars 1059 - 1076 [Section~Division.] 0. secs (0.u,0.s)
+Chars 1079 - 1097 [Context~`{Funext}.] 0. secs (0.u,0.s)
+Chars 1100 - 1131 [#[local]~Notation~X~:=~(Sphere...] 0. secs (0.u,0.s)
+Chars 1134 - 1165 [#[local]~Notation~F~:=~(@face~...] 0. secs (0.u,0.s)
+Chars 1168 - 1206 [#[local]~Notation~P~:=~(@prope...] 0. secs (0.u,0.s)
+Chars 1209 - 1246 [#[local]~Notation~w~:=~(grid_w...] 0. secs (0.u,0.s)
+Chars 1249 - 1284 [#[local]~Notation~rk~:=~(cell_...] 0. secs (0.u,0.s)
+Chars 1287 - 1351 [#[local]~Notation~src~:=~(regi...] 0. secs (0.u,0.s)
+Chars 1354 - 1401 [#[local]~Notation~tgt~:=~(acti...] 0. secs (0.u,0.s)
+Chars 1404 - 1466 [#[local]~Notation~G~:=~(arithm...] 0. secs (0.u,0.s)
+Chars 1469 - 1531 [#[local]~Notation~bound~:=~(al...] 0. secs (0.u,0.s)
+Chars 1534 - 1594 [#[local]~Notation~op~:=~(arith...] 0. secs (0.u,0.s)
+Chars 1597 - 1668 [#[local]~Notation~product_char...] 0. secs (0.u,0.s)
+Chars 1671 - 1740 [#[local]~Notation~target_chart...] 0. secs (0.u,0.s)
+Chars 1743 - 1811 [#[local]~Notation~reader~:=~(a...] 0. secs (0.u,0.s)
+Chars 1814 - 1959 [Definition~collage_corner_cert...] 0.001 secs (0.001u,0.s)
+Chars 1962 - 2185 [Definition~collage_signed_cert...] 0.004 secs (0.003u,0.s)
+Chars 2188 - 2350 [#[local]~Notation~region_map~b...] 0. secs (0.u,0.s)
+Chars 2353 - 2457 [#[local]~Notation~target_cert~...] 0. secs (0.u,0.s)
+Chars 2460 - 2597 [#[local]~Notation~iv~b~c:=~~~(...] 0. secs (0.u,0.s)
+Chars 2600 - 2758 [#[local]~Notation~ov~b~c:=~~~(...] 0. secs (0.u,0.s)
+Chars 2761 - 2930 [#[local]~Opaque~active_product...] 0. secs (0.u,0.s)
+Chars 2933 - 3423 [Definition~arithmetic_signed_v...] 1.447 secs (1.287u,0.159s)
+Chars 3425 - 3438 [End~Division.] 0.001 secs (0.u,0.s)
+Chars 3439 - 3462 [Set~Printing~Universes.] 0. secs (0.u,0.s)
+arithmetic_signed_vertex@{u u0 u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 u12 u13 u14
+u15 u16 u17 u18 u19 u20 u21 u22 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33
+u34 u35 u36 u37 u38 u39 u40 u41 u42 u43 u44 u45 u46 u47 u48 u49 u50 u51 u52
+u53 u54 u55 u56 u57 u58 u59 u60 u61 u62 u63 u64 u65 u66 u67 u68 u69 u70 u71
+u72 u73 u74 u75 u76 u77 u78 u79 u80 u81 u82 u83 u84 u85 u86 u87 u88 u89 u90
+u91 u92 u93 u94 u95 u96 u97 u98 u99 u100 u101 u102 u103 u104 u105 u106 u107
+u108 u109 u110 u111 u112 u113 u114 u115 u116 u117 u118 u119 u120 u121 u122
+u123 u124 u125 u126 u127 u128 u129 u130 u131 u132 u133 u134 u135 u136 u137
+u138 u139 u140 u141 u142 u143 u144 u145 u146 u147 u148 u149 u150 u151 u152} :
+forall {H : Funext} (b c : Bool)
+(s : region_sections17@{Set Set Set Set Set Set Set Set Set Set Set Set Set
+       Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set}
+       proper_face@{Set Set Set Set Set Set Set Set Set Set Set Set Set}
+       face@{Set Set Set Set Set Set Set Set Set Set Set Set}
+       (grid_weaken@{Set Set Set Set Set Set Set Set Set Set Set Set} 16)
+       (cell_dim@{Set Set Set} 16) (Sphere@{Set} 0)
+       (active_target_region@{u152 Set Set Set} 0)),
+carrier_vertex15@{Set Set Set Set Set Set} proper_face@{Set u Set u0 u1 Set
+  Set Set Set Set Set Set Set} face@{Set u Set u0 u1 Set Set Set Set Set Set
+  Set} (grid_weaken@{Set u Set u0 u1 Set Set Set Set Set Set Set} 16)
+  (cell_dim@{Set Set Set} 16)
+  (region_member (active_product_region@{u152 u u0 u1} 0)) 
+  (Sphere@{Set} 0) (real_corner b c) (real_corner_rank b c)
+  (collage_corner_certificate@{Set u152 u u0 u1 u2 u3} b c)
+  (arithmetic_collage_forward@{u u0 u1 u59 u60 u61 u62 u63 u64 u65 u66 u67
+     u68 u69 u70 u71 u72 u73 u74 u75 u76 u77 u78 u79 u80 u81 u82 u83 u84 u85
+     u86 u87 u88 u89 u90 u91 u92 u93 u94 u95 u96 u97 u98 u99 u100 u101 u102
+     u103 u104 u105 u106 u4 u5 u6 u7 u8 u9 u10 u11 u12 u13 u14 u15 u16 u17
+     u18 u19 u u0 u1 u152 u20 u21 u22 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32
+     u33 u34 u35 u36 u37 u38 u39 u40 u41 u42 u43 u44 u45 u46 u47 u48 u49 u50
+     u51 u52 u53 u54 u55 u56 u57} RealAlgebra (Sphere@{Set} 0) s) =
+carrier_vertex17@{Set Set Set Set Set Set Set Set Set Set Set Set Set}
+  proper_face@{Set Set Set Set Set Set Set Set Set Set Set Set Set} face@{Set
+  Set Set Set Set Set Set Set Set Set Set Set}
+  (grid_weaken@{Set Set Set Set Set Set Set Set Set Set Set Set} 16)
+  (cell_dim@{Set Set Set} 16)
+  (region_member (active_target_region@{u152 Set Set Set} 0))
+  (Sphere@{Set} 0) (real_corner (sign_product b c) true)
+  (real_corner_rank (sign_product b c) true)
+  (map_certificate@{Set Set Set Set Set} face@{Set Set Set Set Set Set Set
+     Set Set Set Set Set}
+     (cell_image@{u58} face@{Set u142 Set u143 u144 Set Set Set Set Set Set
+        Set} (face_reflexive@{u142 Set u143 u144 Set Set Set Set Set Set} 16)
+        face@{Set Set Set Set Set Set Set Set Set Set Set Set}
+        (output_region@{Set Set Set Set u59 Set Set u77 u78 u79 u80 u81 u82
+           u83 u60 u61 u62 u87 u88 u89 u63 u64 u65 u66 u67 u95 u96 u97 u68
+           u69 u70 u71 u72 u73 u74 u75 u76 u77 u78 u79 u80 u81 u82 u83 u84
+           u85 u86 u87 u88 u89 u90 u91 u92 u93 u94 u95 u96 u97 u98 u99 Set
+           Set u100 u101 u102 u103 u104 u105 u106} RealAlgebra)
+        (output_image@{Set Set Set u4 u87 u88 u95 u96 u78 u79 u89 u80 u81 u97
+           u82 u83 u77 u60 u61 u62 u63 u64 u65 u66 u67 u68 u69 u70 u71 u72
+           u73 u74 u75 u76 u84 u85 u86 u90 u91 u92 u93 u94 u98 u99 u100 u101
+           u102 u103 u104 u105 u106 u107 u21 u22 u108 u109 u110 u111 u112
+           u113 u114 u115 u116 u117 u118 u119 u120 u121 u122 u123 u124 u125
+           u126 u127 u43 u128 u129 u130 u131 u132 u133 u134 u135 u136 u137
+           u138 u139 u140 u141 u152 u142 u143 u144 u59} RealAlgebra)
+        (collage_corner_certificate@{u58 u152 u142 u143 u144 u145 u146} b c))
+     (collage_signed_certificate@{Set Set Set Set u59 u60 u61 u62 u63 u64 u65
+        u66 u67 u68 u69 u70 u71 u72 u73 u74 u75 u76 u77 u78 u79 u80 u81 u82
+        u83 u84 u85 u86 u87 u88 u89 u90 u91 u92 u93 u94 u95 u96 u97 u98 u99
+        u100 u101 u102 u103 u104 u105 u106 u4 u147 u148 u149} b c))
+  s
+(* u u0 u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 u12 u13 u14 u15 u16 u17 u18 u19 u20 u21 u22 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 u40 u41 u42 u43 u44 u45 u46 u47 u48 u49 u50 u51 u52 u53 u54 u55 u56 u57 u58 u59 u60 u61 u62 u63 u64 u65 u66 u67 u68 u69 u70 u71 u72 u73 u74 u75 u76 u77 u78 u79 u80 u81 u82 u83 u84 u85 u86 u87 u88 u89 u90 u91 u92 u93 u94 u95 u96 u97 u98 u99 u100 u101 u102 u103 u104 u105 u106 u107 u108 u109 u110 u111 u112 u113 u114 u115 u116 u117 u118 u119 u120 u121 u122 u123 u124 u125 u126 u127 u128 u129 u130 u131 u132 u133 u134 u135 u136 u137 u138 u139 u140 u141 u142 u143 u144 u145 u146 u147 u148 u149 u150 u151 u152 |= 
+   Set < u152
+   Set <= u4
+   Set <= u21
+   Set <= u77
+   u0 <= u
+   u1 <= u
+   u22 <= u21
+   u42 <= u41
+   u43 <= u41
+   u43 <= u126
+   u44 <= u45
+   u59 <= u4
+   u59 <= u45
+   u59 <= u129
+   u60 <= u61
+   u62 <= u60
+   u64 <= u66
+   u65 <= u75
+   u67 <= u75
+   u69 <= u71
+   u70 <= u76
+   u72 <= u76
+   u75 <= u61
+   u76 <= u60
+   u84 <= u85
+   u86 <= u84
+   u87 <= u4
+   u87 <= u22
+   u87 <= u77
+   u88 <= u4
+   u88 <= u22
+   u88 <= u77
+   u89 <= u4
+   u89 <= u22
+   u89 <= u43
+   u89 <= u66
+   u89 <= u77
+   u89 <= u93
+   u91 <= u93
+   u92 <= u105
+   u94 <= u105
+   u95 <= u4
+   u95 <= u22
+   u95 <= u77
+   u96 <= u4
+   u96 <= u22
+   u96 <= u77
+   u97 <= u4
+   u97 <= u22
+   u97 <= u43
+   u97 <= u71
+   u97 <= u77
+   u97 <= u101
+   u99 <= u101
+   u100 <= u106
+   u102 <= u106
+   u105 <= u85
+   u106 <= u84
+   u127 <= u126
+   u128 <= u129
+   u143 <= u142
+   u144 <= u142 *)
+
+arithmetic_signed_vertex is universe polymorphic
+Arguments arithmetic_signed_vertex {H} (b c)%bool_scope s
+arithmetic_signed_vertex is transparent
+Expands to: Constant
+            SyntheticHopf.Cochains.ArithmeticSignedVertex.arithmetic_signed_vertex
+Declared in
+library SyntheticHopf.Cochains.ArithmeticSignedVertex, line 42, characters 13-37
+Chars 3463 - 3494 [About~arithmetic_signed_vertex.] 0.002 secs (0.002u,0.s)
+collage_corner_certificate@{u u0 u1 u2 u3 u4 u5} :
+forall b c : Bool,
+certificate@{Set u Set Set} face@{Set u1 Set u2 u3 Set Set Set Set Set Set
+  Set} (region_member (active_product_region@{u0 u1 u2 u3} 0))
+  (real_corner b c)
+(* u u0 u1 u2 u3 u4 u5 |= Set < u0
+                          u2 <= u1
+                          u3 <= u1 *)
+
+collage_corner_certificate is universe polymorphic
+Arguments collage_corner_certificate (b c)%bool_scope q _
+collage_corner_certificate is transparent
+Expands to: Constant
+            SyntheticHopf.Cochains.ArithmeticSignedVertex.collage_corner_certificate
+Declared in
+library SyntheticHopf.Cochains.ArithmeticSignedVertex, line 29, characters 13-39
+Chars 3495 - 3528 [About~collage_corner_certificate.] 0. secs (0.u,0.s)
+collage_signed_certificate@{u u0 u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 u12 u13
+u14 u15 u16 u17 u18 u19 u20 u21 u22 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32
+u33 u34 u35 u36 u37 u38 u39 u40 u41 u42 u43 u44 u45 u46 u47 u48 u49 u50 u51
+u52 u53 u54} :
+forall {H : Funext} (b c : Bool),
+certificate@{Set u Set Set} face@{Set u0 Set u1 u2 Set Set Set Set Set Set
+  Set}
+  (region_member
+     (output_region@{u0 Set u1 u2 u3 Set Set u21 u22 u23 u24 u25 u26 u27 u4
+        u5 u6 u31 u32 u33 u7 u8 u9 u10 u11 u39 u40 u41 u12 u13 u14 u15 u16
+        u17 u18 u19 u20 u21 u22 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33
+        u34 u35 u36 u37 u38 u39 u40 u41 u42 u43 Set Set u44 u45 u46 u47 u48
+        u49 u50} RealAlgebra (real_corner b c)))
+  (real_corner (sign_product b c) true)
+(* u u0 u1 u2 u3 u4 u5 u6 u7 u8 u9 u10 u11 u12 u13 u14 u15 u16 u17 u18 u19 u20 u21 u22 u23 u24 u25 u26 u27 u28 u29 u30 u31 u32 u33 u34 u35 u36 u37 u38 u39 u40 u41 u42 u43 u44 u45 u46 u47 u48 u49 u50 u51 u52 u53 u54 |= 
+   Set <= u21
+   Set <= u51
+   u1 <= u0
+   u2 <= u0
+   u3 <= u51
+   u4 <= u5
+   u6 <= u4
+   u8 <= u10
+   u9 <= u19
+   u11 <= u19
+   u13 <= u15
+   u14 <= u20
+   u16 <= u20
+   u19 <= u5
+   u20 <= u4
+   u28 <= u29
+   u30 <= u28
+   u31 <= u21
+   u31 <= u51
+   u32 <= u21
+   u32 <= u51
+   u33 <= u10
+   u33 <= u21
+   u33 <= u37
+   u33 <= u51
+   u35 <= u37
+   u36 <= u49
+   u38 <= u49
+   u39 <= u21
+   u39 <= u51
+   u40 <= u21
+   u40 <= u51
+   u41 <= u15
+   u41 <= u21
+   u41 <= u45
+   u41 <= u51
+   u43 <= u45
+   u44 <= u50
+   u46 <= u50
+   u49 <= u29
+   u50 <= u28 *)
+
+collage_signed_certificate is universe polymorphic
+Arguments collage_signed_certificate {H} (b c)%bool_scope q _
+collage_signed_certificate is transparent
+Expands to: Constant
+            SyntheticHopf.Cochains.ArithmeticSignedVertex.collage_signed_certificate
+Declared in
+library SyntheticHopf.Cochains.ArithmeticSignedVertex, line 31, characters 13-39
+Chars 3529 - 3562 [About~collage_signed_certificate.] 0. secs (0.u,0.s)

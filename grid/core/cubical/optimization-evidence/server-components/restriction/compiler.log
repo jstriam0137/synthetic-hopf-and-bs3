@@ -1,0 +1,32 @@
+Checking Hopf.Carriers.Boundary.Frames.CarrierRefinementEvaluation8 (/home/node/hopf-c147-20261117/optimization-20261121-agda-vuS4rBws/small-v2-restriction/src/Hopf/Carriers/Boundary/Frames/CarrierRefinementEvaluation8.agda).
+Total                                                                                           18,284ms 
+Miscellaneous                                                                                   15,504ms 
+Hopf.Carriers.Boundary.Frames.CarrierRefinementEvaluation8.Construction.Solid.startNormal8       1,726ms 
+Hopf.Carriers.Boundary.Frames.CarrierRefinementEvaluation8.Construction.Solid.readerComparison8    532ms 
+Hopf.Carriers.Boundary.Frames.CarrierRefinementEvaluation8.Construction.Solid.interpolation8       484ms 
+Hopf.Carriers.Boundary.Frames.CarrierRefinementEvaluation8.restrictComposite                        36ms 
+
+  19,372,407,768 bytes allocated in the heap
+   2,088,847,704 bytes copied during GC
+     523,190,928 bytes maximum residency (9 sample(s))
+         773,488 bytes maximum slop
+            1122 MiB total memory in use (0 MiB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0       558 colls,     0 par    4.206s   4.217s     0.0076s    0.0408s
+  Gen  1         9 colls,     0 par    1.383s   1.386s     0.1540s    0.8040s
+
+  TASKS: 4 (1 bound, 3 peak workers (3 total), using -N1)
+
+  SPARKS: 0 (0 converted, 0 overflowed, 0 dud, 0 GC'd, 0 fizzled)
+
+  INIT    time    0.002s  (  0.002s elapsed)
+  MUT     time   12.800s  ( 12.809s elapsed)
+  GC      time    5.590s  (  5.603s elapsed)
+  EXIT    time    0.001s  (  0.000s elapsed)
+  Total   time   18.392s  ( 18.415s elapsed)
+
+  Alloc rate    1,513,420,485 bytes per MUT second
+
+  Productivity  69.6% of total user, 69.6% of total elapsed
+

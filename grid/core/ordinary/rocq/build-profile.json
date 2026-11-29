@@ -1,0 +1,28 @@
+{
+  "scope": "Real, complex, quaternionic and octonionic ordinary-HoTT sphere H-spaces and their Hopf fibrations",
+  "targets": [
+    "Spheres.Hopf",
+    "Homotopy.SphericalCoherence"
+  ],
+  "clients": [
+    "client/HopfSpheresClient.v"
+  ],
+  "readme": "ROCQ-FOUR.md",
+  "minimum_assumption_reports": 12,
+  "expected_assumption_reports": [
+    "real_hopf",
+    "complex_hopf",
+    "quaternionic_hopf",
+    "octonionic_hopf",
+    "finite_multiplication",
+    "isequiv_finite_left_translation",
+    "isequiv_finite_right_translation",
+    "sphere_hspace",
+    "sphere_unit_coherence",
+    "hopf_projection",
+    "hopf_meridian",
+    "merely_spherical_hopf_fibers"
+  ],
+  "time_limit_seconds": 7200,
+  "acceptance_build": true
+}

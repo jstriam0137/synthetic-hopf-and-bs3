@@ -1,0 +1,23 @@
+{
+  "scope": "Independent source and delivery inspection; no clean compilation time claimed",
+  "source_rows": 782,
+  "compiler_sha256": "bc92eacf772bb0a937aff5650c5ce0d12bd1c603716fb129be157e4f0e9c1b49",
+  "laptop_receipt_sha256": "ba7770b8d600ba2f09a89b23e7b53486694aaadec1fd19ba5a94e41006acd18b",
+  "server_receipt_sha256": "1f7b602d87f8ee644111bca263a8448ceb6e4c7e297dfdeaf16711f932718f3e",
+  "verified_selected_edges": 32,
+  "all_development_source_rows_identical": true,
+  "archive_bytes": 1403505,
+  "archive_sha256": "496428e4ba37d83da63ca3302953c635bf70a2e451f7cbf88105fc3dfe9caeea",
+  "verified_manifest_members": 815,
+  "graph_nodes": 803,
+  "graph_edges": 1343,
+  "external_clients": [
+    "client/C152RankSwap/ComplexClient.agda",
+    "client/C152RankSwap/FourCaseClient.agda",
+    "client/C152RankSwap/OctonionicClient.agda",
+    "client/C152RankSwap/QuaternionicClient.agda",
+    "client/C152Real/Client.agda"
+  ],
+  "all_packaged_proof_sources_matched": true,
+  "all_module_transitive_closures_matched": true
+}

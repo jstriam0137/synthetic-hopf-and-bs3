@@ -1,0 +1,16 @@
+{
+  "source_archive": "/mnt/c/Users/user/Desktop/m/octo/work-20260919/geometric/finiteposet/review-20261120/agda-four-hopf-sources.tar.gz",
+  "archive_sha256": "496428e4ba37d83da63ca3302953c635bf70a2e451f7cbf88105fc3dfe9caeea",
+  "host": "build-laptop",
+  "disk_free_bytes": 947988144128,
+  "memory": "MemTotal:       28737340 kB\nMemFree:        25412452 kB\nMemAvailable:   27460108 kB\nBuffers:           78820 kB\nCached:          1312156 kB\nSwapCached:            0 kB\nActive:           772864 kB\nInactive:         878288 kB\nActive(anon):       2160 kB\nInactive(anon):   261680 kB\nActive(file):     770704 kB\nInactive(file):   616608 kB\nUnevictable:           0 kB\nMlocked:               0 kB\nSwapTotal:       7340032 kB\nSwapFree:        7340032 kB\nDirty:             11368 kB\nWriteback:             0 kB\nAnonPages:        256912 kB\nMapped:           143512 kB\nShmem:              3156 kB\nKReclaimable:    1089060 kB\nSlab:            1270480 kB\nSReclaimable:    1089060 kB\nSUnreclaim:       181420 kB\nKernelStack:        7008 kB\nPageTables:         3752 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    21708700 kB\nCommitted_AS:     966488 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       31212 kB\nVmallocChunk:          0 kB\nPercpu:            14976 kB\nAnonHugePages:    151552 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      289792 kB\nDirectMap2M:    18583552 kB\nDirectMap1G:    19922944 kB\n",
+  "swap": "Filename\t\t\t\tType\t\tSize\t\tUsed\t\tPriority\n/dev/sdb                                partition\t7340032\t\t0\t\t-2\n",
+  "compiler_version": "Agda version 2.9.0\nBuilt with flags (cabal -f)\n - optimise-heavily: extra optimisations\n - use-xdg-data-home: install and locate data files under $XDG_DATA_HOME/agda/$AGDA_VERSION by default instead of the location defined by Cabal\n",
+  "compiler_sha256": "bc92eacf772bb0a937aff5650c5ce0d12bd1c603716fb129be157e4f0e9c1b49",
+  "runtime_installation": "preinstalled; download and installation excluded",
+  "original_user_reported_physical_memory_gib": 32,
+  "windows_memory_kib": {
+    "TotalVisibleMemorySize": 33247140,
+    "FreePhysicalMemory": 12408024
+  }
+}

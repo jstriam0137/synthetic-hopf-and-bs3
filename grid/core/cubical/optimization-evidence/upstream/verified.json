@@ -1,0 +1,26 @@
+{
+  "CONTRIBUTING.md": {
+    "commit": "c37782bb4e382dc41035e0970409a0c17b55e6ce",
+    "url": "https://raw.githubusercontent.com/agda/cubical/c37782bb4e382dc41035e0970409a0c17b55e6ce/CONTRIBUTING.md",
+    "upstream_sha256": "49170515a4eb530d3838dac72e649093e3b8b14e70a4586af922eebe09b32960",
+    "local_sha256": "49170515a4eb530d3838dac72e649093e3b8b14e70a4586af922eebe09b32960"
+  },
+  "NAMING.md": {
+    "commit": "c37782bb4e382dc41035e0970409a0c17b55e6ce",
+    "url": "https://raw.githubusercontent.com/agda/cubical/c37782bb4e382dc41035e0970409a0c17b55e6ce/NAMING.md",
+    "upstream_sha256": "0021f5ec2e70a8dc7cc716d48628aef5647fdb0456d63118f3a6b293d34cc6e9",
+    "local_sha256": "0021f5ec2e70a8dc7cc716d48628aef5647fdb0456d63118f3a6b293d34cc6e9"
+  },
+  "Cubical/Foundations/Prelude.agda": {
+    "commit": "c37782bb4e382dc41035e0970409a0c17b55e6ce",
+    "url": "https://raw.githubusercontent.com/agda/cubical/c37782bb4e382dc41035e0970409a0c17b55e6ce/Cubical/Foundations/Prelude.agda",
+    "upstream_sha256": "025ef1dd84a744bd3c1c57db7d8cbf63050a21374ad49ed6666db90a4d71a3b4",
+    "local_sha256": "025ef1dd84a744bd3c1c57db7d8cbf63050a21374ad49ed6666db90a4d71a3b4"
+  },
+  "Cubical/Foundations/GroupoidLaws.agda": {
+    "commit": "c37782bb4e382dc41035e0970409a0c17b55e6ce",
+    "url": "https://raw.githubusercontent.com/agda/cubical/c37782bb4e382dc41035e0970409a0c17b55e6ce/Cubical/Foundations/GroupoidLaws.agda",
+    "upstream_sha256": "0da2c0e39a40a5ef9ff3aaf8e541055fb4e988990f3e8a272dc9d549c979073a",
+    "local_sha256": "0da2c0e39a40a5ef9ff3aaf8e541055fb4e988990f3e8a272dc9d549c979073a"
+  }
+}

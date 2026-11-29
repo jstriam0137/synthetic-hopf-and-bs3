@@ -1,0 +1,26 @@
+Checking BuildBatch039 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/private-build-modules/BuildBatch039.agda).
+ Checking Hopf.Carriers.Canonical.Tower.CanonicalExtensionData7 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Canonical/Tower/CanonicalExtensionData7.agda).
+ 145,612,251,552 bytes allocated in the heap
+   8,200,577,032 bytes copied during GC
+     745,968,360 bytes maximum residency (13 sample(s))
+       1,835,992 bytes maximum slop
+            1491 MiB total memory in use (0 MiB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0      4227 colls,     0 par    5.292s   5.297s     0.0013s    0.0207s
+  Gen  1        13 colls,     0 par    1.098s   1.098s     0.0844s    0.3749s
+
+  TASKS: 4 (1 bound, 3 peak workers (3 total), using -N1)
+
+  SPARKS: 0 (0 converted, 0 overflowed, 0 dud, 0 GC'd, 0 fizzled)
+
+  INIT    time    0.001s  (  0.001s elapsed)
+  MUT     time   39.810s  ( 39.743s elapsed)
+  GC      time    6.390s  (  6.395s elapsed)
+  EXIT    time    0.001s  (  0.001s elapsed)
+  Total   time   46.201s  ( 46.140s elapsed)
+
+  Alloc rate    3,657,708,899 bytes per MUT second
+
+  Productivity  86.2% of total user, 86.1% of total elapsed
+

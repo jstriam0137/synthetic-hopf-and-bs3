@@ -1,0 +1,123 @@
+\section{Finite arithmetic and the signed carrier}\label{app:finite}
+
+\subsection{The multiplication convention}
+
+Write a quaternion as \(q=(q_0,q_1,q_2,q_3)\), with conjugate
+\(\bar q=(q_0,-q_1,-q_2,-q_3)\). The Hamilton product used in the
+source is
+\begin{align*}
+(qr)_0&=q_0r_0-q_1r_1-q_2r_2-q_3r_3,\\
+(qr)_1&=q_0r_1+q_1r_0+q_2r_3-q_3r_2,\\
+(qr)_2&=q_0r_2-q_1r_3+q_2r_0+q_3r_1,\\
+(qr)_3&=q_0r_3+q_1r_2-q_2r_1+q_3r_0.
+\end{align*}
+For quaternion pairs the retained Cayley--Dickson convention is
+\[
+              (a,b)(c,d)=(ac-d\bar b,\ \bar a d+cb).
+\]
+Its unit is \((1,0)\). This convention is explicitly credited to
+Buchholtz--Rijke in the source; it matters when comparing formulas
+using a different choice of pair coordinates. The polynomial norm
+identities are valid over the specified commutative coordinate ring:
+\[
+ N_4(qr)=N_4(q)N_4(r),\qquad
+ N_8(xy)=N_8(x)N_8(y),\qquad
+ N_8(a,b)=N_4(a)+N_4(b).
+\]
+The scalar, complex and quaternionic cases restrict to the first
+\(1,2,4\) active coordinates, respectively. The corresponding
+support theorem proves that multiplication leaves inactive
+coordinates zero. The coordinate quaternion product is
+associative; transferring this algebraic fact to the actual
+finite sphere multiplication is the purpose of the ternary
+calibration development.
+
+\source{ordinary/rocq/project/Algebra/OctonionNorm.v}
+\source{ordinary/rocq/project/Algebra/FiniteAlgebra.v}
+
+\subsection{A quantitative strict-sign lemma}
+
+Use coordinates centered at zero and bounded in magnitude by
+an integer \(R\). The implementation stores the translated interval
+from \(0\) to \(128\), with midpoint \(64\), so \(R=64\).
+A boundary vector has at least one active coordinate of magnitude
+\(R\), hence its squared norm is at least \(R^2\). Therefore, for
+two boundary inputs,
+\[
+                      N_8(xy)\geq R^4.
+\]
+If all eight output coordinates had magnitude at most \(16R\), then
+\[
+                     N_8(xy)\leq 8(16R)^2.
+\]
+For \(R=64\), the right side is \(8{,}388{,}608\), whereas
+\(R^4=16{,}777{,}216\). Thus some active coordinate of the
+product has magnitude strictly greater than \(16R=1024\).
+Inactive coordinates cannot witness this inequality.
+
+Let \((x,y)\) and \((x',y')\) be vertices of one unit product cell.
+Their corresponding coordinates differ by at most one. For
+scalars of magnitude at most \(R\),
+\[
+ ab-a'b'=(a-a')b+a'(b-b'),\qquad
+                    |ab-a'b'|\leq 2R.
+\]
+Each coordinate of the eight-dimensional product is a signed sum
+of eight such products. Consequently
+\[
+                |(xy)_i-(x'y')_i|\leq16R.
+\]
+Select a reference vertex and an output coordinate with the strict
+margin above. The coordinate has the same strict sign at every
+vertex of the cell. This is a symbolic argument over arbitrary
+cells; its validity is not inferred from exhaustive numerical
+sampling.
+
+\source{ordinary/rocq/project/Geometry/Cells.v:
+product_variation, margin_keeps_sign, product_signed_chart64}
+
+\subsection{The rectangle and its three obligations}
+
+For each active output coordinate, the carrier inspects the
+decidable statement that every vertex of the source cell has
+positive output in that coordinate, and the analogous negative
+statement. The positive decision fixes the target coordinate
+at \(128\); the negative decision fixes it at \(0\); an
+undetermined coordinate is allowed over the full interval.
+Inactive target coordinates are fixed at \(64\).
+
+Three independent results are needed:
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Image.} A strictly signed active coordinate exists, so
+the target rectangle lies in the desired boundary region.
+\item \emph{Face monotonicity.} A face has a subset of the original
+vertices. Every previously established universal sign remains
+true, and the target rectangle can only shrink.
+\item \emph{Solidity.} The rectangle's product-box section
+presentation makes its constant-section map an equivalence at
+the required coefficient universe and height.
+\end{enumerate}
+Opposite strict signs cannot both hold. This makes the rectangle
+definition consistent. The proof of solidity concerns coherent
+sections, not a semantic claim about an externally realized box.
+
+\source{ordinary/rocq/project/Carriers/ArithmeticCarrier.v:
+output_image, output_monotone, output_solid}
+
+\subsection{Geometry at different heights}
+
+The core embeds its source and target into a common finite grid
+presentation. The supplementary ternary construction has different
+intrinsic rank bounds. A triple of quaternionic boundary factors
+has dimension at most \(3+3+3=9\), so height \(10\) detects the
+whole section. The fine terminal region retains an intermediate
+boundary factor and has dimension at most \(12\), so its
+comparison requires height \(13\).
+
+A grid coarsening sends a fine cell to its closed coarse-cell
+carrier. It preserves inclusive faces but need not preserve cell
+rank. Hence the integration argument uses the corresponding
+carrier and its image/solidity data. It does not insert coarsening
+as a rank-preserving pullback of the graded section tower.
+This distinction is necessary for both the types and the
+mathematical endpoint comparison.

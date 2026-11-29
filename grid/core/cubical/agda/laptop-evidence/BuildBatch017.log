@@ -1,0 +1,39 @@
+Checking BuildBatch017 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/private-build-modules/BuildBatch017.agda).
+ Checking C151Z.CarrierEnvironmentReading5 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151Z/CarrierEnvironmentReading5.agda).
+  Checking C150.NormalizedCellLeftUnit (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C150/NormalizedCellLeftUnit.agda).
+  Checking C151.NormalizedAssociativity (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/NormalizedAssociativity.agda).
+  Checking C151.NormalizedLocalDomain (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/NormalizedLocalDomain.agda).
+   Checking C151.LocalEnvironmentDomain (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/LocalEnvironmentDomain.agda).
+    Checking C151.NormalizedComparisonSquare (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/NormalizedComparisonSquare.agda).
+     Checking C151.NormalizedKan (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/NormalizedKan.agda).
+  Checking C151.CellOperatorNormalization (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CellOperatorNormalization.agda).
+  Checking C151.NormalizedSourceComparison (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/NormalizedSourceComparison.agda).
+  Checking C151.NormalizedAmbientComparison (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/NormalizedAmbientComparison.agda).
+  Checking C151Z.CarrierEnvironmentReading4 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151Z/CarrierEnvironmentReading4.agda).
+   Checking C151Z.CarrierEnvironmentReading3 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151Z/CarrierEnvironmentReading3.agda).
+    Checking C151Z.CarrierEnvironmentReading2 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151Z/CarrierEnvironmentReading2.agda).
+     Checking C151Z.CarrierEnvironmentReading1 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151Z/CarrierEnvironmentReading1.agda).
+  11,309,123,128 bytes allocated in the heap
+   1,385,538,968 bytes copied during GC
+     135,318,416 bytes maximum residency (17 sample(s))
+         189,552 bytes maximum slop
+             273 MiB total memory in use (0 MiB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0      2643 colls,     0 par    0.752s   0.753s     0.0003s    0.0022s
+  Gen  1        17 colls,     0 par    0.172s   0.172s     0.0101s    0.0555s
+
+  TASKS: 4 (1 bound, 3 peak workers (3 total), using -N1)
+
+  SPARKS: 0 (0 converted, 0 overflowed, 0 dud, 0 GC'd, 0 fizzled)
+
+  INIT    time    0.000s  (  0.000s elapsed)
+  MUT     time    2.527s  (  2.521s elapsed)
+  GC      time    0.925s  (  0.926s elapsed)
+  EXIT    time    0.000s  (  0.000s elapsed)
+  Total   time    3.453s  (  3.447s elapsed)
+
+  Alloc rate    4,475,307,870 bytes per MUT second
+
+  Productivity  73.2% of total user, 73.1% of total elapsed
+

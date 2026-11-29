@@ -1,0 +1,5 @@
+{
+  "removed_internal_assumption_prints": 206,
+  "preserved": "External endpoint assumption reports, source trust audit and recursive kernel check",
+  "timing_improvement": "Not yet measured; avoid claiming a speed-up from this change alone."
+}

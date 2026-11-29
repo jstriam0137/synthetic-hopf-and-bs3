@@ -1,0 +1,16 @@
+{
+  "utc": "2026-11-21T11:01:46.4526966+00:00",
+  "cpu": {
+    "Name": "Intel(R) Core(TM) i9-14900HX",
+    "NumberOfCores": 24,
+    "NumberOfLogicalProcessors": 32,
+    "MaxClockSpeed": 2200
+  },
+  "windows": {
+    "Caption": "Microsoft Windows 11 Pro",
+    "Version": "10.0.26300",
+    "TotalVisibleMemorySize": 33247140,
+    "FreePhysicalMemory": 3375528
+  },
+  "power": "GUID de plan de energía: 381b4222-f694-41f0-9685-ff5bb260df2e  (Equilibrado)"
+}

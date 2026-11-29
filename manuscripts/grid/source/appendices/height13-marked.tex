@@ -1,0 +1,104 @@
+% Optional mathematical appendix fragment.  The source-level interfaces are
+% described exactly; accepting compiler receipts must be reported separately.
+\subsection{Why four lower marks suffice for the height-thirteen comparison}
+\label{app:four-lower-marks}
+
+The passage from a lower carrier relation to its next stage needs equations
+about the specified restriction and constant maps.  It does not need, and
+must not assume, that all matching paths are equal.  The following elementary
+transport argument isolates the required data.
+
+Let $R:A\to B\to\mathcal U$ and $S:C\to D\to\mathcal U$ be relations,
+let $f:A\to C$ and $g:B\to D$, and suppose
+\[
+ m_{a,b}:R(a,b)\longrightarrow S(fa,gb).
+\]
+Write $T_R(p,q,-)$ for transport in both arguments of $R$.
+Given $p:a_0=a_1$, $q:b_0=b_1$, $r:R(a_0,b_0)$,
+$w:R(a_1,b_1)$, retain the entire specified relation path
+\[
+ e:T_R(p,q,r)=w.
+\]
+Suppose the four corners are marked by paths
+\[
+ \alpha_i:fa_i=c_i,\qquad \gamma_i:gb_i=d_i\qquad(i=0,1).
+\]
+For $v:S(c_0,d_0)$ and $z:S(c_1,d_1)$, the two compatibility marks are
+\[
+ k:T_S(\alpha_0,\gamma_0,m(r))=v,
+ \qquad
+ \ell:T_S(\alpha_1,\gamma_1,m(w))=z.
+\]
+They determine a path
+\[
+ T_S\bigl(\alpha_0^{-1}\mathbin\cdot\operatorname{ap}_f(p)
+                     \mathbin\cdot\alpha_1,
+          \gamma_0^{-1}\mathbin\cdot\operatorname{ap}_g(q)
+                     \mathbin\cdot\gamma_1,v\bigr)=z.
+\]
+Path induction on $p,q$, the four corner paths and $k$ reduces the proof
+to $\operatorname{ap}_m(e)\mathbin\cdot\ell$.  This is the term
+\path{matching_relation_four_marks}.  The dependence on $e$ is explicit;
+no truncation or proof irrelevance for the relation is involved.  In the
+source, each conjugated path is written as transport in the two arguments
+of the identity family, avoiding a separate convention for reassociation
+of the displayed concatenations.
+
+For the forget comparison, $R$ is the actual height-twelve full joint
+relation and $S$ is the actual height-twelve parallel relation.
+The maps $f$ and $g$ forget the two full collage carriers to their shadows;
+$m$ is \path{direct_full_forget_joint12}.  A height-thirteen full joint
+witness already contains a lower full joint witness and, for each relevant
+face, an entire matching path between the restricted lower witness and the
+constant witness at that face.  The next-stage forget map keeps the lower
+forget witness and the same face value.  It obtains its required matching
+path by the transport argument above.
+
+The two marks needed at this step are exactly the fields of
+\path{FullForget12Calibration}: compatibility of the actual lower forget
+map with restriction, and compatibility with constants.  The corner paths
+are the actual projection-restriction and flat projection-origin paths.
+The constructors in \path{Height12ForgetMarks.v} are intended to supply
+those two marks, rather than make them parameters of the final theorem.
+The comparison is first built for the flattened shadow and then transported
+along \path{flattened_shadow13_agrees}; this retains the original native
+shadow as the public endpoint.
+
+The repeat comparison has an analogous pair of lower marks, collected in
+\path{DirectRepeat12Calibration}.  Its public producer combines the actual
+restriction mark with the actual constant mark.  Thus the word ``four''
+refers to two normalization equations for repeat and two for forget;
+it does not assert that the four selected paths are interchangeable.
+
+\paragraph{Recovering equality from the full relation.}
+The actual carrier comparison uses these constructions in a fixed order.
+First, the inverse of \path{full_joint_base_equiv13} lifts the common
+height-zero relation seed to a height-thirteen full joint relation.
+Second, the marked forget map produces an isolated parallel relation,
+transported along the supplied identifications of each shadow with the
+corresponding lifted source section.  Third, the inverse of
+\path{source_repeat_equiv13_from_marks} turns that parallel relation into
+a source relation.  Finally, \path{decode_relation}, using the checked
+functional relation on height-thirteen sections, produces equality of the
+two complete source sections.  Each inverse is an inverse of a specified
+equivalence, with its complete evidence retained.
+
+The local-reader application supplies the height-zero seed from the same
+actual target section.  The two reader input equivalences provide the
+necessary endpoint paths.  The source bound is strictly below thirteen,
+so \path{source15_to13} reflects the resulting equality back to the original
+height-fifteen input-room presentation.  This explains the role of height
+thirteen: the fine source has dimension at most twelve, even though the
+coarse triple source uses height ten.  A comparison confined to height ten
+would not cover the full fine source.
+
+The closed interface in \path{WrittenTerminal/Height13Closed.v} constructs
+both calibration records and then exposes the repeat equivalence, forget
+map and full carrier comparison without calibration-record parameters.
+This description specifies the mathematical contract.  Its validation
+status must be read from the exact-source receipts for those constructors
+and their dependent consumers; checking a conditional sufficiency theorem
+alone does not certify that its required marks have been supplied.
+
+\source{proofs/Height13/FullForget13FromMarks.v}
+\source{proofs/WrittenTerminal/Height13Closed.v}

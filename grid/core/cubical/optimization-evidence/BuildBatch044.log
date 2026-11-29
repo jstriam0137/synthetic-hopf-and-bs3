@@ -1,0 +1,34 @@
+Checking BuildBatch044 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/private-build-modules/BuildBatch044.agda).
+ Checking Hopf.Carriers.Evaluation.CarrierExtensionDataEvaluation3 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Evaluation/CarrierExtensionDataEvaluation3.agda).
+  Checking Hopf.Foundations.NormalizedCellLeftUnit (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Foundations/NormalizedCellLeftUnit.agda).
+  Checking Hopf.Foundations.NormalizedLocalDomain (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Foundations/NormalizedLocalDomain.agda).
+   Checking Hopf.Cochains.LocalExtensionDataDomain (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Cochains/LocalExtensionDataDomain.agda).
+  Checking Hopf.Homotopy.CellOperatorNormalization (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Homotopy/CellOperatorNormalization.agda).
+  Checking Hopf.Foundations.NormalizedSourceComparison (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Foundations/NormalizedSourceComparison.agda).
+  Checking Hopf.Foundations.NormalizedAmbientComparison (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Foundations/NormalizedAmbientComparison.agda).
+  Checking Hopf.Carriers.Evaluation.CarrierExtensionDataEvaluation2 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Evaluation/CarrierExtensionDataEvaluation2.agda).
+   Checking Hopf.Carriers.Evaluation.CarrierExtensionDataEvaluation1 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Evaluation/CarrierExtensionDataEvaluation1.agda).
+   5,197,614,696 bytes allocated in the heap
+     362,945,832 bytes copied during GC
+     105,677,792 bytes maximum residency (8 sample(s))
+         233,456 bytes maximum slop
+             247 MiB total memory in use (0 MiB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0       143 colls,     0 par    0.512s   0.512s     0.0036s    0.0121s
+  Gen  1         8 colls,     0 par    0.111s   0.111s     0.0139s    0.0520s
+
+  TASKS: 4 (1 bound, 3 peak workers (3 total), using -N1)
+
+  SPARKS: 0 (0 converted, 0 overflowed, 0 dud, 0 GC'd, 0 fizzled)
+
+  INIT    time    0.001s  (  0.000s elapsed)
+  MUT     time    2.274s  (  2.265s elapsed)
+  GC      time    0.622s  (  0.623s elapsed)
+  EXIT    time    0.000s  (  0.000s elapsed)
+  Total   time    2.897s  (  2.889s elapsed)
+
+  Alloc rate    2,285,768,696 bytes per MUT second
+
+  Productivity  78.5% of total user, 78.4% of total elapsed
+

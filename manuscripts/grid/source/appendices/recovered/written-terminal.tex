@@ -1,0 +1,598 @@
+\section{Heterogeneous comparison of the retained readers}
+\label{sec:written-terminal}
+
+This section gives the mathematical construction underlying the new
+\texttt{WrittenTerminal} sources.  The construction first proves coefficient naturality of the \emph{literal}
+retained local reader at source rank less than $13$, then a spatial version
+for readers on different cell types.  Concrete common-pin diagrams identify
+the multiplying coordinates; whole-cover wall comparisons identify the
+unchanged coordinates.  A final coefficient-Yoneda argument determines both
+ordered pinned-product readers.  Complete written producer terms now occur
+in \texttt{FinalPinnedProductLaws.v}.  This is a source-level claim:
+the high comparison towers and several finite universe/normalization
+adapters have not yet passed a complete compiler run.
+
+\subsection{The complete matching layer}
+
+Write $C_n(U;X)$ for the native cochain type at height $n$, with coefficients
+in $X$, on a region $U$ of a graded incidence type.  A certificate for a cell
+$p$ is a function assigning membership in $U$ to every closed face of $p$.
+At the successor step a cochain consists of a lower cochain $s$, and, for
+each cell of rank $n$ and each certificate, a pair
+\[
+  (x,\alpha),\qquad x:X,\quad
+  \alpha:\operatorname{res}_{\partial p}(s)=\operatorname{const}_{\partial p}(x).
+\]
+In particular, $\alpha$ is part of the data.  None of the arguments below
+replaces this path by a proposition or retains only its endpoints.
+
+Let $R:X\to Y\to\mathcal U$ be a functional relation, in the precise sense
+\[
+  \prod_{x:X}\operatorname{isContr}\Bigl(\sum_{y:Y}R(x,y)\Bigr).
+\]
+Define a relation $R_n$ on the native cochains recursively.  At height zero
+it is the unit type.  If the lower cochains are related by $z$, two matching
+cells $(x,\alpha)$ and $(y,\beta)$ are related by a pair consisting of
+$v:R(x,y)$ and the \emph{whole matching square}
+\[
+ \operatorname{transport}^{R_n}_{\alpha,\beta}
+   \bigl(\operatorname{res}_{R_n}(z)\bigr)
+   =\operatorname{const}_{R_n}(v).
+ \tag{T1}
+\]
+The relation at height $n+1$ is the dependent sum of the lower relation
+and the dependent product of these cell relations.  Its restriction and
+constant operations are defined by the same recursion.  Restriction
+precomposes membership certificates; hence the successor restriction
+laws are structural, including the matching paths in (T1).
+
+The basic matching lemma states that, if $R$ and the boundary relation
+are functional, the type of a right matching cell together with (T1),
+for a fixed left matching cell, is contractible.  To prove this, take the
+contractible total space of $R(x,-)$, then the contractible total space
+of the boundary relation.  The path part of (T1) is a fiber of an
+equivalence induced by the latter total-space contraction.  Dependent
+sums over contractible types and dependent products of contractible
+types preserve contractibility.  Applying this argument successively
+shows that every $R_n$ is functional.  These are the actual native
+cochain relations used in the source: the successor is not an assumed
+coherence field.  The imported matching lemma and the explicit
+\texttt{GraphSource0}--\texttt{GraphSource14} constructions provide the
+terms.
+
+For $R(x,y)\equiv(f(x)=y)$, there is a canonical relation witness between
+$s$ and $\operatorname{post}_n(f)(s)$.  At a matching cell it uses
+reflexivity on the coefficient and the transport identity obtained by
+path induction on $\alpha$.  Functionality therefore gives
+\[
+ R_n(s,t)\longrightarrow \operatorname{post}_n(f)(s)=t.
+ \tag{T2}
+\]
+The path in (T2) is obtained by projecting the unique path in the
+contractible total space, rather than by discarding higher matching data.
+
+\subsection{A useful constant-map lemma}
+
+Suppose $R:X\to Y\to\mathcal U$ and $S:A\to B\to\mathcal U$ are
+functional, $l:X\to A$ is any map, $r:Y\simeq B$ is an equivalence, and
+\[
+ c_{x,y}:R(x,y)\longrightarrow S(lx,ry)
+\]
+is a map of relations.  Then each $c_{x,y}$ is an equivalence.  Indeed,
+for fixed $x$ it induces a map between two contractible total spaces,
+\[
+ \sum_yR(x,y)\longrightarrow\sum_yS(lx,ry).
+\]
+The right total space is contractible by reindexing along $r$; therefore
+the map of total spaces is an equivalence.  It lies over the identity
+on $Y$, so the standard fiberwise-equivalence theorem gives the claim.
+The source \texttt{FunctionalRelationConstant.v} implements this argument
+without any proof-irrelevance premise.
+
+For the retained reader, the target object is the actual height-$17$
+cochain.  Its height-$14$ prefix is sufficient when the target region
+has dimension at most $13$: the discarded attachment indices have
+ranks $14$, $15$, and $16$, and are empty.  Consequently the prefix map
+is an equivalence.  Postcomposition, restriction, and constants on this
+prefix are structural native operations.  On each solid carrier
+rectangle, the local constant map to the full height-$17$ cochain is an
+equivalence, so its composite with the height-$14$ prefix is an
+equivalence as well.  Apply the preceding lemma to this composite and
+to $R_{14}$.  It follows that the local constant map on the heterogeneous
+relation is an equivalence.  This is the closed producer
+\texttt{GraphLocalConstant14.v}; it does not ask for an additional
+constant-normalization cube.
+
+\subsection{Lifting the entire relation through a collage}
+
+There are three related towers: the source cochains, the full collage,
+and its shadow.  Define a heterogeneous relation on the full collage by
+using $R_{14}$ on its target base, and (T1) at every source attachment.
+Define the shadow relation by the same source attachments with a unit
+base.  Full-to-shadow forget, restriction, constants, and source-to-shadow
+repeat are defined on whole relation data.  They commute structurally
+with the corresponding native operations.  These are the explicit
+\texttt{GraphCollage0}--\texttt{GraphCollage13} definitions.
+
+The projection from the full relation to its target-base relation is an
+equivalence.  The induction is as follows.  Assume the assertion at
+height $n$.  Over fixed lower relation data, each new field is the
+reverse fiber of a local constant map on relations.  The composite of
+that map with the height-$n$ base projection is the height-zero local
+constant map.  Both the latter and the projection are equivalences;
+two-out-of-three makes the local constant map an equivalence.  Its
+reverse fibers are contractible.  A product of these fibers is
+contractible, so the successor projection is an equivalence.  This proves
+the assertion through height $13$ without selecting new normalizing
+paths at each stage.
+
+The repeat map from the source relation to the shadow relation is also
+an equivalence.  The shadow has one extra index at a source cell: an
+inclusion of the carrier rectangle into the ambient target region.
+That index type is contractible.  Inhabitation is the supplied carrier
+image condition; its propositionhood follows from proposition-valued
+region membership and function extensionality.  Removing the extra
+index is therefore an equivalence.  The remaining cellwise comparison
+is the matching-square equivalence induced by the lower repeat
+equivalence.  Dependent products and a dependent-sum equivalence complete
+the successor.  Here propositionhood is used only for geometric
+membership/inclusion certificates, never for the coefficient paths.
+
+Let $a$ and $b$ be related target inputs.  Invert the two actual target
+reader equivalences to obtain the actual full collage objects.  Transport
+the input relation along the two counit paths, then invert the full
+relation-to-base equivalence.  Apply actual full-to-shadow forget.
+Transport along the two actual native readout-to-shadow paths.  Finally
+invert source-to-shadow repeat.  This produces a relation between the
+actual height-$13$ reader outputs.  Every operation is on the whole
+relation; there is no need to compare independently normalized maps of
+collage towers.  This is
+\texttt{GraphReader13.actual\_reader\_relation13}.
+
+When every source cell has rank less than $13$, the native height-$15$
+to height-$13$ projection is an equivalence.  Apply the graph relation
+(T2) and reflect its equality through that equivalence.  For the literal
+retained local reader $L_X$, the result is
+\[
+ L_Y\bigl(\operatorname{post}_{17}(f)(a)\bigr)
+   =\operatorname{post}_{15}(f)\bigl(L_X(a)\bigr).
+ \tag{T3}
+\]
+The hypotheses are source rank less than $13$, target dimension at most
+$13$, local solidity for the coefficient types, and the usual incidence
+and image conditions.  The theorem does not assume a coefficient
+coherence record or an endpoint calibration.  The actual terminal source
+has rank at most $12$, and the intermediate pinned product target has
+dimension at most $6$, so its numerical hypotheses have the required
+range.
+
+\subsection{Spatial relations and both native certificates}
+
+A spatial comparison changes the cell type.  Let $e:C\to D$ be a map of
+cell types and give $C$ the pulled-back incidence, order, and grading:
+\[
+ p\prec_Cq\iff ep\prec_Deq,\qquad
+ p\le_Cq\iff ep\le_Deq,\qquad
+ |p|_C=|ep|_D.
+\]
+For regions $V$ on $C$ and $U$ on $D$, define $E_n(s,t)$ between their
+native cochains.  At a successor cell $p:C$, quantify over \emph{both}
+a small certificate $v$ and a large certificate $u$ at $ep$.  The new
+field relates the large matching cell indexed by $(ep,u)$ to the small
+one indexed by $(p,v)$, and retains exactly the transport square (T1).
+
+Quantifying over both certificates is useful.  Restriction sends $u$ and
+$v$ separately to their precompositions, so it requires no chosen
+extension of a certificate and no transport of a coefficient matching
+path.  Constants are structural for the same reason.  To prove forward
+functionality, it suffices that every relevant large certificate type
+is contractible, both on the ambient region and on every proper cone.
+Evaluate the dependent product over $u$ at its center, apply the complete
+matching lemma, and use the lower functionality induction.  The choice
+of center occurs only in the proof of contractibility, not in the
+relation's restriction or constant operations.
+
+For grids these contractibility assumptions are geometric facts.  A
+region's membership is a proposition; its lower-closedness extends
+membership of $ep$ to a certificate.  A proper-cone certificate is
+constructed from face inclusion and strict rank monotonicity.  Function
+extensionality makes the certificate type a proposition, so its supplied
+inhabitant makes it contractible.  All higher equalities between these
+certificate paths are then available from their contractibility.
+This reasoning has a deliberately restricted scope: it says nothing
+about equality types in an arbitrary coefficient $X$.
+
+The spatial full-collage and shadow relations repeat the preceding
+construction, now quantifying over the two source certificates and the
+two carrier-inclusion certificates.  The same local constant lemma,
+full-to-base induction, and source-to-shadow induction apply.  The
+written theorem \texttt{SpatialReader13.actual\_spatial\_reader\_relation13}
+therefore transports a spatial relation on the target inputs to a
+spatial relation on the actual source readouts.  Its inputs are geometric
+incidence, solidity, dimension, certificate, and carrier-containment
+data.  It does not take a desired reader comparison as an input.
+
+\subsection{Pins and the reverse matching induction}
+
+A vertex pin $v$ in an $m$-coordinate factor defines
+\[
+ i_v:\operatorname{Grid}(n)\longrightarrow\operatorname{Grid}(n+m),
+ \qquad p\longmapsto(p,v).
+\]
+Its rank is unchanged.  A face of $(p,v)$ must have its last $m$
+coordinates equal to $v$: a face below a vertex is that vertex.
+Projection onto the first block consequently gives mutually inverse
+maps on both the closed and the proper lower cones.  The explicit
+\texttt{PinEmbedding.v} constructions prove rank preservation,
+downward fullness, and these cone equivalences.  They are statements
+about the native grids, not an informal identification of realizations.
+
+For a supported pin, reverse functionality is needed as well.  The
+uniform matching step is the following.  Suppose attachment indices
+are equivalent, $J\simeq I$, and the base, value, and boundary relations
+have contractible left fibers.  Reindex the large dependent product of
+matching fields along $J\simeq I$.  Exchange dependent products with
+the fieldwise dependent sums.  Apply the complete matching lemma to the
+flipped value and boundary relations.  Its transport square agrees with
+(T1) by path induction in its two endpoint paths.  The resulting total
+space of large matching layers related to a fixed small layer is
+contractible.  This complete generic step is
+\texttt{ReverseIndexedMatching.indexed\_layer\_relation\_reverse}.
+The native specialization is also written.  For a supported embedding with
+projection $\operatorname{pick}$, the graded attachment-index map is
+\[
+ (p,h,v)\longmapsto(ep,h,\operatorname{extend}(v)).
+\]
+Its inverse sends a large cell to $\operatorname{pick}(d)$, transports its
+rank equation along $e(\operatorname{pick}(d))=d$, and restricts its
+certificate.  Rank equations and membership certificates are propositions,
+so the two inverse laws reduce to the geometric cell inverse laws.
+The source \texttt{SpatialSupport.v} checks this construction.  At each
+native successor, first contract the universally quantified large
+certificate to this canonical extension, then reindex the full dependent
+product along the graded-index equivalence.  Apply reverse matching to
+each complete cell.  This is \texttt{SpatialReverse0}--\texttt{SpatialReverse17}.
+Both projections of the whole relation room are therefore equivalences.
+Their composite is the actual selected spatial pullback, by reflexivity,
+as recorded in \texttt{SpatialSupportedPullback17.v}.
+
+\subsection{Whole covers and the four spatial wall steps}
+
+The spatial room is $\sum_s\sum_tE_{17}(s,t)$.  Form its cover square
+before applying either projection.  Restriction composition is structural;
+the square is the action of room restriction on the native path between
+the two composite region inclusions.  Its large projection is exactly the
+native large cover square by path induction.  Its small projection is the
+native small cover square because the two inclusion paths lie in an
+h-proposition of inclusions and hence are equal.  This preserves the whole
+pullback point, including its overlap history.  The resulting theorem is
+\texttt{SpatialCover17.actual\_spatial\_cover\_natural17}; its height-two
+representative has been checked.
+
+For one wall stage, let the large and small references be $\rho$ and
+$\sigma$, and suppose the spatial reader sends $\rho(p)$ to $\sigma(ap)$.
+The complete endpoint comparison is obtained by applying whole-cover
+naturality to $\rho(p)$ and then applying the small cover cone to this
+reference equation.  The equator equation is the induction hypothesis.
+The existing normalized marked-stage theorem makes its constant behavior
+agree with that endpoint comparison, using the supplied uniform loop
+coordinates for the actual coefficient types.  It then gives the exact
+native suspension-chart equation.  No separate overlap cube is assumed.
+This is the complete written \texttt{SpatialStage17.v} producer.
+
+\texttt{SpatialWallTransfer4.v} unrolls this argument for zero through four
+walls in their specified order.  The zero-wall result is contractibility
+of sections on the empty region.  At a successor, restrict the ambient
+reference equation using \texttt{spatial\_pullback\_restrict17}; use the
+preceding wall theorem on the negative clip for the equator; then apply
+the one-stage producer.  For constant reference charts the base equation
+is \texttt{spatial\_pullback\_constant17}.  The literal pulled wall records
+agree with their native finite counterparts; the zero-, one-, and two-wall
+record computations have been checked, while the four-wall direct
+conversion was stopped at the imposed 120-second bound.  The full four
+steps remain written source.
+
+This also supplies a useful target diagonal.  If an equivalence $c$ is a
+native chart and the identity spatial pullback fixes every $c(f)$, its
+counit transfers that equation to every section.  Transport the actual
+spatial relation witness along this identity beta and take its
+height-$14$ prefix.  The resulting doubled-certificate self-relation is
+\texttt{SpatialChartDiagonal.actual\_spatial\_diagonal14}; it retains all
+matching paths and does not appeal to proof irrelevance for those paths.
+
+\subsection{Closed common-pin construction for the multiplying coordinates}
+
+Set $Q=S^3$ and let $D$ denote the retained quaternionic cubical disk.
+The cap used for the left multiplying coordinate has source
+$(Q_x\times Q_y)\times D_z$ and target $Q_u\times D_z$; the right cap has
+source $D_x\times(Q_y\times Q_z)$ and target $D_x\times Q_u$.
+These are extensions of the \emph{same} pinned-product carriers used in
+the terminal factorization.  The extension is justified cell by cell by
+\texttt{PinnedDiskExtension.v}.  No new multiplication is chosen.
+
+Choose the midpoint vertex $v$ in the outside disk.  On the source side,
+pinning that outside factor leaves an eight-coordinate native grid.
+On the target side, pinning the corresponding outside disk leaves the
+native quaternionic target grid.  The arithmetic binary reader admits a
+second pin to exactly these common source and target grids: on its source
+this inserts the four fixed padding coordinates into each input block;
+on its target it inserts the retained unit block.  The resulting carrier
+boxes agree with the common arithmetic carrier.  The face, rank, closed
+cone, and proper cone comparisons are actual geometric maps; they are
+not inferred from equality of topological realizations.
+
+Let $R_E$ denote either extended cap reader, $R_A$ the published arithmetic
+reader, and $R_K$ the common reader.  Write $P_E^S,P_E^T$ and $P_A^S,P_A^T$
+for the respective full native section pullbacks, followed by the specified
+metadata transports.  The spatial reader construction gives whole-section
+paths
+\[
+ P_E^S R_E=R_K P_E^T,
+ \qquad P_A^S R_A=R_K P_A^T.
+ \tag{T4}
+\]
+Their relation seeds are supplied by the actual spatial pullback witnesses;
+no target-diagonal equation or reader-comparison field is assumed.
+
+The chart calculations in (T4) are also explicit.  A native wall package
+contains the graded incidence relation, rank, base region, the two
+\emph{ordered} lists of four facets, and the rectangle preparation.
+Transporting this package by identity elimination transports the complete
+wall chart, including its overlap paths and constant marks.  The concrete
+source and target pin geometry paths identify the pulled facet lists with
+the common facet lists in their existing order.  The four-stage spatial
+wall theorem then gives
+\[
+ P_E^S\rho_E^S=\rho_K^S,\quad P_E^T\rho_E^T=\rho_K^T,
+ \qquad
+ P_A^S\rho_A^S=\rho_K^S,\quad P_A^T\rho_A^T=\rho_K^T.
+ \tag{T5}
+\]
+All charts here are the native height-$17$ charts.  In particular,
+$P_E^S$ is an equivalence because (T5) identifies its conjugate by chart
+equivalences with the identity.  This proof of invertibility works on the
+whole cap, including every matching path; it does not falsely assert that
+a pin is an equivalence of the underlying sets of cells.
+
+The metadata transports appearing in readers and charts need not be
+literally the same syntactic path.  Their projections are paths in the
+same cochain-frame type.  A frame comprises proper and inclusive incidence,
+their weakening, rank, and region membership.  For the actual grids the
+incidence and membership types are propositions.  Univalence therefore
+makes paths of these frames unique; rank is natural-number-valued and is
+also a set.  The checked \texttt{CochainFrame.v} applies uniqueness only
+to this metadata.  Equality of the resulting transports on the full
+cochain follows by applying the cochain family to those paths.  It does
+\emph{not} require any truncation assumption on $X$ or on its matching paths.
+This is the frame-rectangle calculation used by
+\texttt{CommonPinChartBindings.v}.
+
+The literal arithmetic readback is
+\[
+ R_A\rho_A^T(g)=\rho_A^S\bigl((x,y)\mapsto g(\mu(x,y))\bigr),
+ \tag{T6}
+\]
+where $\mu$ is the published finite quaternionic multiplication.  Its
+identity case is the accepted published encoder equation, reflected from
+height $13$ to height $17$.  Coefficient naturality proves the case of
+arbitrary $g:Q\to X$.  The native/published arithmetic chart adapters keep
+the same four ordered active facets and normalize only natural-number
+index witnesses and proposition-valued frame/preparation choices.
+They are written in \texttt{ArithmeticNativeCharts.v}; their finite
+normalization scripts remain to be compiled.
+
+Combining (T4)--(T6) gives
+\begin{align*}
+ P_E^S R_E\rho_E^T(g)
+ &=R_K\rho_K^T(g)\\
+ &=P_A^S R_A\rho_A^T(g)\\
+ &=\rho_K^S(g\circ\mu)
+ =P_E^S\rho_E^S(g\circ\mu).
+\end{align*}
+Cancel $P_E^S$.  This is the closed cap producer, implemented by
+\texttt{CommonPinCapAssembly.v} and specialized without a readback input
+in \texttt{ArithmeticNativeCharts.v}.  In particular the construction
+now supplies, rather than assumes, the cap equation needed by the terminal
+route.
+
+Restrict the cap source and target to their actual sphere boundaries.
+Whole-reader restriction naturality identifies the resulting reader with
+the canonical padded reader.  On the left, the prescribed constant mark
+of the third wall family inserts the unused $z$ argument.  On the right,
+\texttt{ThirdWallFromOuterTwo.v} inserts the constant $x$ argument at the
+\emph{innermost} position and then performs the $y,z$ wall constructions.
+It is the retained two-wall reference comparison followed by the whole
+third-wall restriction comparison.  Thus the native $z,y,x$ order is
+preserved.  The resulting closed coordinate equations, for every
+$g:Q\to X$ with the indicated uniform-loop coordinates, are
+\[
+ \begin{split}
+ R_L\rho_{Q\times Q}(g\circ\pi_1)
+   &=\rho_{Q^3}\bigl((x,y,z)\mapsto g(\mu(x,y))\bigr),\\
+ R_R\rho_{Q\times Q}(g\circ\pi_2)
+   &=\rho_{Q^3}\bigl((x,y,z)\mapsto g(\mu(y,z))\bigr).
+ \end{split}
+ \tag{T7}
+\]
+These are \texttt{InnerCoordinatesClosed.left\_inner\_coordinate17}
+and its right analogue.  No ternary endpoint path is an input.
+
+\subsection{The unchanged coordinates and coefficient Yoneda}
+
+The other coordinates admit an even simpler geometric extension.
+For the left reader extend the inner two source spheres over their full
+disks, keeping the $z$ sphere, and extend the arithmetic output factor
+over its disk.  For the right reader keep the $x$ sphere and extend the
+$y,z$ source factors and their arithmetic output over disks.
+The arithmetic output rectangle lies in the quaternionic disk for every
+input cube cell; this bound is obtained directly from the actual
+\texttt{output\_spec}.  Hence these are valid extensions of the same
+carriers, without a boundary/nonzero assumption on the extended factors.
+
+At the base of the one remaining wall system, the reader takes the
+constant reference to the constant reference.  The four native augmented
+cover stages carry this equation through the unchanged coordinate's four
+walls.  Their cap equations use the full cover path, and their equator
+equations are the preceding stage equations.  Restricting back to the
+canonical source and target and using the retained first-, second-, and
+third-wall constant/restriction marks gives
+\[
+ \begin{split}
+ R_L\rho_{Q\times Q}(g\circ\pi_2)
+   &=\rho_{Q^3}\bigl((x,y,z)\mapsto g(z)\bigr),\\
+ R_R\rho_{Q\times Q}(g\circ\pi_1)
+   &=\rho_{Q^3}\bigl((x,y,z)\mapsto g(x)\bigr).
+ \end{split}
+ \tag{T8}
+\]
+The complete written terms are
+\texttt{WrittenSuccessor.UnchangedCoordinatesClosed}.
+The underlying whole-reader restriction and augmented-stage comparison
+have checked receipts; the finite four-stage chart normalization remains
+part of the written, not fully checked, chain.
+
+To determine the complete reader, use the coefficient type $B=Q\times Q$
+and define
+\[
+ F_L=\rho_{Q^3,B}^{-1}\bigl(R_{L,B}(\rho_{B,B}(\operatorname{id}))\bigr),
+ \qquad
+ F_R=\rho_{Q^3,B}^{-1}\bigl(R_{R,B}(\rho_{B,B}(\operatorname{id}))\bigr).
+\]
+Coefficient naturality of the reader and charts gives, for any permitted
+coefficient probe $h:B\to X$,
+\[
+ R_{*,X}(\rho_{B,X}(h))=\rho_{Q^3,X}(h\circ F_*).
+ \tag{T9}
+\]
+The generic proof is four path concatenations: rewrite $h$ as
+postcomposition of the identity target section; commute postcomposition
+with the reader; insert the source chart's inverse law; commute
+postcomposition with that chart.  The new triple-chart coefficient theorem
+is the retained double-chart theorem used as the complete reference mark
+of one further wall-chart postcomposition theorem.
+
+Apply (T9) with $X=Q$ and $h=\pi_1,\pi_2$.  Equations (T7),(T8), and the
+inverse law of the source chart identify both coordinates.  Function
+extensionality and the product path constructor now give
+\[
+ F_L(x,y,z)=(\mu(x,y),z),\qquad
+ F_R(x,y,z)=(x,\mu(y,z)).
+\]
+Only uniform loop coordinates on the \emph{target} $Q$ are needed for
+these projection comparisons.  They come from the already constructed
+finite quaternionic H-space translations and unit paths; neither a
+quaternionic associator nor a loop model on $Q\times Q$ is being assumed.
+
+Finally substitute these maps into (T9), specialize $X=Q$, and transport
+the generic native charts to the frozen published product/triple charts.
+The triple-chart adapter now has a separate accepted ordinary check.
+The retained chart is extracted as the height-seventeen factor of its
+height-ten sphere chart. At that unexpanded level it is literally the
+native sphere chart, so \code{TerminalTripleNative.v} proves the
+comparison by reflexivity before expanding rectangle certificates.
+Its internal preparation wrappers return the complete actual charts;
+the existing preparation-proposition interface remains in the final
+assembly. This refactors the auxiliary program wrappers, while retaining
+the public chart endpoints, both readbacks and the final path composition.
+The method never identifies cochains or their matching paths by
+propositionality. The exact checked scope is recorded in
+Appendix~\ref{app:verification}.
+
+The resulting exact statements are
+\[
+ \begin{split}
+ R_L(\rho_{Q\times Q}(h))
+  &=\rho_{Q^3}\bigl((x,y,z)\mapsto h(\mu(x,y),z)\bigr),\\
+ R_R(\rho_{Q\times Q}(h))
+  &=\rho_{Q^3}\bigl((x,y,z)\mapsto h(x,\mu(y,z))\bigr).
+ \end{split}
+ \tag{T10}
+\]
+The public written producers are
+\texttt{written\_left\_pinned\_product\_chart\_law} and
+\texttt{written\_right\_pinned\_product\_chart\_law} in
+\texttt{FinalPinnedProductLaws.v}.  They have only the ambient foundational
+assumption of univalence; no endpoint-calibration or product-comparison
+field occurs among their arguments.  Taking $h(u,v)=\mu(u,v)$ gives exactly
+the two nested binary endpoints needed by the terminal factorization.
+
+This closes the mathematical and written producer architecture of this
+route.  It does not establish that every submitted Rocq script elaborates:
+the higher relational towers and the complete integration of the native
+chart comparisons still have outstanding compilation obligations.  Those limitations are
+recorded independently of the absence of new mathematical comparison
+hypotheses.
+
+\paragraph{Separate fine-grid composition.}
+The polynomial cylinder endpoint is indexed on a finer grid.  Its
+coarsening map selects a closed-cell carrier; it is not a
+rank-preserving spatial section pullback.  Consequently it must not be
+inserted as the $e$ of the spatial theorem.  The integration route uses
+the closed-cell carrier and a three-zone composition comparison, at
+source height $13$ on the fine terminal region and at height $10$ on the
+endpoint parameter region.  Those are separate carrier constructions
+from the pin chart comparison above.  Both their producer terms and the
+binding to the literal final readers are recorded in the integration
+part of this supplement.
+
+\subsection{Reduction audit for the written height-thirteen refinement branch}
+
+The integration proof uses a separate local carrier-refinement branch,
+\texttt{Height13Closed.v}.  That branch closes the four lower marks consumed
+by \texttt{Source13FromMarks} and \texttt{FullForget13FromMarks}.  One mark,
+\texttt{direct\_repeat\_restriction12}, was already checked in the preceding
+supplement.  The other three are explicit finite reduction scripts in
+\texttt{Height12RepeatConstant.v} and \texttt{Height12ForgetMarks.v}.
+Their status is \emph{written and reduction-audited}, not a successful
+height-twelve compile receipt.
+
+Here is the reduction argument, including the lower stages.  At height
+zero the direct parallel shadow relation has unit base, so both the
+forget and repeat constant equations are reflexivity.  At a successor,
+a constant native cochain has the same coefficient at every attachment
+and a reflexivity matching path.  A constant relation has its supplied
+coefficient path $v:x=y$ at every attachment and reflexivity for each
+complete matching square.  The forward direct repeat map repeats this
+field over the two carrier-inclusion indices.  It does not invoke the
+inverse operation or choose an inverse inclusion witness.  Its
+\texttt{match\_transport} is evaluated on the two reflexivity matching
+paths, and therefore reduces to the lower repeat map on the constant
+relation.  By the lower constant equation this is the prescribed lower
+constant relation; the new matching square is reflexivity.  The same
+calculation applies successively through stages $1$ to $12$.  The
+coefficient path $v$ remains arbitrary throughout: path induction on $v$
+or uniqueness of paths in $X$ is not used.
+
+The forget constant calculation is parallel.  At each successor, actual
+forget keeps the coefficient relation field and applies the lower forget
+to its complete matching square.  On constants, both native endpoint
+paths are reflexivity, so the matching-transport constructor reduces to
+the identity transport.  The already checked flat project-origin and
+lift-origin constant witnesses through height $12$ have reflexivity
+normal forms on these constant inputs.  Thus the explicit transports by
+\texttt{flat\_project\_constant12} and
+\texttt{flat\_lift\_constant12} add no nontrivial term in these cases.
+The scripts unfold precisely those flat witnesses and the transport
+constructor before the final reflexivity check.
+
+For the forget restriction equation, restriction precomposes the source
+certificate and the two carrier-inclusion arguments.  The full-to-shadow
+map retains those same arguments and applies its lower operation to the
+same matching field.  Eliminate the three actual sigma towers (left full
+collage, right full collage, and their full joint relation) in lockstep.
+At the base the two terms are the same unit relation.  At each successor
+the coefficient field is literally the same field with precomposed
+certificates, while the whole matching field is the same lower
+\texttt{match\_transport} term on both sides.  The local project-restriction
+path is the prescribed native path occurring in that term; no arbitrary
+replacement square is inserted.  After the twelve eliminations the two
+expressions have the same structural normal form.  Keeping the shared
+lower matching/project-origin terms opaque avoids expanding terms which
+are already identical on both sides.
+
+This audit identifies a finite conversion obligation for the written
+scripts, rather than a new mathematical calibration hypothesis.  It does
+not replace a compiler result: a future check may require refactoring
+opacity, explicit universe instances, or the elimination order to expose
+that normal form efficiently.  In particular, the present supplement
+must not report these three height-twelve scripts as kernel checked.

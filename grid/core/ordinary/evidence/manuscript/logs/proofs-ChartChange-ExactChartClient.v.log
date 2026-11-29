@@ -1,0 +1,197 @@
+Chars 78 - 187 [From~HoTT~Require~Import~Basic...] 0.047 secs (0.031u,0.015s)
+Chars 188 - 266 [Require~Import~SyntheticHopf.A...] 0.052 secs (0.052u,0.s)
+Chars 267 - 442 [Require~Import~ChartChange.Cha...] 0.001 secs (0.001u,0.s)
+Chars 443 - 466 [Unset~Allow~StrictProp.] 0. secs (0.u,0.s)
+Chars 467 - 495 [#[local]~Open~Scope~path_scope.] 0. secs (0.u,0.s)
+Chars 496 - 527 [#[local]~Open~Scope~pointed_sc...] 0. secs (0.u,0.s)
+Chars 529 - 950 [Definition~BothUnitSquares~{s~...] 0.004 secs (0.004u,0.s)
+Chars 951 - 1231 [Definition~exact_formula_units...] 0.007 secs (0.007u,0.s)
+Chars 1233 - 1732 [Definition~three_chart_stateme...] 0.006 secs (0.u,0.006s)
+Chars 1733 - 1904 [Definition~typed_three_chart_p...] 0.001 secs (0.u,0.s)
+Chars 1906 - 1920 [Section~Chart.] 0. secs (0.u,0.s)
+Chars 1923 - 2013 [Context~`{Univalence}~(P~:~Sph...] 0. secs (0.u,0.s)
+Chars 2016 - 2048 [#[local]~Notation~S~:=~(pspher...] 0. secs (0.u,0.s)
+Chars 2051 - 2211 [Definition~sphere_raw_model~(e...] 0.003 secs (0.002u,0.001s)
+Chars 2214 - 2399 [Definition~change_raw~(e~:~Sph...] 0.009 secs (0.u,0.009s)
+Chars 2402 - 2571 [Definition~change_raw_units~(e...] 0.003 secs (0.003u,0.s)
+Chars 2574 - 2738 [Definition~chart_normalization...] 0.004 secs (0.004u,0.s)
+Chars 2741 - 2910 [Definition~chart_formula_compo...] 0.003 secs (0.003u,0.s)
+Chars 2913 - 3092 [Definition~successive_raw_map~...] 0.019 secs (0.019u,0.s)
+Chars 3095 - 3363 [Definition~successive_raw_squa...] 0.08 secs (0.08u,0.s)
+Chars 3366 - 3486 [Definition~successive_raw_squa...] 0.033 secs (0.033u,0.s)
+Chars 3489 - 3667 [Definition~change_class~(e~:~S...] 0.002 secs (0.002u,0.s)
+Chars 3670 - 3939 [Definition~chart_triple_type~(...] 0.004 secs (0.004u,0.s)
+Chars 3942 - 4217 [Definition~chart_triple_proof~...] 0.004 secs (0.004u,0.s)
+Chars 4218 - 4228 [End~Chart.] 0.005 secs (0.005u,0.s)
+Chars 4230 - 4247 [Section~Endpoint.] 0. secs (0.u,0.s)
+Chars 4250 - 4272 [Context~`{Univalence}.] 0. secs (0.u,0.s)
+Chars 4275 - 4317 [#[local]~Notation~p~:=~octonio...] 0. secs (0.u,0.s)
+Chars 4320 - 4351 [#[local]~Notation~P~:=~(hfiber...] 0. secs (0.u,0.s)
+Chars 4354 - 4424 [#[local]~Notation~e~:=~(equiv_...] 0. secs (0.u,0.s)
+Chars 4427 - 4490 [#[local]~Notation~tot~:=~(equi...] 0. secs (0.u,0.s)
+Chars 4493 - 4562 [Definition~octonionic_exact_un...] 0.001 secs (0.001u,0.s)
+Chars 4565 - 4639 [Definition~octonionic_exact_co...] 0.001 secs (0.001u,0.s)
+Chars 4642 - 4755 [Definition~octonionic_composit...] 0.002 secs (0.002u,0.s)
+Chars 4756 - 4769 [End~Endpoint.] 0.002 secs (0.002u,0.s)
+octonionic_exact_unit_squares
+     : forall a : psphere 7 <~>* psphere 7,
+       BothUnitSquares
+         (exact_formula (psphere 7)
+            (change_raw (hfiber octonionic_projection)
+               (equiv_fibration_replacement octonionic_projection)^-1
+               (equiv_hopf_fiber_north OctonionAlgebra)^-1 a))
+where
+?H : [ |- Univalence]
+Chars 4770 - 4806 [Check~octonionic_exact_unit_sq...] 0. secs (0.u,0.s)
+octonionic_exact_composition
+     : forall a b : psphere 7 <~>* psphere 7,
+       formula_path (psphere 7)
+         (change_raw (hfiber octonionic_projection)
+            (equiv_fibration_replacement octonionic_projection)^-1
+            ((equiv_hopf_fiber_north OctonionAlgebra)^-1 oE a) b) @
+       formula_path (psphere 7)
+         (change_raw (hfiber octonionic_projection)
+            (equiv_fibration_replacement octonionic_projection)^-1
+            (equiv_hopf_fiber_north OctonionAlgebra)^-1 a) =
+       formula_path (psphere 7)
+         (raw_compose (psphere 7)
+            (change_raw (hfiber octonionic_projection)
+               (equiv_fibration_replacement octonionic_projection)^-1
+               ((equiv_hopf_fiber_north OctonionAlgebra)^-1 oE a) b)
+            (change_raw (hfiber octonionic_projection)
+               (equiv_fibration_replacement octonionic_projection)^-1
+               (equiv_hopf_fiber_north OctonionAlgebra)^-1 a))
+where
+?H : [ |- Univalence]
+Chars 4807 - 4842 [Check~octonionic_exact_composi...] 0.002 secs (0.002u,0.s)
+octonionic_composite_raw_square
+     : successive_raw_square_type (hfiber octonionic_projection)
+         (equiv_fibration_replacement octonionic_projection)^-1
+         (equiv_hopf_fiber_north OctonionAlgebra)^-1
+where
+?H : [ |- Univalence]
+Chars 4843 - 4881 [Check~octonionic_composite_raw...] 0. secs (0.u,0.s)
+Axioms:
+Core.Trunc.istrunc_truncation :
+  forall (n : trunc_index) (A : Type), IsTrunc n (Core.Trunc.Trunc n A)
+isequiv_equiv_path :
+  Univalence -> forall A B : Type, IsEquiv (equiv_path A B)
+isequiv_apD10 :
+  Funext ->
+  forall (A : Type) (P : A -> Type) (f g : forall x : A, P x), IsEquiv apD10
+GraphQuotient.GraphQuotient.gqglue :
+  forall (A : Type) (R : A -> A -> Type) (a b : A),
+  R a b ->
+  GraphQuotient.GraphQuotient.gq a = GraphQuotient.GraphQuotient.gq b
+Univalence_implies_Funext : Univalence -> Funext
+Univalence : Type0
+GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue :
+  forall (A : Type) (R : A -> A -> Type)
+  (P : GraphQuotient.GraphQuotient.GraphQuotient R -> Type)
+  (gq' : forall a : A, P (GraphQuotient.GraphQuotient.gq a))
+  (gqglue' : forall (a b : A) (s : R a b),
+             transport P (GraphQuotient.GraphQuotient.gqglue s) (gq' a) =
+             gq' b)
+  (a b : A) (s : R a b),
+  apD (GraphQuotient.GraphQuotient.GraphQuotient_ind P gq' gqglue')
+    (GraphQuotient.GraphQuotient.gqglue s) =
+  gqglue' a b s
+Funext : Type0
+Chars 4882 - 4930 [Print~Assumptions~octonionic_e...] 0.162 secs (0.162u,0.s)
+Axioms:
+Core.Trunc.istrunc_truncation :
+  forall (n : trunc_index) (A : Type), IsTrunc n (Core.Trunc.Trunc n A)
+isequiv_equiv_path :
+  Univalence -> forall A B : Type, IsEquiv (equiv_path A B)
+isequiv_apD10 :
+  Funext ->
+  forall (A : Type) (P : A -> Type) (f g : forall x : A, P x), IsEquiv apD10
+GraphQuotient.GraphQuotient.gqglue :
+  forall (A : Type) (R : A -> A -> Type) (a b : A),
+  R a b ->
+  GraphQuotient.GraphQuotient.gq a = GraphQuotient.GraphQuotient.gq b
+Univalence_implies_Funext : Univalence -> Funext
+Univalence : Type0
+GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue :
+  forall (A : Type) (R : A -> A -> Type)
+  (P : GraphQuotient.GraphQuotient.GraphQuotient R -> Type)
+  (gq' : forall a : A, P (GraphQuotient.GraphQuotient.gq a))
+  (gqglue' : forall (a b : A) (s : R a b),
+             transport P (GraphQuotient.GraphQuotient.gqglue s) (gq' a) =
+             gq' b)
+  (a b : A) (s : R a b),
+  apD (GraphQuotient.GraphQuotient.GraphQuotient_ind P gq' gqglue')
+    (GraphQuotient.GraphQuotient.gqglue s) =
+  gqglue' a b s
+Funext : Type0
+Chars 4931 - 4978 [Print~Assumptions~octonionic_e...] 0.148 secs (0.148u,0.s)
+Axioms:
+Core.Trunc.istrunc_truncation :
+  forall (n : trunc_index) (A : Type), IsTrunc n (Core.Trunc.Trunc n A)
+isequiv_equiv_path :
+  Univalence -> forall A B : Type, IsEquiv (equiv_path A B)
+isequiv_apD10 :
+  Funext ->
+  forall (A : Type) (P : A -> Type) (f g : forall x : A, P x), IsEquiv apD10
+GraphQuotient.GraphQuotient.gqglue :
+  forall (A : Type) (R : A -> A -> Type) (a b : A),
+  R a b ->
+  GraphQuotient.GraphQuotient.gq a = GraphQuotient.GraphQuotient.gq b
+Univalence_implies_Funext : Univalence -> Funext
+Univalence : Type0
+GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue :
+  forall (A : Type) (R : A -> A -> Type)
+  (P : GraphQuotient.GraphQuotient.GraphQuotient R -> Type)
+  (gq' : forall a : A, P (GraphQuotient.GraphQuotient.gq a))
+  (gqglue' : forall (a b : A) (s : R a b),
+             transport P (GraphQuotient.GraphQuotient.gqglue s) (gq' a) =
+             gq' b)
+  (a b : A) (s : R a b),
+  apD (GraphQuotient.GraphQuotient.GraphQuotient_ind P gq' gqglue')
+    (GraphQuotient.GraphQuotient.gqglue s) =
+  gqglue' a b s
+Funext : Type0
+Chars 4979 - 5029 [Print~Assumptions~octonionic_c...] 0.178 secs (0.169u,0.008s)
+Chars 5031 - 5058 [Section~ThreeActualChanges.] 0. secs (0.u,0.s)
+Chars 5061 - 5083 [Context~`{Univalence}.] 0. secs (0.u,0.s)
+Chars 5086 - 5118 [#[local]~Notation~S~:=~(pspher...] 0. secs (0.u,0.s)
+Chars 5121 - 5163 [#[local]~Notation~p~:=~octonio...] 0. secs (0.u,0.s)
+Chars 5166 - 5197 [#[local]~Notation~P~:=~(hfiber...] 0. secs (0.u,0.s)
+Chars 5200 - 5270 [#[local]~Notation~e~:=~(equiv_...] 0. secs (0.u,0.s)
+Chars 5273 - 5336 [#[local]~Notation~tot~:=~(equi...] 0. secs (0.u,0.s)
+Chars 5339 - 5432 [Definition~octonionic_three_ch...] 0.002 secs (0.002u,0.s)
+Chars 5433 - 5456 [End~ThreeActualChanges.] 0. secs (0.u,0.s)
+octonionic_three_charts
+     : chart_triple_type (hfiber octonionic_projection)
+         (equiv_fibration_replacement octonionic_projection)^-1
+         (equiv_hopf_fiber_north OctonionAlgebra)^-1
+where
+?H : [ |- Univalence]
+Chars 5457 - 5487 [Check~octonionic_three_charts.] 0. secs (0.u,0.s)
+Axioms:
+Core.Trunc.istrunc_truncation :
+  forall (n : trunc_index) (A : Type), IsTrunc n (Core.Trunc.Trunc n A)
+isequiv_equiv_path :
+  Univalence -> forall A B : Type, IsEquiv (equiv_path A B)
+isequiv_apD10 :
+  Funext ->
+  forall (A : Type) (P : A -> Type) (f g : forall x : A, P x), IsEquiv apD10
+GraphQuotient.GraphQuotient.gqglue :
+  forall (A : Type) (R : A -> A -> Type) (a b : A),
+  R a b ->
+  GraphQuotient.GraphQuotient.gq a = GraphQuotient.GraphQuotient.gq b
+Univalence_implies_Funext : Univalence -> Funext
+Univalence : Type0
+GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue :
+  forall (A : Type) (R : A -> A -> Type)
+  (P : GraphQuotient.GraphQuotient.GraphQuotient R -> Type)
+  (gq' : forall a : A, P (GraphQuotient.GraphQuotient.gq a))
+  (gqglue' : forall (a b : A) (s : R a b),
+             transport P (GraphQuotient.GraphQuotient.gqglue s) (gq' a) =
+             gq' b)
+  (a b : A) (s : R a b),
+  apD (GraphQuotient.GraphQuotient.GraphQuotient_ind P gq' gqglue')
+    (GraphQuotient.GraphQuotient.gqglue s) =
+  gqglue' a b s
+Funext : Type0
+Chars 5488 - 5530 [Print~Assumptions~octonionic_t...] 0.155 secs (0.155u,0.s)

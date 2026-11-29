@@ -1,0 +1,31 @@
+Checking BuildBatch010 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/private-build-modules/BuildBatch010.agda).
+ Checking C150.NormalizedComposition (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C150/NormalizedComposition.agda).
+  Checking C150.NormalizedMaps (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C150/NormalizedMaps.agda).
+  Checking C150.CarrierNaturality (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C150/CarrierNaturality.agda).
+   Checking C150.NormalizedCellOperators (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C150/NormalizedCellOperators.agda).
+    Checking C150.PathCarrierCell (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C150/PathCarrierCell.agda).
+   Checking C150.CarrierNaturalityBase (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C150/CarrierNaturalityBase.agda).
+   1,569,738,840 bytes allocated in the heap
+     166,431,360 bytes copied during GC
+      57,170,536 bytes maximum residency (10 sample(s))
+          71,064 bytes maximum slop
+              93 MiB total memory in use (0 MiB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0       330 colls,     0 par    0.100s   0.100s     0.0003s    0.0018s
+  Gen  1        10 colls,     0 par    0.034s   0.034s     0.0034s    0.0052s
+
+  TASKS: 4 (1 bound, 3 peak workers (3 total), using -N1)
+
+  SPARKS: 0 (0 converted, 0 overflowed, 0 dud, 0 GC'd, 0 fizzled)
+
+  INIT    time    0.000s  (  0.000s elapsed)
+  MUT     time    0.410s  (  0.407s elapsed)
+  GC      time    0.135s  (  0.135s elapsed)
+  EXIT    time    0.000s  (  0.000s elapsed)
+  Total   time    0.545s  (  0.542s elapsed)
+
+  Alloc rate    3,831,926,774 bytes per MUT second
+
+  Productivity  75.2% of total user, 75.1% of total elapsed
+

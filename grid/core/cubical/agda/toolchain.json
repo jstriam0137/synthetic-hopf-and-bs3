@@ -1,0 +1,10 @@
+{
+  "compiler": "runtime/agda",
+  "compiler_sha256": "bc92eacf772bb0a937aff5650c5ce0d12bd1c603716fb129be157e4f0e9c1b49",
+  "compiler_release": "v2.9.0-rc3",
+  "cubical_commit": "c37782bb4e382dc41035e0970409a0c17b55e6ce",
+  "cubical_release": "0.9",
+  "original_rocq_input": "/workspace/scratch/644af81fad70/rocq-ast62-review/input/test_ast62",
+  "old_capacity_survey_resumed": false,
+  "goal": "One genuinely finite-data common carrier/realization/unit construction for the complex, quaternionic and octonionic Hopf fibrations, in safe ordinary Cubical Agda."
+}

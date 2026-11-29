@@ -1,0 +1,5 @@
+Chars 74 - 112 [From~HoTT~Require~Import~Basic...] 0.039 secs (0.03u,0.009s)
+Chars 113 - 222 [From~SyntheticHopf~Require~Imp...] 0.119 secs (0.08u,0.039s)
+Chars 223 - 246 [Unset~Allow~StrictProp.] 0. secs (0.u,0.s)
+Chars 247 - 285 [#[local]~Set~Universe~Minimiza...] 0. secs (0.u,0.s)
+Chars 286 - 632 [Definition~vertex15_from17~{C~...] 0.003 secs (0.003u,0.s)

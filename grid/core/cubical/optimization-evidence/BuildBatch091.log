@@ -1,0 +1,26 @@
+Checking BuildBatch091 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/private-build-modules/BuildBatch091.agda).
+ Checking Hopf.Cochains.BoundedCochains (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Cochains/BoundedCochains.agda).
+ 248,948,191,936 bytes allocated in the heap
+   7,592,296,800 bytes copied during GC
+     104,693,296 bytes maximum residency (16 sample(s))
+         269,072 bytes maximum slop
+             293 MiB total memory in use (0 MiB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0      7077 colls,     0 par    4.030s   4.036s     0.0006s    0.0054s
+  Gen  1        16 colls,     0 par    0.411s   0.411s     0.0257s    0.0462s
+
+  TASKS: 4 (1 bound, 3 peak workers (3 total), using -N1)
+
+  SPARKS: 0 (0 converted, 0 overflowed, 0 dud, 0 GC'd, 0 fizzled)
+
+  INIT    time    0.001s  (  0.001s elapsed)
+  MUT     time   58.546s  ( 58.441s elapsed)
+  GC      time    4.441s  (  4.447s elapsed)
+  EXIT    time    0.000s  (  0.000s elapsed)
+  Total   time   62.988s  ( 62.889s elapsed)
+
+  Alloc rate    4,252,198,106 bytes per MUT second
+
+  Productivity  92.9% of total user, 92.9% of total elapsed
+

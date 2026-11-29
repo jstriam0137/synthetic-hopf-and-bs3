@@ -1,0 +1,249 @@
+\section{Experimental transported-witness invariant}
+\label{app:transported-witness-invariant}
+
+This appendix specifies a possible continuation of the higher witness
+construction and records its checked initial prototypes.  It is not part
+of an accepted full associator proof.  The experiment retains the actual
+endpoint programs and the complete relation witnesses, while constructing
+restriction paths by function extensionality and transport.  Such paths
+can change the chosen matching paths of the next witness.  Equality of
+their endpoints does not by itself identify them with the earlier written
+choices.  The exact accepted scopes are listed below; the higher induction
+and its downstream calibration checks remain open.
+
+\subsection{A complete witness and its marks}
+
+Let $S_n(U)$ and $H_n(U)$ be the source and full target rooms at height
+$n$, where $U$ abbreviates all three region parameters.  Write
+$P_{n,U}(x,y)$ for the full target relation, including every coefficient
+and matching path.  For an inclusion $i:U\to U'$, let
+$r_i:S_n(U')\to S_n(U)$ and $R_i:H_n(U')\to H_n(U)$ be the specified
+restrictions, and let $R_i^P$ restrict a complete relation witness.
+The endpoint programs are denoted by $L_n$ and $M_n$.
+
+The proposed transported presentation retains the contract
+\[
+  w_n(s):P_{n,U}\bigl(L_n(s),M_n(s)\bigr).
+\]
+The endpoint programs have specified restriction paths
+\[
+ \alpha_i(s):L_n(r_i s)=R_iL_n(s),\qquad
+ \beta_i(s):M_n(r_i s)=R_iM_n(s).
+\]
+For a relation $P$, denote transport in its two endpoint variables by
+$\operatorname{tr}_{P}(a,b)$.  The constructed restriction mark has type
+\[
+ \rho_i(s):R_i^P\bigl(w_n(s)\bigr)
+   =\operatorname{tr}_{P_{n,U}}\bigl(\alpha_i(s),\beta_i(s)\bigr)
+      \bigl(w_n(r_i s)\bigr).
+\]
+The constant mark has the complementary orientation: transporting
+$w_n(c_{n,U}x)$ along the specified endpoint constant paths gives the
+complete constant relation $P_{n,U}^{\mathrm{const}}(1_x)$.
+These are equalities of full witnesses; all their matching-path
+coordinates remain present.
+
+\subsection{Coherence with specified readbacks}
+
+The total relation room makes the higher requirement explicit:
+\[
+ \mathcal R_n(U)=\sum_{x:H_n(U)}\sum_{y:H_n(U)}P_{n,U}(x,y),
+ \qquad W_U(s)=\bigl(L_n(s),M_n(s),w_n(s)\bigr).
+\]
+Let $\mathcal R_i$ be its induced restriction.  Combining
+$\alpha_i,\beta_i$ with $\rho_i^{-1}$ yields a chosen total path
+\[
+ \chi_i(s):W_U(r_i s)=\mathcal R_iW_{U'}(s).
+\]
+
+For $i:U\to U'$ and $j:U'\to U''$, fix the actual
+restriction-composition readbacks
+\[
+ \begin{aligned}
+ d_{i,j}(s)&:r_i(r_j s)=r_{j\circ i}(s),\\
+ D_{i,j}(z)&:\mathcal R_i(\mathcal R_j z)=\mathcal R_{j\circ i}(z).
+ \end{aligned}
+\]
+The required square, with its endpoints fully aligned, is
+\[
+ \begin{aligned}
+ &\chi_i(r_j s)\mathbin{@}
+   \operatorname{ap}(\mathcal R_i)\bigl(\chi_j(s)\bigr)
+   \mathbin{@}D_{i,j}\bigl(W_{U''}(s)\bigr)\\
+ &\hspace{18mm}=\operatorname{ap}(W_U)\bigl(d_{i,j}(s)\bigr)
+                  \mathbin{@}\chi_{j\circ i}(s).
+ \end{aligned}
+\]
+Thus the chosen readbacks are part of the coherence statement.  They
+cannot be omitted merely because the underlying restrictions have the
+same informal description.
+
+Write $\mathcal C_U(x)$ for the total constant witness, and
+$\xi_U(x):W_U(c_{n,U}x)=\mathcal C_U(x)$ for the total constant path.
+Fix the specified constant-restriction readbacks
+\[
+ d_i(x):r_i(c_{n,U'}x)=c_{n,U}x,\qquad
+ D_i(x):\mathcal R_i\mathcal C_{U'}(x)=\mathcal C_U(x).
+\]
+The corresponding constant square is
+\[
+ \begin{aligned}
+ &\chi_i(c_{n,U'}x)\mathbin{@}
+   \operatorname{ap}(\mathcal R_i)\bigl(\xi_{U'}(x)\bigr)
+   \mathbin{@}D_i(x)\\
+ &\hspace{18mm}=\operatorname{ap}(W_U)\bigl(d_i(x)\bigr)
+                  \mathbin{@}\xi_U(x).
+ \end{aligned}
+\]
+Constructing these paths supplies the required coherence without an
+assertion that the selected marks compute judgmentally to reflexivity.
+
+\subsection{The successor and its function paths}
+
+For an attachment with an entire matching path $p:s=t$, the successor
+applies the lower witness to $p$ by path induction and then transports
+the resulting comparison using the constructed restriction and constant
+marks.  The coefficient path and the transported matching path both
+remain in the resulting sigma pair.  To obtain a finite-height
+application with no added calibration input, this construction must
+produce its required marks and coherences at every preceding height.
+
+Function extensionality assembles pointwise comparisons of complete
+curried fields into equalities of functions.  Its relevant computation
+is functorial.  A sigma map
+$(a,u)\mapsto(f(a),F_a(u))$ acts on a fixed-base fibre path by
+\[
+ \operatorname{ap}(f,F)\bigl(\operatorname{path}_{\Sigma}(1_a,p)\bigr)
+   =\operatorname{path}_{\Sigma}
+       \bigl(1_{f(a)},\operatorname{ap}(F_a)(p)\bigr).
+\]
+For a reindexing $r:J\to I$ and pointwise maps
+$m_j:P(rj)\to Q(j)$, put $F(u)(j)=m_j(u(rj))$.  The chosen
+function-extensionality paths satisfy
+\[
+ \operatorname{ap}(F)(\operatorname{funext}(h))
+   =\operatorname{funext}
+       \bigl(j\mapsto\operatorname{ap}(m_j)(h(rj))\bigr).
+\]
+The private generic helpers establish these formulas for dependent
+arguments, including five curried fields and the insertion of an extra
+argument into a four-field family.  The inserted argument may affect
+the pointwise map while the source field ignores it.  The original
+four-layer function path is retained; no auxiliary unit argument is
+introduced to change its presentation.
+
+Composition is also a path calculation.  If
+$\operatorname{funext}_5$ denotes the specified five nested applications,
+then
+\[
+ \operatorname{funext}_5(h\mathbin{@}k)
+   =\operatorname{funext}_5(h)\mathbin{@}\operatorname{funext}_5(k),
+\]
+where the concatenation on the left is pointwise.  Likewise,
+\[
+ \operatorname{path}_{\Sigma}(1,p\mathbin{@}q)
+   =\operatorname{path}_{\Sigma}(1,p)
+      \mathbin{@}\operatorname{path}_{\Sigma}(1,q).
+\]
+These formulas retain arbitrary pointwise paths.  They use neither
+proof irrelevance nor a uniqueness principle for the relation fields.
+The final client has a function-extensionality context; any newly
+transported internal witness must nevertheless record that dependency
+in its own interface.
+
+The reindexing calculation can also be packaged before any concrete witness
+is substituted.  Write $\operatorname{ext}_5(h)$ for the chosen path obtained
+by applying function extensionality five times, and let $F$ reindex the five
+dependent arguments and apply a leaf map $m$.  For chosen pointwise paths
+$h$, $k$, and $\ell$, the pointwise equation
+\[
+  \operatorname{ap}_{m_b}\bigl(h(r(b))\bigr)\mathbin{\cdot}k(b)=\ell(b)
+\]
+induces
+\[
+  \operatorname{ap}_{F}\bigl(\operatorname{ext}_5(h)\bigr)
+  \mathbin{\cdot}\operatorname{ext}_5(k)
+  =\operatorname{ext}_5(\ell).
+\]
+Here $r(b)$ denotes the full dependent tuple of five reindexed arguments;
+no matching path is discarded.  The generic statement and proof have
+ordinary and recursive kernel acceptance in a 35-module scope, recorded
+under \code{review-2026-11-22/experimental-restriction5-diagnostics/generic-composition-003719936154Z/}.
+The concrete specialization to the selected restriction-five marker is a
+separate unfinished validation obligation.
+
+\subsection{Receipt-specific experimental status}
+
+The following are ordinary compiler checks of private prototypes,
+except where recursive checking is stated explicitly.  Their receipt
+directories contain the exact source manifests and command logs.
+
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,labelsep=0pt]
+\item[Three-piece height-four restriction mark.]
+\code{WitnessFourStructuralTransportTerminalNativeSigmaR.v}
+passed its complete command in $2.374$ seconds within the 251-source
+scope \code{check-20261122T222832780680Z}.  Its chosen path is a
+composition of an initial binding, a transported lower comparison,
+and a terminal binding.
+
+\item[Height-four constant mark.]
+\code{WitnessFourTransportedConstant.v} passed in $1.231$ seconds
+within the 250-source scope
+\code{check-20261122T223001771431Z}.
+
+\item[Complete four-witness module at height five.]
+The private \code{WrittenWitnesses5.v} passed in $99.461$ seconds
+within the 254-source scope
+\code{check-20261122T223532035173Z}.  Its forward square uses the
+three-piece height-four restriction mark above; the other three
+chosen witness terms are retained.  This receipt does not certify a
+different later choice of the height-four mark.
+
+\item[Simpler height-four restriction candidate.]
+The final source of \code{WitnessFourSimpleTransport.v} passed in
+$4.144$ seconds within the 255-source scope
+\code{check-20261122T230247806308Z}.  Its path is one outer sigma
+path with the lower mark, five function-extensionality layers, and
+the full inner sigma path.  The same scope separately checks its
+transported adapter and the focused forward-square constructor
+\code{ExplicitWitnessFiveSimple.v}, the latter in $1.033$ seconds.
+This is not the earlier full four-witness module with its different
+three-piece mark.
+
+\item[Complete transported constant mark at height five.]
+\code{WitnessFiveConstantSimpleFiveExpanded.v} passed its entire
+ordinary compiler command in $13.223$ seconds within the 257-source
+scope \code{check-20261122T231559578007Z}.  It uses the simpler
+restriction mark and focused forward-square constructor just described.
+Its contract transports the entire height-five witness on the actual
+constant collage, along the existing endpoint constant paths, to the
+actual constant relation witness.  The proof retains the chosen
+function paths and rewrites them using an expanded form of the
+fivefold function-extensionality identity.  That small generic identity,
+\code{SigmaForallIdentityExpanded.v}, separately passed recursive
+checking of its 34-source closure in
+\code{check-20261122T231607717361Z}.  The 257-source constant-witness
+scope has ordinary acceptance; a recursive check of that whole scope
+is not claimed.
+
+\item[Generic sigma and function-path calculations.]
+\code{SigmaForallRestriction.v} passed ordinary and recursive
+checking of its 33-source closure in
+\code{check-20261122T224956987094Z};
+\code{SigmaForallComposition.v} extended this to a recursively
+checked 34-source closure in
+\code{check-20261122T225638542495Z}.
+The second file imports the accepted first file without changing it.
+\end{description}
+
+The witness receipts are under
+\code{review-2026-11-22/experimental-transported-witness5/}; the generic
+calculation receipts are under
+\code{review-2026-11-22/experimental-sigma-funext/}.
+These private experiments have not replaced the production witness
+tower.  The general height-five restriction coherence, the next focused
+forward-square constructor, and the higher complete contracts remain
+open.  In particular, the new height-five matching path
+is not claimed to be judgmentally the earlier written path.  Promotion
+requires the complete higher coherence and any comparison of chosen
+paths required by downstream calibration contracts.

@@ -1,0 +1,72 @@
+\subsection{Comparing frame transports without identifying cochain paths}\label{app:frame-transport}
+
+A cochain frame on a small cell type $C$ consists of two incidence relations
+$\mathsf{pr},\mathsf{le}:C\to C\to\mathcal U_0$, a weakening map from the
+first to the second, a rank $C\to\mathbb N$, and a membership family
+$U:C\to\mathcal U_0$.  The type of such records is denoted $\mathsf{Frame}(C)$.
+For a coefficient type $X:\mathcal U_0$, write $\mathcal C_X(F)$ for the complete
+height-seventeen cochain type in a frame $F$.
+
+Suppose the incidence and membership families of a frame $K$ are
+proposition-valued.  Then for every frame $F$, the path type $F=K$ is a
+proposition.  The proof proceeds through the dependent-pair presentation of
+the frame.  Univalence identifies equalities to the proposition-valued
+target families with equivalences, whose relevant choices are propositions;
+function extensionality assembles the pointwise identifications.
+The weakening-map component is proposition-valued because its codomain is,
+and the rank component is set-valued because $\mathbb N$ is a set.
+The dependent path fibers of the entire record are therefore propositions.
+This is the theorem \code{CochainFrame.cochain_frame_path_hprop}.
+
+Consequently, given a rectangle of frame paths
+\[
+ a:F_0=F_1,\qquad b:F_1=K,\qquad
+ c:F_0=G,\qquad d:G=K,
+\]
+transport in $\mathcal C_X$ satisfies, for every $s:\mathcal C_X(F_0)$,
+\[
+ d_*(c_*s)=b_*(a_*s).
+\]
+Indeed, transport composition identifies the two sides with transport along
+$c\mathbin{@}d$ and $a\mathbin{@}b$, and the preceding proposition-valued
+frame-path theorem identifies those two paths.  Nothing in this argument
+asserts that $\mathcal C_X(F)$, its coefficients, or its matching-path fields
+are propositions.  It changes the metadata transport while retaining the
+complete transported cochain.
+
+The native pin application supplies such a rectangle explicitly.  Let
+$e:U=V$ be an equality of grid regions and $i:C\to\mathsf{Grid}_n$ the pin.
+The native pullback $P_U$ has a domain-change comparison
+\[
+ \bigl(\mathsf{spatialFrame}(e)\bigr)_*
+ \Bigl(P_U\bigl((\mathsf{gridFrame}(e)^{-1})_*s\bigr)\Bigr)
+ =P_V(s).
+\]
+Its selected proof is path induction on $e$, with reflexivity at the base
+case; it is \code{NativeChartFrames.spatial_pullback_region_inverse}.
+After projection to cochain frames, the reader-package path supplies $c$,
+the common-reader identification supplies $d$, and the native wall-package
+path supplies $b$.  The adapter also retains an explicitly supplied native
+wall-chart comparison
+\[
+ \beta(a):b_*\bigl(P_V(\mathsf{chart}(a))\bigr)=\mathsf{common}(a).
+\]
+Together these data complete the desired reader chart comparison.
+The metadata argument does not construct $\beta$ by itself.
+The formal proof applies the equivalence given by
+transport along $d$, uses the frame rectangle and the displayed pullback
+comparison, and cancels the inverse transport.  The precise construction is
+\code{PinFrameChartBeta.pin_reader_frame_chart_beta}.
+
+The geometrical region identifications used here are themselves constructed
+from cell membership.  The padded pair splits into its two coordinate
+blocks; padding reflects membership in the four-dimensional cube and its
+boundary.  The target-wall comparisons use the actual pin face equivalence,
+rank equation, base-region membership equivalence, and the four literal
+wall membership equivalences.  Univalence converts these predicate
+equivalences into the required metadata paths before any cochain comparison
+is made.  The exact frame/path interface, including
+\code{PinTargetWallGeometries} and \code{PinWallRegionPaths}, has ordinary
+acceptance in the 331-source union
+\code{check-20261122T222347147652Z}.  Its larger cap and endpoint consumers
+require their own acceptance receipts.

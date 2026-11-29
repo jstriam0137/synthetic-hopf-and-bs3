@@ -1,0 +1,34 @@
+Checking BuildBatch023 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/private-build-modules/BuildBatch023.agda).
+ Checking C151.CarrierEnvironments8 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironments8.agda).
+  Checking C151.CarrierEnvironments8Constants (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironments8Constants.agda).
+   Checking C151.CarrierPrograms8 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierPrograms8.agda).
+  Checking C151.CarrierEnvironmentLaws8 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentLaws8.agda).
+   Checking C151.CarrierEnvironmentSourceSignature8 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentSourceSignature8.agda).
+    Checking C151.CarrierEnvironmentSource8 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentSource8.agda).
+     Checking C151.CarrierEnvironmentAmbient8 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentAmbient8.agda).
+     Checking C151.NormalizedPostComposite (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/NormalizedPostComposite.agda).
+    Checking C151.NormalizedStrictComposite (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/NormalizedStrictComposite.agda).
+ 112,809,874,128 bytes allocated in the heap
+  50,793,008,520 bytes copied during GC
+     720,821,944 bytes maximum residency (207 sample(s))
+       2,171,208 bytes maximum slop
+            1550 MiB total memory in use (0 MiB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0     26367 colls,     0 par   15.603s  15.616s     0.0006s    0.0066s
+  Gen  1       207 colls,     0 par    7.746s   7.746s     0.0374s    0.3913s
+
+  TASKS: 4 (1 bound, 3 peak workers (3 total), using -N1)
+
+  SPARKS: 0 (0 converted, 0 overflowed, 0 dud, 0 GC'd, 0 fizzled)
+
+  INIT    time    0.000s  (  0.000s elapsed)
+  MUT     time   25.896s  ( 25.817s elapsed)
+  GC      time   23.349s  ( 23.362s elapsed)
+  EXIT    time    0.000s  (  0.000s elapsed)
+  Total   time   49.245s  ( 49.180s elapsed)
+
+  Alloc rate    4,356,313,615 bytes per MUT second
+
+  Productivity  52.6% of total user, 52.5% of total elapsed
+

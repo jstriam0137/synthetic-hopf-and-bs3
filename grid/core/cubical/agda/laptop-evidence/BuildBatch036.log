@@ -1,0 +1,32 @@
+Checking BuildBatch036 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/private-build-modules/BuildBatch036.agda).
+ Checking C151Z.CarrierRefinementReading2 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151Z/CarrierRefinementReading2.agda).
+  Checking C151.NormalizedPathAdjustment (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/NormalizedPathAdjustment.agda).
+  Checking C151.CochainPathComposition2 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CochainPathComposition2.agda).
+  Checking C151Z.CarrierRefinementLocalReading2 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151Z/CarrierRefinementLocalReading2.agda).
+   Checking C151.CarrierRefinementEnvironment2 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierRefinementEnvironment2.agda).
+   Checking C151Z.CarrierRefinementReading1 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151Z/CarrierRefinementReading1.agda).
+    Checking C151.NormalizedOperatorPrecomposition (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/NormalizedOperatorPrecomposition.agda).
+  21,879,973,632 bytes allocated in the heap
+   3,627,714,112 bytes copied during GC
+     345,304,120 bytes maximum residency (20 sample(s))
+         750,536 bytes maximum slop
+             695 MiB total memory in use (0 MiB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0      5160 colls,     0 par    1.483s   1.485s     0.0003s    0.0019s
+  Gen  1        20 colls,     0 par    0.798s   0.798s     0.0399s    0.2396s
+
+  TASKS: 4 (1 bound, 3 peak workers (3 total), using -N1)
+
+  SPARKS: 0 (0 converted, 0 overflowed, 0 dud, 0 GC'd, 0 fizzled)
+
+  INIT    time    0.000s  (  0.000s elapsed)
+  MUT     time    4.910s  (  4.896s elapsed)
+  GC      time    2.282s  (  2.283s elapsed)
+  EXIT    time    0.000s  (  0.000s elapsed)
+  Total   time    7.192s  (  7.180s elapsed)
+
+  Alloc rate    4,455,977,200 bytes per MUT second
+
+  Productivity  68.3% of total user, 68.2% of total elapsed
+

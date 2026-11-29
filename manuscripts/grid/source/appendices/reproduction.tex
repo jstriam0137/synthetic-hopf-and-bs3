@@ -1,0 +1,474 @@
+% Audited against supplied archives on 22 November 2026.
+% This fragment deliberately contains no claim of a new complete proof replay.
+\section{Reproducing the formal developments}
+\label{app:reproduction-audit}
+
+\subsection{Three different evidence claims}
+
+The source distribution separates a mathematical definition, an ordinary
+compiler receipt, and a recursive check of a compiled dependency closure.
+A file that defines a term of a desired record type is a proof attempt until
+its dependencies and its body have been checked.  A successful dependency
+scan establishes the import graph, not the theorem.  An ordinary compiler
+receipt covers the exact source and dependency objects used in that command;
+an independent recursive check rechecks the recorded object closure.  Neither
+a count of files nor a successful conditional consumer supplies a missing
+argument to a theorem.
+
+The retained optimized release supplies accepted checks for all four primary
+Hopf constructions.  A separate later release supplies the Thom and critical
+suspension theorems.  The quaternionic written checkpoint is a continuation
+of the retained sources and has its own incomplete verification history.
+The external source client \path{FiniteCheckpointClient.v} is the final intended
+consumer of that continuation.  Its mere presence is not a compiler receipt.
+
+\subsection{Archive and source identities}
+
+The supplied outer optimization archive has SHA-256
+\begin{verbatim}
+0c78139ab8291e3dfdf2cb913435379ba4bca40f8a25a59bd8abdd2b075de0ab
+\end{verbatim}
+which exactly matches the prerequisite archive named in the recovered
+checkpoint README.  The recovered checkpoint-07 ZIP itself has SHA-256
+\begin{verbatim}
+b1d2c92e6fa9680b76fac10314b1a80d457e7028fd5c2888eeb9fe6f44dbfc00
+\end{verbatim}
+
+The supplied optimization archive contains a nested source-and-evidence
+package at
+\path{releases/20261121-memory-verified/uniform-synthetic-hopf-optimized.zip}.
+The SHA-256 of that nested package is
+\begin{verbatim}
+39970f04ff6dfb7a1eda96599bc4856aabcaebe62bac279b04f2ffcaaba8bee4
+\end{verbatim}
+Its Rocq source manifest has SHA-256
+\begin{verbatim}
+cb44ee0c152b14ac00c8c150ed4552abfb64f210d872648066cc848d119e4eed
+\end{verbatim}
+and contains 375 sources, including the selected Coq-HoTT sources and the
+independent external client.  Every source in this manifest matches the
+retained bytes, and the manifest digest matches the accepted core receipt.
+The Agda manifest has SHA-256
+\begin{verbatim}
+053d9bc06f7422f056084f0e53497996ebfabd623144f755213d1f51ecfeb9bc
+\end{verbatim}
+and records 923 distributed files, including 782 nonbuiltin Agda sources.
+All distributed files match this manifest.  Its digest matches the accepted
+Agda receipt, as do all 131 retained compiler-log hashes.  The compiler graph
+additionally includes 21 pinned builtin modules.
+
+The later Rocq Thom/kernel package is
+\path{research-thom-kernel/releases/ordinary-thom-kernel-679dca9c6d6e0c29.zip},
+with SHA-256
+\begin{verbatim}
+679dca9c6d6e0c29844a2f1aad38dd0fb4e40bac517766f4f5982d8f779361d3
+\end{verbatim}
+Its 485-source manifest has SHA-256
+\begin{verbatim}
+0f94a9c1e0a6fae273792370250fc56046e2ba02ab784f83228830b9548b7b65
+\end{verbatim}
+The source bytes, receipt manifest digest, and all 488 logged command hashes
+agree.  The dependency scan, ordinary source checks, external clients,
+recursive kernel check, and source/assumption audit all have successful
+recorded exits.  These checks are preserved historical evidence, not new
+checks performed when preparing this manuscript.
+
+The corresponding combined Cubical research archive is
+\path{research-thom-kernel/agda-kernel/combined/shared-hopf-research-cubical-0ccbbbb90ce5e202.zip}.
+Its SHA-256 is
+\begin{verbatim}
+0ccbbbb90ce5e202328ba456bc5d49e5da78d158e9feaa792be2a265824c081e
+\end{verbatim}
+and its \path{sources.json} digest is
+\begin{verbatim}
+30481dd939f65c51e8cc38557521cd34f74b9c671ba0dd4b2ff1bef945da0d85
+\end{verbatim}
+All 821 distributed-file hashes and all 808 nonbuiltin module-source hashes
+match.  The source-only receipt at
+\path{agda-kernel/combined/evidence/20261121T202826Z/receipt.json}
+reports success, with the same source-manifest digest.  All 188 command-log
+hashes match, and the actual dependency graph agrees exactly with the
+frozen 829-node, 1364-edge graph.  All 167 checking groups eventually
+succeeded, including the independently typed combined client.  The 21
+additional logged attempts are heap-exhaustion retries, each superseded by
+a successful check.  Every invocation uses \texttt{--safe --cubical}.
+This retained final receipt supersedes the earlier README's description of
+an ongoing clean build.
+
+The recovered input checkpoint preserves all 460 sources of its optimized
+research baseline and all 475 sources of its preceding continuation byte
+for byte. The reviewed revision retains the 460 baseline pins and explicitly
+revises \reviewParentRevised{} inherited proof files; the other \reviewParentUnchanged{} inherited
+sources remain unchanged. Original bytes and source-matched compiler
+receipts for each revision are required by
+\code{tools/source_revision_provenance.py} and recorded separately in
+\code{evidence/source-revisions.json}.
+The original checkpoint contains 916 supplementary Rocq source files.
+Its staged source inventory also includes the historical BR additions and
+comprises 1471 sources. The accompanying revision includes the supplied
+external client, unchanged, at
+\path{proofs/ContinuationChecks/FiniteCheckpointClient.v}; its corresponding
+counts are \reviewSupplementaryCount{} supplementary files and
+\reviewStagedCount{} staged sources. These include the new checked
+marked-suspension adapter and marked witness-naturality helper. The revised
+final client has a \reviewFinalClosureCount{}-module import closure.
+Its stage-four witness optimization adds the new naturality helper and the
+existing third-stage witness-mark module to the original 950 dependencies;
+the marked-suspension adapter remains independent. These counts describe
+source inventories, not completed checks.
+The checkpoint's final dependency-only receipt predates two of these source
+files; its smaller count must not be substituted for the final inventory.
+The checkpoint README refers to \path{STATUS.md}, \path{SOURCE-STATUS.json},
+and \path{MANIFEST.json}, which are absent from that recovered ZIP. The
+present audit therefore uses its actual \path{CHECKPOINT-MANIFEST.json},
+source files, and retained receipts directly. The accompanying revision
+supplies new status reports and a new manifest; the original checkpoint
+manifest is retained as the record of the input snapshot.
+
+The distributed source files are the inputs to the continuation replay.
+The checker stages their exact bytes and does not regenerate them from the
+archival source-generation scripts. Those scripts document earlier construction
+steps; rerunning them is a separate development operation and can overwrite
+later reviewed repairs. Reproduction of this snapshot therefore starts from
+the recorded source manifest and revision ledger.
+
+\subsection{Pinned tools and library revisions}
+
+The Rocq source pins specify OCaml 4.14.2, Dune 3.23.1, findlib 1.9.8,
+Zarith 1.14, and Rocq 9.0.1.  The selected Coq-HoTT sources are from tag
+V9.1, commit
+\begin{verbatim}
+a030184c0bfc9d61f3bcd33c67660b800e106427
+\end{verbatim}
+The accepted release pins three compiled executables separately:
+\begin{verbatim}
+rocq:
+80880f71e097283e7bc221e5e5639204b48a7714472ca22bc71668a6b03d36d3
+rocqchk:
+ea4aac6aa53b5d59ce60a5487182176fcada26f7d6ba2bf6ad04ece65d4ba273
+rocqworker:
+2b89af9d95c7b9c53b1d5ab548febf747289e466fec1ebd0ca5627ffa3cbdfcf
+\end{verbatim}
+A compiler rebuilt from the same source versions can have different binary
+hashes.  Such a build is useful for a new, explicitly identified verification
+run, but is not bit-identical reuse of the accepted compiler.  The strict
+release drivers must retain their pin checks.  The continuation checker
+instead records the actual three executable hashes for its new receipts.
+
+The Agda toolchain metadata names version 2.9.0-rc3; its accepted runtime
+prints ``Agda version 2.9.0''.  The executable identity is unambiguous:
+\begin{verbatim}
+bc92eacf772bb0a937aff5650c5ce0d12bd1c603716fb129be157e4f0e9c1b49
+\end{verbatim}
+The Cubical library is release 0.9 at commit
+\begin{verbatim}
+c37782bb4e382dc41035e0970409a0c17b55e6ce
+\end{verbatim}
+The runtime and builtin sources are prerequisites; a system package with
+the same displayed version is not automatically the pinned compiler.
+
+The exact Linux x86-64 runtime is recoverable from the official release
+asset \code{Agda-v2.9.0-rc3-linux.tar.xz}, available at
+\url{https://github.com/agda/agda/releases/download/v2.9.0-rc3/Agda-v2.9.0-rc3-linux.tar.xz}.
+The 9,216,208-byte archive has SHA-256
+\begin{verbatim}
+bde55ce6855fec13404e6837655b7a98d5174ae82e31525e17fc641dac742cc2
+\end{verbatim}
+This review independently downloaded it, verified the executable hash
+above, extracted its embedded compiler data, and matched all 21 builtin
+source pins used by both retained drivers. This is a runtime-acquisition
+check, not a new Agda proof replay. The source-and-evidence delivery
+includes the unchanged archive and a guarded setup helper under
+\code{review-2026-11-22/agda-runtime/}.
+
+From a copy of that directory, the tested setup is:
+\begin{verbatim}
+export HOPF_AGDA_RUNTIME="$PWD/runtime"
+python3 bootstrap_pinned_agda.py --runtime "$HOPF_AGDA_RUNTIME"
+export AGDA="$HOPF_AGDA_RUNTIME/agda"
+export XDG_DATA_HOME="$HOPF_AGDA_RUNTIME/data"
+unset Agda_datadir
+"$AGDA" --version
+"$AGDA" --print-agda-data-dir
+\end{verbatim}
+The builtin sources are then under
+\code{runtime/data/agda/2.9.0/lib/prim/Agda/}. The exact rc3 executable
+appends its version to \code{Agda_datadir}; setting that variable to an
+already versioned directory would therefore duplicate the final path
+component. The tested setup above uses \code{XDG_DATA_HOME} instead.
+The combined research driver sets \code{Agda_datadir} itself to the
+unversioned \code{runtime/data/agda}. Both actual driver layouts were
+checked against this installation.
+
+The supplementary delivery includes a source-verified bootstrap for the
+ordinary toolchain.  Its resulting executable hashes are new evidence,
+not substitutions for the accepted binary pins.  The original 375-source
+Rocq core is also a byte-for-byte subset of the 460-source continuation
+baseline.  Thus a reader who rebuilds Rocq can freshly check that core
+through the continuation checker without changing any strict release
+guard.  From the continuation directory, an appropriate command is
+\begin{verbatim}
+python3 tools/check_sources.py \
+  --project ../uniform-hopf-optimization \
+  --rocq /absolute/path/to/rebuilt/bin/rocq \
+  --cache /absolute/path/to/new-core-cache \
+  --fresh --kernel --timeout 1800 \
+  client/HopfSpheresClient.v
+\end{verbatim}
+The \texttt{--fresh} option prevents both cached-object and retained-object
+seeding.  The resulting receipt identifies the actual rebuilt compiler
+and the new recursive closure; it does not impersonate the earlier run.
+
+An auxiliary binary package also preserves the locally rebuilt compiler
+and a snapshot of completed dependency objects. Its runtime targets Linux
+x86-64 with glibc 2.38 or later and \code{libgmp.so.10}; it is not a full
+OCaml development installation. The unchanged executable bytes are
+accompanied by their source archives, licenses and fingerprints. Invoke
+the supplied \code{runtime-env} wrapper so that the relocated worker,
+native plugins and findlib metadata resolve consistently. For example,
+with the archive's \code{runtime/} and \code{completed-cache/} directories
+extracted beside the source trees, use
+\begin{verbatim}
+/absolute/runtime/runtime-env python3 /absolute/checkpoint/tools/check_sources.py \
+  --project /absolute/uniform-hopf-optimization \
+  --rocq /absolute/runtime/bin/rocq \
+  --cache /absolute/new-working-cache \
+  --peer-cache /absolute/completed-cache \
+  --kernel --kernel-vm --timeout 7200 \
+  proofs/ContinuationChecks/FiniteCheckpointClient.v
+\end{verbatim}
+This is a continuation command, not a receipt for its final target.
+The timeout is per source command; recorded accepted stage-thirteen
+map checking already exceeds 4,200 seconds, so a one-hour limit
+would be insufficient for that command.
+The completed-cache manifest records the exact source, object and
+dependency hashes; the checker rejects incompatible entries. The cache
+includes retained historical objects with their earlier provenance and
+newly compiled objects with their individual receipts. Its existence
+does not certify every object in the final dependency graph. The relocated
+runtime passed a fresh three-source HoTT compilation and recursive check
+through the actual continuation driver. Readers on other platforms can
+use the supplied source-build recipe instead.
+
+\subsection{Fresh checks of the retained releases}
+
+Extract the nested optimized archive into a fresh directory on a native
+Linux filesystem.  From \path{ordinary/rocq}, with the pinned compiler
+installed, run
+\begin{verbatim}
+ROCQ=/absolute/path/to/pinned/bin/rocq \
+  python3 build.py --jobs 3 --work-parent /absolute/path/to/builds
+\end{verbatim}
+The driver copies sources into a fresh tree, resolves the dependency graph,
+checks the independent client, rechecks the kernel closure, audits sources
+and assumptions, and records resources.  The equivalent Agda command, from
+\path{cubical/agda}, is
+\begin{verbatim}
+AGDA=/absolute/path/to/pinned/agda python3 build.py
+\end{verbatim}
+This checks the four individual clients and the combined client, with the
+actual transitive import graph and source hashes.  Heap settings and the
+worker schedule belong to the driver and runtime configuration; reduce
+concurrency when a machine cannot support its documented aggregate demand.
+
+For the later Rocq Thom/kernel release, extract its ZIP into a new directory
+and run its own driver:
+\begin{verbatim}
+python3 build.py \
+  --rocq /absolute/path/to/pinned/bin/rocq \
+  --work-parent /absolute/path/to/builds --jobs 3
+\end{verbatim}
+The source-only combined Agda research archive has a different driver:
+\begin{verbatim}
+python3 build.py \
+  --runtime /absolute/path/to/pinned/agda/runtime \
+  --output /absolute/path/to/evidence-clean
+\end{verbatim}
+These are different release scopes.  The previously checked Agda companion
+\path{ActualHopfClasses.agda} is explicitly outside the frozen combined
+research archive and requires its own receipt.
+
+\subsection{Checking the quaternionic continuation}
+
+Keep \path{quaternionic-written-closure} alongside the full extracted
+\path{uniform-hopf-optimization} tree.  The continuation checker reads the
+optimized baseline from \path{integration/research-combined-r1}, verifies
+all baseline hashes, adds the historical sources and supplementary
+namespaces, and stages them in a separate cache.  A focused check is
+\begin{verbatim}
+python3 tools/check_sources.py \
+  --project /absolute/path/to/uniform-hopf-optimization \
+  --rocq /absolute/path/to/bin/rocq \
+  --cache /absolute/path/to/relaxed-geometry-check \
+  --timeout 7200 \
+  proofs/WrittenIntegration/RelaxedOuterGeometry.v
+\end{verbatim}
+Use a separate cache for independent concurrent jobs.  A cache lock protects
+a cache from two writers.  The checker accepts repeated \path{--peer-cache}
+arguments, but reuses an object only when its source and dependency-object
+fingerprints agree.  The option \path{--fresh} removes historical object
+reuse.  The option \path{--kernel} requests the separate recursive check;
+it is not implied by ordinary success.  The option
+\path{--dependencies-only} explicitly performs no proof checking.
+
+For proof terms that explicitly select VM conversion, use
+\code{--kernel --kernel-vm}. This records and passes Rocq's documented
+\code{-bytecode-compiler yes} option to the recursive checker. Rocq 9.0.1's
+standalone checker disables that reduction engine by default; a VM cast can
+therefore fall back to much slower ordinary conversion unless the option is
+set. The option changes the conversion engine, not the set of checked
+dependencies. The verifier still requires the success marker and empty
+reports for type-in-type, unsafe fixpoints and assumed positivity. Its
+default behaviour is preserved when \code{--kernel-vm} is absent.
+
+Universe annotations must follow each actual declaration's constraints.
+Even when the cell and coefficient types lie in \code{Type0}, auxiliary
+parameters of the relation towers can lie strictly above \code{Set}.
+Forcing every auxiliary instance to \code{Set} is therefore invalid.
+Consistent sharing or polymorphic generalization of those levels preserves
+the constraints while avoiding unnecessary unfolding during conversion.
+
+The high-cost finite branch should be built in stages: normalized composition
+and lower normalization; fine terminal factorization; spatial pin and native
+chart comparisons; the four literal endpoint calibrations; and the final
+consumer.  Height ten observes the coarse triple source of intrinsic
+dimension nine.  Height thirteen observes the fine terminal source of
+intrinsic dimension twelve.  A coarsening map preserves inclusive faces
+but need not preserve rank, so it is represented by a closed-cell carrier;
+it cannot simply be substituted as a ranked-cochain pullback.
+
+The final targets are
+\path{WrittenIntegration/QuaternionicWrittenConstruction.v} and
+\path{WrittenIntegration/WrittenFiniteDoubling.v}.  The supplied independent
+client checks their public types and prints assumptions for all nine exports.
+It must be compiled against the exact completed dependency closure and then
+included in its recursive audit before the finite associator, second
+projective stage, and specialized doubling are advertised as checked.
+
+The independent client is included unchanged in the revised source inventory:
+\begin{verbatim}
+python3 tools/check_sources.py \
+  --project /absolute/path/to/uniform-hopf-optimization \
+  --rocq /absolute/path/to/bin/rocq \
+  --cache /absolute/path/to/final-finite-check \
+  --peer-cache /absolute/path/to/previous-checked-cache \
+  --timeout 7200 --kernel --kernel-vm \
+  proofs/ContinuationChecks/FiniteCheckpointClient.v
+\end{verbatim}
+
+\subsection{Assumptions and acceptance criteria}
+
+Every ordinary Rocq compilation uses
+\begin{verbatim}
+-q -noinit -indices-matter -disallow-sprop
+\end{verbatim}
+The public core endpoint reports contain the eight upstream principles
+\path{Funext}, \path{isequiv_apD10}, \path{Univalence},
+\path{isequiv_equiv_path}, \path{Univalence_implies_Funext},
+graph-quotient \path{gqglue} and \path{GraphQuotient_ind_beta_gqglue},
+and truncation's \path{istrunc_truncation}.  The recursive imported context
+contains additional unused library declarations, so its global list must
+not be confused with the more precise endpoint dependency lists.
+The later integral cohomology and several kernel endpoints additionally
+use the classifying-space HIT declarations \path{bloop},
+\path{bloop_pp}, \path{istrunc_ClassifyingSpace}, and
+\path{ClassifyingSpace_ind_beta_bloop}.  The later suspension-surjectivity
+endpoint itself retains the eight-principle boundary.
+
+Agda checks safe cubical code.  The trusted runtime includes its interval,
+path, composition, transport and Glue primitives and the pinned builtin
+sources.  Some research modules select guardedness and lossy unification
+for elaboration.  These settings must be recorded rather than silently
+equated with a different checker invocation.  The source audit excludes
+project postulates, rewrite axioms, unresolved metas and termination
+overrides; it complements actual type checking and cannot replace it.
+
+An accepting receipt must identify source hashes, compiler/runtime hashes,
+client types, actual command exits, and the claimed recursive scope.  A
+timeout is an unresolved check, not evidence of a false theorem.  A changed
+definition invalidates downstream objects whose dependency hashes no longer
+match.  Preserve unsuccessful logs: subsequent success supersedes an attempt
+only for the same source and dependency scope.
+
+The retained core times are 1000.407 seconds for Rocq and 2007.681 seconds for
+Agda. The later 485-module Rocq research replay took 2421.202 seconds,
+and the combined Cubical research replay took 4769.218 seconds. The latter
+sampled a peak aggregate resident set of 7864172 KiB and no process swap.
+They are measurements of different dependency graphs on documented hosts,
+not comparative language benchmarks.  Compiler installation is excluded.
+The latest user-supplied queue snapshot, 22 November 2026 at 18:16:58 UTC,
+reports 705 completed entries, two failed entries, two running entries,
+224 queued entries and 17 blocked entries among 950 requested files.
+It is a live-job snapshot from another machine, not a terminal receipt
+or evidence for the state of that machine after the recorded instant.
+
+\subsection{Public interfaces and non-identifications}
+
+Rocq's primary interface is \path{SyntheticHopf.Spheres.Hopf}; Agda's is
+\path{Hopf.Spheres.HopfSpheres}.  The latter supplies the evaluation data
+to the more general \path{HopfSpheresFromEvaluation} factory itself.
+The externally visible theorem therefore has no unproved evaluation input.
+For an arbitrary base point the equivalence between the homotopy fibre and
+the dependent-family value is specified, whereas its identification with
+the model sphere is propositionally truncated.  The two pole sphere charts
+are specified equivalences.  Rocq's displayed meridian action is
+$y\mapsto\mu(x,y)$; the Cubical implementation displays
+$y\mapsto\mu(y,x)$ with its own charts.  No formal equality of these two
+chosen operations is asserted.
+
+The written finite associator concerns the exact normalized finite
+quaternionic multiplication.  Its projective-stage consumer gives a
+specified type with total sphere $S^{11}$; the name of that type alone
+does not identify it with a separate classical model of $\mathbb H P^2$.
+The ninth-defect statement uses the universe-aligned
+\path{stage2_quaternion_ninth_defect}, not an unproved equality with the
+separately declared original defect alias.  The specialized doubling gives
+another $S^7$ H-space from this associator.  It is not automatically a
+comparison with the already constructed finite octonionic operation.
+
+Finally, comparison with the specified Buchholtz--Rijke first doubling
+remains a separate marked-boundary problem.  The checkpoint constructs a
+global rational signed carrier and a full reader factorization, but still
+requires the native-to-abstract semicircle comparison with both pole paths,
+the native phase-action comparison, and the right-reflection comparison.
+The residual record \path{ActualQuaternionRemainingCoherence} has four
+edge-pathover families and one mixed pathover; no closed inhabitant is
+supplied in the recovered checkpoint.  Contractibility yields uniqueness
+only after both fillers have been placed in the same space with the same
+prescribed boundary data.
+
+\subsection{Reproducing the classical fibre picture}\label{app:hopf-picture}
+
+Figure~\ref{fig:classical-fibres} uses the classical coordinate model
+\[
+ h:S^3\subset\CC^2\longrightarrow S^2\subset\RR^3,\qquad
+ h(z_1,z_2)=\bigl(2\Re(z_1\overline{z_2}),
+ 2\Im(z_1\overline{z_2}),|z_1|^2-|z_2|^2\bigr).
+\]
+For fixed \(\theta,\phi\), a full fibre is parameterized by
+\[
+ z_1(t)=\cos(\theta/2)e^{it},\qquad
+ z_2(t)=\sin(\theta/2)e^{i(t-\phi)},\qquad 0\le t<2\pi.
+\]
+Substitution gives the constant image
+\((\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)\).
+The figure takes \(\theta=\pi/2\) and
+\(\phi=\pi/6,5\pi/6,3\pi/2\), respectively.
+Writing \((z_1,z_2)=(x_1+ix_2,x_3+ix_4)\), it projects by
+\[
+ \sigma(x_1,x_2,x_3,x_4)=\frac{(x_1,x_2,x_3)}{1-x_4}.
+\]
+All three chosen circles avoid the omitted projection point. This figure
+provides geometric orientation in the classical model; the precise
+formalization interfaces remain those of Appendix~\ref{app:contracts}.
+
+The vector PDF is supplied, so an ordinary manuscript build needs only
+the listed TeX packages. To regenerate the picture with Python, NumPy
+and Matplotlib, run
+\begin{verbatim}
+python3 tooling/plot_classical_hopf.py
+\end{verbatim}
+The script records the camera and curve sampling, checks the unit-sphere
+and constant-image equations numerically, and writes both the vector
+PDF and a PNG preview. The displayed round thickness is a drawing aid;
+the parameterized curves themselves are the fibres.

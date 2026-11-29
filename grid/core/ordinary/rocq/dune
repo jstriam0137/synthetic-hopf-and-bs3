@@ -1,0 +1,4 @@
+(env
+ (_
+  (rocq
+   (flags :standard -noinit -indices-matter -disallow-sprop))))

@@ -1,0 +1,30 @@
+Checking BuildBatch063 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/private-build-modules/BuildBatch063.agda).
+ Checking C152NaturalTower.NativeReadback6 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C152NaturalTower/NativeReadback6.agda).
+  Checking C152NaturalTower.PrincipalValue6 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C152NaturalTower/PrincipalValue6.agda).
+   Checking C152NaturalTower.Value6 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C152NaturalTower/Value6.agda).
+    Checking C152NaturalTower.Action6 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C152NaturalTower/Action6.agda).
+     Checking C152NaturalTower.Datum6 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C152NaturalTower/Datum6.agda).
+ 155,590,313,168 bytes allocated in the heap
+  68,201,440,600 bytes copied during GC
+   3,514,664,512 bytes maximum residency (47 sample(s))
+      61,376,960 bytes maximum slop
+            6907 MiB total memory in use (0 MiB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0     36060 colls,     0 par   20.726s  20.747s     0.0006s    0.0051s
+  Gen  1        47 colls,     0 par   16.752s  16.752s     0.3564s    3.7268s
+
+  TASKS: 4 (1 bound, 3 peak workers (3 total), using -N1)
+
+  SPARKS: 0 (0 converted, 0 overflowed, 0 dud, 0 GC'd, 0 fizzled)
+
+  INIT    time    0.000s  (  0.000s elapsed)
+  MUT     time   34.602s  ( 34.504s elapsed)
+  GC      time   37.479s  ( 37.499s elapsed)
+  EXIT    time    0.000s  (  0.000s elapsed)
+  Total   time   72.081s  ( 72.003s elapsed)
+
+  Alloc rate    4,496,588,331 bytes per MUT second
+
+  Productivity  48.0% of total user, 47.9% of total elapsed
+

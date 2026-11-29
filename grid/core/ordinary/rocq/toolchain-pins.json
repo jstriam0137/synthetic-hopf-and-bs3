@@ -1,0 +1,27 @@
+{
+  "ocaml": {
+    "url": "https://github.com/ocaml/ocaml/archive/4.14.2.tar.gz",
+    "sha256": "c2d706432f93ba85bd3383fa451d74543c32a4e84a1afaf3e8ace18f7f097b43"
+  },
+  "dune": {
+    "url": "https://github.com/ocaml/dune/releases/download/3.23.1/dune-3.23.1.tbz",
+    "sha256": "93b4e7157f6ba8feb61cfc5f86008efd2c59037ba78a017d92b4abf30632348f"
+  },
+  "findlib": {
+    "url": "https://github.com/ocaml/ocamlfind/archive/refs/tags/findlib-1.9.8.tar.gz",
+    "sha256": "d6899935ccabf67f067a9af3f3f88d94e310075d13c648fa03ff498769ce039d"
+  },
+  "zarith": {
+    "url": "https://github.com/ocaml/Zarith/archive/release-1.14.tar.gz",
+    "sha256": "5db9dcbd939153942a08581fabd846d0f3f2b8c67fe68b855127e0472d4d1859"
+  },
+  "rocq": {
+    "url": "https://github.com/rocq-prover/rocq/releases/download/V9.0.1/rocq-9.0.1.tar.gz",
+    "sha256": "051f7bf702ff0a3b370449728921e5a95e18bc2b31b8eb949d48422888c98af4"
+  },
+  "coq_hott": {
+    "commit": "a030184c0bfc9d61f3bcd33c67660b800e106427",
+    "tag": "V9.1",
+    "url": "https://github.com/HoTT/Coq-HoTT/tree/a030184c0bfc9d61f3bcd33c67660b800e106427"
+  }
+}

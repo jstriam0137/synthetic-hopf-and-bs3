@@ -1,0 +1,555 @@
+Chars 83 - 306 [From~HoTT~Require~Import~Basic...] 0.071 secs (0.059u,0.012s)
+Chars 307 - 385 [Require~Import~SyntheticHopf.A...] 0.049 secs (0.049u,0.s)
+Chars 386 - 440 [Require~Import~OctonionicIdent...] 0.001 secs (0.001u,0.s)
+Chars 441 - 617 [Require~Import~QuaternionicAss...] 0. secs (0.u,0.s)
+Chars 618 - 662 [Require~Import~ChartChange.Exa...] 0.001 secs (0.001u,0.s)
+Chars 663 - 720 [Require~Import~HopfAttachment....] 0. secs (0.u,0.s)
+Chars 721 - 744 [Unset~Allow~StrictProp.] 0. secs (0.u,0.s)
+Chars 745 - 776 [#[local]~Open~Scope~pointed_sc...] 0. secs (0.u,0.s)
+Chars 777 - 805 [#[local]~Open~Scope~path_scope.] 0. secs (0.u,0.s)
+Chars 807 - 843 [Section~AtTheConstructedProjec...] 0. secs (0.u,0.s)
+Chars 846 - 868 [Context~`{Univalence}.] 0. secs (0.u,0.s)
+Chars 871 - 933 [#[local]~Notation~q~:=~(sphere...] 0. secs (0.u,0.s)
+Chars 936 - 999 [#[local]~Notation~omul~:=~(sph...] 0. secs (0.u,0.s)
+Chars 1002 - 1134 [Definition~octonion_flexible~:...] 0. secs (0.u,0.s)
+Chars 1137 - 1277 [Definition~octonion_left_alter...] 0. secs (0.u,0.s)
+Chars 1280 - 1422 [Definition~octonion_right_alte...] 0. secs (0.u,0.s)
+Chars 1425 - 1617 [Definition~quaternion_associat...] 0.001 secs (0.001u,0.s)
+Chars 1620 - 1684 [Definition~cofiber_degree0~:=~...] 0. secs (0.u,0.s)
+Chars 1688 - 1759 [Definition~cofiber_positive_of...] 0.015 secs (0.005u,0.01s)
+Chars 1763 - 1827 [Definition~cofiber_degree8~:=~...] 0. secs (0.u,0.s)
+Chars 1830 - 1896 [Definition~cofiber_degree16~:=...] 0. secs (0.u,0.s)
+Chars 1899 - 1967 [Definition~coordinate_unit_squ...] 0. secs (0.u,0.s)
+Chars 1970 - 2036 [Definition~coordinate_composit...] 0. secs (0.u,0.s)
+Chars 2037 - 2069 [End~AtTheConstructedProjections.] 0.003 secs (0.003u,0.s)
+@moufang_e_y_z
+     : forall (H : Univalence) (y z : Sphere 7),
+       sphere_multiplication OctonionAlgebra
+         (sphere_multiplication OctonionAlgebra (sphere_unit OctonionAlgebra)
+            y)
+         (sphere_multiplication OctonionAlgebra z
+            (sphere_unit OctonionAlgebra)) =
+       sphere_multiplication OctonionAlgebra (sphere_unit OctonionAlgebra)
+         (sphere_multiplication OctonionAlgebra
+            (sphere_multiplication OctonionAlgebra y z)
+            (sphere_unit OctonionAlgebra))
+Chars 2071 - 2110 [Check~@FlexibilityClient.moufa...] 0. secs (0.u,0.s)
+@moufang_x_e_z
+     : forall (H : Univalence) (x z : Sphere 7),
+       sphere_multiplication OctonionAlgebra
+         (sphere_multiplication OctonionAlgebra x
+            (sphere_unit OctonionAlgebra))
+         (sphere_multiplication OctonionAlgebra z x) =
+       sphere_multiplication OctonionAlgebra x
+         (sphere_multiplication OctonionAlgebra
+            (sphere_multiplication OctonionAlgebra
+               (sphere_unit OctonionAlgebra) z)
+            x)
+Chars 2111 - 2150 [Check~@FlexibilityClient.moufa...] 0. secs (0.u,0.s)
+@moufang_x_y_e
+     : forall (H : Univalence) (x y : Sphere 7),
+       sphere_multiplication OctonionAlgebra
+         (sphere_multiplication OctonionAlgebra x y)
+         (sphere_multiplication OctonionAlgebra (sphere_unit OctonionAlgebra)
+            x) =
+       sphere_multiplication OctonionAlgebra x
+         (sphere_multiplication OctonionAlgebra
+            (sphere_multiplication OctonionAlgebra y
+               (sphere_unit OctonionAlgebra))
+            x)
+Chars 2151 - 2190 [Check~@FlexibilityClient.moufa...] 0. secs (0.u,0.s)
+@finite_quaternion_null_of_associator
+     : forall H : Univalence,
+       Associative hspace_op ->
+       FiniteQuaternionCoefficient.quaternionic_associator_defect
+         (sphere_hspace QuaternionAlgebra) =
+       1
+Chars 2191 - 2235 [Check~@finite_quaternion_null_...] 0. secs (0.u,0.s)
+@finite_quaternion_associator_of_null
+     : forall H : Univalence,
+       FiniteQuaternionCoefficient.quaternionic_associator_defect
+         (sphere_hspace QuaternionAlgebra) =
+       1 -> Associative hspace_op
+Chars 2236 - 2280 [Check~@finite_quaternion_assoc...] 0. secs (0.u,0.s)
+@finite_quaternion_associator_of_raw
+     : forall H : Univalence,
+       Associative (finite_multiplication QuaternionAlgebra) ->
+       Associative (sphere_multiplication QuaternionAlgebra)
+Chars 2281 - 2324 [Check~@finite_quaternion_assoc...] 0. secs (0.u,0.s)
+ternary_quaternion_cell_sign
+     : forall p q r : GridBoxes.grid_cell 8,
+       GridBoxes.in_box 8 p
+         (PinnedRectangles.pattern_box 127 8
+            (ActiveGrid.active_input_pattern 3)) ->
+       GridBoxes.in_box 8 q
+         (PinnedRectangles.pattern_box 127 8
+            (ActiveGrid.active_input_pattern 3)) ->
+       GridBoxes.in_box 8 r
+         (PinnedRectangles.pattern_box 127 8
+            (ActiveGrid.active_input_pattern 3)) ->
+       forall (i : Cells.Axis) (b : Bool),
+       ternary_cell_sign
+         (fun x y z : OctonionNorm.octonion CoordinateScalars.integer_ring =>
+          OctonionNorm.oct_product CoordinateScalars.integer_ring x
+            (OctonionNorm.oct_product CoordinateScalars.integer_ring y z))
+         p q r i b <->
+       ternary_cell_sign
+         (fun x y z : OctonionNorm.octonion CoordinateScalars.integer_ring =>
+          OctonionNorm.oct_product CoordinateScalars.integer_ring
+            (OctonionNorm.oct_product CoordinateScalars.integer_ring x y) z)
+         p q r i b
+Chars 2325 - 2361 [Check~@ternary_quaternion_cell...] 0.001 secs (0.001u,0.s)
+@outer_binary_rectangles_disjoint
+     : forall (H : Funext) (p : GridBoxes.grid_cell 16),
+       RegionCovers.region_member (bracket_box qxy qz) p ->
+       RegionCovers.region_member (bracket_box qx qyz) p -> Empty
+Chars 2362 - 2402 [Check~@outer_binary_rectangles...] 0.001 secs (0.001u,0.s)
+@quotient_by_bottom
+     : forall H : Univalence,
+       Pushout.Pushout bottom (const_tt (Sphere 8)) <~> Sphere 16
+Chars 2403 - 2456 [Check~@ProjectiveAttachmentCli...] 0. secs (0.u,0.s)
+@all_multiples8
+     : forall H : Univalence, IsEquiv (fun z : Int => grp_pow class8 z)
+Chars 2457 - 2506 [Check~@ProjectiveAttachmentCli...] 0. secs (0.u,0.s)
+@all_multiples16
+     : forall H : Univalence, IsEquiv (fun z : Int => grp_pow class16 z)
+Chars 2507 - 2557 [Check~@ProjectiveAttachmentCli...] 0. secs (0.u,0.s)
+@octonionic_three_charts
+     : forall H : Univalence,
+       chart_triple_type (hfiber octonionic_projection)
+         (equiv_fibration_replacement octonionic_projection)^-1
+         (equiv_hopf_fiber_north OctonionAlgebra)^-1
+Chars 2558 - 2589 [Check~@octonionic_three_charts.] 0. secs (0.u,0.s)
+Axioms:
+istrunc_truncation :
+  forall (n : trunc_index) (A : Type), IsTrunc n (Trunc n A)
+isequiv_equiv_path :
+  Univalence -> forall A B : Type, IsEquiv (equiv_path A B)
+isequiv_apD10 :
+  Funext ->
+  forall (A : Type) (P : A -> Type) (f g : forall x : A, P x), IsEquiv apD10
+GraphQuotient.GraphQuotient.gqglue :
+  forall (A : Type) (R : A -> A -> Type) (a b : A),
+  R a b ->
+  GraphQuotient.GraphQuotient.gq a = GraphQuotient.GraphQuotient.gq b
+Univalence_implies_Funext : Univalence -> Funext
+Univalence : Type0
+GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue :
+  forall (A : Type) (R : A -> A -> Type)
+  (P : GraphQuotient.GraphQuotient.GraphQuotient R -> Type)
+  (gq' : forall a : A, P (GraphQuotient.GraphQuotient.gq a))
+  (gqglue' : forall (a b : A) (s : R a b),
+             transport P (GraphQuotient.GraphQuotient.gqglue s) (gq' a) =
+             gq' b)
+  (a b : A) (s : R a b),
+  apD (GraphQuotient.GraphQuotient.GraphQuotient_ind P gq' gqglue')
+    (GraphQuotient.GraphQuotient.gqglue s) =
+  gqglue' a b s
+Funext : Type0
+Chars 2590 - 2626 [Print~Assumptions~octonion_fle...] 0.184 secs (0.175u,0.009s)
+Axioms:
+istrunc_truncation :
+  forall (n : trunc_index) (A : Type), IsTrunc n (Trunc n A)
+isequiv_equiv_path :
+  Univalence -> forall A B : Type, IsEquiv (equiv_path A B)
+isequiv_apD10 :
+  Funext ->
+  forall (A : Type) (P : A -> Type) (f g : forall x : A, P x), IsEquiv apD10
+GraphQuotient.GraphQuotient.gqglue :
+  forall (A : Type) (R : A -> A -> Type) (a b : A),
+  R a b ->
+  GraphQuotient.GraphQuotient.gq a = GraphQuotient.GraphQuotient.gq b
+Univalence_implies_Funext : Univalence -> Funext
+Univalence : Type0
+GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue :
+  forall (A : Type) (R : A -> A -> Type)
+  (P : GraphQuotient.GraphQuotient.GraphQuotient R -> Type)
+  (gq' : forall a : A, P (GraphQuotient.GraphQuotient.gq a))
+  (gqglue' : forall (a b : A) (s : R a b),
+             transport P (GraphQuotient.GraphQuotient.gqglue s) (gq' a) =
+             gq' b)
+  (a b : A) (s : R a b),
+  apD (GraphQuotient.GraphQuotient.GraphQuotient_ind P gq' gqglue')
+    (GraphQuotient.GraphQuotient.gqglue s) =
+  gqglue' a b s
+Funext : Type0
+Chars 2627 - 2671 [Print~Assumptions~octonion_lef...] 0.159 secs (0.159u,0.s)
+Axioms:
+istrunc_truncation :
+  forall (n : trunc_index) (A : Type), IsTrunc n (Trunc n A)
+isequiv_equiv_path :
+  Univalence -> forall A B : Type, IsEquiv (equiv_path A B)
+isequiv_apD10 :
+  Funext ->
+  forall (A : Type) (P : A -> Type) (f g : forall x : A, P x), IsEquiv apD10
+GraphQuotient.GraphQuotient.gqglue :
+  forall (A : Type) (R : A -> A -> Type) (a b : A),
+  R a b ->
+  GraphQuotient.GraphQuotient.gq a = GraphQuotient.GraphQuotient.gq b
+Univalence_implies_Funext : Univalence -> Funext
+Univalence : Type0
+GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue :
+  forall (A : Type) (R : A -> A -> Type)
+  (P : GraphQuotient.GraphQuotient.GraphQuotient R -> Type)
+  (gq' : forall a : A, P (GraphQuotient.GraphQuotient.gq a))
+  (gqglue' : forall (a b : A) (s : R a b),
+             transport P (GraphQuotient.GraphQuotient.gqglue s) (gq' a) =
+             gq' b)
+  (a b : A) (s : R a b),
+  apD (GraphQuotient.GraphQuotient.GraphQuotient_ind P gq' gqglue')
+    (GraphQuotient.GraphQuotient.gqglue s) =
+  gqglue' a b s
+Funext : Type0
+Chars 2672 - 2717 [Print~Assumptions~octonion_rig...] 0.143 secs (0.143u,0.s)
+Axioms:
+istrunc_truncation :
+  forall (n : trunc_index) (A : Type), IsTrunc n (Trunc n A)
+isequiv_equiv_path :
+  Univalence -> forall A B : Type, IsEquiv (equiv_path A B)
+isequiv_apD10 :
+  Funext ->
+  forall (A : Type) (P : A -> Type) (f g : forall x : A, P x), IsEquiv apD10
+GraphQuotient.GraphQuotient.gqglue :
+  forall (A : Type) (R : A -> A -> Type) (a b : A),
+  R a b ->
+  GraphQuotient.GraphQuotient.gq a = GraphQuotient.GraphQuotient.gq b
+Univalence_implies_Funext : Univalence -> Funext
+Univalence : Type0
+GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue :
+  forall (A : Type) (R : A -> A -> Type)
+  (P : GraphQuotient.GraphQuotient.GraphQuotient R -> Type)
+  (gq' : forall a : A, P (GraphQuotient.GraphQuotient.gq a))
+  (gqglue' : forall (a b : A) (s : R a b),
+             transport P (GraphQuotient.GraphQuotient.gqglue s) (gq' a) =
+             gq' b)
+  (a b : A) (s : R a b),
+  apD (GraphQuotient.GraphQuotient.GraphQuotient_ind P gq' gqglue')
+    (GraphQuotient.GraphQuotient.gqglue s) =
+  gqglue' a b s
+Funext : Type0
+Chars 2718 - 2773 [Print~Assumptions~quaternion_a...] 0.146 secs (0.146u,0.s)
+Axioms:
+istrunc_truncation :
+  forall (n : trunc_index) (A : Type), IsTrunc n (Trunc n A)
+isequiv_equiv_path :
+  Univalence -> forall A B : Type, IsEquiv (equiv_path A B)
+isequiv_apD10 :
+  Funext ->
+  forall (A : Type) (P : A -> Type) (f g : forall x : A, P x), IsEquiv apD10
+GraphQuotient.GraphQuotient.gqglue :
+  forall (A : Type) (R : A -> A -> Type) (a b : A),
+  R a b ->
+  GraphQuotient.GraphQuotient.gq a = GraphQuotient.GraphQuotient.gq b
+Univalence_implies_Funext : Univalence -> Funext
+Univalence : Type0
+GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue :
+  forall (A : Type) (R : A -> A -> Type)
+  (P : GraphQuotient.GraphQuotient.GraphQuotient R -> Type)
+  (gq' : forall a : A, P (GraphQuotient.GraphQuotient.gq a))
+  (gqglue' : forall (a b : A) (s : R a b),
+             transport P (GraphQuotient.GraphQuotient.gqglue s) (gq' a) =
+             gq' b)
+  (a b : A) (s : R a b),
+  apD (GraphQuotient.GraphQuotient.GraphQuotient_ind P gq' gqglue')
+    (GraphQuotient.GraphQuotient.gqglue s) =
+  gqglue' a b s
+Funext : Type0
+Chars 2774 - 2816 [Print~Assumptions~coordinate_u...] 0.197 secs (0.197u,0.s)
+Axioms:
+istrunc_truncation :
+  forall (n : trunc_index) (A : Type), IsTrunc n (Trunc n A)
+isequiv_equiv_path :
+  Univalence -> forall A B : Type, IsEquiv (equiv_path A B)
+isequiv_apD10 :
+  Funext ->
+  forall (A : Type) (P : A -> Type) (f g : forall x : A, P x), IsEquiv apD10
+GraphQuotient.GraphQuotient.gqglue :
+  forall (A : Type) (R : A -> A -> Type) (a b : A),
+  R a b ->
+  GraphQuotient.GraphQuotient.gq a = GraphQuotient.GraphQuotient.gq b
+Univalence_implies_Funext : Univalence -> Funext
+Univalence : Type0
+GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue :
+  forall (A : Type) (R : A -> A -> Type)
+  (P : GraphQuotient.GraphQuotient.GraphQuotient R -> Type)
+  (gq' : forall a : A, P (GraphQuotient.GraphQuotient.gq a))
+  (gqglue' : forall (a b : A) (s : R a b),
+             transport P (GraphQuotient.GraphQuotient.gqglue s) (gq' a) =
+             gq' b)
+  (a b : A) (s : R a b),
+  apD (GraphQuotient.GraphQuotient.GraphQuotient_ind P gq' gqglue')
+    (GraphQuotient.GraphQuotient.gqglue s) =
+  gqglue' a b s
+Funext : Type0
+Chars 2817 - 2858 [Print~Assumptions~coordinate_c...] 0.153 secs (0.153u,0.s)
+Axioms:
+istrunc_truncation :
+  forall (n : trunc_index) (A : Type), IsTrunc n (Trunc n A)
+isequiv_equiv_path :
+  Univalence -> forall A B : Type, IsEquiv (equiv_path A B)
+isequiv_apD10 :
+  Funext ->
+  forall (A : Type) (P : A -> Type) (f g : forall x : A, P x), IsEquiv apD10
+GraphQuotient.GraphQuotient.gqglue :
+  forall (A : Type) (R : A -> A -> Type) (a b : A),
+  R a b ->
+  GraphQuotient.GraphQuotient.gq a = GraphQuotient.GraphQuotient.gq b
+Univalence_implies_Funext : Univalence -> Funext
+Univalence : Type0
+GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue :
+  forall (A : Type) (R : A -> A -> Type)
+  (P : GraphQuotient.GraphQuotient.GraphQuotient R -> Type)
+  (gq' : forall a : A, P (GraphQuotient.GraphQuotient.gq a))
+  (gqglue' : forall (a b : A) (s : R a b),
+             transport P (GraphQuotient.GraphQuotient.gqglue s) (gq' a) =
+             gq' b)
+  (a b : A) (s : R a b),
+  apD (GraphQuotient.GraphQuotient.GraphQuotient_ind P gq' gqglue')
+    (GraphQuotient.GraphQuotient.gqglue s) =
+  gqglue' a b s
+Funext : Type0
+Chars 2859 - 2901 [Print~Assumptions~octonionic_t...] 0.152 secs (0.152u,0.s)
+Axioms:
+istrunc_truncation :
+  forall (n : trunc_index) (A : Type), IsTrunc n (Trunc n A)
+ClassifyingSpace.ClassifyingSpace.istrunc_ClassifyingSpace :
+  forall G : Group,
+  IsTrunc 1 (ClassifyingSpace.ClassifyingSpace.ClassifyingSpace G)
+isequiv_equiv_path :
+  Univalence -> forall A B : Type, IsEquiv (equiv_path A B)
+isequiv_apD10 :
+  Funext ->
+  forall (A : Type) (P : A -> Type) (f g : forall x : A, P x), IsEquiv apD10
+GraphQuotient.GraphQuotient.gqglue :
+  forall (A : Type) (R : A -> A -> Type) (a b : A),
+  R a b ->
+  GraphQuotient.GraphQuotient.gq a = GraphQuotient.GraphQuotient.gq b
+ClassifyingSpace.ClassifyingSpace.bloop_pp :
+  forall (G : Group) (x y : G),
+  ClassifyingSpace.ClassifyingSpace.bloop (x * y) =
+  ClassifyingSpace.ClassifyingSpace.bloop x @
+  ClassifyingSpace.ClassifyingSpace.bloop y
+ClassifyingSpace.ClassifyingSpace.bloop :
+  forall G : Group,
+  G ->
+  ClassifyingSpace.ClassifyingSpace.bbase =
+  ClassifyingSpace.ClassifyingSpace.bbase
+Univalence_implies_Funext : Univalence -> Funext
+Univalence : Type0
+GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue :
+  forall (A : Type) (R : A -> A -> Type)
+  (P : GraphQuotient.GraphQuotient.GraphQuotient R -> Type)
+  (gq' : forall a : A, P (GraphQuotient.GraphQuotient.gq a))
+  (gqglue' : forall (a b : A) (s : R a b),
+             transport P (GraphQuotient.GraphQuotient.gqglue s) (gq' a) =
+             gq' b)
+  (a b : A) (s : R a b),
+  apD (GraphQuotient.GraphQuotient.GraphQuotient_ind P gq' gqglue')
+    (GraphQuotient.GraphQuotient.gqglue s) =
+  gqglue' a b s
+Funext : Type0
+ClassifyingSpace.ClassifyingSpace.ClassifyingSpace_ind_beta_bloop :
+  forall (G : Group)
+  (P : ClassifyingSpace.ClassifyingSpace.ClassifyingSpace G -> Type)
+  (H : forall b : ClassifyingSpace.ClassifyingSpace.ClassifyingSpace G,
+       IsTrunc 1 (P b))
+  (bbase' : P ClassifyingSpace.ClassifyingSpace.bbase)
+  (bloop' : forall x : G,
+            DPath.DPath P (ClassifyingSpace.ClassifyingSpace.bloop x) bbase'
+              bbase')
+  (bloop_pp' : forall x y : G,
+               DPathSquare.DPathSquare P
+                 (PathSquare.equiv_sq_G1
+                    (ClassifyingSpace.ClassifyingSpace.bloop_pp x y))
+                 (bloop' (sg_op x y)) (DPath.dp_concat (bloop' x) (bloop' y))
+                 DPath.dp_id DPath.dp_id)
+  (x : G),
+  apD
+    (ClassifyingSpace.ClassifyingSpace.ClassifyingSpace_ind P bbase' bloop'
+       bloop_pp')
+    (ClassifyingSpace.ClassifyingSpace.bloop x) =
+  bloop' x
+Chars 2902 - 2936 [Print~Assumptions~cofiber_degr...] 0.199 secs (0.199u,0.s)
+Axioms:
+istrunc_truncation :
+  forall (n : trunc_index) (A : Type), IsTrunc n (Trunc n A)
+ClassifyingSpace.ClassifyingSpace.istrunc_ClassifyingSpace :
+  forall G : Group,
+  IsTrunc 1 (ClassifyingSpace.ClassifyingSpace.ClassifyingSpace G)
+isequiv_equiv_path :
+  Univalence -> forall A B : Type, IsEquiv (equiv_path A B)
+isequiv_apD10 :
+  Funext ->
+  forall (A : Type) (P : A -> Type) (f g : forall x : A, P x), IsEquiv apD10
+GraphQuotient.GraphQuotient.gqglue :
+  forall (A : Type) (R : A -> A -> Type) (a b : A),
+  R a b ->
+  GraphQuotient.GraphQuotient.gq a = GraphQuotient.GraphQuotient.gq b
+ClassifyingSpace.ClassifyingSpace.bloop_pp :
+  forall (G : Group) (x y : G),
+  ClassifyingSpace.ClassifyingSpace.bloop (x * y) =
+  ClassifyingSpace.ClassifyingSpace.bloop x @
+  ClassifyingSpace.ClassifyingSpace.bloop y
+ClassifyingSpace.ClassifyingSpace.bloop :
+  forall G : Group,
+  G ->
+  ClassifyingSpace.ClassifyingSpace.bbase =
+  ClassifyingSpace.ClassifyingSpace.bbase
+Univalence_implies_Funext : Univalence -> Funext
+Univalence : Type0
+GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue :
+  forall (A : Type) (R : A -> A -> Type)
+  (P : GraphQuotient.GraphQuotient.GraphQuotient R -> Type)
+  (gq' : forall a : A, P (GraphQuotient.GraphQuotient.gq a))
+  (gqglue' : forall (a b : A) (s : R a b),
+             transport P (GraphQuotient.GraphQuotient.gqglue s) (gq' a) =
+             gq' b)
+  (a b : A) (s : R a b),
+  apD (GraphQuotient.GraphQuotient.GraphQuotient_ind P gq' gqglue')
+    (GraphQuotient.GraphQuotient.gqglue s) =
+  gqglue' a b s
+Funext : Type0
+ClassifyingSpace.ClassifyingSpace.ClassifyingSpace_ind_beta_bloop :
+  forall (G : Group)
+  (P : ClassifyingSpace.ClassifyingSpace.ClassifyingSpace G -> Type)
+  (H : forall b : ClassifyingSpace.ClassifyingSpace.ClassifyingSpace G,
+       IsTrunc 1 (P b))
+  (bbase' : P ClassifyingSpace.ClassifyingSpace.bbase)
+  (bloop' : forall x : G,
+            DPath.DPath P (ClassifyingSpace.ClassifyingSpace.bloop x) bbase'
+              bbase')
+  (bloop_pp' : forall x y : G,
+               DPathSquare.DPathSquare P
+                 (PathSquare.equiv_sq_G1
+                    (ClassifyingSpace.ClassifyingSpace.bloop_pp x y))
+                 (bloop' (sg_op x y)) (DPath.dp_concat (bloop' x) (bloop' y))
+                 DPath.dp_id DPath.dp_id)
+  (x : G),
+  apD
+    (ClassifyingSpace.ClassifyingSpace.ClassifyingSpace_ind P bbase' bloop'
+       bloop_pp')
+    (ClassifyingSpace.ClassifyingSpace.bloop x) =
+  bloop' x
+Chars 2938 - 2977 [Print~Assumptions~cofiber_posi...] 0.164 secs (0.164u,0.s)
+Axioms:
+istrunc_truncation :
+  forall (n : trunc_index) (A : Type), IsTrunc n (Trunc n A)
+ClassifyingSpace.ClassifyingSpace.istrunc_ClassifyingSpace :
+  forall G : Group,
+  IsTrunc 1 (ClassifyingSpace.ClassifyingSpace.ClassifyingSpace G)
+isequiv_equiv_path :
+  Univalence -> forall A B : Type, IsEquiv (equiv_path A B)
+isequiv_apD10 :
+  Funext ->
+  forall (A : Type) (P : A -> Type) (f g : forall x : A, P x), IsEquiv apD10
+GraphQuotient.GraphQuotient.gqglue :
+  forall (A : Type) (R : A -> A -> Type) (a b : A),
+  R a b ->
+  GraphQuotient.GraphQuotient.gq a = GraphQuotient.GraphQuotient.gq b
+ClassifyingSpace.ClassifyingSpace.bloop_pp :
+  forall (G : Group) (x y : G),
+  ClassifyingSpace.ClassifyingSpace.bloop (x * y) =
+  ClassifyingSpace.ClassifyingSpace.bloop x @
+  ClassifyingSpace.ClassifyingSpace.bloop y
+ClassifyingSpace.ClassifyingSpace.bloop :
+  forall G : Group,
+  G ->
+  ClassifyingSpace.ClassifyingSpace.bbase =
+  ClassifyingSpace.ClassifyingSpace.bbase
+Univalence_implies_Funext : Univalence -> Funext
+Univalence : Type0
+GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue :
+  forall (A : Type) (R : A -> A -> Type)
+  (P : GraphQuotient.GraphQuotient.GraphQuotient R -> Type)
+  (gq' : forall a : A, P (GraphQuotient.GraphQuotient.gq a))
+  (gqglue' : forall (a b : A) (s : R a b),
+             transport P (GraphQuotient.GraphQuotient.gqglue s) (gq' a) =
+             gq' b)
+  (a b : A) (s : R a b),
+  apD (GraphQuotient.GraphQuotient.GraphQuotient_ind P gq' gqglue')
+    (GraphQuotient.GraphQuotient.gqglue s) =
+  gqglue' a b s
+Funext : Type0
+ClassifyingSpace.ClassifyingSpace.ClassifyingSpace_ind_beta_bloop :
+  forall (G : Group)
+  (P : ClassifyingSpace.ClassifyingSpace.ClassifyingSpace G -> Type)
+  (H : forall b : ClassifyingSpace.ClassifyingSpace.ClassifyingSpace G,
+       IsTrunc 1 (P b))
+  (bbase' : P ClassifyingSpace.ClassifyingSpace.bbase)
+  (bloop' : forall x : G,
+            DPath.DPath P (ClassifyingSpace.ClassifyingSpace.bloop x) bbase'
+              bbase')
+  (bloop_pp' : forall x y : G,
+               DPathSquare.DPathSquare P
+                 (PathSquare.equiv_sq_G1
+                    (ClassifyingSpace.ClassifyingSpace.bloop_pp x y))
+                 (bloop' (sg_op x y)) (DPath.dp_concat (bloop' x) (bloop' y))
+                 DPath.dp_id DPath.dp_id)
+  (x : G),
+  apD
+    (ClassifyingSpace.ClassifyingSpace.ClassifyingSpace_ind P bbase' bloop'
+       bloop_pp')
+    (ClassifyingSpace.ClassifyingSpace.bloop x) =
+  bloop' x
+Chars 2979 - 3013 [Print~Assumptions~cofiber_degr...] 0.163 secs (0.163u,0.s)
+Axioms:
+istrunc_truncation :
+  forall (n : trunc_index) (A : Type), IsTrunc n (Trunc n A)
+ClassifyingSpace.ClassifyingSpace.istrunc_ClassifyingSpace :
+  forall G : Group,
+  IsTrunc 1 (ClassifyingSpace.ClassifyingSpace.ClassifyingSpace G)
+isequiv_equiv_path :
+  Univalence -> forall A B : Type, IsEquiv (equiv_path A B)
+isequiv_apD10 :
+  Funext ->
+  forall (A : Type) (P : A -> Type) (f g : forall x : A, P x), IsEquiv apD10
+GraphQuotient.GraphQuotient.gqglue :
+  forall (A : Type) (R : A -> A -> Type) (a b : A),
+  R a b ->
+  GraphQuotient.GraphQuotient.gq a = GraphQuotient.GraphQuotient.gq b
+ClassifyingSpace.ClassifyingSpace.bloop_pp :
+  forall (G : Group) (x y : G),
+  ClassifyingSpace.ClassifyingSpace.bloop (x * y) =
+  ClassifyingSpace.ClassifyingSpace.bloop x @
+  ClassifyingSpace.ClassifyingSpace.bloop y
+ClassifyingSpace.ClassifyingSpace.bloop :
+  forall G : Group,
+  G ->
+  ClassifyingSpace.ClassifyingSpace.bbase =
+  ClassifyingSpace.ClassifyingSpace.bbase
+Univalence_implies_Funext : Univalence -> Funext
+Univalence : Type0
+GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue :
+  forall (A : Type) (R : A -> A -> Type)
+  (P : GraphQuotient.GraphQuotient.GraphQuotient R -> Type)
+  (gq' : forall a : A, P (GraphQuotient.GraphQuotient.gq a))
+  (gqglue' : forall (a b : A) (s : R a b),
+             transport P (GraphQuotient.GraphQuotient.gqglue s) (gq' a) =
+             gq' b)
+  (a b : A) (s : R a b),
+  apD (GraphQuotient.GraphQuotient.GraphQuotient_ind P gq' gqglue')
+    (GraphQuotient.GraphQuotient.gqglue s) =
+  gqglue' a b s
+Funext : Type0
+ClassifyingSpace.ClassifyingSpace.ClassifyingSpace_ind_beta_bloop :
+  forall (G : Group)
+  (P : ClassifyingSpace.ClassifyingSpace.ClassifyingSpace G -> Type)
+  (H : forall b : ClassifyingSpace.ClassifyingSpace.ClassifyingSpace G,
+       IsTrunc 1 (P b))
+  (bbase' : P ClassifyingSpace.ClassifyingSpace.bbase)
+  (bloop' : forall x : G,
+            DPath.DPath P (ClassifyingSpace.ClassifyingSpace.bloop x) bbase'
+              bbase')
+  (bloop_pp' : forall x y : G,
+               DPathSquare.DPathSquare P
+                 (PathSquare.equiv_sq_G1
+                    (ClassifyingSpace.ClassifyingSpace.bloop_pp x y))
+                 (bloop' (sg_op x y)) (DPath.dp_concat (bloop' x) (bloop' y))
+                 DPath.dp_id DPath.dp_id)
+  (x : G),
+  apD
+    (ClassifyingSpace.ClassifyingSpace.ClassifyingSpace_ind P bbase' bloop'
+       bloop_pp')
+    (ClassifyingSpace.ClassifyingSpace.bloop x) =
+  bloop' x
+Chars 3014 - 3049 [Print~Assumptions~cofiber_degr...] 0.161 secs (0.161u,0.s)

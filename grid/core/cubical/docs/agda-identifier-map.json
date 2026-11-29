@@ -1,0 +1,7 @@
+{
+  "BaseNative": "BaseEvaluationData",
+  "nativeBase": "baseEvaluation",
+  "WithNative": "WithEvaluationData",
+  "transportNative": "transportEvaluationData",
+  "multiplicationReadback": "normalizedMultiplicationFormula"
+}

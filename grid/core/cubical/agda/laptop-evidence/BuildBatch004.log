@@ -1,0 +1,27 @@
+Checking BuildBatch004 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/private-build-modules/BuildBatch004.agda).
+ Checking C150.BoundedSectionPrincipal (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C150/BoundedSectionPrincipal.agda).
+  Checking C150.BoundedSectionRestriction (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C150/BoundedSectionRestriction.agda).
+ 338,971,687,880 bytes allocated in the heap
+  48,684,079,376 bytes copied during GC
+   1,219,221,192 bytes maximum residency (40 sample(s))
+       6,961,464 bytes maximum slop
+            3244 MiB total memory in use (0 MiB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0     80159 colls,     0 par   18.625s  18.738s     0.0002s    0.0036s
+  Gen  1        40 colls,     0 par   10.068s  10.117s     0.2529s    0.8175s
+
+  TASKS: 4 (1 bound, 3 peak workers (3 total), using -N1)
+
+  SPARKS: 0 (0 converted, 0 overflowed, 0 dud, 0 GC'd, 0 fizzled)
+
+  INIT    time    0.000s  (  0.000s elapsed)
+  MUT     time   72.466s  ( 72.707s elapsed)
+  GC      time   28.693s  ( 28.855s elapsed)
+  EXIT    time    0.001s  (  0.001s elapsed)
+  Total   time  101.160s  (101.563s elapsed)
+
+  Alloc rate    4,677,687,903 bytes per MUT second
+
+  Productivity  71.6% of total user, 71.6% of total elapsed
+

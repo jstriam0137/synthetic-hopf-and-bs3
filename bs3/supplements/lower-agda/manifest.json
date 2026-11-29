@@ -1,0 +1,1465 @@
+{
+  "scope": "Lower projective towers, signed first-stage comparisons and iterated doubling",
+  "checkpoint_sha256": "1692f8c72da5241caf20a3f1f8235bc4c3efef48fd27c5a1926d994aaa31c8dc",
+  "agda_sha256": "bc92eacf772bb0a937aff5650c5ce0d12bd1c603716fb129be157e4f0e9c1b49",
+  "cubical_commit": "c37782bb4e382dc41035e0970409a0c17b55e6ce",
+  "configs": {
+    "project/checkpoint059.agda-lib": "2b33a022f0998528fef11af26e0ff0f4e2d338ae42a01728dd763e0fe9991068",
+    "cubical/cubical.agda-lib": "cc95fd3ef5ec98226f84883b5a8a9e527b21c7bd03901967aa4cb9495f2fdbd1"
+  },
+  "modules": {
+    "Agda.Builtin.Bool": {
+      "layer": "prim",
+      "sha256": "8bde62656ebc7ad4515a6c71ef065fa7d8f9b73fda3a20701de9481d64e4c18f",
+      "bytes": 466
+    },
+    "Agda.Builtin.Char": {
+      "layer": "prim",
+      "sha256": "b5737a22f93a8b26887011ac018dcc32c859ac5dd84276e9927d1fa4cc2d1c6e",
+      "bytes": 1539
+    },
+    "Agda.Builtin.Cubical.Equiv": {
+      "layer": "prim",
+      "sha256": "bf35c1832c96b88e42738881443f12058512c9e5cb4b54ec23cdb77ddc1f0176",
+      "bytes": 3983
+    },
+    "Agda.Builtin.Cubical.Glue": {
+      "layer": "prim",
+      "sha256": "2e754d1db33bb9fd37c0f6c7f4cd00457e0bfbed305473e84ed077c813185107",
+      "bytes": 766
+    },
+    "Agda.Builtin.Cubical.HCompU": {
+      "layer": "prim",
+      "sha256": "4b4d7912fd03c00214ddb021f658793d3b7d675729f67f3c4b7b3dcc0a822bc1",
+      "bytes": 3652
+    },
+    "Agda.Builtin.Cubical.Path": {
+      "layer": "prim",
+      "sha256": "2d77f10b1f8b8522d540949723038943d2afae2190718c4524e0d65de6a5612c",
+      "bytes": 429
+    },
+    "Agda.Builtin.Cubical.Sub": {
+      "layer": "prim",
+      "sha256": "e569c644e6fa7b8f1a9b3df19ce203d8a3f80f7f1dda40a819dee95a79a5a2b9",
+      "bytes": 497
+    },
+    "Agda.Builtin.Float": {
+      "layer": "prim",
+      "sha256": "4e5a4c51ba80ce694e1d6b553023473cde404e8119b3b369cea5061a0fe74f38",
+      "bytes": 6459
+    },
+    "Agda.Builtin.FromNat": {
+      "layer": "prim",
+      "sha256": "e4c4f444caf8f7a4e79d8e7ccbc29f9a580581066ab3266a7da1177bd293bdfc",
+      "bytes": 470
+    },
+    "Agda.Builtin.FromNeg": {
+      "layer": "prim",
+      "sha256": "6b199908af20900faa9cd1abcae1ef3bacc05473d7f0bacf0d35e2e032d8db69",
+      "bytes": 476
+    },
+    "Agda.Builtin.Int": {
+      "layer": "prim",
+      "sha256": "44d65b82267b2eb787ed4303cb2fa762d51a64bcceea81d89735f28c13c90523",
+      "bytes": 441
+    },
+    "Agda.Builtin.List": {
+      "layer": "prim",
+      "sha256": "48f9e9595879f10f1eaff9f2f8d1c87c799d49e2d49d06ea39507de5e9bf2bee",
+      "bytes": 541
+    },
+    "Agda.Builtin.Maybe": {
+      "layer": "prim",
+      "sha256": "1d742d268c2c41a5210cd15058a3709289a3077ded34909e6b4d1bbcb7c75e44",
+      "bytes": 259
+    },
+    "Agda.Builtin.Nat": {
+      "layer": "prim",
+      "sha256": "ec984e5f592ac4c6655c3d6a66f016e68d1b4ae052e470d323dcebb86085e2bb",
+      "bytes": 5838
+    },
+    "Agda.Builtin.Reflection": {
+      "layer": "prim",
+      "sha256": "ba1d06f9ac1b2fe0cada7de838a22200db4cbe886dff9212f7bdb2747f0c1fd5",
+      "bytes": 20840
+    },
+    "Agda.Builtin.Sigma": {
+      "layer": "prim",
+      "sha256": "20a79215121429a6eb5ede5686d8541ad3c66572d2a08489365311c2a9f80ac9",
+      "bytes": 352
+    },
+    "Agda.Builtin.String": {
+      "layer": "prim",
+      "sha256": "6446cc03101ddaf6fd53399efd8e633cd59cb44ac4ee50e4b8c44e0908f933ea",
+      "bytes": 1589
+    },
+    "Agda.Builtin.Unit": {
+      "layer": "prim",
+      "sha256": "43940267136037d9a11fcc252c0614c2ad93ca045369bd9ea51b8c90f0a09ec1",
+      "bytes": 298
+    },
+    "Agda.Builtin.Word": {
+      "layer": "prim",
+      "sha256": "8d65a01a4b62617a563c119e6044c361aec82957778a221ecd9d3f537bb9dc99",
+      "bytes": 352
+    },
+    "Agda.Primitive": {
+      "layer": "prim",
+      "sha256": "fd99ce3f641a0668b02c1e6fb0ebcc643575a3c262ecfddb20a88815c9ff790d",
+      "bytes": 1170
+    },
+    "Agda.Primitive.Cubical": {
+      "layer": "prim",
+      "sha256": "2928f4eb0113aad8e766d0e054cd8f21614934b7b0bced8c6a2f0f520908c09c",
+      "bytes": 2251
+    },
+    "Cubical.Algebra.AbGroup": {
+      "layer": "cubical",
+      "sha256": "fcd1ccad7056d8f682d578cf0f2e597610cc69d5bdb098e56fb73e1da3e41ae5",
+      "bytes": 140
+    },
+    "Cubical.Algebra.AbGroup.Base": {
+      "layer": "cubical",
+      "sha256": "997dcafa686daac93de58661def8ad8f38d69de9fb1b80ce00d02904b0ecb4fa",
+      "bytes": 12301
+    },
+    "Cubical.Algebra.AbGroup.Properties": {
+      "layer": "cubical",
+      "sha256": "dd831d6a0b37adba8cefa4e988f20fa700bfe5228d2369794db9622c6bcf2b16",
+      "bytes": 5982
+    },
+    "Cubical.Algebra.CommMonoid": {
+      "layer": "cubical",
+      "sha256": "b052adc8c20aad00385d982850577991d9b1a733fb4ad8ba74bcb82292676644",
+      "bytes": 149
+    },
+    "Cubical.Algebra.CommMonoid.Base": {
+      "layer": "cubical",
+      "sha256": "a4f2f7b7a33d63a76566066fa3b5488bdb2073bafb595be9ed869a05330608e6",
+      "bytes": 4206
+    },
+    "Cubical.Algebra.CommMonoid.Properties": {
+      "layer": "cubical",
+      "sha256": "68bd7724e3b12aaa5c70b1c26e6185343dcffdc38ed9a1b003cd3efa78fba8c0",
+      "bytes": 4201
+    },
+    "Cubical.Algebra.Group": {
+      "layer": "cubical",
+      "sha256": "fb2619550c0f79c5343a9fbe0ad3e13c61d54141dd5d17f4a0a4b3a52a1d1cd4",
+      "bytes": 134
+    },
+    "Cubical.Algebra.Group.Base": {
+      "layer": "cubical",
+      "sha256": "57939026db29418218c59af4a13d14c53da96dc09c2746daa7f8c1bef796739d",
+      "bytes": 6242
+    },
+    "Cubical.Algebra.Group.DirProd": {
+      "layer": "cubical",
+      "sha256": "888075a443fd1e646d84b71aeb89acc2b78773c8e411d3c948470d17c6719421",
+      "bytes": 1271
+    },
+    "Cubical.Algebra.Group.Exact": {
+      "layer": "cubical",
+      "sha256": "284fd36e39db355e618766dade51b8c5baf5f04f9f9953e026504ea457bae453",
+      "bytes": 7724
+    },
+    "Cubical.Algebra.Group.GroupPath": {
+      "layer": "cubical",
+      "sha256": "f2699b7efd47743ed19115f2bcf6569fe1ef0ccfb83ca2ada47339b683670631",
+      "bytes": 10283
+    },
+    "Cubical.Algebra.Group.Instances.Bool": {
+      "layer": "cubical",
+      "sha256": "757e71fdc2ba446b37ad825c11ce232464891361587dbd92910c267adcae285b",
+      "bytes": 4324
+    },
+    "Cubical.Algebra.Group.Instances.Int": {
+      "layer": "cubical",
+      "sha256": "3f4ede0b3dacb48d0f10800a22f6c114b41dc4d33f835694edfee5e8a1e9a73a",
+      "bytes": 1884
+    },
+    "Cubical.Algebra.Group.Instances.IntMod": {
+      "layer": "cubical",
+      "sha256": "e2fef3aff728206b8598947106c05bccc706ab0d496eff0c48d168305f0ada6d",
+      "bytes": 11393
+    },
+    "Cubical.Algebra.Group.Instances.Unit": {
+      "layer": "cubical",
+      "sha256": "db0d67e4c78be969923da43271c0af394f403b577085c4eb3bfe7751448c976b",
+      "bytes": 3737
+    },
+    "Cubical.Algebra.Group.IsomorphismTheorems": {
+      "layer": "cubical",
+      "sha256": "aec00b88fa6bc4d8d79f8faa39ed6318e436461d2b4243820dfcc75cadec7ad7",
+      "bytes": 4765
+    },
+    "Cubical.Algebra.Group.MorphismProperties": {
+      "layer": "cubical",
+      "sha256": "3a14027ad54606b7912678a84775298107c12b72573b297407240ece793df2f8",
+      "bytes": 12768
+    },
+    "Cubical.Algebra.Group.Morphisms": {
+      "layer": "cubical",
+      "sha256": "a53f6b35f9a1111a6a5844ad02fb1745f5d676ff236cb14bb16052f356fb5231",
+      "bytes": 2972
+    },
+    "Cubical.Algebra.Group.Properties": {
+      "layer": "cubical",
+      "sha256": "d2f7c3365296935718bdc2e90f0db4a18ac049a409ad18712da1247bb8bd9bee",
+      "bytes": 5643
+    },
+    "Cubical.Algebra.Group.QuotientGroup": {
+      "layer": "cubical",
+      "sha256": "a0d1b8b540d24a13d5d56c836e301305ec20c0e328b3d4a3480b966232755842",
+      "bytes": 8027
+    },
+    "Cubical.Algebra.Group.Subgroup": {
+      "layer": "cubical",
+      "sha256": "33cf0571f21fff341cb2bf14e573c67ebfc9abd4f2eaa19a4759d7a8216d21ec",
+      "bytes": 7832
+    },
+    "Cubical.Algebra.Group.ZAction": {
+      "layer": "cubical",
+      "sha256": "096ff9f45d8d17043129f28beb64e6aca556771333af54eb76b25db2ad067e64",
+      "bytes": 33434
+    },
+    "Cubical.Algebra.Monoid": {
+      "layer": "cubical",
+      "sha256": "fc6ba1d3be429d0a2e851d98c4f4f407a73edbb514f67936bf882b2654cea1c8",
+      "bytes": 84
+    },
+    "Cubical.Algebra.Monoid.Base": {
+      "layer": "cubical",
+      "sha256": "8c6fe2fdfe6db760957dfddfa1c22a136579d3972d8efe92d9cc6fa592721d0e",
+      "bytes": 4992
+    },
+    "Cubical.Algebra.Semigroup": {
+      "layer": "cubical",
+      "sha256": "a60627cf23d3dae2b7dabe931fdd5a657232afbf8559b67d94e27be8968d1704",
+      "bytes": 93
+    },
+    "Cubical.Algebra.Semigroup.Base": {
+      "layer": "cubical",
+      "sha256": "70cd06fc58d928b1dd1cdff66b52937a52fc73dd18affe24e5144551bdfc2f66",
+      "bytes": 2842
+    },
+    "Cubical.Core.Glue": {
+      "layer": "cubical",
+      "sha256": "f0158ac61aa51ce9a288bfb8b9995a2380e87b918b0e41a99613e46bc81915ee",
+      "bytes": 5078
+    },
+    "Cubical.Core.Primitives": {
+      "layer": "cubical",
+      "sha256": "504e5d844cc67c23f0ea6702ac94ec124e24c7721b2f00a4d8fef7e6dd16ec6d",
+      "bytes": 6854
+    },
+    "Cubical.Data.Bool": {
+      "layer": "cubical",
+      "sha256": "469d4f1c1b65727e6c6619c8d4fb3a8366b43ead796b07c8e1acff713d4f2c3d",
+      "bytes": 123
+    },
+    "Cubical.Data.Bool.Base": {
+      "layer": "cubical",
+      "sha256": "8483d33d9a4867efb3b406c3ce6f23d34065448103f5c7255740bbb9661e3083",
+      "bytes": 2623
+    },
+    "Cubical.Data.Bool.Properties": {
+      "layer": "cubical",
+      "sha256": "39bd2e7016328b92fcd6195d5c9a3dd9578405acf9eead950b39f73dd75b9f6e",
+      "bytes": 16377
+    },
+    "Cubical.Data.Bool.SwitchStatement": {
+      "layer": "cubical",
+      "sha256": "d6668866d321573296a54070ec8f28b5c616934af31467edfdb2a77e7b2bb9ae",
+      "bytes": 1082
+    },
+    "Cubical.Data.Empty": {
+      "layer": "cubical",
+      "sha256": "df6c6d1f749859c8316899710245cfa027adfc8e44e94a3946dbe699cf465b42",
+      "bytes": 125
+    },
+    "Cubical.Data.Empty.Base": {
+      "layer": "cubical",
+      "sha256": "d49cc987b75ea3450f7ef57a3b52edbde31b2ff633e656f49e181fabaa069b70",
+      "bytes": 423
+    },
+    "Cubical.Data.Empty.Properties": {
+      "layer": "cubical",
+      "sha256": "44e2f200ce322ecbf6d5ef54746fda5b4d1b4e50b5d1d1acbefdd90152d5e3d1",
+      "bytes": 1242
+    },
+    "Cubical.Data.Fin": {
+      "layer": "cubical",
+      "sha256": "2addb1c12f0cc33ed10dcf7011f7866d3a0eb4c2cda94e34cea909d26c1691e6",
+      "bytes": 173
+    },
+    "Cubical.Data.Fin.Arithmetic": {
+      "layer": "cubical",
+      "sha256": "1fe11b065e39c4832008bac929e1a1a502def21bc00b794a89836a9904b17920",
+      "bytes": 3130
+    },
+    "Cubical.Data.Fin.Base": {
+      "layer": "cubical",
+      "sha256": "9e22e93c0151db87c097568e3d43447d6d3868dbdb5a61947fa7029ed368571a",
+      "bytes": 5270
+    },
+    "Cubical.Data.Fin.Literals": {
+      "layer": "cubical",
+      "sha256": "906143178517e2db28a724466edb3d97c3f5463d1cbd76242b195ee3e9d16652",
+      "bytes": 509
+    },
+    "Cubical.Data.Fin.Properties": {
+      "layer": "cubical",
+      "sha256": "3362774dad575133f1b479b795fadeb4fff2cf6f96d66153ed2c6894ce999292",
+      "bytes": 42555
+    },
+    "Cubical.Data.FinData": {
+      "layer": "cubical",
+      "sha256": "439b1554df3e9ec38389f6fca3b318fd67c5d89ab0bfcc870c7f06972160161a",
+      "bytes": 131
+    },
+    "Cubical.Data.FinData.Base": {
+      "layer": "cubical",
+      "sha256": "0d15cde79681494f11b34638fd3c154d30a3e0758a22df8af4467dd2880332ab",
+      "bytes": 2259
+    },
+    "Cubical.Data.FinData.Properties": {
+      "layer": "cubical",
+      "sha256": "55b3f6ba60f46fa1511eb78fa949170ad87708e9b075f15b67fa403b9787fec4",
+      "bytes": 16951
+    },
+    "Cubical.Data.FinSequence": {
+      "layer": "cubical",
+      "sha256": "3c669b8e512b11d51d76fc7b1b318de6a5a235e99beb2416fe8194eb2a569afc",
+      "bytes": 143
+    },
+    "Cubical.Data.FinSequence.Base": {
+      "layer": "cubical",
+      "sha256": "975378bfd4172b23fab01ed0d9ed3e5959eee2beedc619ffdbf70230cedf89a4",
+      "bytes": 781
+    },
+    "Cubical.Data.FinSequence.Properties": {
+      "layer": "cubical",
+      "sha256": "3085d29ed4b70604ba30aadf893e42ac81c9a414bbf0f58868badb6565dc8563",
+      "bytes": 1325
+    },
+    "Cubical.Data.Int": {
+      "layer": "cubical",
+      "sha256": "a826617f8d35546555217ff74ca9b65f2ce9bf9689b13f533c7c168a34f0fd4a",
+      "bytes": 242
+    },
+    "Cubical.Data.Int.Base": {
+      "layer": "cubical",
+      "sha256": "3cc69f136b1d882ff2062ac4f6803184de41e8dd1cd12817abe7691fcb45082c",
+      "bytes": 2844
+    },
+    "Cubical.Data.Int.Properties": {
+      "layer": "cubical",
+      "sha256": "bbbf2d984c3a6ab01097009fb66910ac60bb9b190f5107862c14f13e088a314e",
+      "bytes": 71529
+    },
+    "Cubical.Data.List": {
+      "layer": "cubical",
+      "sha256": "d49978454a519d7d2ca666a3d4cc79626315824c254c4459c56af1626021e2d6",
+      "bytes": 128
+    },
+    "Cubical.Data.List.Base": {
+      "layer": "cubical",
+      "sha256": "407595477c41f2af56f60a9398bab7b0e6479b3d735b9fa2e7ba634247837941",
+      "bytes": 2219
+    },
+    "Cubical.Data.List.Properties": {
+      "layer": "cubical",
+      "sha256": "7ada0765c9e56c1c59c238138ba014ca905224d4142a534d735b4696efc61f51",
+      "bytes": 12553
+    },
+    "Cubical.Data.Maybe": {
+      "layer": "cubical",
+      "sha256": "8d4d66ca67dcc74799dc43d016666647af4183e277275b892120e7b495ac5458",
+      "bytes": 125
+    },
+    "Cubical.Data.Maybe.Base": {
+      "layer": "cubical",
+      "sha256": "c6b945517a570d37e4bb8f50fd4d254b511bd5e73d023386706c4e283b1c4d57",
+      "bytes": 717
+    },
+    "Cubical.Data.Maybe.Properties": {
+      "layer": "cubical",
+      "sha256": "4f3932fe7f8d586c4b4be3eba2b31e6605f1123dbbd4f74973606791a0fbd3fe",
+      "bytes": 6677
+    },
+    "Cubical.Data.Nat": {
+      "layer": "cubical",
+      "sha256": "c617624bde0cf0ad6efe50ff96fc2245a7d95531ffed2df5af4d0c976ff5c79a",
+      "bytes": 119
+    },
+    "Cubical.Data.Nat.Base": {
+      "layer": "cubical",
+      "sha256": "a9695e8beaad22e6b7182729b1f13fe44ba03ea4b6fa9a5201ff877a6852d076",
+      "bytes": 2413
+    },
+    "Cubical.Data.Nat.IsEven": {
+      "layer": "cubical",
+      "sha256": "eee595ad9c9326316c0fa0477a58437aa46323441ea806ac555af2cd30203292",
+      "bytes": 2962
+    },
+    "Cubical.Data.Nat.Literals": {
+      "layer": "cubical",
+      "sha256": "ee7ea6f58eeda06197fbb1a6d9956f891bbc811f7e8f0b6fdd8110dadb51a2af",
+      "bytes": 649
+    },
+    "Cubical.Data.Nat.Mod": {
+      "layer": "cubical",
+      "sha256": "c514500a732beb9df81389360f77195772f5a9f16431ed486b048488817bb0ae",
+      "bytes": 26521
+    },
+    "Cubical.Data.Nat.Order": {
+      "layer": "cubical",
+      "sha256": "cbcddfb3435219de5a696d1a30817c4f688c7c8cd5a1323ba41a7bc43ded3220",
+      "bytes": 26022
+    },
+    "Cubical.Data.Nat.Order.Inductive": {
+      "layer": "cubical",
+      "sha256": "f731f9e9bd429cbd44996dbdb445b3b309afcd54cae99c2f43aca85c7db4974a",
+      "bytes": 11539
+    },
+    "Cubical.Data.Nat.Properties": {
+      "layer": "cubical",
+      "sha256": "f3efedf02b0b1f2fb8c54ddfd1f15c42be854ac0d04c1dde6e5198837ff74d2a",
+      "bytes": 13322
+    },
+    "Cubical.Data.NatMinusOne": {
+      "layer": "cubical",
+      "sha256": "f5bf9fb471038110d125cf22af8e1ea81265cb0556663925840d97eb58d5a27a",
+      "bytes": 143
+    },
+    "Cubical.Data.NatMinusOne.Base": {
+      "layer": "cubical",
+      "sha256": "086b261ced61b3a8b6883a180e182392e6f2b78703dc1655d192b264d145ff6b",
+      "bytes": 883
+    },
+    "Cubical.Data.NatMinusOne.Properties": {
+      "layer": "cubical",
+      "sha256": "7b122cc52bafc8347f58a4015d98f0e00984383a039007a086314f4aff186a0a",
+      "bytes": 377
+    },
+    "Cubical.Data.Prod.Base": {
+      "layer": "cubical",
+      "sha256": "f0a02d8a8a83008721627b34da42ebcc0b526cc1c8219793599983ed554be7e2",
+      "bytes": 1544
+    },
+    "Cubical.Data.Prod.Properties": {
+      "layer": "cubical",
+      "sha256": "5448b6ee1ef50b042c864092110c84ca33d77b6d451886836bf03082f5ef1e0f",
+      "bytes": 4695
+    },
+    "Cubical.Data.Sequence": {
+      "layer": "cubical",
+      "sha256": "eed5c2f6244a22a0b099205867f07022a59257aa6bed1c8995d095091cab5733",
+      "bytes": 134
+    },
+    "Cubical.Data.Sequence.Base": {
+      "layer": "cubical",
+      "sha256": "db951ee0d17d16f19b9763611ef87110d4de4cd58a301f61d7258be058f593d6",
+      "bytes": 2116
+    },
+    "Cubical.Data.Sequence.Properties": {
+      "layer": "cubical",
+      "sha256": "f65b934e7452d3577de518f7b1dcb8bb18a6ca563ec2f06456a1ca4da4f243c2",
+      "bytes": 7571
+    },
+    "Cubical.Data.Sigma": {
+      "layer": "cubical",
+      "sha256": "eb094e5377cbfa18235e77af707f67b00cd6c5d8b99a4ee140a68a9ac460b118",
+      "bytes": 126
+    },
+    "Cubical.Data.Sigma.Base": {
+      "layer": "cubical",
+      "sha256": "d4f5146aecf68d36d7bb3638c613f9ae090bbcaf741f906f22b3ffaff9de37d1",
+      "bytes": 1218
+    },
+    "Cubical.Data.Sigma.Properties": {
+      "layer": "cubical",
+      "sha256": "664b18805c326e2270476aedfbd316dbb3a8f3f7d3d5619f86fa9d190b333895",
+      "bytes": 19676
+    },
+    "Cubical.Data.Sum": {
+      "layer": "cubical",
+      "sha256": "b4bcfb1da0b5c757a81c9a743c9acecfbb63069e7932ea554a2e676f33ebbd44",
+      "bytes": 119
+    },
+    "Cubical.Data.Sum.Base": {
+      "layer": "cubical",
+      "sha256": "20f529eee2ba6c3de9b8e3a06f0236d6d3049c3f286aa33bc3c2f474089be671",
+      "bytes": 927
+    },
+    "Cubical.Data.Sum.Properties": {
+      "layer": "cubical",
+      "sha256": "d6b5160792f2e9e9e05d06ad29d2a903d88151084d1ebd8b408ee5a575a31fb1",
+      "bytes": 15457
+    },
+    "Cubical.Data.Unit": {
+      "layer": "cubical",
+      "sha256": "57ece6226189b1f19a3dea660fd6d2e14bf8115b9e1f18e02d5037ae6c547350",
+      "bytes": 128
+    },
+    "Cubical.Data.Unit.Base": {
+      "layer": "cubical",
+      "sha256": "7bf417cfd16b5d791218aabefb7abefdb8aeba52f09b42cbc8c6111f4e1a92ce",
+      "bytes": 608
+    },
+    "Cubical.Data.Unit.Properties": {
+      "layer": "cubical",
+      "sha256": "0e590b29aae28d17d974dcc7f93563c6a6200396980f2213e4b733c4f29b025c",
+      "bytes": 5007
+    },
+    "Cubical.Data.Vec": {
+      "layer": "cubical",
+      "sha256": "2998a462b1de6c5c190b72b4f1af9cf99c3f689f66c5655682a34325a7017b58",
+      "bytes": 119
+    },
+    "Cubical.Data.Vec.Base": {
+      "layer": "cubical",
+      "sha256": "230d7fa73064d1918a4309625b15f5ba9a7ff6033bda8eba54ba9f058585f6b9",
+      "bytes": 1734
+    },
+    "Cubical.Data.Vec.NAry": {
+      "layer": "cubical",
+      "sha256": "3ba3a58bd55f4cbbaa18ed6bc18fcd0fd254d52e159d89643fa6f4ade0236e17",
+      "bytes": 1926
+    },
+    "Cubical.Data.Vec.Properties": {
+      "layer": "cubical",
+      "sha256": "6dd8bc7be39e9496a2239b6bb1c12ce4f61a009c28cc83eeebdad60c98c6d0a4",
+      "bytes": 5941
+    },
+    "Cubical.Displayed.Auto": {
+      "layer": "cubical",
+      "sha256": "ce5d204d2f2e270d3c35f7d2794637d4bb066ccb34b9b5b9e55eed2e49242506",
+      "bytes": 15316
+    },
+    "Cubical.Displayed.Base": {
+      "layer": "cubical",
+      "sha256": "f4699eddf437a72e92d3190d057215b3d6a584dc57b166314a0ab71b8734b38c",
+      "bytes": 2994
+    },
+    "Cubical.Displayed.Constant": {
+      "layer": "cubical",
+      "sha256": "7d67b9bc6ba5e6cd973f262828980c30bfe2debcc8eefd6bfda00789fcb06a13",
+      "bytes": 944
+    },
+    "Cubical.Displayed.Function": {
+      "layer": "cubical",
+      "sha256": "d1a439801d3f900e6734ab913c239c49cc7f2622362cc1a385a7f9eaf64718d3",
+      "bytes": 4805
+    },
+    "Cubical.Displayed.Generic": {
+      "layer": "cubical",
+      "sha256": "1980ab0dfb53c409fd28320f63f18f702353a121452b32920ea32872a7dbf352",
+      "bytes": 1184
+    },
+    "Cubical.Displayed.Morphism": {
+      "layer": "cubical",
+      "sha256": "c971b3c0cd8d05664c4edd9d0bbe951fedd1fc73c347559dbb34708987368499",
+      "bytes": 2654
+    },
+    "Cubical.Displayed.Prop": {
+      "layer": "cubical",
+      "sha256": "52e8b485a1013b4c095b1d268fcf4f68e77192dbef7f7df4e5a814ee444f02a8",
+      "bytes": 1915
+    },
+    "Cubical.Displayed.Properties": {
+      "layer": "cubical",
+      "sha256": "0b09efd2ee8df0653460302f5a11d23bb624bcd415d8807b43e9a964bdf6f0de",
+      "bytes": 5430
+    },
+    "Cubical.Displayed.Record": {
+      "layer": "cubical",
+      "sha256": "2c57242317b528492b10976e743a464770d8fb18c42372711f4ea67f71a3b8c0",
+      "bytes": 10602
+    },
+    "Cubical.Displayed.Sigma": {
+      "layer": "cubical",
+      "sha256": "efe94ef09687716396a8676ea1046598e399eee39ffd6bab8b85058223326c7c",
+      "bytes": 3985
+    },
+    "Cubical.Displayed.Subst": {
+      "layer": "cubical",
+      "sha256": "dd702688cd832102dc0465d9f7e040c0c16d4c4b4708a93f23394ba13b134bb1",
+      "bytes": 2225
+    },
+    "Cubical.Displayed.Unit": {
+      "layer": "cubical",
+      "sha256": "48fa3b24453ed229a95b1a9b9fa26b82788360d99010a6396a5a5c9a17506f0c",
+      "bytes": 700
+    },
+    "Cubical.Displayed.Universe": {
+      "layer": "cubical",
+      "sha256": "0255073e7a7bdf90436702fcf703ba03887c760bde5a7fb4153ce906d89a5080",
+      "bytes": 982
+    },
+    "Cubical.Foundations.CartesianKanOps": {
+      "layer": "cubical",
+      "sha256": "cec840490895319fb90952da37bbedfdb38b476b44d16b4518629d0a849ff931",
+      "bytes": 6449
+    },
+    "Cubical.Foundations.Equiv": {
+      "layer": "cubical",
+      "sha256": "71378af6934a6647a3a9c9682b8832bd2eba13f26ba8e4f563f9c7fe867009ad",
+      "bytes": 13112
+    },
+    "Cubical.Foundations.Equiv.Base": {
+      "layer": "cubical",
+      "sha256": "44af7a33c40e93d20426a4e912a852326a57cf031a9f94089b2c0a7827fd8434",
+      "bytes": 2717
+    },
+    "Cubical.Foundations.Equiv.Fiberwise": {
+      "layer": "cubical",
+      "sha256": "4d804451c52110cdb62c799bdfc6110971e3be638b92fbe47feb30941ab8799c",
+      "bytes": 5255
+    },
+    "Cubical.Foundations.Equiv.HalfAdjoint": {
+      "layer": "cubical",
+      "sha256": "5c2a56789842b5e60ce37dcbab6b78be13a66b9e70b634098c724c749192bf74",
+      "bytes": 5579
+    },
+    "Cubical.Foundations.Equiv.PathSplit": {
+      "layer": "cubical",
+      "sha256": "c6bcda7147e650a85e96c1fac6009a415a08a40822a10d6be452b265d16c9431",
+      "bytes": 6022
+    },
+    "Cubical.Foundations.Equiv.Properties": {
+      "layer": "cubical",
+      "sha256": "6a04436b365e107c5dda666059520be484e603bb5f9846a091224636965d067a",
+      "bytes": 13336
+    },
+    "Cubical.Foundations.Function": {
+      "layer": "cubical",
+      "sha256": "f5b800aa1d906115e27d4165f3fffb2887e6fc4155e76a280b035d2d16812d51",
+      "bytes": 6458
+    },
+    "Cubical.Foundations.GroupoidLaws": {
+      "layer": "cubical",
+      "sha256": "0da2c0e39a40a5ef9ff3aaf8e541055fb4e988990f3e8a272dc9d549c979073a",
+      "bytes": 23092
+    },
+    "Cubical.Foundations.HLevels": {
+      "layer": "cubical",
+      "sha256": "6aa9581f7c52d8e972c79e90d2628fab03a1c0a821cfab5b0158feadce2376c8",
+      "bytes": 39691
+    },
+    "Cubical.Foundations.Interpolate": {
+      "layer": "cubical",
+      "sha256": "d5efaa452fee1adf87c3be8eded877f590108215b0b20c155e3e22adacb93d97",
+      "bytes": 1329
+    },
+    "Cubical.Foundations.Isomorphism": {
+      "layer": "cubical",
+      "sha256": "c3d0abc4f0deb12a2c8a67ea11a8836373d637b785aa330595a98b1a19d3daf7",
+      "bytes": 8294
+    },
+    "Cubical.Foundations.Path": {
+      "layer": "cubical",
+      "sha256": "856c92bc744e19a0db5b30b409075e5e8a83b6d1ccfb05c9441bf93990ba59bf",
+      "bytes": 20320
+    },
+    "Cubical.Foundations.Pointed": {
+      "layer": "cubical",
+      "sha256": "9b2cd1c75414c23ebb172e1fb80b0bf3f758a2168987344808c52f4659528567",
+      "bytes": 315
+    },
+    "Cubical.Foundations.Pointed.Base": {
+      "layer": "cubical",
+      "sha256": "fde6f328e702572fd513bf9b8f9a66d026553e2cba2b8a345ab5f6f3ca503917",
+      "bytes": 5778
+    },
+    "Cubical.Foundations.Pointed.FunExt": {
+      "layer": "cubical",
+      "sha256": "d9e2c91c8ce3bc2f2d79be5a4c8e63c1929937dc26857aa86ac5150b7021aebc",
+      "bytes": 1834
+    },
+    "Cubical.Foundations.Pointed.Homogeneous": {
+      "layer": "cubical",
+      "sha256": "b68499f65ac1fc21fa4871c12c59d110283611ea4e18320106665054aff018d8",
+      "bytes": 10210
+    },
+    "Cubical.Foundations.Pointed.Homotopy": {
+      "layer": "cubical",
+      "sha256": "dbeba825ecdc76b3c97b46b8adb166025c0debf5cb6fc204d5fd20ba3da3f2b8",
+      "bytes": 4774
+    },
+    "Cubical.Foundations.Pointed.Properties": {
+      "layer": "cubical",
+      "sha256": "319ebe61b335ae25dafd00ab592e448f6d01c5e0aa4be7df4e5b576fccdf8775",
+      "bytes": 11946
+    },
+    "Cubical.Foundations.Powerset": {
+      "layer": "cubical",
+      "sha256": "d88b76eb418ecfc63769f0657bc3e730bd9de088e854bc7d035bcb2c632f8db5",
+      "bytes": 2330
+    },
+    "Cubical.Foundations.Prelude": {
+      "layer": "cubical",
+      "sha256": "025ef1dd84a744bd3c1c57db7d8cbf63050a21374ad49ed6666db90a4d71a3b4",
+      "bytes": 24482
+    },
+    "Cubical.Foundations.SIP": {
+      "layer": "cubical",
+      "sha256": "96717932e9279b843b1882cf71bdb9889c6d3fa1cb5a125c87ad76db772b170f",
+      "bytes": 5055
+    },
+    "Cubical.Foundations.Structure": {
+      "layer": "cubical",
+      "sha256": "f828cf4b2a16fb01849f2332b69c19dbef748bfe334e741081a05f58b0f18ecb",
+      "bytes": 2318
+    },
+    "Cubical.Foundations.Transport": {
+      "layer": "cubical",
+      "sha256": "16369e9d78fc8cd7c0f6391847f2d77c746dbd0c504b87fa6d022308897e9431",
+      "bytes": 12304
+    },
+    "Cubical.Foundations.Univalence": {
+      "layer": "cubical",
+      "sha256": "28e04532183d03fc9fdf101cb4ee8ecc2622047e7993ca3669bd3ee6cd5ed7af",
+      "bytes": 15836
+    },
+    "Cubical.Functions.Bundle": {
+      "layer": "cubical",
+      "sha256": "7c29cc3b1db86d5cdac7b1aa21395e1f64c976e9c61d56222d001c87592f3c2c",
+      "bytes": 1928
+    },
+    "Cubical.Functions.Embedding": {
+      "layer": "cubical",
+      "sha256": "72da50ff7ee71678ae24ebfa63d812f2fa2cc0c6cd31cc57fafe8b7fbafb0543",
+      "bytes": 24447
+    },
+    "Cubical.Functions.Fibration": {
+      "layer": "cubical",
+      "sha256": "60e82ba8ce2b9dc1653b0b8790d7c9f6ce9651e1353c7f51954482c070b27f00",
+      "bytes": 4465
+    },
+    "Cubical.Functions.Fixpoint": {
+      "layer": "cubical",
+      "sha256": "6857878563601513d357923c9a00c2c11f3fa8e68e2d030154a54cec7e25c09a",
+      "bytes": 1610
+    },
+    "Cubical.Functions.FunExtEquiv": {
+      "layer": "cubical",
+      "sha256": "fa86d89e1667a57118ce01777e414d4d13b13bacdc2b81393b2ee8fd818cba78",
+      "bytes": 9634
+    },
+    "Cubical.Functions.Implicit": {
+      "layer": "cubical",
+      "sha256": "38f6db37512777b12caee618dc0e634ad0140eb7d21befb802fb1c46e8ffbfca",
+      "bytes": 473
+    },
+    "Cubical.Functions.Involution": {
+      "layer": "cubical",
+      "sha256": "a2aa1b64282e46e7a3234ae0e3cd21a53937d21f4c1209f37e6078a51f191fa3",
+      "bytes": 1152
+    },
+    "Cubical.Functions.Logic": {
+      "layer": "cubical",
+      "sha256": "9fefd07090750a7623e65cd757ca1b3afc709a72f8d817bd4ab60718f034b012",
+      "bytes": 10493
+    },
+    "Cubical.Functions.Morphism": {
+      "layer": "cubical",
+      "sha256": "99b4000fcc71ce170f7f94e87357c05968e5e08829a828a33a62eff760d40858",
+      "bytes": 3319
+    },
+    "Cubical.Functions.Surjection": {
+      "layer": "cubical",
+      "sha256": "9da17530114770655b0bbccc4f3481d5cbf54e47cadef6fcfc6a3f8cf4c7d7c8",
+      "bytes": 4905
+    },
+    "Cubical.HITs.2GroupoidTruncation": {
+      "layer": "cubical",
+      "sha256": "77ab03d6d7aba8cc45dbace859939d4e4f7a33819cc8a7e6091be6c7df1c48b9",
+      "bytes": 167
+    },
+    "Cubical.HITs.2GroupoidTruncation.Base": {
+      "layer": "cubical",
+      "sha256": "e4bf76f3f508ca94f8909b7cd2246cf078732eb64210fed328e71b15efbc3721",
+      "bytes": 402
+    },
+    "Cubical.HITs.2GroupoidTruncation.Properties": {
+      "layer": "cubical",
+      "sha256": "a5be60265e2479c63c778e47e2876cf629ea641511f822b6024c31ddee46946b",
+      "bytes": 2404
+    },
+    "Cubical.HITs.GroupoidTruncation": {
+      "layer": "cubical",
+      "sha256": "d7c2ee4b0c66509e895ee4a4d9efae885cca030a7059fb30069dd57be5fd41cc",
+      "bytes": 164
+    },
+    "Cubical.HITs.GroupoidTruncation.Base": {
+      "layer": "cubical",
+      "sha256": "61ac3f6cba0caca353716d6d4bd99941abf6974db9f50a48157f0ba22874fccf",
+      "bytes": 377
+    },
+    "Cubical.HITs.GroupoidTruncation.Properties": {
+      "layer": "cubical",
+      "sha256": "221241e6e6cc6cd8eb843b89a02292efdf8ddbb78b6c98fe8d7c6c5ac0534e91",
+      "bytes": 2342
+    },
+    "Cubical.HITs.Interval": {
+      "layer": "cubical",
+      "sha256": "46ee8df90c6ee37317ae0bd558756650ab87109e5bf777311a91ebbbcc8880a5",
+      "bytes": 138
+    },
+    "Cubical.HITs.Interval.Base": {
+      "layer": "cubical",
+      "sha256": "00b414a38b1d507bdab5371309a94dc422456219c1ed77807e601746169ddec8",
+      "bytes": 1134
+    },
+    "Cubical.HITs.Join": {
+      "layer": "cubical",
+      "sha256": "d2ca8c20ec036844a662258b5da8037361612d133455ec74bc6fffd7c82b6370",
+      "bytes": 122
+    },
+    "Cubical.HITs.Join.Base": {
+      "layer": "cubical",
+      "sha256": "2cec50783d82d3d53c84dd77d56ed5bfb1506f49c39ed7090b36b0873d8da257",
+      "bytes": 3832
+    },
+    "Cubical.HITs.Join.Properties": {
+      "layer": "cubical",
+      "sha256": "7599c843b8594cc8c6f5bbbf58c554779a790acea82ed8cfbe88ceeccf0bcc58",
+      "bytes": 29761
+    },
+    "Cubical.HITs.Localization": {
+      "layer": "cubical",
+      "sha256": "be3d71508efc6fcca8cad5ebc84fccd8547972dc698da8c259c934945d05d955",
+      "bytes": 147
+    },
+    "Cubical.HITs.Localization.Base": {
+      "layer": "cubical",
+      "sha256": "2952f77a9c32f08111247cc531397c425670a867aebe51f6b4f2ee466ee438f2",
+      "bytes": 1550
+    },
+    "Cubical.HITs.Localization.Properties": {
+      "layer": "cubical",
+      "sha256": "51d8a77ca338c2cd7ef12b69e53a83893087cffb4f475a5561b0f88afbfa1722",
+      "bytes": 1134
+    },
+    "Cubical.HITs.Nullification": {
+      "layer": "cubical",
+      "sha256": "b5f9408ec25017d6dc6cd73f6a389e60add62481eb0832f25263843d733ca978",
+      "bytes": 209
+    },
+    "Cubical.HITs.Nullification.Base": {
+      "layer": "cubical",
+      "sha256": "42cfed1d3d2863f9bd53a1e555bf3233d6d5081cfe98d65981b7304ea81a7323",
+      "bytes": 1291
+    },
+    "Cubical.HITs.Nullification.Properties": {
+      "layer": "cubical",
+      "sha256": "12817c08f3d32aa61fb567392629cc38eec837ed8692cb48957d22d1e6098ea5",
+      "bytes": 13952
+    },
+    "Cubical.HITs.Nullification.Topological": {
+      "layer": "cubical",
+      "sha256": "87b73b23f41e658034373b5d29aa4c7af3e9e9d96c239ce854ad18a3d4ed543d",
+      "bytes": 4478
+    },
+    "Cubical.HITs.PropositionalTruncation": {
+      "layer": "cubical",
+      "sha256": "7f7697067904b774c4dba7237b99a436b95ae784e822b1f21497e75d5340f0c3",
+      "bytes": 240
+    },
+    "Cubical.HITs.PropositionalTruncation.Base": {
+      "layer": "cubical",
+      "sha256": "696ce859e65c4649510e6d3db586fce62e3324078dc9011779c9e45db8a8e61f",
+      "bytes": 359
+    },
+    "Cubical.HITs.PropositionalTruncation.MagicTrick": {
+      "layer": "cubical",
+      "sha256": "94ced58bb9551bb0af2aa8fadfecad4fe6d60305782a21cd8b3ccde81674b0b1",
+      "bytes": 3716
+    },
+    "Cubical.HITs.PropositionalTruncation.Monad": {
+      "layer": "cubical",
+      "sha256": "9f03fbfa0e64b6a4bab8fed89256151144ad14a55e5e4a15342471941a0095f9",
+      "bytes": 822
+    },
+    "Cubical.HITs.PropositionalTruncation.Properties": {
+      "layer": "cubical",
+      "sha256": "a0e82d9f37b45facecde394c03a2587f2443d839e70e88e99f88f10b5a7913ea",
+      "bytes": 28232
+    },
+    "Cubical.HITs.Pushout": {
+      "layer": "cubical",
+      "sha256": "8989f2c1c1f43e64712fb6b635d64a0d5354ed75443ac09a8a134226ba75d1c2",
+      "bytes": 186
+    },
+    "Cubical.HITs.Pushout.Base": {
+      "layer": "cubical",
+      "sha256": "6305482065798d7ae9698616a9af8da1d2d2b50f72c99115b29fa950975a926c",
+      "bytes": 7943
+    },
+    "Cubical.HITs.Pushout.Flattening": {
+      "layer": "cubical",
+      "sha256": "b0efd7fd397cbead1b3cea707ac1d858c978bfecc4c51e91b5895c002d5d56ad",
+      "bytes": 3812
+    },
+    "Cubical.HITs.Pushout.KrausVonRaumer": {
+      "layer": "cubical",
+      "sha256": "1ffa1e5dbc5222d2932abe6ac6adc77f970bc9ba56b5f63c8e1aa8c79acb774c",
+      "bytes": 6858
+    },
+    "Cubical.HITs.Pushout.Properties": {
+      "layer": "cubical",
+      "sha256": "1c4597c3089243b70949405d8a9d72c9ce107db4ed3c7a34aa4eff2d67858791",
+      "bytes": 47617
+    },
+    "Cubical.HITs.RPn.Base": {
+      "layer": "cubical",
+      "sha256": "331e4872af65e5bbb26ec8a5b0cee9ec33d35080d26c6ae1bfe50e3b194ad0cd",
+      "bytes": 17472
+    },
+    "Cubical.HITs.S1": {
+      "layer": "cubical",
+      "sha256": "da49c011662df12b8b8f52e00de7187ca980f7fdc872062fbfad0df79bb8d3ba",
+      "bytes": 116
+    },
+    "Cubical.HITs.S1.Base": {
+      "layer": "cubical",
+      "sha256": "ff4f38359118f0488abd91dbe59ec30bc11a035913963f1cf6777ac435245016",
+      "bytes": 19990
+    },
+    "Cubical.HITs.S1.Properties": {
+      "layer": "cubical",
+      "sha256": "bad14dfc38ba586735956fd86d68d938276fb83a46d759fcbdfdef12fa420fda",
+      "bytes": 1523
+    },
+    "Cubical.HITs.S2": {
+      "layer": "cubical",
+      "sha256": "18cb7b2d631186f2e8c665c21957e80488478f76323b7b854d90971e5df099b2",
+      "bytes": 116
+    },
+    "Cubical.HITs.S2.Base": {
+      "layer": "cubical",
+      "sha256": "bdf205d1117bf44d96814e17aa8698665480920a471d96c0bc52b10b4b080b02",
+      "bytes": 251
+    },
+    "Cubical.HITs.S2.Properties": {
+      "layer": "cubical",
+      "sha256": "cd172fd6797f3b61aaafadb4982bfbc36c48abc7a7ac115e5f4e94de9ca21081",
+      "bytes": 5524
+    },
+    "Cubical.HITs.S3": {
+      "layer": "cubical",
+      "sha256": "c1ff42d1254f8c10668cd4b4b7c585633919167566a1877037856a9207919645",
+      "bytes": 120
+    },
+    "Cubical.HITs.S3.Base": {
+      "layer": "cubical",
+      "sha256": "0f66023f9dfccf57561a24d229d243f4d221972d16a8316b2a90f75bee9f1c44",
+      "bytes": 667
+    },
+    "Cubical.HITs.SequentialColimit": {
+      "layer": "cubical",
+      "sha256": "b78241b4758a1263bd3f2ea3c143c2ff8c3afaa6aa669e97deed542ffeded2b5",
+      "bytes": 161
+    },
+    "Cubical.HITs.SequentialColimit.Base": {
+      "layer": "cubical",
+      "sha256": "9bfc0db0612fa86a04941011c6f9891d7e60a0b477e08a61fd9d19ffc531a19d",
+      "bytes": 1422
+    },
+    "Cubical.HITs.SequentialColimit.Properties": {
+      "layer": "cubical",
+      "sha256": "d2038dfbd02e5a61ceca8d636c7cb00785ff9e0037e2e9afdaff5a40fd08f424",
+      "bytes": 35411
+    },
+    "Cubical.HITs.SetQuotients": {
+      "layer": "cubical",
+      "sha256": "806cb2b3dea1f88b07fcc5e39bd78a87372d8c90d2af55366df7617c62ac9ec2",
+      "bytes": 146
+    },
+    "Cubical.HITs.SetQuotients.Base": {
+      "layer": "cubical",
+      "sha256": "4302c6ce79672ccaa77ad2d5c83ab2d5a082f6d08dd3ab1956706090ee94c5b4",
+      "bytes": 419
+    },
+    "Cubical.HITs.SetQuotients.Properties": {
+      "layer": "cubical",
+      "sha256": "4ccee67743096a341ce22e3fab513e2b18ab3ab702d1ba07844b4cb6207eebc8",
+      "bytes": 43584
+    },
+    "Cubical.HITs.SetTruncation": {
+      "layer": "cubical",
+      "sha256": "8fa4a794075673fdcf4f46cd4aa91cbcbdc0fa98cb4a009c9a033d8d12f1579f",
+      "bytes": 149
+    },
+    "Cubical.HITs.SetTruncation.Base": {
+      "layer": "cubical",
+      "sha256": "5c004f8e69b53dac5e1938b1d86714f56f2b264fa0c6c351017d18d8b35ac964",
+      "bytes": 543
+    },
+    "Cubical.HITs.SetTruncation.Properties": {
+      "layer": "cubical",
+      "sha256": "d22cc3140cca8852c69cd2673bcedd9667fc9b4f09ba17e66357b51dcf729b08",
+      "bytes": 15840
+    },
+    "Cubical.HITs.SmashProduct": {
+      "layer": "cubical",
+      "sha256": "9e8ee89d96be1d1176cf2180d499e2817a60a785a28cb67dfd08fb3d39b0cfa5",
+      "bytes": 204
+    },
+    "Cubical.HITs.SmashProduct.Base": {
+      "layer": "cubical",
+      "sha256": "82f0690f4d949b49acacacbda99466b8f3c3c6fe7b76d4a0b05215da21d10572",
+      "bytes": 58285
+    },
+    "Cubical.HITs.SmashProduct.Induction": {
+      "layer": "cubical",
+      "sha256": "7eee012a77b00699c2951a05fdc5e37dbe0843378dd52d8741377f0f2439fefd",
+      "bytes": 8223
+    },
+    "Cubical.HITs.Sn": {
+      "layer": "cubical",
+      "sha256": "2ed872778aadf2e8d847f353bcf70f076a2c9a3c0317478e638b18d29f5dd231",
+      "bytes": 116
+    },
+    "Cubical.HITs.Sn.Base": {
+      "layer": "cubical",
+      "sha256": "9be58af643fe59e696b154340b48af9967982359b9dd781ad51edd250ea6fd14",
+      "bytes": 731
+    },
+    "Cubical.HITs.Sn.Multiplication": {
+      "layer": "cubical",
+      "sha256": "6bdbebc5e1aa42a4a855a04d4d3fb1a95e0d591af04cd375a2b1416993028c9d",
+      "bytes": 45127
+    },
+    "Cubical.HITs.Sn.Properties": {
+      "layer": "cubical",
+      "sha256": "1799426a0bd46003f6075ba11f119510eb46052a68e1c2b849528438b0049b1c",
+      "bytes": 27535
+    },
+    "Cubical.HITs.Susp": {
+      "layer": "cubical",
+      "sha256": "1aa07c240256de548a67bdcb07dec0fe517064d8646c64d63bfcde4ee1072ea6",
+      "bytes": 123
+    },
+    "Cubical.HITs.Susp.Base": {
+      "layer": "cubical",
+      "sha256": "cfe130c9669223b6f1831d40fed024b188b57c287b5f127a5a980ae90070e217",
+      "bytes": 8330
+    },
+    "Cubical.HITs.Susp.Properties": {
+      "layer": "cubical",
+      "sha256": "5f63fc95674e3084529cdbd7682bb2ed69643829520a86bac43b47afdf4ebe3c",
+      "bytes": 19213
+    },
+    "Cubical.HITs.Truncation": {
+      "layer": "cubical",
+      "sha256": "e1e13ddccfa52f733c0f29d46672f3f190bb84903788ad99ad9dd84c5db1186c",
+      "bytes": 183
+    },
+    "Cubical.HITs.Truncation.Base": {
+      "layer": "cubical",
+      "sha256": "0fa31f9fbb4aae87fc32581dafb4cc88217eb367ecf0732a31cd5ca92cb3a62f",
+      "bytes": 1442
+    },
+    "Cubical.HITs.Truncation.FromNegTwo": {
+      "layer": "cubical",
+      "sha256": "374ca2bb6371248f812f956192d5c72e77b82320cd00c6d54aa6fdfda1b1d281",
+      "bytes": 173
+    },
+    "Cubical.HITs.Truncation.FromNegTwo.Base": {
+      "layer": "cubical",
+      "sha256": "b76e0881b23ba09a879f376c2693f270c69f82f39405e916e7fb007ad4aef12a",
+      "bytes": 1414
+    },
+    "Cubical.HITs.Truncation.FromNegTwo.Properties": {
+      "layer": "cubical",
+      "sha256": "f73373e19c6935de67e29ea3b0ab55f2ea309df492522147087801eb54e6fa04",
+      "bytes": 18579
+    },
+    "Cubical.HITs.Truncation.Properties": {
+      "layer": "cubical",
+      "sha256": "399956f112e9e4012f821d1a011d86da7dbd52d0b2a233ff5ae919330e24545a",
+      "bytes": 29211
+    },
+    "Cubical.HITs.TypeQuotients": {
+      "layer": "cubical",
+      "sha256": "e0a31075fc20698a5a2fe81c37135ab5bbb4f27ddd566ec86106254590409dc5",
+      "bytes": 149
+    },
+    "Cubical.HITs.TypeQuotients.Base": {
+      "layer": "cubical",
+      "sha256": "6cf523181b6d309ce54bfe7ab2df58d78517da75fc710caeb5483bce35a7dbaa",
+      "bytes": 402
+    },
+    "Cubical.HITs.TypeQuotients.Properties": {
+      "layer": "cubical",
+      "sha256": "65c4ca7d4fc52bbe614c10d5b8d5069c49d661f7b05b1e91444adf78a74dcdbb",
+      "bytes": 1627
+    },
+    "Cubical.HITs.Wedge": {
+      "layer": "cubical",
+      "sha256": "acf075a13be7a061b4f2b5f22924713a2ffdc09b1c38f557f2a8aaf080d139fe",
+      "bytes": 125
+    },
+    "Cubical.HITs.Wedge.Base": {
+      "layer": "cubical",
+      "sha256": "636e31e632677db254f9addc401c2c653bf45a2d8686acd4e07229372e092426",
+      "bytes": 3179
+    },
+    "Cubical.HITs.Wedge.Properties": {
+      "layer": "cubical",
+      "sha256": "c306b1548c27b63efaca3b2e4b37e495c34dc0a4f918d94e557aaf37c2ae7538",
+      "bytes": 31888
+    },
+    "Cubical.Homotopy.Base": {
+      "layer": "cubical",
+      "sha256": "eb955865f1a0768361b45663ea0873eccf40c2921e9b1d801ce82b64873c750c",
+      "bytes": 558
+    },
+    "Cubical.Homotopy.Connected": {
+      "layer": "cubical",
+      "sha256": "e76593801ab8b685a7978dcac02d52e140ed6d9deb39edcb59dd437ce3cccc31",
+      "bytes": 43218
+    },
+    "Cubical.Homotopy.Freudenthal": {
+      "layer": "cubical",
+      "sha256": "7e749d6edd0dcd5a9c4ae69d2c901dd9d06f3b372d355a4c52c7be9dc27f1726",
+      "bytes": 6010
+    },
+    "Cubical.Homotopy.Group.Base": {
+      "layer": "cubical",
+      "sha256": "7a846dafb8fcd131e2ca05939e2a0a5324387f5b0df08617274597afca45fd29",
+      "bytes": 53978
+    },
+    "Cubical.Homotopy.Group.SuspensionMap": {
+      "layer": "cubical",
+      "sha256": "0bae36c1852762d17875d44a9f6422ca0a20987daef9dfdc472868da52f8d64b",
+      "bytes": 27923
+    },
+    "Cubical.Homotopy.HSpace": {
+      "layer": "cubical",
+      "sha256": "76e1c44bdab5e33d638aa57a9a5506b971de1c69d4682d2cd5891968596b74e3",
+      "bytes": 8189
+    },
+    "Cubical.Homotopy.Hopf": {
+      "layer": "cubical",
+      "sha256": "00bb2f63e96fd2a743e52948d53e82ebd8b5fed57a02cc409b68fbb69f525346",
+      "bytes": 31332
+    },
+    "Cubical.Homotopy.HopfInvariant.Base": {
+      "layer": "cubical",
+      "sha256": "be0161a8018f85c7a5ee39521beb6b72b86d046ebbf5a1f1e254d2c44255dfad",
+      "bytes": 13737
+    },
+    "Cubical.Homotopy.HopfInvariant.HopfMap": {
+      "layer": "cubical",
+      "sha256": "5009ea2601808c730faeca58bedf851882c3d45cc02b18cef713c2bdfa6fa5fc",
+      "bytes": 24740
+    },
+    "Cubical.Homotopy.Loopspace": {
+      "layer": "cubical",
+      "sha256": "9bf66cc64de0d9c426264780a14c67082a4e2a709b9b36959a412c73bd0f8f34",
+      "bytes": 25483
+    },
+    "Cubical.Homotopy.WedgeConnectivity": {
+      "layer": "cubical",
+      "sha256": "80bdb65dc05cbd81655394f75a409fdfc7f8f3989ec53cc42c7dae8d66c7671c",
+      "bytes": 2708
+    },
+    "Cubical.Induction.WellFounded": {
+      "layer": "cubical",
+      "sha256": "de595cba56cd176f000f8e99ddc8d28a4ed243c7ab097a440b801d7c915bd40b",
+      "bytes": 1967
+    },
+    "Cubical.Modalities.Modality": {
+      "layer": "cubical",
+      "sha256": "64703889e137871158664208b1d23b8924d6cc7d78d72165b98c77d5e067e90d",
+      "bytes": 6371
+    },
+    "Cubical.Reflection.Base": {
+      "layer": "cubical",
+      "sha256": "1ecb6f9bde549d942e1cbcb8f02152866ef3f1023df37fea6fcbc682335bfc15",
+      "bytes": 1331
+    },
+    "Cubical.Reflection.RecordEquiv": {
+      "layer": "cubical",
+      "sha256": "9caec7882785068fbecaa072a8d98f81a4e8d1a9f131dff59c87fc4a75c93d44",
+      "bytes": 11680
+    },
+    "Cubical.Reflection.StrictEquiv": {
+      "layer": "cubical",
+      "sha256": "a340adf53391db6808858ec448b74c2397466dbecb07d7b43b15b78bbf535e0e",
+      "bytes": 2788
+    },
+    "Cubical.Relation.Binary": {
+      "layer": "cubical",
+      "sha256": "e9de92c179ae0abd784faf5ce7550f081679537d2500bbed7bcae586f3603b0b",
+      "bytes": 141
+    },
+    "Cubical.Relation.Binary.Base": {
+      "layer": "cubical",
+      "sha256": "b6567be12814b5bd6e36083a092e2f6861bcdc33b8c5553d5675754559c0b1bf",
+      "bytes": 9033
+    },
+    "Cubical.Relation.Binary.Properties": {
+      "layer": "cubical",
+      "sha256": "d90f0dfc7c6898da87917776d7ee715c09e846a97091225614ec187e0ed74692",
+      "bytes": 3730
+    },
+    "Cubical.Relation.Nullary": {
+      "layer": "cubical",
+      "sha256": "43cabf6b470e6b0d045cf5ca3a1b57d33df5b303dc09b8f065e0eedd2dcce55f",
+      "bytes": 143
+    },
+    "Cubical.Relation.Nullary.Base": {
+      "layer": "cubical",
+      "sha256": "66f36ebffb042c91e794560fb5215d194df61b740f7ab123880c162e9aa5a571",
+      "bytes": 1841
+    },
+    "Cubical.Relation.Nullary.Properties": {
+      "layer": "cubical",
+      "sha256": "b498930109b637aa45167476156a8bc4667924ed23b207fb584dc4bbe8774d44",
+      "bytes": 8758
+    },
+    "Cubical.Structures.Axioms": {
+      "layer": "cubical",
+      "sha256": "486529da88effef8d25cfdc920228f9604b38a0021cee9e9424e7f29d257b549",
+      "bytes": 2839
+    },
+    "Cubical.Structures.Pointed": {
+      "layer": "cubical",
+      "sha256": "b43bcf63d2209e0a05b7af472ee948c3bcab2b540bd66b686c7cbc1cbd52171b",
+      "bytes": 1886
+    },
+    "Cubical.Structures.TypeEqvTo": {
+      "layer": "cubical",
+      "sha256": "388c66b84250a86ae23251534d7bef7f3024c9a4d2689a195e4aad17ce767da4",
+      "bytes": 1626
+    },
+    "Cubical.Tactics.NatSolver": {
+      "layer": "cubical",
+      "sha256": "96dfe331c2eead83d487c906cf2e224eece4b8853300edaf837321576788101e",
+      "bytes": 344
+    },
+    "Cubical.Tactics.NatSolver.EvalHom": {
+      "layer": "cubical",
+      "sha256": "d931e50c2ccfa840fcf2dc304978cacf05ccf9dd23c93563d9926a57b24495a9",
+      "bytes": 9087
+    },
+    "Cubical.Tactics.NatSolver.HornerForms": {
+      "layer": "cubical",
+      "sha256": "bcfb28950fb3959d629eefe60793d33413e52e92b26d58225e0c46b1605c577a",
+      "bytes": 3024
+    },
+    "Cubical.Tactics.NatSolver.NatExpression": {
+      "layer": "cubical",
+      "sha256": "a89e8b6559e1c637858a521bfd7da4a643620a3ab7a92c4ed2006f2ac00ac95f",
+      "bytes": 737
+    },
+    "Cubical.Tactics.NatSolver.Reflection": {
+      "layer": "cubical",
+      "sha256": "9de137d1db8902aa90cc6d08f4eeed32eae433558a9e506e4fdb8edb3cf86d02",
+      "bytes": 4460
+    },
+    "Cubical.Tactics.NatSolver.Solver": {
+      "layer": "cubical",
+      "sha256": "2eafb45e99644e2cc8e0760565d38fc56bd2c42e4ef0fca2376704f86b5c008a",
+      "bytes": 5023
+    },
+    "Cubical.Tactics.Reflection": {
+      "layer": "cubical",
+      "sha256": "846fe907e4bc6a6bd11fc2a5b4fa798a48e2cf697931bc906dcdbe168a103ff3",
+      "bytes": 4105
+    },
+    "Cubical.Tactics.Reflection.Utilities": {
+      "layer": "cubical",
+      "sha256": "13d79a68ca443bd9e4f6335798a4a775f251b977d4c9dfa78bea86c7db15a040",
+      "bytes": 1205
+    },
+    "Cubical.Tactics.Reflection.Variables": {
+      "layer": "cubical",
+      "sha256": "b379b2940f5f656a51cdb73d6007a5ccb1315dbde2c7814301dd885c671712ae",
+      "bytes": 2928
+    },
+    "Cubical.ZCohomology.Base": {
+      "layer": "cubical",
+      "sha256": "ec630968c0de198e0706aa072fd8c9703043baaa27c1582c86af4edfbc867b59",
+      "bytes": 1276
+    },
+    "Cubical.ZCohomology.GroupStructure": {
+      "layer": "cubical",
+      "sha256": "9e9f4d6ae9a35c4c096bbe3cae05c15b5e77e4c74d175902669e874b4271ca92",
+      "bytes": 47726
+    },
+    "Cubical.ZCohomology.Groups.CP2": {
+      "layer": "cubical",
+      "sha256": "4403afbc53dff62ca79618f0b140820b7629d49ceec7ba7d7f3b7ab70f950d31",
+      "bytes": 14933
+    },
+    "Cubical.ZCohomology.Groups.Connected": {
+      "layer": "cubical",
+      "sha256": "58d11b55576686841c6ca039bd18b28df0ece5c59e7ceb49556fb58558056e7e",
+      "bytes": 2086
+    },
+    "Cubical.ZCohomology.Groups.Prelims": {
+      "layer": "cubical",
+      "sha256": "96f41c464a6d98733bb178b87bb4c70d07dcaa2a8f52bc771095618a653b9725",
+      "bytes": 16714
+    },
+    "Cubical.ZCohomology.Groups.Sn": {
+      "layer": "cubical",
+      "sha256": "8a6a976b66cc7c0f2f4c8a5d141a888812f24c2220988a7bcdeb2cc020cbe291",
+      "bytes": 22863
+    },
+    "Cubical.ZCohomology.Groups.Unit": {
+      "layer": "cubical",
+      "sha256": "8c4a8948e4cb591e5cde1692e53edc0757160e45db9b943af5c8398118432fed",
+      "bytes": 4289
+    },
+    "Cubical.ZCohomology.Groups.Wedge": {
+      "layer": "cubical",
+      "sha256": "d6f8c04a0ec9694f80539e7950a26e7ac5eff584cef4864e8f77342900922566",
+      "bytes": 12923
+    },
+    "Cubical.ZCohomology.Gysin": {
+      "layer": "cubical",
+      "sha256": "92b98428eb4d24de1406656705f4e20ca3c6bd179ace28bb9346dbd7e9636be8",
+      "bytes": 50949
+    },
+    "Cubical.ZCohomology.MayerVietorisUnreduced": {
+      "layer": "cubical",
+      "sha256": "6709d9916d1fd66400a7d77323d76239971bdd6814789c5318c2536b3fcbe9a9",
+      "bytes": 14565
+    },
+    "Cubical.ZCohomology.Properties": {
+      "layer": "cubical",
+      "sha256": "60e211355b9a5870205bbb13f9ceb7dc186a5c50c3a2aa7d409684d588ce965c",
+      "bytes": 35469
+    },
+    "Cubical.ZCohomology.RingStructure.CupProduct": {
+      "layer": "cubical",
+      "sha256": "ccf57dc2742b3f62d83183bebfa89e6d96cc6f37097698c02b3647ee3b87e4c8",
+      "bytes": 3387
+    },
+    "Cubical.ZCohomology.RingStructure.GradedCommutativity": {
+      "layer": "cubical",
+      "sha256": "239344f66c0c7432ebd9eac5aa0ae3b4333ffe2fd865dc02e2755ad266049c12",
+      "bytes": 71350
+    },
+    "Cubical.ZCohomology.RingStructure.RingLaws": {
+      "layer": "cubical",
+      "sha256": "2a45697b47779aa8e7a0850cbdebd5dbab8cebbefa4e5ff0475070719d90e2bd",
+      "bytes": 34055
+    },
+    "IteratedLowerDouble": {
+      "layer": "client",
+      "sha256": "e171afb45dda57d0dbe180b50381fbd2cb3f4b8ed48abdf6722349e7b6c52a3d",
+      "bytes": 4703
+    },
+    "LoopProductClient": {
+      "layer": "client",
+      "sha256": "eaadbb09fa758d5d76264d7a12fb812715982fb93cd595462dad154730672d51",
+      "bytes": 1866
+    },
+    "LowerCayleyDickson": {
+      "layer": "client",
+      "sha256": "1e7e52c5dbad5bf1aee04e2db33f1a238c52609f0332c8292523fbd35e281177",
+      "bytes": 4695
+    },
+    "LowerLineComparisons": {
+      "layer": "client",
+      "sha256": "1d740234bf88526b61d631e5f63e98106b05c372813e41bb345ec3c805b446ff",
+      "bytes": 6925
+    },
+    "LowerProjectiveClient": {
+      "layer": "client",
+      "sha256": "99f93ed4ae64dc4f15d43814819143fc4a380e3ee93e6fbcbc6f146b73bfed67",
+      "bytes": 2191
+    },
+    "LowerProjectiveTowers": {
+      "layer": "client",
+      "sha256": "7a7d7afbad11cffb32d2b850c1b4fc05d9b5403d2c9ea73bbbaff1eff7b2626c",
+      "bytes": 4252
+    },
+    "ProjectiveLineClassifier": {
+      "layer": "client",
+      "sha256": "dbd0d4edb0061ee34bd9ff8d590d1b718443e79dd83dc2406386b6dcfce225c0",
+      "bytes": 2656
+    },
+    "RankOne.CircleDelooping": {
+      "layer": "client",
+      "sha256": "52eb855b4f0863e36d4b1a12d7463b1c24931964ee468f71a58372e0ae6ad280",
+      "bytes": 3666
+    },
+    "RankOne.Generator": {
+      "layer": "client",
+      "sha256": "7a3907b315da6af7e77e3905e933ab0210a2ab53a0939ebf743bf8ba209da575",
+      "bytes": 1100
+    },
+    "RealTowerComparison": {
+      "layer": "client",
+      "sha256": "9ea2b32df70aad149356034e3241c3173c1ed0741cdabb6aecf7bcf16e34871a",
+      "bytes": 6845
+    },
+    "StandardProjectiveClient": {
+      "layer": "client",
+      "sha256": "cac783725ddb9c544ba4902c7315c37741b63c20c2c5b58cf6dd1477520ae2f4",
+      "bytes": 2435
+    },
+    "SyntheticGeometry.BS3.CayleyDickson": {
+      "layer": "project",
+      "sha256": "70cba356ebf3bec0308cfaa44a4d11ef619b8e83ce26d5679c2ce636c4722638",
+      "bytes": 6084
+    },
+    "SyntheticGeometry.BS3.HopfJoin": {
+      "layer": "project",
+      "sha256": "be962fd6d421a65058ffaf5cb87994fa5b983122d23d3a74a8058fcc3bbc3ec5",
+      "bytes": 3485
+    },
+    "SyntheticGeometry.BS3.JoinDiamond": {
+      "layer": "project",
+      "sha256": "2ede9f54bea4dcad116a902a2fa09d7bb0e600113ea99a0a6a1b5ed88a9236e9",
+      "bytes": 2348
+    },
+    "SyntheticGeometry.BS3.Polar.JoinMaps": {
+      "layer": "project",
+      "sha256": "f2a231a57ecfac827ecc7a5312cf717c4cb41b6fe553e209bdd48a9eea108afb",
+      "bytes": 2598
+    },
+    "SyntheticGeometry.BS3.Selected.Circle": {
+      "layer": "project",
+      "sha256": "f6047011cde974aaddc2fc04ed1df47df41a304a618f22e2a4fd43147d248cc3",
+      "bytes": 5531
+    },
+    "SyntheticGeometry.BS3.Selected.HopfStage": {
+      "layer": "project",
+      "sha256": "5597fac43690df50a362be6f8684c554a9eaa033f2e94b82933d178bdeef7078",
+      "bytes": 4905
+    },
+    "SyntheticGeometry.BS3.SuspensionInversion": {
+      "layer": "project",
+      "sha256": "3bcc8fd155cc6d973ec564a138d19bdc05fffe91331c453186da18d9f665e149",
+      "bytes": 2736
+    },
+    "SyntheticGeometry.PathProjective": {
+      "layer": "project",
+      "sha256": "0220619f521fc9d74e3cb4571b5af405ff2092c928a0ad9e7f97cc342a84752b",
+      "bytes": 5993
+    },
+    "SyntheticGeometry.SequentialContraction": {
+      "layer": "project",
+      "sha256": "1dfd3f3aa5a69b121451ddc04b43720b4c1cadab8e8dbff5176f7a64a1738835",
+      "bytes": 2909
+    },
+    "SyntheticGeometry.SigmaConstructions": {
+      "layer": "project",
+      "sha256": "46307b541ebd935cbb9f0cf35411ab6826268f2ffd359bc4feeb5c0d35573d21",
+      "bytes": 3056
+    }
+  },
+  "build_order": [
+    "LoopProductClient"
+  ]
+}

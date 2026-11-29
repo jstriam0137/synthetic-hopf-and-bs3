@@ -1,0 +1,371 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{tikz-cd}
+\usepackage{microtype}
+\usepackage[letterpaper,textwidth=6.1in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Sec}{\mathcal C}
+\newcommand{\const}{\operatorname{const}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\isEquiv}{\operatorname{isEquiv}}
+\newcommand{\isContr}{\operatorname{isContr}}
+\newcommand{\ap}{\operatorname{ap}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\title[Finite carriers and the Hopf fibrations]{A uniform construction of the Hopf fibrations in homotopy type theory}
+% Author, affiliation, and acknowledgements to be supplied by the author.
+\date{29 November 2026}
+\begin{document}
+\begin{abstract}
+We construct H-space structures on the spheres of dimensions $0$, $1$, $3$ and $7$ in homotopy type theory. The construction uses the coordinate multiplication of a normed algebra to assign a contractible region of a cubical boundary to each cell in a product of cubical boundaries. By means of coherent sections and equivalences induced by restriction, this assignment determines a map between synthetic spheres. The comparisons on the unit slices and a normalization of the multiplication give the required coherent unit laws. The same construction applies directly in dimension $7$. The four cases have formalizations in Rocq and Cubical Agda. We also describe the extension of the method to a homotopy associativity proof for the quaternionic multiplication.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+In homotopy type theory the spheres are defined inductively by suspension. For a pointed type $A$ with an H-space structure, there is a construction of a family over its suspension, with total space equivalent to the join $A*A$, provided the translations are equivalences. Taking $A=\Sph^d$ gives a fibration with base $\Sph^{d+1}$ and total space $\Sph^{2d+1}$. The circle case is developed in \cite[\S 8.5]{hott}. Buchholtz and Rijke \cite{br} construct the quaternionic Hopf fibration by means of a synthetic Cayley--Dickson construction. Their approach begins with structure on the circle and produces a multiplication on a join. In order to repeat that construction one needs further coherence on the multiplication.
+
+We construct the multiplications directly from the norm identity of a finite-dimensional algebra. The identity determines a carrier on a finite cubical complex: an assignment of a subcomplex of the target to each cell of the source, compatible with incidence. Following the classical terminology of carrier theory \cite{munkres}, we use contractible carriers and extend sections with arbitrary type-valued coefficients.
+
+Throughout we work in univalent homotopy type theory with function extensionality, truncations, and the higher inductive types used to form pushouts and suspensions. The circle and sphere types and their pointed conventions are those of the synthetic theory. We write $S^{-1}=\varnothing$, $S^0=\mathbf 2$ and $S^{n+1}=\Sigma S^n$ (equivalently $\Sph^n=S^n$). Paths are written from left to right; thus $p\cdot q$ first follows $p$. The term connectedness has its truncation-index meaning: a type is $k$-connected when its $k$-truncation is contractible.
+
+\begin{theorem}\label{thm:main}
+For $d\in\{0,1,3,7\}$ there is a multiplication $\mu:\Sph^d\times\Sph^d\to\Sph^d$, with a specified point $e$, homotopies
+\[
+ \lambda_x:\mu(e,x)=x,\qquad \rho_x:\mu(x,e)=x,
+\]
+and a path $\lambda_e=\rho_e$. Each left and each right translation of $\mu$ is an equivalence. Consequently there is a family over $\Sph^{d+1}$ with total space equivalent to $\Sph^{2d+1}$, with specified sphere fibres over the two poles and merely sphere fibres elsewhere.
+\end{theorem}
+
+We shall first construct the unnormalized operation. Its two translations at the algebraic unit are detected by a comparison of sections on cubical boundaries. Normalization then supplies the coherent unit. The section comparison proceeds by induction over cells, comparing the boundary paths as well as the coefficient values.
+
+\section{Cubical complexes and coherent sections}\label{sec:sections}
+
+The cubical complexes used here are subcomplexes of rectangular integer grids. A cell of such a grid is a product of intervals $[j,j+1]$ and singleton intervals $[j,j]$. Its rank is the number of nonsingleton factors. A face is obtained by replacing some nonsingleton factors by endpoints. Write $q\leq p$ for the inclusive face relation, $\bar p$ for the closed cell consisting of all its faces, and $\partial p$ for its proper faces. A region $U$ will always be closed under faces. We use finite predicates on cells to specify such regions; a certificate for a cell in a region includes the membership of each of its faces. These certificates are propositions, and we omit them from the indexing notation.
+
+\begin{definition}\label{def:sections}
+Given a coefficient type $X$ and a region $U$, the type $\Sec_k(U;X)$ of sections through rank $k-1$ is defined recursively. There are restriction maps for inclusions of regions, and a map $\const_k:X\to\Sec_k(U;X)$. At rank zero put $\Sec_0(U;X)=\one$. At the successor define
+\begin{equation}\label{eq:sections}
+\Sec_{k+1}(U;X)=
+\sum_{s:\Sec_k(U;X)}\prod_{\substack{p\in U\\\rk p=k}}
+\sum_{x:X}\bigl(s|_{\partial p}=\const_k(x)\bigr).
+\end{equation}
+Restriction is the restriction of the lower section and of the product indexed by the cells. The constant section has lower section $\const_k(x)$ and at each cell value $x$ and the constant restriction path.
+\end{definition}
+
+The implementations call these type-valued sections graded cochains. For a vertex, the matching path in \eqref{eq:sections} lies in the unit type. For an edge, its two endpoints are joined to the value at the edge; for a square the matching path concerns the whole previously constructed section on its four edges.
+
+One interpretation of the recursion is as follows. Put $R_0(U)=\varnothing$. At stage $k+1$ form the pushout of
+\[
+ R_k(U)\longleftarrow\coprod_{\rk p=k}R_k(\partial p)
+              \longrightarrow\coprod_{\rk p=k}\one,
+\]
+where the left map is given by the face inclusions. This defines a cellular realization by attaching a cone on each proper boundary. The mapping-out equivalence of the pushout identifies a map $R_{k+1}(U)\to X$ with exactly the data in \eqref{eq:sections}, using the analogous identification at rank $k$. In particular, $R_1$ is the set of vertices, and the later pushouts attach the edges, squares, and higher cubes. The finite implementations use the equivalent recursive section types and their restriction maps.
+
+\begin{lemma}[Excision for sections]\label{lem:excision}
+If $U$ and $V$ are regions, restriction induces an equivalence
+\[
+ \Sec_k(U\cup V;X)\simeq
+ \sum_{s:\Sec_k(U;X)}\sum_{t:\Sec_k(V;X)}
+          (s|_{U\cap V}=t|_{U\cap V}).
+\]
+Under this equivalence the constant section corresponds to the two constant sections and their constant restriction comparison.
+\end{lemma}
+\begin{proof}
+At height zero this is the equivalence between contractible types. At the successor, use the induction equivalence for the lower section. The additional product on the left is indexed by cells in the union. A cell belonging to both regions has the same proper boundary in both, since regions are closed under faces. Transport along the equality of the lower restrictions identifies the two extension types for that cell. The fibre over the lower data is consequently the product of the data on cells occurring only on one side and a single copy of the data on each cell on the intersection. Explicitly, the two copies at a common cell together with their matching equality have the form $\sum_{a:A}\sum_{b:A}(a=b)$, which projects equivalently onto $A$. This is the successor fibre on the left. For constants the two lower restrictions and all extension data are the restrictions of the same constant. The construction of the equivalence on the successor fibres gives the claimed comparison with the constant triple.
+\end{proof}
+
+\begin{lemma}[Stabilization]\label{lem:height}
+If all cells of $U$ have rank less than $k$, the map $\Sec_{k+1}(U;X)\to\Sec_k(U;X)$ is an equivalence, preserving constants and restrictions between such regions.
+\end{lemma}
+\begin{proof}
+The product in \eqref{eq:sections} is empty. Its type is contractible, and restriction to an empty indexing type agrees with the constant empty product. Iterate the resulting equivalence for larger heights.
+\end{proof}
+
+We write $\Sec(U;X)$ when a height above the ranks of all cells has been fixed. We retain the specified restriction and constant maps when changing height.
+
+\begin{definition}
+A region $T$ is called contractible for sections (at the indicated height) if $\const:X\to\Sec(T;X)$ is an equivalence for the coefficient types in question.
+\end{definition}
+
+\begin{lemma}[Rectangles]\label{lem:box}
+A nonempty grid rectangle, including one with some singleton coordinate factors, is contractible for sections at every height above its cell ranks.
+\end{lemma}
+\begin{proof}
+For a closed elementary cell $p$ of rank $r$, all its proper faces are present before rank $r$. After this rank the section type is
+\[
+ \sum_{s:\Sec_r(\partial p;X)}\sum_{x:X}(s=\const_r(x)).
+\]
+Projection onto $x$ is an equivalence, and its inverse is the constant section, with the comparison supplied by contraction of the based path type. Higher stages are equivalences by Lemma~\ref{lem:height}. For a general rectangle, cut a nonsingleton coordinate interval of length greater than one at an interior integer point. The two rectangles and their intersection have smaller numbers of vertices. The intersection is a nonempty rectangle, with the cut coordinate fixed. By induction, their constant-section maps are equivalences. By excision, the sections on the rectangle are equivalent to the homotopy pullback of two identities on $X$, since both restriction maps agree with constants. This pullback is equivalent to $X$, by projection onto either end; the diagonal constant triple gives the inverse. This proves the assertion by induction on the number of vertices.
+\end{proof}
+
+For a region contractible for sections, the type of pairs consisting of a coefficient and a path from a prescribed section to the constant section at that coefficient is contractible.
+
+\section{Carriers and their comparisons}\label{sec:carriers}
+
+\begin{definition}
+Let $U,V$ be regions. A carrier from $U$ to $V$ assigns to every cell $p$ of $U$ a region $T(p)\subseteq V$, such that $q\leq p$ implies $T(q)\subseteq T(p)$. The carrier is contractible if all the regions $T(p)$ are contractible for sections.
+\end{definition}
+
+For a contractible carrier we shall construct a map
+\begin{equation}\label{eq:reader}
+ T^*:\Sec(V;X)\longrightarrow\Sec(U;X).
+\end{equation}
+This is a contravariant map on sections.
+
+\subsection{Extension over a carrier}
+Fix a height $l$ above the target ranks. Define a mixed section type $D_k(U,V;X)$ with bottom stage $D_0=\Sec_l(V;X)$. At stage $k+1$, for each cell $p$ of rank $k$ add a value $x:X$ and a path from the restriction of the preceding mixed section to $D_k(\partial p,T(p);X)$ to the mixed constant at $x$. The restrictions to this local mixed section are defined recursively, using the inclusions $T(q)\subseteq T(p)$ for proper faces $q$ of $p$. For the target component this is just restriction of the target section to $T(p)$. Constant mixed sections are defined by induction. The target projection $t_k$ forgets all newly attached source data.
+
+\begin{proposition}\label{prop:carrier}
+For a contractible carrier, the target projection $t_k:D_k(U,V;X)\to\Sec_l(V;X)$ is an equivalence. There is a source projection $s_k:D_k(U,V;X)\to\Sec_k(U;X)$, preserving constants. The map $T^*$ is $s_k\circ t_k^{-1}$ for $k$ above the source ranks.
+\end{proposition}
+\begin{proof}
+The target projection at rank zero is the identity. Suppose the assertion holds at rank $k$ for all the local mixed regions. For a cell $p$ at rank $k$, the composite of the mixed constant map with the target projection on $D_k(\partial p,T(p);X)$ is the constant map into $\Sec_l(T(p);X)$. By induction the projection is an equivalence, and by the constant-section equivalence so is this composite. Thus the mixed constant map is an equivalence. The extension type at $p$, namely
+\[
+ \sum_{x:X}(b_p=\const_{D_k}(x)),
+\]
+where $b_p$ is the full restricted mixed section, is a contractible fibre of that equivalence, with paths reversed. The product of these fibres is contractible. Hence forgetting the new source data is an equivalence, and so is its composite with $t_k$.
+
+For the source projection, forget the target component at rank zero. At the successor keep the value $x$ and apply the lower source projection on the restricted mixed type to the matching path. Restriction of this projection is the projection of the restricted mixed section, by induction. Its value at the mixed constant is the ordinary constant. Inserting these comparison paths on the two ends gives a matching path in \eqref{eq:sections}. This defines the required source projection and its constant comparison. Taking the inverse of the target equivalence supplies \eqref{eq:reader}.
+\end{proof}
+
+In the Rocq construction the source data are first obtained in a separate type, the shadow of a mixed section. The lift from an ordinary source section to its shadow is an equivalence: inductively the additional inclusion certificates are propositions with specified inhabitants. The definition of the section map is the inverse of this lift composed with the shadow projection and the inverse target projection. The target projection is inverted by the contractible-fibre argument of Proposition~\ref{prop:carrier}. The Agda construction uses normalized section maps, i.e. section maps with their action on constant sections. Both presentations keep the matching paths of \eqref{eq:sections}.
+
+\subsection{Comparing sections}
+Suppose two successor sections have lower sections $s,t$, values $x,y$ and matching paths $a,b$ at a particular cell. Given a lower comparison $v:s=t$ and a path $w:x=y$, the remaining datum for an equality at that cell is the square
+\begin{equation}\label{eq:square}
+\begin{tikzcd}[column sep=large,row sep=large]
+ s|_{\partial p}\ar[r,"a"]\ar[d,"\ap(\mathrm{res})(v)"'] & \const(x)\ar[d,"\ap(\const)(w)"]\\
+ t|_{\partial p}\ar[r,"b"'] & \const(y).
+\end{tikzcd}
+\end{equation}
+It expresses the transport of the matching path $a$ along the endpoint paths. Indeed, by path induction on the endpoint paths its assertion is precisely $a=b$. Induction on the rank, using the equality type of a dependent sum and function extensionality for the cell products, identifies the type of these complete comparisons with equality of sections. There is a corresponding relational construction, with a coefficient relation $R:X\to Y\to\mathcal U$ and the matching field expressed by transport in the two arguments of the lower relation. In particular the graph of a function gives a relation for comparing sections with changed coefficients.
+
+\begin{lemma}[Refinement]\label{lem:refine}
+Let $T,T'$ be contractible carriers, and let $T(p)\subseteq T'(p)$ for all $p$. The section maps of the two carriers agree, with their comparison induced by the common target section.
+\end{lemma}
+\begin{proof}
+Restrict the mixed data for $T'$ to $T$, retaining the global target at rank zero and using the appropriate restriction on the local target at each higher rank. This restriction preserves the target projection. On a matching path it applies the corresponding lower restriction, with its endpoint comparisons. Its source projection agrees with the original source projection: the verification at each cell is \eqref{eq:square}, using the lower restriction comparison on the left and the comparison at the constant on the right. Thus the two complete mixed sections for $T$ are points of the same fibre over the given target section, one obtained by restriction and the other by the inverse target equivalence. That fibre is contractible. Applying the source projection to its contraction gives the comparison.
+\end{proof}
+
+In the implementations the restriction step can also be expressed as an induction on the full relation between the two mixed sections. The common target section determines the diagonal relation on the target. The new field is an entire matching square, obtained by transporting that relation through the new extension. This is the comparison used when a restriction or a unit slice changes the indexing presentation.
+
+\section{The arithmetic carrier}\label{sec:arithmetic}
+
+Let $Q_R^a$ be the grid box $[-R,R]^a$, with $R=64$, and put $K_a=\partial Q_R^a$. Its cells are those with at least one coordinate fixed at $R$ or $-R$. We use $a=1,2,4,8$ and identify the coordinate vectors with the active blocks of an eight-coordinate algebra; all other coordinates are zero. The source is $K_a\times K_a$ and the target is $K_a$. In the implementation the target is padded to the common ambient grid by a second block fixed at the positive scalar vertex. We suppress this identification in the formulas.
+
+For completeness we specify the algebraic convention. For quaternions $q=(q_0,q_1,q_2,q_3)$ and $r=(r_0,r_1,r_2,r_3)$ use
+\begin{align*}
+(qr)_0&=q_0r_0-q_1r_1-q_2r_2-q_3r_3,\\
+(qr)_1&=q_0r_1+q_1r_0+q_2r_3-q_3r_2,\\
+(qr)_2&=q_0r_2-q_1r_3+q_2r_0+q_3r_1,\\
+(qr)_3&=q_0r_3+q_1r_2-q_2r_1+q_3r_0.
+\end{align*}
+For pairs of quaternions the product is
+\[
+ (a,b)(c,d)=(ac-d\bar b,\bar a d+cb),
+\]
+with the usual quaternion conjugation. This is the convention of \cite{br}. The norm polynomial $N(x)=\sum_i x_i^2$ satisfies $N(xy)=N(x)N(y)$, and the initial coordinate blocks of sizes $1,2,4$ are closed under the product. The construction uses these polynomial identities and multiplication by the positive scalar $R$, which scales all coordinates by $R$ (see \cite{baez} for the classical algebra). The identities hold over the integers and are verified as ring identities in the implementations.
+
+\begin{lemma}[Persistent sign]\label{lem:sign}
+For every cell $p$ of $K_a\times K_a$, at least one active coordinate of the product has the same strict sign at all vertices of $p$.
+\end{lemma}
+\begin{proof}
+For a reference vertex $(x,y)$, the squared norms of both vectors are at least $R^2$. Hence
+\[
+ R^4\leq N(xy).
+\]
+If every coordinate of $xy$ had absolute value at most $16R$, we would have $N(xy)\leq 8(16R)^2$. For $R=64$ this is impossible, since $R^4>8(16R)^2$. Thus some active coordinate has absolute value strictly greater than $16R$.
+
+For another vertex $(x',y')$ of the same cell, corresponding input coordinates differ by at most one and each has absolute value at most $R$. Each scalar product in a coordinate polynomial satisfies
+\[
+ |x_i y_j-x'_i y'_j|
+ \leq |x_i-x'_i|\,|y_j|+|x'_i|\,|y_j-y'_j|\leq2R.
+\]
+Each coordinate of the eight-coordinate product is a signed sum of at most eight such terms. Its variation is therefore at most $16R$. The coordinate chosen at the reference vertex retains its strict sign at every vertex of $p$.
+\end{proof}
+
+Define the rectangle $T(p)$ by the following interval for its $i$th active coordinate:
+\begin{equation}\label{eq:signcarrier}
+ I_i(p)=\begin{cases}
+ \{R\} & \text{if $(xy)_i>0$ for all vertices $(x,y)$ of $p$},\\
+ \{-R\} & \text{if $(xy)_i<0$ for all vertices $(x,y)$ of $p$},\\
+ [-R,R] & \text{otherwise}.
+ \end{cases}
+\end{equation}
+The tests are finite and decidable, and the first two tests are mutually exclusive since the vertex set is inhabited. The inactive factors are fixed at zero. By Lemma~\ref{lem:sign}, at least one active interval is a singleton at the boundary. Thus $T(p)\subseteq K_a$. If $q$ is a face of $p$, every strict sign test which holds on $p$ holds on $q$; a free interval may become a singleton, but a fixed interval cannot change. Thus $T(q)\subseteq T(p)$. By Lemma~\ref{lem:box}, every $T(p)$ satisfies the constant-section condition.
+
+\begin{proposition}\label{prop:arithmetic}
+The assignment \eqref{eq:signcarrier} is a contractible carrier from $K_a\times K_a$ to $K_a$, for each of the four values of $a$.
+\end{proposition}
+
+The rectangle records all persistent signs by fixing the corresponding coordinates at their walls. The monotonicity of this assignment allows the use of Proposition~\ref{prop:carrier} to extend sections over source cells.
+
+\section{The cubical boundary charts}\label{sec:charts}
+
+We next describe the identifications of section types with maps from spheres. The implementations use an ordered list of pairs of opposite walls, and keep the comparison on constant sections at each stage. We give the recursion since the product and unit-slice comparisons depend on this choice of charts.
+
+\begin{lemma}\label{lem:wall}
+Let $W$ be the union of the two opposite coordinate walls in each of $j$ specified coordinate directions of a nonempty grid box. For $j>0$ these directions have positive length. There are equivalences
+\[
+ \Phi_{j,X}:(\Sph^{j-1}\to X)\simeq\Sec(W;X),
+\]
+with specified comparisons on constant maps. Unused coordinate factors do not affect this assertion.
+\end{lemma}
+\begin{proof}
+We describe a recursion by the ordered wall list. The empty union has section type equivalent to $\one$, which is the mapping type out of $\Sph^{-1}$. For the successor let $W'$ be the previous union and let $F_+,F_-$ be the new walls. First form $A=W'\cup F_+$. Its section type is equivalent to $\Sec(F_+;X)$ by restriction. To see this, restrict $W'$ to the last coordinate at the positive endpoint. Every rectangular face of the wall diagram has a product with the last interval, and its restriction to the endpoint is an equivalence, since the constant maps of both rectangles are equivalences. The same is true on every nonempty intersection; empty intersections contribute the unit section type. Iterating the excision equivalence of Lemma~\ref{lem:excision} proves the restriction equivalence for the union of walls. Excision for $A$ now gives the asserted equivalence, including the comparison with constants. In particular $A$ and $F_-$ are contractible for sections.
+
+The intersection $A\cap F_-=W'\cap F_-$ has the previous wall list with the last coordinate fixed. By induction its sections correspond to maps from $\Sph^{j-2}$. The pullback describing sections on $A\cup F_-$ is consequently equivalent to
+\[
+ \sum_{x,y:X}\bigl(\const(x)=\const(y)\text{ in }(\Sph^{j-2}\to X)\bigr).
+\]
+By function extensionality and suspension recursion this is $(\Sph^{j-1}\to X)$. The constant computation follows from that of suspension recursion, the constant comparisons for the end and overlap charts, and the inverse law of the excision equivalence. These comparisons give the specified constant path at the new stage.
+\end{proof}
+
+In the recursive construction of the chart, the comparison of the end maps and the overlap map is an equality in the section pullback. The coefficient comparisons used in Section~\ref{sec:units} retain the specified constant path at each stage.
+
+For the full boundary of $Q_R^a$ the chart is $(\Sph^{a-1}\to X)\simeq\Sec(K_a;X)$. For the product of two boundaries, apply the wall argument in one block and then the other, using a mapping type as the coefficient type at the outer step. Excision in each block leaves the other block as a parameter. The result, with the factors in this order, is
+\[
+ \Psi_X:(\Sph^{a-1}\times\Sph^{a-1}\to X)
+                     \simeq\Sec(K_a\times K_a;X).
+\]
+Equivalently one may construct it by currying the successive mapping-out equivalences. At a chosen outer pole the restriction is the end chart on the other block, with its specified constant comparison. The implementations pad the unused grid coordinates with singleton factors. Restriction and padding in these charts preserve the active wall order; the proofs use the rectangular excision and stabilization equivalences above.
+
+\subsection{The raw multiplication}
+Put $S=\Sph^{a-1}$. Apply the arithmetic section map to the chart of the identity function, and decode with the product chart:
+\begin{equation}\label{eq:raw}
+ m=\Psi_S^{-1}\bigl(T^*(\Phi_{a,S}(\mathrm{id}_S))\bigr):S\times S\to S.
+\end{equation}
+The map $m$ is obtained by evaluating the contravariant section construction at the identity.
+
+\section{The unit-slice comparisons}\label{sec:units}
+
+Write $e$ for the point represented by the positive scalar vertex $(R,0,\ldots,0)$. With the chart order of the Rocq development this point is the south pole, and the final pointed structure is transferred to the library's north-pointed sphere. Consider the inclusions $\iota_L(x)=(e,x)$ and $\iota_R(x)=(x,e)$. We will prove that the restrictions $u_L=m\iota_L$ and $u_R=m\iota_R$ are equivalences.
+
+\subsection{A common carrier on a unit slice}
+A cell in either unit slice has one factor fixed at the scalar vertex. Its product polynomial is $R$ times the vector in the other factor. For a cell $p$ of the moving boundary, let $B(p)$ be the rectangle fixing just those coordinates fixed at $R$ or $-R$ in $p$, with the other coordinates free. This is a contractible rectangle in the boundary, and is monotone under taking faces. The selected moving cell $\bar p$ is contained in $B(p)$. By the scalar identity each fixed wall coordinate has its prescribed strict sign throughout the arithmetic slice cell, so the arithmetic carrier at that cell is contained in $B(p)$ as well.
+
+The two section maps on the unit slice are therefore compared in the common carrier $B$. In the proof of this comparison the mixed section for the arithmetic carrier is first restricted to the unit slice, then compared with the mixed section for $B$. The moving-cell section is compared with the same mixed section by the inclusion $\bar p\subseteq B(p)$. The rankwise comparison is of the form \eqref{eq:square}; for the moving cell its coefficient relation is the relation induced by restriction. The common target section supplies the diagonal relation after restriction. The two comparisons with the common carrier produce equality of the whole sections. This is the use of the joint and parallel section relations in the implementation. The source of the unit calculation uses the height-ten matching relation; it is compared to the product and target heights by the height equivalences (Lemma~\ref{lem:height}).
+
+\subsection{Coefficient tests}\label{subsec:probe}
+We spell out the passage from this comparison to the equivalence of a translation. For a test coefficient type $Y$, the postcomposition map on sections with coefficients $S\to Y$ is the structural coefficient action. At the successor it applies the function to the value and applies the lower coefficient action to the matching path, inserting its restriction and constant comparisons. The graph relation compares the resulting whole section with the section obtained by postcomposition in the chart.
+
+For either unit slice $\iota$ the comparisons have the following form. We write $C_Y,D_Y$ for the two equivalences from $(S\to Y)$ into the section type on the slice, using the slice and the target reference, respectively. If $\mathrm{cut}_Y$ restricts the source section to the slice, then the comparisons give
+\begin{align}
+ \mathrm{post}_f\bigl(\Psi_S(g)\bigr)&=\Psi_Y(f\circ g),\label{eq:postchart}\\
+ \mathrm{cut}_Y\Psi_Y(h)&=C_Y(h\circ\iota),\label{eq:cutchart}\\
+ \mathrm{post}_f\bigl(\mathrm{cut}_S\Psi_S(m)\bigr)&=D_Y(f).\label{eq:cutread}
+\end{align}
+In \eqref{eq:cutread}, the section inside the postcomposition is compared with the moving-cell section by the common carrier argument. All three equations have specified endpoint paths. Here the structural coefficient map and the restriction also satisfy $\mathrm{post}_f\,\mathrm{cut}_S=\mathrm{cut}_Y\,\mathrm{post}_f$, with the two occurrences of $\mathrm{post}_f$ acting on the appropriate section types. The source equations are \nolinkurl{product_coordinate_post}, \nolinkurl{product_axis_post}, \nolinkurl{product_axis_chart} and \nolinkurl{unit_target_post} in the unit-slice chart construction. Equation \eqref{eq:postchart} is needed only at the test coefficient types. In the Rocq proof the wall recursion uses uniform identifications of the loop types of the test coefficient; the reference comparison on constants is retained in each stage. Translation supplies these identifications for loop spaces and for the circle with its usual H-space structure.
+
+The restriction of the structural coefficient action is the coefficient action on the restriction, by the same recursion as \eqref{eq:sections}. Substituting \eqref{eq:postchart} and \eqref{eq:cutchart} in \eqref{eq:cutread} gives
+\begin{equation}\label{eq:probe}
+ C_Y(f\circ u)=D_Y(f),\qquad u=m\circ\iota.
+\end{equation}
+Hence precomposition by $u$ is an equivalence on $(S\to Y)$.
+
+\begin{lemma}[Detection]\label{lem:detect}
+Let $n\geq2$, $S=\Sph^n$ and $Y=\Omega\Sph^{n+1}$. If $u:S\to S$ induces an equivalence by precomposition on $(S\to Y)$, then $u$ is an equivalence. The same conclusion holds for any $S$ if the test type is $Y=S$.
+\end{lemma}
+\begin{proof}
+For $Y=S$, let $v$ be the inverse image of the identity. Thus $vu=\mathrm{id}$. Since $(uv)u=u$, injectivity of precomposition gives $uv=\mathrm{id}$.
+
+In the other case write $q:S\to Y$ for the suspension unit. The synthetic Freudenthal theorem \cite{brunerie,hott} gives $(2n-2)$-connected fibres of $q$ in the truncation-index convention. The section space of a $k$-connected family over $S$ is $(k-n)$-connected when $k\geq n$; this follows by suspension induction on $S$, or by attaching its bottom point and its $n$-cell. In particular, the fibres of postcomposition $q_*:(S\to S)\to(S\to Y)$ are $0$-connected. Choose $g:S\to Y$ with $g u=q$, by the hypothesis on precomposition. There merely exists a lift $v:S\to S$ with $qv=g$. Then $q(vu)=q$, so connectedness of the fibre of $q_*$ over $q$ implies $\|vu=\mathrm{id}\|_{-1}$. After this equality, precomposing $q(uv)$ and $q$ by $u$ gives equal maps, hence $q(uv)=q$. The same fibre argument gives $\|uv=\mathrm{id}\|_{-1}$. These choices and equalities may be eliminated into $\isEquiv(u)$, which is a proposition. A two-sided homotopy inverse supplies its inhabitant.
+\end{proof}
+
+The connectivity estimate used here can be obtained from the dependent suspension eliminator. For a family over a suspension, a section is two pole values and a family of dependent paths over the meridians. Each path fibre of a $k$-connected type is $(k-1)$-connected. The induction reduces the connectivity of the section space by one for each suspension; the base $S^0$ is the product of two fibres. Apply this bound to the family $x\mapsto\fib(q,f(x))$.
+
+For $a=2$ the test type is the circle itself; for $a=4,8$ it is $Y=\Omega\Sph^a$. Equation \eqref{eq:probe} and Lemma~\ref{lem:detect} prove that both unit translations are equivalences. For $a=1$, $K_1$ consists of the two vertices, and the product carrier is a singleton at each input. Under the chart the table is the sign table $(+,+)\mapsto+$, $(+,-)\mapsto-$, $(-,+)\mapsto-$, $(-,-)\mapsto+$. Its translations are permutations.
+
+For every positive-dimensional sphere the property $\isEquiv(m(x,-))$ is proposition-valued in $x$. Connectedness transports the assertion from $e$ to every $x$, eliminating mere paths into propositions. The same reasoning applies to $m(-,x)$. Thus all translations of the raw multiplication are equivalences.
+
+\section{Normalization and the Hopf construction}\label{sec:normal}
+
+\begin{proposition}[Normalization]\label{prop:normal}
+Suppose $m:A\times A\to A$, $e:A$, and the maps $L=m(e,-)$ and $R=m(-,e)$ are equivalences. There is a multiplication $\widehat\mu$ with coherent unit at $e$. If all translations of $m$ are equivalences, the same is true of $\widehat\mu$.
+\end{proposition}
+\begin{proof}
+Use the inverse maps of equivalences, with their adjoint homotopies, and define
+\begin{equation}\label{eq:normal}
+ \widehat\mu(x,y)=L^{-1}\bigl(m(R^{-1}L(x),y)\bigr).
+\end{equation}
+Since $L(e)=R(e)$ by the definitions, the inverse law for $R$ gives a path $R^{-1}L(e)=e$. Applying $m(-,y)$ and $L^{-1}$ to it, then the inverse law of $L$, gives the left unit homotopy. The other inverse law $R(R^{-1}L(x))=L(x)$, followed by the inverse law of $L$, gives the right unit homotopy. At $e$ the two paths coincide: if $\eta_z:R^{-1}Rz=z$ and $\epsilon_w:RR^{-1}w=w$, the triangle for the adjoint equivalence says $\ap R(\eta_e)=\epsilon_{R(e)}$. Apply $\ap(L^{-1})$ and append the same inverse path for $L$. This gives the unit coherence. Left translations of \eqref{eq:normal} are raw left translations followed by $L^{-1}$; right translations are composites of raw right translations with $R^{-1}L$ and $L^{-1}$. The last claim follows.
+\end{proof}
+
+There is also a direct unit-coherence correction useful in the cubical presentation. If an operation $h$ has unit homotopies $l,r$ at $e$, replace $r_x$ by
+\[
+ \ap(h(x,-))(r_e)^{-1}\cdot\ap(h(x,-))(l_e)\cdot r_x.
+\]
+Naturality of $l:h(e,-)\sim\mathrm{id}$ at $r_e$ and at $l_e$ identifies the corrected right unit at $e$ with $l_e$. The corrected right unit is a homotopy for the original operation.
+
+Apply Proposition~\ref{prop:normal} to \eqref{eq:raw}. The pole-exchange equivalence transports the resulting pointed structure to the standard pointed sphere, along with the coherent units and the equivalences of translations. This proves the multiplication assertion of Theorem~\ref{thm:main}.
+
+We recall the subsequent Hopf construction to fix conventions. For $A$ with this structure define a family $F$ over $\Sigma A$ by assigning $A$ at each pole and assigning the univalence path of the equivalence $y\mapsto\mu(x,y)$ to the meridian indexed by $x:A$. Its total space is the pushout of
+\[
+ A\xleftarrow{\mathrm{pr}_2} A\times A\xrightarrow{\mu} A.
+\]
+The equivalence $(x,y)\mapsto(y,\mu(x,y))$ on the middle type uses the right-translation equivalences; in these coordinates the span consists of the projections. Its pushout is $A*A$. Thus for $A=\Sph^d$ the total space is $\Sph^{2d+1}$, by the join formula for spheres. Taking the other translation convention exchanges the corresponding factor order. The Agda and Rocq implementations use these two conventions, respectively with the opposite and the displayed meridian action. Write $q:(\sum_{z:\Sph^{d+1}}F(z))\simeq\Sph^{2d+1}$ for the total-space equivalence. The sphere projection $p$ satisfies $p(q(z,u))=z$, and hence $\fib_p(z)\simeq F(z)$ for every $z$. The family has merely sphere fibres everywhere by connectedness of the suspension and the specified pole fibres (eliminating into propositions). These constructions establish Theorem~\ref{thm:main}, using the section comparisons specified in Section~\ref{sec:units}.
+
+\section{A quaternionic associativity comparison}\label{sec:assoc}
+
+The finite construction also yields a homotopy associativity proof for the raw quaternionic multiplication and its normalization.
+
+Write $B(p,q)$ for the binary carrier and $\tau$ for the direct ternary map obtained from the associative coordinate polynomial $(xy)z=x(yz)$. We compare each bracketing of the binary map with $\tau$ using a sixteenfold subdivision of the radius-$64$ grid, of radius $N=1024$. With centered integer quaternion coordinates $X,Y,Z,U$, and time $0\leq t\leq N$, the two interpolation polynomials are
+\begin{align*}
+ P_L(X,Y,Z,U,t)&=((N-t)(XY)+tNU)Z,\\
+ P_R(X,Y,Z,U,t)&=X((N-t)(YZ)+tNU).
+\end{align*}
+For a coarse triple cell $(p,q,r)$, the left parameter rectangle is
+\[
+ 16\bar p\times16\bar q\times16\bar r\times16B(p,q)\times[0,N];
+\]
+for the right rectangle the fourth factor is $16B(q,r)$. The intermediate variable ranges over the entire subdivided rectangle. A persistent signed coordinate of $XY$ is fixed with that sign in $U$, so the inner interpolation is nonzero. The interpolation carrier requires a persistent output sign on every fine cell of the parameter rectangle after the outer multiplication. The retained arithmetic estimates prove this assertion for the stated mesh. For the relaxed direct ternary carrier the variation bound $24DN^2$, where $D=16$ is the scaled coarse-cell width, uses $48D<N$; the cylinder estimates additionally account for the time and intermediate coordinates.
+
+The endpoint carriers at $t=0,N$ refine the full parameter carrier. Local inversion of the mixed section gives the two paths $h_L:L_0\sim L_1$, $h_R:R_0\sim R_1$. At time zero the polynomials are positive scalar multiples of the same ternary polynomial, so comparison with the common relaxed ternary carrier identifies $L_0,R_0$ with $\tau$. At time $N$ the polynomials are $N^2UZ$ and $N^2XU$. Coarsening assigns each fine terminal cell the smallest closed coarse cell containing it. This defines an inclusive-face-preserving principal-cell carrier; in particular, an interior fine vertex is carried by the coarse edge. The terminal output is compared with the original binary output carrier on the coarsened pair, and the parameter map is compared with the pair of the original inner binary map and the unused projection. These are comparisons of three mixed section types, retaining their complete common middle and target data. The coarse triple has rank at most nine; the terminal region can have rank twelve. The comparison uses source height thirteen on the latter before restriction back to the coarse triple.
+
+The resulting four calibrations give the diagram
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+ &\tau&\\
+ L_0\ar[ur,"c_{L0}"]\ar[d,"h_L"']&&R_0\ar[ul,"c_{R0}"']\ar[d,"h_R"]\\
+ L_1\ar[d,"c_{L1}"']&&R_1\ar[d,"c_{R1}"]\\
+ m(m(x,y),z)&&m(x,m(y,z)).
+\end{tikzcd}
+\]
+Following the diagram constructs the associator of $m$. The endpoint comparisons and fine arithmetic estimates used here are supplied by the formal calculations listed in Section~\ref{sec:formal}.
+
+To pass to the normalization, let $d=R^{-1}$. The raw associator shows $R L\sim L R$ by reassociation with the working point, whence $R^{-1}L\sim Ld$. It follows from \eqref{eq:normal} and the raw associator that $\widehat\mu(x,y)\sim m(d(x),y)$. Applying the equivalence $R$ to the two sides of
+\[
+ d(m(d(x),y))=m(d(x),d(y))
+\]
+reduces the desired equality to the raw associator and the inverse law of $R$: both sides are sent to $m(d(x),y)$. The two bracketings of the simpler product $m(d(x),y)$ thus agree by raw associativity. Transporting the comparison gives an associator of the normalized multiplication.
+
+\section{Formalization}\label{sec:formal}
+
+The core theorem is exposed in the two source developments by \nolinkurl{sphere_hspace}, \nolinkurl{sphere_unit_coherence} and \nolinkurl{sphere_hopf} (Rocq), and by the indexed module \nolinkurl{At} of \nolinkurl{Hopf.Spheres.HopfSpheres} (Agda). The key Rocq files are \nolinkurl{GradedSections.v}, \nolinkurl{ArithmeticCarrier.v}, \nolinkurl{CollageValue15.v}, \nolinkurl{WallModel.v}, \nolinkurl{UnitWallCarrier.v}, \nolinkurl{SectionProbeDiagram.v}, \nolinkurl{PositiveSectionHopf.v}, and \nolinkurl{SphericalCoherence.v}. They include the full restriction and matching-path comparisons underlying \eqref{eq:probe}. The source presentations use finite height bounds and explicit padding and height-change equivalences. The release contains the four instances and their external clients in ordinary Rocq with Coq-HoTT and in safe Cubical Agda. The Rocq core was built with \nolinkurl{-disallow-sprop} and recursively kernel-checked. Both core builds started from source.
+
+The separate Rocq supplement of 23 November 2026 contains the client \nolinkurl{FiniteCheckpointClient.v}. It supplies the four endpoint calibrations, the normalized associator, and the applications to the second projective stage and a further doubling. The fine arithmetic and endpoint comparison calculations occur in \nolinkurl{TerminalProduct}, \nolinkurl{Height13}, \nolinkurl{WrittenTerminal} and the ternary comparison modules. The subsequent replay compiled the entire 1,785-module development, including an external client applying the associator to the normalized finite multiplication. Its recursive kernel check is separate from the verified four-case release and was still in progress when this revision was prepared. The companion delooping construction identifies the selected Cayley--Dickson multiplication on $\Sph^3$ with a loop multiplication. Identifying the finite multiplication with that selected multiplication remains a separate comparison.
+
+\begin{thebibliography}{9}
+\bibitem{baez} J.~C. Baez, \emph{The octonions}, Bull. Amer. Math. Soc. \textbf{39} (2002), 145--205. \href{https://doi.org/10.1090/S0273-0979-01-00934-X}{doi:10.1090/S0273-0979-01-00934-X}.
+\bibitem{br} U. Buchholtz and E. Rijke, \emph{The Cayley--Dickson construction in homotopy type theory}, Higher Structures \textbf{2} (2018), no.~1, 30--41. \href{https://doi.org/10.21136/HS.2018.02}{doi:10.21136/HS.2018.02}.
+\bibitem{brunerie} G. Brunerie, \emph{On the homotopy groups of spheres in homotopy type theory}, Ph.D. thesis, Universit\'e Nice Sophia Antipolis, 2016. \href{https://arxiv.org/abs/1606.05916}{arXiv:1606.05916}.
+\bibitem{munkres} J.~R. Munkres, \emph{Elements of Algebraic Topology}, Addison-Wesley, 1984.
+\bibitem{hott} The Univalent Foundations Program, \emph{Homotopy Type Theory: Univalent Foundations of Mathematics}, Institute for Advanced Study, 2013. \url{https://homotopytypetheory.org/book/}.
+\end{thebibliography}
+\end{document}

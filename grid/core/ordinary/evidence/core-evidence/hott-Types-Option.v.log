@@ -1,0 +1,7 @@
+Chars 0 - 31 [Require~Import~Basics.Overture.] 0.03 secs (0.019u,0.01s)
+Chars 244 - 381 [Definition~functor_option~{A}~...] 0.003 secs (0.001u,0.002s)
+Chars 427 - 495 [Definition~isinj_some~{A}~{x~y...] 0.001 secs (0.001u,0.s)
+Chars 496 - 502 [Proof.] 0. secs (0.u,0.s)
+Chars 505 - 517 [injection~p.] 0.001 secs (0.001u,0.s)
+Chars 520 - 532 [exact~idmap.] 0. secs (0.u,0.s)
+Chars 533 - 541 [Defined.] 0. secs (0.u,0.s)

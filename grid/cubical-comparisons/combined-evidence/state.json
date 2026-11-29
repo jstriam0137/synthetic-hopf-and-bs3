@@ -1,0 +1,53 @@
+{
+  "status": "passed",
+  "core_manifest_sha256": "4a1d935b17547784fb77a399e979fcd845564ba116418162dc58291e7342c98f",
+  "core_evidence": "/mnt/c/Users/user/Desktop/m/octo/work-20260919/uniform-hopf-optimization/agda/runs/memory-20261121T124144Z",
+  "supplement_tar_sha256": "65537823ce19f826a26edd95c6072f49ffaf7c9893f557c2f1842f82c7dd7f5f",
+  "boot_id": "16fd4661-fae7-46a1-9b6f-faa8bda575cd",
+  "clock": "CLOCK_BOOTTIME continuously from the Linux process birth tick before compilation",
+  "core_driver_pid": 146492,
+  "core_driver_argv": [
+    "/usr/bin/python3",
+    "/mnt/c/Users/user/Desktop/m/octo/work-20260919/uniform-hopf-optimization/agda/measure.py",
+    "/home/user/hopf-optimization-20261121/agda/memory-universal-six-regular-heap",
+    "/mnt/c/Users/user/Desktop/m/octo/work-20260919/uniform-hopf-optimization/agda/runs/memory-20261121T124144Z"
+  ],
+  "core_driver_birth_ticks": 75165595,
+  "ticks_per_second": 100,
+  "observation_at_seconds": 914.4374167131027,
+  "initial_swap": {
+    "pswpin": 0,
+    "pswpout": 0
+  },
+  "start_utc": "2026-11-21T12:41:44.790813+00:00",
+  "core_receipt_sha256": "c5a7ce6ed373dde3f19dbc991e4f9c1216e1f9789015fa132964b0e90b762c23",
+  "command": [
+    "/usr/bin/python3",
+    "-u",
+    "/mnt/c/Users/user/Desktop/m/octo/work-20260919/uniform-hopf-optimization/agda/comparison/release-20261121T1241/build.py",
+    "/home/user/hopf-optimization-20261121/agda/memory-universal-six-regular-heap",
+    "--compiled-core",
+    "/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb",
+    "--work",
+    "/home/user/hopf-optimization-20261121/agda/measurements/combined-comparison-memory-20261121T124144Z"
+  ],
+  "after_core_elapsed": 2011.2550433150027,
+  "exit_code": 0,
+  "measured_continuous_seconds": 2090.281288970029,
+  "supplementary_aggregate_peak": {
+    "rss_kib": 4203704,
+    "swap_kib": 0
+  },
+  "final_swap": {
+    "pswpin": 0,
+    "pswpout": 0
+  },
+  "finished_utc": "2026-11-21T13:16:35.014750+00:00",
+  "supplement_receipt_sha256": "2bac2e92662a5200b842a092fce181383c2caf79545057ead0ed2695239aecc0",
+  "peak_sampled_aggregate_rss_kib": 12009564,
+  "peak_sampled_process_swap_kib": 0,
+  "core_user_seconds": 7707.177382,
+  "core_system_seconds": 105.815362,
+  "supplement_child_user_seconds": 72.792623,
+  "supplement_child_system_seconds": 5.713172
+}

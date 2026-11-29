@@ -1,0 +1,234 @@
+Chars 86 - 139 [From~HoTT~Require~Import~Basic...] 0.046 secs (0.044u,0.002s)
+Chars 140 - 218 [Require~Import~SyntheticHopf.A...] 0.052 secs (0.034u,0.018s)
+Chars 219 - 271 [Require~Import~OctonionicIdent...] 0.001 secs (0.u,0.s)
+Chars 272 - 295 [Unset~Allow~StrictProp.] 0. secs (0.u,0.s)
+Chars 296 - 311 [Section~Client.] 0. secs (0.u,0.s)
+Chars 314 - 336 [Context~`{Univalence}.] 0. secs (0.u,0.s)
+Chars 339 - 399 [#[local]~Notation~m~:=~(sphere...] 0. secs (0.u,0.s)
+Chars 402 - 452 [#[local]~Notation~e~:=~(sphere...] 0. secs (0.u,0.s)
+Chars 455 - 567 [Definition~alt_left~:~~~forall...] 0. secs (0.u,0.s)
+Chars 570 - 677 [Definition~flexible~:~~~forall...] 0. secs (0.u,0.s)
+Chars 680 - 794 [Definition~alt_right~:~~~foral...] 0. secs (0.u,0.s)
+Chars 797 - 928 [Definition~moufang_e_y_z~:~~~f...] 0. secs (0.u,0.s)
+Chars 931 - 1063 [Definition~moufang_x_e_z~:~~~f...] 0. secs (0.u,0.s)
+Chars 1066 - 1196 [Definition~moufang_x_y_e~:~~~f...] 0. secs (0.u,0.s)
+Chars 1197 - 1208 [End~Client.] 0. secs (0.u,0.s)
+@alt_left
+     : forall (H : Univalence) (x y : Sphere 7),
+       sphere_multiplication OctonionAlgebra
+         (sphere_multiplication OctonionAlgebra x x) y =
+       sphere_multiplication OctonionAlgebra x
+         (sphere_multiplication OctonionAlgebra x y)
+Chars 1209 - 1225 [Check~@alt_left.] 0. secs (0.u,0.s)
+@flexible
+     : forall (H : Univalence) (x y : Sphere 7),
+       sphere_multiplication OctonionAlgebra
+         (sphere_multiplication OctonionAlgebra x y) x =
+       sphere_multiplication OctonionAlgebra x
+         (sphere_multiplication OctonionAlgebra y x)
+Chars 1226 - 1242 [Check~@flexible.] 0. secs (0.u,0.s)
+@alt_right
+     : forall (H : Univalence) (x y : Sphere 7),
+       sphere_multiplication OctonionAlgebra
+         (sphere_multiplication OctonionAlgebra y x) x =
+       sphere_multiplication OctonionAlgebra y
+         (sphere_multiplication OctonionAlgebra x x)
+Chars 1243 - 1260 [Check~@alt_right.] 0. secs (0.u,0.s)
+@moufang_e_y_z
+     : forall (H : Univalence) (y z : Sphere 7),
+       sphere_multiplication OctonionAlgebra
+         (sphere_multiplication OctonionAlgebra (sphere_unit OctonionAlgebra)
+            y)
+         (sphere_multiplication OctonionAlgebra z
+            (sphere_unit OctonionAlgebra)) =
+       sphere_multiplication OctonionAlgebra (sphere_unit OctonionAlgebra)
+         (sphere_multiplication OctonionAlgebra
+            (sphere_multiplication OctonionAlgebra y z)
+            (sphere_unit OctonionAlgebra))
+Chars 1261 - 1282 [Check~@moufang_e_y_z.] 0. secs (0.u,0.s)
+@moufang_x_e_z
+     : forall (H : Univalence) (x z : Sphere 7),
+       sphere_multiplication OctonionAlgebra
+         (sphere_multiplication OctonionAlgebra x
+            (sphere_unit OctonionAlgebra))
+         (sphere_multiplication OctonionAlgebra z x) =
+       sphere_multiplication OctonionAlgebra x
+         (sphere_multiplication OctonionAlgebra
+            (sphere_multiplication OctonionAlgebra
+               (sphere_unit OctonionAlgebra) z)
+            x)
+Chars 1283 - 1304 [Check~@moufang_x_e_z.] 0. secs (0.u,0.s)
+@moufang_x_y_e
+     : forall (H : Univalence) (x y : Sphere 7),
+       sphere_multiplication OctonionAlgebra
+         (sphere_multiplication OctonionAlgebra x y)
+         (sphere_multiplication OctonionAlgebra (sphere_unit OctonionAlgebra)
+            x) =
+       sphere_multiplication OctonionAlgebra x
+         (sphere_multiplication OctonionAlgebra
+            (sphere_multiplication OctonionAlgebra y
+               (sphere_unit OctonionAlgebra))
+            x)
+Chars 1305 - 1326 [Check~@moufang_x_y_e.] 0. secs (0.u,0.s)
+Axioms:
+Core.Trunc.istrunc_truncation :
+  forall (n : trunc_index) (A : Type), IsTrunc n (Core.Trunc.Trunc n A)
+isequiv_equiv_path :
+  Univalence -> forall A B : Type, IsEquiv (equiv_path A B)
+isequiv_apD10 :
+  Funext ->
+  forall (A : Type) (P : A -> Type) (f g : forall x : A, P x), IsEquiv apD10
+GraphQuotient.GraphQuotient.gqglue :
+  forall (A : Type) (R : A -> A -> Type) (a b : A),
+  R a b ->
+  GraphQuotient.GraphQuotient.gq a = GraphQuotient.GraphQuotient.gq b
+Univalence_implies_Funext : Univalence -> Funext
+Univalence : Type0
+GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue :
+  forall (A : Type) (R : A -> A -> Type)
+  (P : GraphQuotient.GraphQuotient.GraphQuotient R -> Type)
+  (gq' : forall a : A, P (GraphQuotient.GraphQuotient.gq a))
+  (gqglue' : forall (a b : A) (s : R a b),
+             transport P (GraphQuotient.GraphQuotient.gqglue s) (gq' a) =
+             gq' b)
+  (a b : A) (s : R a b),
+  apD (GraphQuotient.GraphQuotient.GraphQuotient_ind P gq' gqglue')
+    (GraphQuotient.GraphQuotient.gqglue s) =
+  gqglue' a b s
+Funext : Type0
+Chars 1327 - 1354 [Print~Assumptions~alt_left.] 0.166 secs (0.137u,0.029s)
+Axioms:
+Core.Trunc.istrunc_truncation :
+  forall (n : trunc_index) (A : Type), IsTrunc n (Core.Trunc.Trunc n A)
+isequiv_equiv_path :
+  Univalence -> forall A B : Type, IsEquiv (equiv_path A B)
+isequiv_apD10 :
+  Funext ->
+  forall (A : Type) (P : A -> Type) (f g : forall x : A, P x), IsEquiv apD10
+GraphQuotient.GraphQuotient.gqglue :
+  forall (A : Type) (R : A -> A -> Type) (a b : A),
+  R a b ->
+  GraphQuotient.GraphQuotient.gq a = GraphQuotient.GraphQuotient.gq b
+Univalence_implies_Funext : Univalence -> Funext
+Univalence : Type0
+GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue :
+  forall (A : Type) (R : A -> A -> Type)
+  (P : GraphQuotient.GraphQuotient.GraphQuotient R -> Type)
+  (gq' : forall a : A, P (GraphQuotient.GraphQuotient.gq a))
+  (gqglue' : forall (a b : A) (s : R a b),
+             transport P (GraphQuotient.GraphQuotient.gqglue s) (gq' a) =
+             gq' b)
+  (a b : A) (s : R a b),
+  apD (GraphQuotient.GraphQuotient.GraphQuotient_ind P gq' gqglue')
+    (GraphQuotient.GraphQuotient.gqglue s) =
+  gqglue' a b s
+Funext : Type0
+Chars 1355 - 1382 [Print~Assumptions~flexible.] 0.162 secs (0.162u,0.s)
+Axioms:
+Core.Trunc.istrunc_truncation :
+  forall (n : trunc_index) (A : Type), IsTrunc n (Core.Trunc.Trunc n A)
+isequiv_equiv_path :
+  Univalence -> forall A B : Type, IsEquiv (equiv_path A B)
+isequiv_apD10 :
+  Funext ->
+  forall (A : Type) (P : A -> Type) (f g : forall x : A, P x), IsEquiv apD10
+GraphQuotient.GraphQuotient.gqglue :
+  forall (A : Type) (R : A -> A -> Type) (a b : A),
+  R a b ->
+  GraphQuotient.GraphQuotient.gq a = GraphQuotient.GraphQuotient.gq b
+Univalence_implies_Funext : Univalence -> Funext
+Univalence : Type0
+GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue :
+  forall (A : Type) (R : A -> A -> Type)
+  (P : GraphQuotient.GraphQuotient.GraphQuotient R -> Type)
+  (gq' : forall a : A, P (GraphQuotient.GraphQuotient.gq a))
+  (gqglue' : forall (a b : A) (s : R a b),
+             transport P (GraphQuotient.GraphQuotient.gqglue s) (gq' a) =
+             gq' b)
+  (a b : A) (s : R a b),
+  apD (GraphQuotient.GraphQuotient.GraphQuotient_ind P gq' gqglue')
+    (GraphQuotient.GraphQuotient.gqglue s) =
+  gqglue' a b s
+Funext : Type0
+Chars 1383 - 1411 [Print~Assumptions~alt_right.] 0.157 secs (0.157u,0.s)
+Axioms:
+Core.Trunc.istrunc_truncation :
+  forall (n : trunc_index) (A : Type), IsTrunc n (Core.Trunc.Trunc n A)
+isequiv_equiv_path :
+  Univalence -> forall A B : Type, IsEquiv (equiv_path A B)
+isequiv_apD10 :
+  Funext ->
+  forall (A : Type) (P : A -> Type) (f g : forall x : A, P x), IsEquiv apD10
+GraphQuotient.GraphQuotient.gqglue :
+  forall (A : Type) (R : A -> A -> Type) (a b : A),
+  R a b ->
+  GraphQuotient.GraphQuotient.gq a = GraphQuotient.GraphQuotient.gq b
+Univalence_implies_Funext : Univalence -> Funext
+Univalence : Type0
+GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue :
+  forall (A : Type) (R : A -> A -> Type)
+  (P : GraphQuotient.GraphQuotient.GraphQuotient R -> Type)
+  (gq' : forall a : A, P (GraphQuotient.GraphQuotient.gq a))
+  (gqglue' : forall (a b : A) (s : R a b),
+             transport P (GraphQuotient.GraphQuotient.gqglue s) (gq' a) =
+             gq' b)
+  (a b : A) (s : R a b),
+  apD (GraphQuotient.GraphQuotient.GraphQuotient_ind P gq' gqglue')
+    (GraphQuotient.GraphQuotient.gqglue s) =
+  gqglue' a b s
+Funext : Type0
+Chars 1412 - 1444 [Print~Assumptions~moufang_e_y_z.] 0.136 secs (0.136u,0.s)
+Axioms:
+Core.Trunc.istrunc_truncation :
+  forall (n : trunc_index) (A : Type), IsTrunc n (Core.Trunc.Trunc n A)
+isequiv_equiv_path :
+  Univalence -> forall A B : Type, IsEquiv (equiv_path A B)
+isequiv_apD10 :
+  Funext ->
+  forall (A : Type) (P : A -> Type) (f g : forall x : A, P x), IsEquiv apD10
+GraphQuotient.GraphQuotient.gqglue :
+  forall (A : Type) (R : A -> A -> Type) (a b : A),
+  R a b ->
+  GraphQuotient.GraphQuotient.gq a = GraphQuotient.GraphQuotient.gq b
+Univalence_implies_Funext : Univalence -> Funext
+Univalence : Type0
+GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue :
+  forall (A : Type) (R : A -> A -> Type)
+  (P : GraphQuotient.GraphQuotient.GraphQuotient R -> Type)
+  (gq' : forall a : A, P (GraphQuotient.GraphQuotient.gq a))
+  (gqglue' : forall (a b : A) (s : R a b),
+             transport P (GraphQuotient.GraphQuotient.gqglue s) (gq' a) =
+             gq' b)
+  (a b : A) (s : R a b),
+  apD (GraphQuotient.GraphQuotient.GraphQuotient_ind P gq' gqglue')
+    (GraphQuotient.GraphQuotient.gqglue s) =
+  gqglue' a b s
+Funext : Type0
+Chars 1445 - 1477 [Print~Assumptions~moufang_x_e_z.] 0.132 secs (0.132u,0.s)
+Axioms:
+Core.Trunc.istrunc_truncation :
+  forall (n : trunc_index) (A : Type), IsTrunc n (Core.Trunc.Trunc n A)
+isequiv_equiv_path :
+  Univalence -> forall A B : Type, IsEquiv (equiv_path A B)
+isequiv_apD10 :
+  Funext ->
+  forall (A : Type) (P : A -> Type) (f g : forall x : A, P x), IsEquiv apD10
+GraphQuotient.GraphQuotient.gqglue :
+  forall (A : Type) (R : A -> A -> Type) (a b : A),
+  R a b ->
+  GraphQuotient.GraphQuotient.gq a = GraphQuotient.GraphQuotient.gq b
+Univalence_implies_Funext : Univalence -> Funext
+Univalence : Type0
+GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue :
+  forall (A : Type) (R : A -> A -> Type)
+  (P : GraphQuotient.GraphQuotient.GraphQuotient R -> Type)
+  (gq' : forall a : A, P (GraphQuotient.GraphQuotient.gq a))
+  (gqglue' : forall (a b : A) (s : R a b),
+             transport P (GraphQuotient.GraphQuotient.gqglue s) (gq' a) =
+             gq' b)
+  (a b : A) (s : R a b),
+  apD (GraphQuotient.GraphQuotient.GraphQuotient_ind P gq' gqglue')
+    (GraphQuotient.GraphQuotient.gqglue s) =
+  gqglue' a b s
+Funext : Type0
+Chars 1478 - 1510 [Print~Assumptions~moufang_x_y_e.] 0.185 secs (0.185u,0.s)

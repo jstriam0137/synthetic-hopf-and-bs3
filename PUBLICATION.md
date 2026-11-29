@@ -1,0 +1,7 @@
+# Public copies and verification records
+
+The maintainer removed workstation account names, the server login and the laptop hostname from the public build inputs and evidence. Neutral names identify these locations in transcripts. Hardware specifications, versions, timings, memory measurements, process identifiers and boot-specific timing information retain their recorded values. The proof sources retain their original bytes. Scholarly references and third-party authorship and license credits are preserved.
+
+The performance data and kernel/type-checker outcomes describe the original validation runs. Published transcripts and manifests are privacy-edited derivatives. When a bundled file changes, its public checksum and the build or packaging references to that checksum are updated together. The [digest correspondence](PUBLIC-DIGEST-MAP.json) records original and public SHA-256 values for changed payloads. This permits holders of the original records to identify the corresponding public versions. The [release checksums](SHA256SUMS) identify the downloads to use. A historical filename can still contain an abbreviated identifier for an original build.
+
+Publishing preparation checked the staged bytes, package integrity and source identities. The two research articles have their own editorial history in the [manuscript index](manuscripts/README.md). A fresh run of a public build produces its own proof-checking record on the reader’s machine.

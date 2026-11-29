@@ -1,0 +1,37 @@
+{
+  "upstream": {
+    "commit": "a030184c0bfc9d61f3bcd33c67660b800e106427",
+    "tag": "V9.1",
+    "url": "https://github.com/HoTT/Coq-HoTT/tree/a030184c0bfc9d61f3bcd33c67660b800e106427"
+  },
+  "style_url": "https://raw.githubusercontent.com/HoTT/Coq-HoTT/a030184c0bfc9d61f3bcd33c67660b800e106427/STYLE.md",
+  "local_style_sha256": "6109679cc4962ced2223f4cb593f303509a7343e0b961158be6aff9eb6c2963e",
+  "rocq_dune": {
+    "dune": {
+      "sha256": "1686ed6d7f0d026d591b62cddf3063e43423903f58b74e0a0159205b7e4698cf",
+      "text": "(env\n (_\n  (rocq\n   (flags :standard -noinit -indices-matter -disallow-sprop))))\n"
+    },
+    "dune-project": {
+      "sha256": "871e9caeff52ee3027696146c2ff82f8658b73da91ecf4d25374b9a6586e775c",
+      "text": "(lang dune 3.21)\n(using rocq 0.11)\n(name synthetic_hopf)\n"
+    },
+    "client/dune": {
+      "sha256": "23d0c6dbefb7dd54a1f0d07f31b12ebace976b1f385f5954c62fece549d0efaf",
+      "text": "(rocq.theory\n (name Independent)\n (stdlib no)\n (theories HoTT SyntheticHopf))\n"
+    },
+    "hott/dune": {
+      "sha256": "f8bd14b2d2261f0a3fdcd83ed2f88f618b847fa97faa450d42bd7d59fdb93804",
+      "text": "(include_subdirs qualified)\n\n(rocq.theory\n (name HoTT)\n (stdlib no)\n (theories Ltac2))\n"
+    },
+    "project/dune": {
+      "sha256": "2b3a93659c793b52b04666fc9c6b2602cf0a2ec1ad1bd336e2d7917fe6c6ba50",
+      "text": "(include_subdirs qualified)\n\n(rocq.theory\n (name SyntheticHopf)\n (stdlib no)\n (theories HoTT))\n"
+    },
+    "_CoqProject": {
+      "sha256": "696de7887279590088fbe175d7799cb52aa46b453a9b9bdf9dc6554972fcb367",
+      "text": "-noinit\n-indices-matter\n-disallow-sprop\n-R hott HoTT\n-Q project SyntheticHopf\n"
+    }
+  },
+  "remote_style_sha256": "6109679cc4962ced2223f4cb593f303509a7343e0b961158be6aff9eb6c2963e",
+  "byte_identical": true
+}

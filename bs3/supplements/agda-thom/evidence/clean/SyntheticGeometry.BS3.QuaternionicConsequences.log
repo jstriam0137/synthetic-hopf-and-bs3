@@ -1,0 +1,15 @@
+Checking SyntheticGeometry.BS3.QuaternionicConsequences (/home/user/octo-bs3-optimization-20261128/supplement-agda-planes-clean-after-stock-r2/project/SyntheticGeometry/BS3/QuaternionicConsequences.agda).
+ Checking SyntheticGeometry.BS3.Octahedral.SupplementsFromAgreement (/home/user/octo-bs3-optimization-20261128/supplement-agda-planes-clean-after-stock-r2/project/SyntheticGeometry/BS3/Octahedral/SupplementsFromAgreement.agda).
+  Checking Cubical.Data.Equality.Conversion (/home/user/octo-bs3-optimization-20261128/supplement-agda-planes-clean-after-stock-r2/cubical/Cubical/Data/Equality/Conversion.agda).
+   Checking Cubical.Data.Equality.Base (/home/user/octo-bs3-optimization-20261128/supplement-agda-planes-clean-after-stock-r2/cubical/Cubical/Data/Equality/Base.agda).
+  Checking SyntheticGeometry.BS3.DeloopedCoherence (/home/user/octo-bs3-optimization-20261128/supplement-agda-planes-clean-after-stock-r2/project/SyntheticGeometry/BS3/DeloopedCoherence.agda).
+  Checking SyntheticGeometry.BS3.AssociahedronFive (/home/user/octo-bs3-optimization-20261128/supplement-agda-planes-clean-after-stock-r2/project/SyntheticGeometry/BS3/AssociahedronFive.agda).
+   Checking SyntheticGeometry.BS3.BracketingPaths (/home/user/octo-bs3-optimization-20261128/supplement-agda-planes-clean-after-stock-r2/project/SyntheticGeometry/BS3/BracketingPaths.agda).
+  Checking SyntheticGeometry.BS3.HigherRebracketing (/home/user/octo-bs3-optimization-20261128/supplement-agda-planes-clean-after-stock-r2/project/SyntheticGeometry/BS3/HigherRebracketing.agda).
+   Checking SyntheticGeometry.BS3.PathChains (/home/user/octo-bs3-optimization-20261128/supplement-agda-planes-clean-after-stock-r2/project/SyntheticGeometry/BS3/PathChains.agda).
+  Checking SyntheticGeometry.BS3.BracketingCoherence (/home/user/octo-bs3-optimization-20261128/supplement-agda-planes-clean-after-stock-r2/project/SyntheticGeometry/BS3/BracketingCoherence.agda).
+  Checking SyntheticGeometry.BS3.QuaternionicCellQuotient (/home/user/octo-bs3-optimization-20261128/supplement-agda-planes-clean-after-stock-r2/project/SyntheticGeometry/BS3/QuaternionicCellQuotient.agda).
+  Checking SyntheticGeometry.BS3.OrbitMaximalTorus (/home/user/octo-bs3-optimization-20261128/supplement-agda-planes-clean-after-stock-r2/project/SyntheticGeometry/BS3/OrbitMaximalTorus.agda).
+   Checking SyntheticGeometry.BS3.MaximalTorus (/home/user/octo-bs3-optimization-20261128/supplement-agda-planes-clean-after-stock-r2/project/SyntheticGeometry/BS3/MaximalTorus.agda).
+    Checking Cubical.Algebra.AbGroup.Instances.Int (/home/user/octo-bs3-optimization-20261128/supplement-agda-planes-clean-after-stock-r2/cubical/Cubical/Algebra/AbGroup/Instances/Int.agda).
+    Checking SyntheticGeometry.BS3.TorusSource (/home/user/octo-bs3-optimization-20261128/supplement-agda-planes-clean-after-stock-r2/project/SyntheticGeometry/BS3/TorusSource.agda).

@@ -1,0 +1,96 @@
+Checking BuildBatch022 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/private-build-modules/BuildBatch022.agda).
+ Checking C151Z.CarrierEnvironmentReading15 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151Z/CarrierEnvironmentReading15.agda).
+  Checking C151Z.CarrierEnvironmentReading14 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151Z/CarrierEnvironmentReading14.agda).
+   Checking C151Z.CarrierEnvironmentReading13 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151Z/CarrierEnvironmentReading13.agda).
+    Checking C151Z.CarrierEnvironmentReading12 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151Z/CarrierEnvironmentReading12.agda).
+     Checking C151Z.CarrierEnvironmentReading11 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151Z/CarrierEnvironmentReading11.agda).
+      Checking C151Z.CarrierEnvironmentReading10 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151Z/CarrierEnvironmentReading10.agda).
+     Checking C151.CarrierEnvironments12 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironments12.agda).
+      Checking C151.CarrierEnvironmentLaws12 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentLaws12.agda).
+       Checking C151.CarrierEnvironmentSourceSignature12 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentSourceSignature12.agda).
+        Checking C151.CarrierEnvironmentSource12 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentSource12.agda).
+         Checking C151.CarrierEnvironmentAmbient12 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentAmbient12.agda).
+    Checking C151.CarrierEnvironments13 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironments13.agda).
+     Checking C151.CarrierEnvironments13Constants (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironments13Constants.agda).
+      Checking C151.CarrierPrograms13 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierPrograms13.agda).
+       Checking C151.CarrierProgramInterface12 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierProgramInterface12.agda).
+        Checking C151.CarrierProgramIdentities12 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierProgramIdentities12.agda).
+         Checking C151.CarrierProgramComposition12 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierProgramComposition12.agda).
+          Checking C151.CarrierProgramCompositionPath12 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierProgramCompositionPath12.agda).
+         Checking C151.CarrierProgramRestriction12 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierProgramRestriction12.agda).
+      Checking C151.CarrierEnvironmentNormalizedCell12 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentNormalizedCell12.agda).
+       Checking C151.CarrierEnvironmentSourceIdentity12 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentSourceIdentity12.agda).
+       Checking C151.CarrierEnvironmentAmbientIdentity12 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentAmbientIdentity12.agda).
+       Checking C151.CarrierEnvironmentConstantIdentity12 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentConstantIdentity12.agda).
+     Checking C151.CarrierEnvironmentLaws13 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentLaws13.agda).
+      Checking C151.CarrierEnvironmentSourceSignature13 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentSourceSignature13.agda).
+       Checking C151.CarrierEnvironmentSourcePair13 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentSourcePair13.agda).
+        Checking C151.CarrierEnvironmentAmbient13 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentAmbient13.agda).
+         Checking C151.CarrierEnvironmentAmbientPair13 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentAmbientPair13.agda).
+          Checking C151.CarrierEnvironmentPresentation13 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentPresentation13.agda).
+           Checking C151.InductiveIdentityPathOrientation (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/InductiveIdentityPathOrientation.agda).
+        Checking C151.CarrierEnvironmentSourceIdentity13 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentSourceIdentity13.agda).
+     Checking C151.CarrierEnvironmentPrefixPair13 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentPrefixPair13.agda).
+      Checking C151.CarrierEnvironmentPresentation12 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentPresentation12.agda).
+   Checking C151.CarrierEnvironments14 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironments14.agda).
+    Checking C151.CarrierEnvironments14Constants (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironments14Constants.agda).
+     Checking C151.CarrierPrograms14 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierPrograms14.agda).
+      Checking C151.CarrierProgramInterface13 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierProgramInterface13.agda).
+       Checking C151.CarrierProgramIdentities13 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierProgramIdentities13.agda).
+        Checking C151.CarrierProgramComposition13 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierProgramComposition13.agda).
+         Checking C151.CarrierProgramCompositionPath13 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierProgramCompositionPath13.agda).
+        Checking C151.CarrierProgramRestriction13 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierProgramRestriction13.agda).
+     Checking C151.CarrierEnvironmentNormalizedCell13 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentNormalizedCell13.agda).
+      Checking C151.CarrierEnvironmentAmbientIdentity13 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentAmbientIdentity13.agda).
+      Checking C151.CarrierEnvironmentConstantIdentity13 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentConstantIdentity13.agda).
+    Checking C151.CarrierEnvironmentLaws14 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentLaws14.agda).
+     Checking C151.CarrierEnvironmentSourceSignature14 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentSourceSignature14.agda).
+      Checking C151.CarrierEnvironmentSourcePair14 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentSourcePair14.agda).
+       Checking C151.CarrierEnvironmentAmbient14 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentAmbient14.agda).
+        Checking C151.CarrierEnvironmentAmbientPair14 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentAmbientPair14.agda).
+         Checking C151.CarrierEnvironmentPresentation14 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentPresentation14.agda).
+       Checking C151.CarrierEnvironmentSourceIdentity14 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentSourceIdentity14.agda).
+    Checking C151.CarrierEnvironmentPrefixPair14 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentPrefixPair14.agda).
+  Checking C151.CarrierEnvironments15 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironments15.agda).
+   Checking C151.CarrierEnvironments15Constants (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironments15Constants.agda).
+    Checking C151.CarrierPrograms15 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierPrograms15.agda).
+     Checking C151.CarrierProgramInterface14 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierProgramInterface14.agda).
+      Checking C151.CarrierProgramIdentities14 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierProgramIdentities14.agda).
+       Checking C151.CarrierProgramComposition14 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierProgramComposition14.agda).
+        Checking C151.CarrierProgramCompositionPath14 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierProgramCompositionPath14.agda).
+       Checking C151.CarrierProgramRestriction14 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierProgramRestriction14.agda).
+    Checking C151.CarrierEnvironmentNormalizedCell14 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentNormalizedCell14.agda).
+     Checking C151.CarrierEnvironmentAmbientIdentity14 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentAmbientIdentity14.agda).
+     Checking C151.CarrierEnvironmentConstantIdentity14 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentConstantIdentity14.agda).
+   Checking C151.CarrierEnvironmentLaws15 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentLaws15.agda).
+    Checking C151.CarrierEnvironmentSourceSignature15 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentSourceSignature15.agda).
+     Checking C151.CarrierEnvironmentSourcePair15 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentSourcePair15.agda).
+      Checking C151.CarrierEnvironmentAmbient15 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentAmbient15.agda).
+       Checking C151.CarrierEnvironmentAmbientPair15 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentAmbientPair15.agda).
+        Checking C151.CarrierEnvironmentPresentation15 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentPresentation15.agda).
+      Checking C151.CarrierEnvironmentSourceIdentity15 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentSourceIdentity15.agda).
+   Checking C151.CarrierEnvironmentPrefixPair15 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentPrefixPair15.agda).
+ 430,629,357,128 bytes allocated in the heap
+  48,388,753,568 bytes copied during GC
+     386,927,328 bytes maximum residency (54 sample(s))
+         347,360 bytes maximum slop
+             807 MiB total memory in use (0 MiB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0     97007 colls,     0 par   22.404s  22.428s     0.0002s    0.0028s
+  Gen  1        54 colls,     0 par    1.503s   1.503s     0.0278s    0.0739s
+
+  TASKS: 4 (1 bound, 3 peak workers (3 total), using -N1)
+
+  SPARKS: 0 (0 converted, 0 overflowed, 0 dud, 0 GC'd, 0 fizzled)
+
+  INIT    time    0.000s  (  0.000s elapsed)
+  MUT     time   82.218s  ( 82.066s elapsed)
+  GC      time   23.907s  ( 23.931s elapsed)
+  EXIT    time    0.000s  (  0.000s elapsed)
+  Total   time  106.126s  (105.998s elapsed)
+
+  Alloc rate    5,237,654,040 bytes per MUT second
+
+  Productivity  77.5% of total user, 77.4% of total elapsed
+

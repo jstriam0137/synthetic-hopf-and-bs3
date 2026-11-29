@@ -1,0 +1,4 @@
+Chars 0 - 27 [Require~Export~HSpace.Core.] 0.116 secs (0.079u,0.037s)
+Chars 28 - 59 [Require~Export~HSpace.Coherent.] 0. secs (0.u,0.s)
+Chars 60 - 92 [Require~Export~HSpace.Pointwise.] 0.001 secs (0.u,0.s)
+Chars 93 - 122 [Require~Export~HSpace.Moduli.] 0.002 secs (0.002u,0.s)

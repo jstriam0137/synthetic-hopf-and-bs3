@@ -1,0 +1,194 @@
+Checking BuildBatch001 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/private-build-modules/BuildBatch001.agda).
+ Checking C150.BoundedPost10 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C150/BoundedPost10.agda).
+ Checking C150.WallSections17 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C150/WallSections17.agda).
+  Checking C150.SuspensionDescent (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C150/SuspensionDescent.agda).
+   Checking C150.PullbackComparison (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C150/PullbackComparison.agda).
+  Checking C150.WallSuspensionModel (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C150/WallSuspensionModel.agda).
+
+/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C150/GridWallRegions.agda:143.3-71: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor _∷_, which
+        is not yet supported
+
+when checking the definition of unchanged-clips
+
+/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C150/GridWallRegions.agda:147.3-69: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor _∷_, which
+        is not yet supported
+
+when checking the definition of positive-clips
+
+/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C150/GridWallRegions.agda:151.3-69: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor _∷_, which
+        is not yet supported
+
+when checking the definition of negative-clips
+
+/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C150/GridWallRegions.agda:160.3-162.88: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor _∷_, which
+        is not yet supported
+
+when checking the definition of consecutive-clips
+  Checking C150.BoundedEmptySections (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C150/BoundedEmptySections.agda).
+  Checking C150.RelativeExcision17 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C150/RelativeExcision17.agda).
+
+/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C150/WallSections17.agda:129.5-137.88: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor [], which
+        is not yet supported
+
+when checking the definition of comparisonsFromClips
+
+/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C150/WallSections17.agda:129.5-137.88: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor _∷_, which
+        is not yet supported
+
+when checking the definition of comparisonsFromClips
+
+/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C150/WallSections17.agda:143.7-164.43: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor _∷_, which
+        is not yet supported
+
+when checking the definition of wallComparison
+
+/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C150/WallSections17.agda:196.7-233.50: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor _∷_, which
+        is not yet supported
+
+when checking the definition of wallModel
+
+———— All done; warnings encountered ————————————————————————
+
+/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C150/WallSections17.agda:129.5-137.88: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor [], which
+        is not yet supported
+
+when checking the definition of comparisonsFromClips
+
+/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C150/WallSections17.agda:129.5-137.88: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor _∷_, which
+        is not yet supported
+
+when checking the definition of comparisonsFromClips
+
+/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C150/WallSections17.agda:143.7-164.43: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor _∷_, which
+        is not yet supported
+
+when checking the definition of wallComparison
+
+/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C150/WallSections17.agda:196.7-233.50: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor _∷_, which
+        is not yet supported
+
+when checking the definition of wallModel
+
+/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C150/GridWallRegions.agda:143.3-71: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor _∷_, which
+        is not yet supported
+
+when checking the definition of unchanged-clips
+
+/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C150/GridWallRegions.agda:147.3-69: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor _∷_, which
+        is not yet supported
+
+when checking the definition of positive-clips
+
+/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C150/GridWallRegions.agda:151.3-69: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor _∷_, which
+        is not yet supported
+
+when checking the definition of negative-clips
+
+/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C150/GridWallRegions.agda:160.3-162.88: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor _∷_, which
+        is not yet supported
+
+when checking the definition of consecutive-clips
+  35,791,196,656 bytes allocated in the heap
+  19,847,774,544 bytes copied during GC
+     307,372,312 bytes maximum residency (126 sample(s))
+         637,408 bytes maximum slop
+             595 MiB total memory in use (0 MiB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0      8340 colls,     0 par    5.807s   5.814s     0.0007s    0.0042s
+  Gen  1       126 colls,     0 par    3.192s   3.192s     0.0253s    0.0921s
+
+  TASKS: 4 (1 bound, 3 peak workers (3 total), using -N1)
+
+  SPARKS: 0 (0 converted, 0 overflowed, 0 dud, 0 GC'd, 0 fizzled)
+
+  INIT    time    0.000s  (  0.000s elapsed)
+  MUT     time    8.109s  (  8.082s elapsed)
+  GC      time    8.998s  (  9.006s elapsed)
+  EXIT    time    0.000s  (  0.000s elapsed)
+  Total   time   17.108s  ( 17.089s elapsed)
+
+  Alloc rate    4,413,572,174 bytes per MUT second
+
+  Productivity  47.4% of total user, 47.3% of total elapsed
+

@@ -1,0 +1,4 @@
+Chars 0 - 25 [Require~Export~Join.Core.] 0.098 secs (0.068u,0.029s)
+Chars 26 - 54 [Require~Export~Join.TriJoin.] 0.004 secs (0.002u,0.001s)
+Chars 55 - 85 [Require~Export~Join.JoinAssoc.] 0.001 secs (0.001u,0.s)
+Chars 86 - 115 [Require~Export~Join.JoinSusp.] 0.013 secs (0.013u,0.s)

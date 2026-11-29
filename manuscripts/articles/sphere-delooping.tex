@@ -1,0 +1,465 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{tikz-cd}
+\usepackage{microtype}
+\usepackage[letterpaper,textwidth=6.1in,textheight=8.8in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\RP}{\mathbb{R}\mathrm P}
+\newcommand{\HP}{\mathbb{H}\mathrm P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}[1]{\lvert #1\rvert}
+\newcommand{\Tr}[2]{\lVert #1\rVert_{#2}}
+\newcommand{\ap}{\operatorname{ap}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\isContr}{\operatorname{isContr}}
+\newcommand{\colim}{\operatorname{colim}}
+\newcommand{\PO}{\mathop{\sqcup}\nolimits}
+\newcommand{\Dic}{\operatorname{Dic}}
+\newcommand{\Map}{\operatorname{Map}}
+\title[A delooping of the 3-sphere]{A delooping of the $3$-sphere in homotopy type theory}
+% Author, affiliation, and acknowledgements to be supplied by the author.
+\begin{document}
+\begin{abstract}
+We construct a pointed connected type whose loop space is pointedly equivalent to the $3$-sphere. The construction uses the finite rotation group of the octahedron, a family of antipodal $2$-spheres, and a diagram of spaces equipped with coordinate-axis and body-diagonal marks. The $2$-connected covers of the vertices descend to a family on a diagram of $2$-truncations. We prove contractibility of its total space by a calculation of fundamental groups, cohomology with arbitrary abelian coefficients, and a finite homotopy dimension bound. The delooping gives a quaternionic projective-space tower. A comparison with the original synthetic Cayley--Dickson multiplication supplies the associativity needed for the further doubling and hence an octonionic Hopf fibration. The delooping and the selected multiplication comparison are formalized in Rocq and Cubical Agda.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Buchholtz and Rijke \cite{br} give a synthetic H-space structure on the $3$-sphere using the Cayley--Dickson construction. This suffices to construct the quaternionic Hopf fibration. To repeat the doubling their construction requires further structure, in particular an associativity homotopy for the specified quaternionic multiplication. A different way of obtaining associativity is to realize the sphere as a loop space. The associator and its higher compatibility then arise from concatenation of paths. In the language of higher groups \cite{highergroups}, it suffices to construct a connected pointed type which deloops $\Sph^3$.
+
+\begin{theorem}\label{thm:main}
+There is a connected pointed type $B$ and a pointed equivalence
+\[
+                    \Omega B\simeq_*\Sph^3.
+\]
+\end{theorem}
+
+We begin with the $2$-connected cover of $\RP^2$ and construct a finite diagram of spaces whose arrows induce equivalences of connected covers. These covers descend to a family over the homotopy colimit of the truncated diagram. Its total space is the homotopy colimit of the original diagram. Contractibility of this total space identifies the fibre over the basepoint with the loop space of the base.
+
+The diagram is constructed from a family of flag complexes associated to the octahedral rotation group. For a related use of finite group actions in synthetic geometric constructions, see \cite{mo}.
+
+We work in univalent homotopy type theory \cite{hott} with function extensionality, truncations, graph quotients and pushouts (including the sphere and join types). For a discrete group we use its connected $1$-truncated classifying type. The notation $\Tr Xn$ denotes the $n$-truncation of a type $X$, and $\tr x_n$ its unit at $x$. An $n$-connected type has contractible $n$-truncation; an $n$-truncated map has $n$-truncated homotopy fibres. We write paths in order of traversal. A mere assertion is its propositional truncation.
+
+\section{Connected covers and descent}\label{sec:descent}
+
+For $X$ a type, put
+\[
+ C_n(X,t)=\fib(X\longrightarrow\Tr Xn,t)
+            \quad(t:\Tr Xn).
+\]
+This is the family of $n$-connected covers of $X$. The total space of the family is equivalent to $X$. For $f:X\to Y$, the unit comparison defines a map $C_n(X,t)\to C_n(Y,\Tr fn(t))$, where $\Tr fn$ denotes the induced map on truncations.
+
+\begin{lemma}\label{lem:cover}
+For $n\geq1$, a map $f:X\to Y$ with $(n-1)$-truncated fibres induces equivalences between these connected covers.
+\end{lemma}
+\begin{proof}
+Consider the family $y\mapsto\fib(f,y)$ with values in the universe of $(n-1)$-types. This universe is an $n$-type by univalence, so the family factors through $Y\to\Tr Yn$. Denote the extended family by $D$. The total space $\sum_{t:\Tr Yn}D(t)$ is an $n$-type, and the map
+\[
+ X\longrightarrow\sum_{t:\Tr Yn}D(t)
+\]
+is $n$-connected: identifying $X$ with the pullback family over $Y$, this map is a pullback of the $n$-connected truncation unit. It therefore identifies the target with $\Tr Xn$. The natural square
+\[
+\begin{tikzcd}
+ X\ar[r,"f"]\ar[d]&Y\ar[d]\\
+ \Tr Xn\ar[r,"\Tr fn"']&\Tr Yn
+\end{tikzcd}
+\]
+is a homotopy pullback. Taking the vertical fibres gives the asserted equivalences, with the forward maps given by the unit comparison for $f$. The formal proof uses the descent theorem for truncation modalities to construct these very fibre maps.
+\end{proof}
+
+We will apply this result twice to a diagram of the form
+\begin{equation}\label{eq:diagram}
+\begin{tikzcd}[column sep=large,row sep=large]
+ &F\ar[dl,"u"']\ar[dr,"v"]&\\
+ U\ar[d,"l_U"']\ar[rrd,"r_U",crossing over]&&V\ar[lld,"l_V"']\ar[d,"r_V"]\\
+ P&&W.
+\end{tikzcd}
+\end{equation}
+Here the arrows from $U,V$ to $P,W$ in the diagram denote the two cocones: both $l_U,l_V$ have target $P$, and both $r_U,r_V$ have target $W$. More explicitly, their relations are $l_Uu\sim l_Vv$ and $r_Uu\sim r_Vv$. Let $M=U\PO_F V$; the two cocones give maps $l:M\to P$ and $r:M\to W$. We assume all six original arrows are $1$-truncated.
+
+\begin{proposition}\label{prop:descent}
+For such a diagram, define
+\begin{align*}
+ M_2&=\Tr U2\PO_{\Tr F2}\Tr V2,\\
+ B&=\Tr P2\PO_{M_2}\Tr W2.
+\end{align*}
+The second pushout uses the two cocones induced by truncation. There is a family $D$ over $B$, restricting to $C_2(P,-)$ and $C_2(W,-)$ on its two ends, with
+\[
+                 \sum_{b:B}D(b)\simeq P\PO_M W.
+\]
+Every fibre of $D$ is $2$-connected.
+\end{proposition}
+\begin{proof}
+At each point of $\Tr F2$ the equivalences of Lemma~\ref{lem:cover} identify the two connected covers over its images in $\Tr U2$ and $\Tr V2$. Their composite gives descent data for the inner pushout. Using univalence to turn the equivalences into gluing paths, we obtain a family on $M_2$. The pushout flattening lemma identifies its total space with $M$: the dependent sums on the two ends are $U,V$, and the dependent sum on the overlap is identified with $F$ by the same cover equivalence.
+
+For either cocone to $P$ or $W$, the forward maps of connected covers commute with composition. Their compatibility with the given homotopy on $F$ follows by path induction on that homotopy, using functoriality of truncation. Thus the family on $M_2$ has fibrewise equivalences with the pullbacks of $C_2(P,-)$ and $C_2(W,-)$. Glue these two families along the composite of those equivalences. Flattening once again identifies the total space with $P\PO_M W$. In the second application the maps on the total spaces are $l,r$, by the computation of the descended cocones on the two ends and their gluing homotopy. The connectedness assertion follows by pushout induction into propositions.
+\end{proof}
+
+The hypothesis of Proposition~\ref{prop:descent} concerns the six arrows of \eqref{eq:diagram}. The two pushouts defining $B$ are formed in the ambient universe.
+
+\begin{lemma}\label{lem:bundle}
+Let $b_0:B$ and let $D:B\to\mathcal U$ be a family with contractible total space. A chosen point $d_0:D(b_0)$ gives a pointed equivalence $\Omega(B,b_0)\simeq_* (D(b_0),d_0)$. If its fibres are merely inhabited, $B$ is connected.
+\end{lemma}
+\begin{proof}
+The identity type from $(b_0,d_0)$ to $(b_0,d)$ in the total space is equivalent to
+\[
+ \sum_{p:b_0=b_0}(\operatorname{transport}_D(p,d_0)=d).
+\]
+It is contractible for every $d$, since the total space is contractible. Thus the transport map has contractible fibres. Its computation on reflexivity gives its pointing. For any $b$, a mere point of $D(b)$ gives a path from $(b_0,d_0)$ to a point above $b$; projection supplies a mere path $b_0=b$.
+\end{proof}
+
+\section{The octahedral diagram}\label{sec:octa}
+
+\subsection{The real projective plane}
+The synthetic real projective spaces of \cite{rp} have their tautological two-element families. In particular the double cover $\Sph^2\to\RP^2$ is the projection of the tautological family. Compose it with the complex Hopf projection $\Sph^3\to\Sph^2$. The composite has $1$-truncated fibres: the fibre is a dependent sum of circle fibres over a two-element type. Its source is $2$-connected. By Lemma~\ref{lem:cover}, applied to the composite, the $2$-connected cover of $P=\RP^2$ at its basepoint is pointedly equivalent to $\Sph^3$.
+
+We recall two descriptions of $P$ used below. Let $\mathcal T_2$ be the type of two-element sets, i.e. the type of sets merely equivalent to $\mathbf 2$. Then
+\[
+                   P=\sum_{T:\mathcal T_2}T*T*T.
+\]
+The projective line is the corresponding dependent sum of $T*T$. Its tautological double cover is $\mathbf 2*\mathbf 2\to\sum_T T*T$, the map into the summand indexed by the standard two-element set. By flattening the third join, $P$ is equivalent to the cofiber of this map. Indeed, the type of pairs $(T,t)$ with $t:T$ is contractible: a marked two-element set has exactly one identification with the standard marked set. The other terms of the flattened join identify the two remaining marked coordinates with $\mathbf 2*\mathbf 2$ over the basepoint. This supplies a pointed cone-attachment description, including the double cover of the projective line.
+
+\subsection{Flag complexes and rotation torsors}
+Let $O$ be the octahedral rotation group, the group of determinant-$1$ signed permutations of three axes. It has order $24$. Use the connected classifying type $\mathcal T$ of $O$-torsors. A torsor $T$ determines a three-element set $I_T$ of axes and a two-element set $L_i$ of signed endpoints for each $i:I_T$. These sets are associated to the permutation representations of $O$. We describe the octahedron boundary in terms of the set of axes and their endpoints.
+
+For this purpose form its barycentric subdivision, described by flags. The vertices of the subdivision are the original vertices, edges and faces, indexed respectively by
+\[
+ \sum_{i:I_T}L_i,\qquad
+ \sum_{m:I_T}\prod_{i\ne m}L_i,\qquad
+ \prod_{i:I_T}L_i.
+\]
+The edges of the subdivision are the proper incidences of these cells, and a triangle is a flag consisting of a vertex in an edge in a face. Realize this two-dimensional complex by a graph quotient followed by a pushout attaching a cone on the boundary circle of each triangle. Denote the resulting type by $S_T$. It is merely equivalent to $\Sph^2$: after choosing labels for the axes and their endpoints the octahedron boundary is the join of three two-element sets, and the flag realization is its barycentric subdivision. The subdivision comparison is obtained by splitting the join edges and faces, using the mapping-out property on each triangle. This construction and the comparison with the triple join are carried out on the finite flag presentation.
+
+Simultaneous sign change on the endpoints gives a map $a_T:S_T\to S_T$. These definitions are families over the torsor type, and transport supplies the rotation group action on the flag realization and its antipode.
+
+\begin{definition}\label{def:frames}
+For $x:S_T$, define the type of paths between the antipodal points in the $2$-truncation by
+\[
+                 Q_T(x)=(\tr x_2=\tr{a_Tx}_2).
+\]
+Set $W=\sum_{T:\mathcal T}\sum_{x:S_T} Q_T(x)$.
+\end{definition}
+
+The type $Q_T(x)$ is merely a circle, since $\Tr{\Sph^2}2$ is a $K(\Z,2)$ and it is connected. The total type $W$ is a path-space bundle over the family of octahedral spheres. We call its elements frames.
+
+An axis mark is a point of $I_T$. A diagonal mark is a section of the sign sets, considered up to simultaneous sign change; let $J_T$ be the four-element set of these unoriented diagonals. Define
+\[
+ U=\sum_{w:W}I_{T(w)},\quad V=\sum_{w:W}J_{T(w)},\quad
+ F=\sum_{w:W}(I_{T(w)}\times J_{T(w)}).
+\]
+Use $u:F\to U$ and $v:F\to V$ for the maps forgetting a mark and let $r_U,r_V$ forget the remaining mark. These maps have set-valued fibres. They are finite covers of degrees
+\begin{equation}\label{eq:degrees}
+ \deg(u)=4,\quad\deg(v)=3,\quad
+ \deg(r_U)=3,\quad\deg(r_V)=4.
+\end{equation}
+The word degree here means cardinality of a covering fibre. The relevant marked bases are connected, by transitivity of $O$ on the axes, diagonals and pairs of marks, respectively. The sphere fibres and the circle fibres are connected, so the four frame spaces are connected. Put $M=U\PO_F V$ and use the evident map $r:M\to W$. It remains to construct $l:M\to P$.
+
+\section{The two polar charts}\label{sec:polar}
+
+The axis and diagonal descriptions of the octahedron give polar charts of its boundary. The charts and their comparison will define the cocone to $P$.
+
+\subsection{A universal polar family}
+Let $C(T)=(\Sigma T,\mathrm{North})$ be the pointed circle associated to a two-element set $T$; write $K_T=\Tr{\Sigma C(T)}2$ with its north basepoint $0_T$. The suspension unit gives a pointed equivalence
+\[
+                  \rho_T:C(T)\simeq_*\Omega K_T.
+\]
+This is the circle case of the suspension-unit calculation for Eilenberg--Mac Lane spaces \cite{licatafinster}, followed by the equivalence between loops of a truncation and the truncation of loops. The south pole of $C(T)$ determines a loop $h_T=\rho_T(\mathrm{South})$. Define a type of polar parameters and a sphere over it by
+\[
+ \mathcal B=\sum_{T:\mathcal T_2}K_T,\qquad
+ V_{(T,k)}=T*(0_T=k).
+\]
+The map $b=(T,k)\mapsto V_b$ is a family of spheres. Give $V_b$ the map $a_b$ induced by exchange of the two elements of $T$ and by left concatenation by $h_T$ on $(0_T=k)$. Define the total frame type of this family by
+\[
+                   A=\sum_{b:\mathcal B}\sum_{x:V_b}
+                              (\tr x_2=\tr{a_bx}_2).
+\]
+The following computation relates it to the plane.
+
+\begin{lemma}\label{lem:polar}
+There is an equivalence $A\simeq P$. The type $\mathcal B$ is $2$-truncated. For any $1$-type $D$ and any $f:D\to\mathcal B$, the map to $P$ obtained from the restriction of the above frame family along $f$ has $1$-truncated fibres.
+\end{lemma}
+\begin{proof}
+We describe the decomposition giving the equivalence. Flatten the dependent sum over the join $T*(0_T=k)$. Its left, right, and overlap types over $b$ are
+\begin{align*}
+ L_b&=\sum_{t:T}Q_b(\mathrm{inl}\,t),\\
+ R_b&=\sum_{y:0_T=k}Q_b(\mathrm{inr}\,y),\\
+ E_b&=\sum_{t:T}\sum_{y:0_T=k}Q_b(\mathrm{inl}\,t),
+\end{align*}
+where $Q_b(x)=(\tr x_2=\tr{a_bx}_2)$. The first map forgets $y$, and the second transports the path in $Q_b$ along the join meridian. Thus $A$ is the pushout of the dependent sums of these three types over $\mathcal B$.
+
+The left sum is contractible. A mark $t:T$ trivializes the two-element set, and the type of marked two-element sets is contractible. At the standard pole the path type $Q_b(\mathrm{inl}\,t)$ is equivalent to $(0_T=k)$: the equivalence is the suspension unit of the equatorial circle, transported along the join-suspension equivalence. Therefore the remaining sum over $k$ is a based path type, which is contractible.
+
+In the right sum the mark $y:0_T=k$ contracts the sum over $k$ to $k=0_T$, $y=1$. The two join points on the equator are then the images of the north and south poles of $C(T)$ under $\rho_T$. Using $T*(\Sigma T)\simeq\Sigma(T*T)$, the same suspension-unit equivalence identifies the remaining path type with $T*T$. Thus the right sum is $\sum_{T:\mathcal T_2}T*T$, the projective line. In the overlap sum, transport of $Q_b$ along the meridian gives the right sum with one element of $T$ marked. The mark is recovered by the reverse meridian; hence this sum is equivalent to $\mathbf 2*\mathbf 2$ and its right projection forgets the mark. The left projection lands in the contractible left sum. These equivalences identify the flattened span with the cone-attachment span for $P$ in Section~\ref{sec:octa}. The path on the overlap is induced by transport in $Q_b$.
+
+For the truncatedness assertion, $\mathcal T_2$ is a $1$-type and each $K_T$ is a $2$-type. Thus $\mathcal B$ is a $2$-type. Every map $f$ from a $1$-type into a $2$-type has $1$-truncated fibres. The map of restricted total frame types is a pullback of $f$ and has the same truncatedness. Composing with the equivalence just constructed proves the final assertion.
+\end{proof}
+
+\subsection{Charts and their agreement}
+A polar chart on an antipodal sphere $(S,a)$ consists of a parameter $b:\mathcal B$, an equivalence $e:S\simeq V_b$, and a homotopy $\alpha:e a\sim a_b e$. It acts on the path-space bundle by
+\begin{equation}\label{eq:chart}
+ (x,p)\longmapsto
+ \bigl(e(x),\ap(\Tr e2)(p)\cdot\ap(\tr{-}_2)(\alpha_x)\bigr),
+\end{equation}
+where $\alpha_x:e(a(x))=a_b(e(x))$. In particular this action is an equivalence on the frame type for a fixed chart. Applying $A\simeq P$ gives the chart map to $P$.
+
+An axis mark gives a decomposition into two polar disks with a square equator. A diagonal mark gives two disks with a hexagonal equator, using the subdivision by flags. Both equators are circles equipped with the simultaneous sign change. Parametrizing the equators by the corresponding suspended two-element set gives the polar parameter $b$ and the equivariance homotopy in \eqref{eq:chart}. The construction is made in the families over the marked torsors. In the diagonal chart we exchange the two poles, by an equivalence commuting with $a_b$, to obtain the orientation in Lemma~\ref{lem:chartcomparison}.
+
+\begin{lemma}[Polar chart comparison]\label{lem:chartcomparison}
+There are maps $l_U:U\to P$, $l_V:V\to P$, induced by the square chart and the pole-exchanged hexagonal chart respectively, and a specified homotopy
+\begin{equation}\label{eq:chartagree}
+                          l_Uu\sim l_Vv.
+\end{equation}
+Both maps have $1$-truncated fibres.
+\end{lemma}
+\begin{proof}
+For the truncatedness, use the marked base $\sum_T I_T$ or $\sum_T J_T$. These are $1$-types, and the charts give maps of these bases into $\mathcal B$. Equation \eqref{eq:chart} is the induced equivalence of the respective frame fibres. Thus Lemma~\ref{lem:polar} applies.
+
+ On a doubly marked sphere, compare the two descriptions after a common subdivision of the two polar disks. The comparison is made using the vertices, directed incidences and triangle flags of Section~\ref{sec:octa}. For maps from this complex into a type $Y$ the mapping-out equivalence consists of
+\[
+ y_v:Y,\qquad p_{vw}:y_v=y_w,\qquad
+                  p_{vw}\cdot p_{wz}=p_{vz}
+\]
+for each vertex, directed edge and triangle, respectively. The equality of two such maps is specified by paths $s_v$ at vertices, squares $p_{vw}\cdot s_w=s_v\cdot p'_{vw}$ at the edges, and compatibility of these squares with the two triangle fillings. This follows from the identity type of the displayed dependent sum.
+
+The normal form for the comparison of the two polar axes uses a triple join $\mathbf 2*(T*T)$; label its two marked pairs of rays by $x_s,y_s$ for $s:T$. Writing $\bar s$ for the other element of $T$, exchange of the two pairs followed by reversal of one pair has the action
+\begin{equation}\label{eq:quarter}
+                        x_s\mapsto y_s,\qquad y_s\mapsto x_{\bar s}.
+\end{equation}
+On $T*T$ this is a quarter-turn of the square. It extends over the suspension. The homotopy from the identity is the square rotation: on vertices follow the corresponding edge, on edges use the two adjacent paths on the square, and on the suspension meridians use the resulting homotopy of the equator. The remaining polar comparison is obtained by applying the circle chart to this normal form. In the implementation, the map of the normal form for the coordinate chart is the triple-join permutation followed by the equatorial angle map. The diagonal map is this map after exchanging the two marked pairs; pole exchange gives exactly \eqref{eq:quarter}. This supplies the orientation correction before reading the frame paths.
+
+The transfer to the flag complex identifies the signed rays and incidence paths and compares the triangle fillings under these identifications. The proof checks the diagonal ray values against the normalized equatorial tour, then identifies the physical triangular drawings of the diagonal disk with that tour. Composing this comparison with the square-disk calculation yields the common comparison on the physical flags. In these comparisons the orientation correction acts on the meridian as well as on its endpoints. The resulting comparison of equivariant chart readings gives \eqref{eq:chartagree} by \eqref{eq:chart}, after the path in the polar parameter type is included. Invariance under relabelling the sign and incidence sets gives a homotopy on $F$.
+
+The full ray, incidence and triangle calculations in this last step are given by the checked terms \nolinkurl{DiagonalChartMarks.both}, \nolinkurl{PhysicalMixedAgreement.comparison}, and \nolinkurl{OctahedralCellComparison.compare}. The term \nolinkurl{IntegralFlagAgreement.agreement} assembles these calculations into \eqref{eq:chartagree} for arbitrary torsors, axes, diagonals and frames. We use the checked triangle comparisons in this step.
+\end{proof}
+
+With \eqref{eq:chartagree} the pushout recursor defines $l:M\to P$. The other map $r$ is given by forgetting the marks, with its evident agreement on $F$. All six arrows of \eqref{eq:diagram} now satisfy Proposition~\ref{prop:descent}. We will prove that the type
+\begin{equation}\label{eq:E}
+                 E=P\PO_M W
+\end{equation}
+is contractible. This will complete the construction of the required family.
+
+\section{Fundamental groups and dimension}\label{sec:fund}
+
+We first compute fundamental groups and homotopy dimension for the spaces in \eqref{eq:diagram}.
+
+\subsection{Fundamental groups}
+The frame family over a sphere has a circle as fibre. Its $2$-connected cover is a $3$-sphere. In the polar coordinates the relevant circle bundle is obtained by the antipodal path family in the $2$-truncation; the boundary map from $\pi_2$ of the sphere to $\pi_1$ of the circle is multiplication by two, up to the common choice of orientation. Thus the frame over a fixed torsor has fundamental group of order two. Over the classifying type of $O$ the extension of fundamental groups is the binary octahedral group. The actual group identifications can be computed by lifting the rotation paths and comparing their products in the frame coordinates. Write $\widetilde O$ for the binary octahedral group, $Q_{16}$ for the generalized quaternion group of order $16$, and $\Dic_3$ for the dicyclic group of order $12$. The resulting diagram of groups, in the chosen coordinates, is
+\begin{equation}\label{eq:groups}
+\begin{tikzcd}[column sep=huge,row sep=large]
+ & C_4\ar[dl,hook]\ar[dr,hook]&\\
+ Q_{16}\ar[d,"\chi_a"']\ar[rrd,hook,crossing over]&&\Dic_3\ar[lld,"\chi_d"']\ar[d,hook]\\
+ C_2&&\widetilde O .
+\end{tikzcd}
+\end{equation}
+As in \eqref{eq:diagram}, this denotes two cocones: the two inclusions into $\widetilde O$ and the two sign characters into $C_2$. The $2$-truncations of the frame types are $1$-types, so the group coordinates also compute maps from these truncations into $K(A,2)$.
+
+For specificity, the multiplication table of $\widetilde O$ in the proof has normal forms $a^i u^j c^t$, where $0\leq i<8$, $0\leq j<2$, $0\leq t<3$. The generators correspond classically to
+\[
+ a=(1+\mathbf k)/\sqrt2,\qquad u=(-\mathbf i+\mathbf j)/\sqrt2,\qquad
+ c=-(1+\mathbf i+\mathbf j+\mathbf k)/2.
+\]
+Here $\mathbf i,\mathbf j,\mathbf k$ denote the quaternion units. These expressions specify the generators of the table of $48$ normal forms. The subgroups $Q_{16},\Dic_3,C_4$ are generated by $(a,u),(c,u),u$, respectively. The sign character on $Q_{16}$ takes $a\mapsto+1$ and $u\mapsto-1$. The diagonal sign character on $\Dic_3$ takes $c\mapsto+1$ and $u\mapsto-1$. In particular they agree on $C_4$. The comparisons with the chart maps use the polar pole labels: the character records whether a lifted loop exchanges the two labels. The finite group calculation and the identification of the actual maps are supplied in \nolinkurl{BinaryOctahedral.v} and the frame fundamental-group and axial-character modules.
+
+\begin{lemma}\label{lem:pi1}
+The type $E$ in \eqref{eq:E} is simply connected.
+\end{lemma}
+\begin{proof}
+All the types of the pushout diagram are connected. In particular the homotopy pushout of the connected marked types is connected. Consider any pair of compatible maps from $P,W$ into a $1$-type. With basepoint paths supplied by the compatibility on $M$, they induce homomorphisms on the groups in \eqref{eq:groups}. On the axial subgroup the two homomorphisms agree after the respective maps into the end groups. Thus the element $a$ maps to the identity under the homomorphism on $\widetilde O$, because $\chi_a(a)=1$. The conjugates of the quarter-turn generate the rotation group $O$. The corresponding element $a$ normally generates $\widetilde O$: its image is a quarter-turn, and $a^4$ generates the central kernel of $\widetilde O\to O$. This can also be verified by enumeration of the normal forms. It follows that the homomorphism on $\widetilde O$ is trivial. Since the axis sign character is surjective, the one on $C_2$ is trivial as well.
+
+By connectedness and the mapping-out description of maps into a $1$-type (or the van Kampen theorem for the pushout), the resulting map on the pushout has trivial fundamental group action. In particular the unit $E\to\Tr E1$ has trivial action on loops and is nullhomotopic. The connected $1$-truncation is contractible. In the formal proof this argument is performed using loop relations on the two sides: the oriented axis cover kills the oriented axial loops, the finite normal-generation test kills the rotation loops, and surjectivity of the sign character kills the projective-plane loop.
+\end{proof}
+
+\subsection{Homotopy dimension}
+We use the following definition of homotopy dimension.
+\begin{definition}
+A type has homotopy dimension at most $d$ if every family of $(d-1)$-connected types over it merely admits a section.
+\end{definition}
+This dimension bound is invariant under equivalences. The pushout of $A\leftarrow C\to B$ has dimension at most $d$ if the ends have dimension at most $d$ and $C$ has dimension at most $d-1$: choose sections on the ends merely, and then choose a matching dependent path on the overlap. The path fibres are $(d-2)$-connected, so the hypothesis on $C$ supplies a mere matching section. Eliminate these choices into the mere existence of the glued section. A finite cover of a type of dimension at most $d$ has the same dimension bound, by forming the dependent product of the given family over the finite covering fibres.
+
+\begin{lemma}\label{lem:dim}
+The frame types $F,U,V,W$ have homotopy dimension at most three, $P$ has dimension at most two, and $E$ has dimension at most five.
+\end{lemma}
+\begin{proof}
+For $P$ use the cone attachment of the projective line, which is a circle, along a map from a circle. For the frame types the dimension estimate uses the flag presentation of the sphere. At a vertex of the subdivision the circle of directions is identified with the realization of the vertex link, a finite polygon. The total indexed sets of directed edges and link edges over the rotation torsors are finite, since their labelled incidences determine the relevant rotations. Their graph quotient has dimension at most one. The rank filtration of the flag realization adds the edge and triangle directions in two further steps. Applying the pushout dimension argument to the flattened path-space bundle gives dimension at most three for $W$. More explicitly, the dimension estimate for the total space over the flag vertices is the vertex-link calculation \nolinkurl{VertexLinkDimension.vertex_dimension}; the subsequent two attachments give \nolinkurl{octahedral_frame_dimension}. The same bound for the marked frames follows by finite covers. The inner pushout $M$ has dimension at most four, and the outer pushout $E$ at most five.
+\end{proof}
+
+\section{Cohomology of the total space}\label{sec:cohom}
+
+We use cohomology represented by Eilenberg--Mac Lane types, with abelian coefficients $A$. For a connected type $X$ write $H^q(X;A)=\Tr{X\to K(A,q)}0$ for $q>0$. In these degrees it agrees with reduced cohomology, with the zero represented by a constant map.
+
+For degree zero we use $H^0(X;A)$ given by maps into the underlying set of $A$. For a span $X\xleftarrow{f}Z\xrightarrow{g}Y$, the mapping-out equivalence for its pushout gives the Mayer--Vietoris sequence in these degrees. We recall the representative form used in the proof. If two maps $X,Y\to K(A,q)$ are compatible on $Z$, and both classes vanish, choose their nullhomotopies merely. The remaining gluing datum is a function from $Z$ into the loop type of $K(A,q)$. If every such function is, up to homotopy, the difference of restrictions of functions on $X,Y$, alter the nullhomotopies by these functions. The modified nullhomotopies agree along the gluing paths, giving a nullhomotopy on the pushout. Thus it suffices that the restriction difference
+\[
+ H^q(X;A)\oplus H^q(Y;A)\longrightarrow H^q(Z;A)
+\]
+have zero kernel and that the difference in degree $q-1$ be surjective. The construction is valid for any abelian group of the indicated universe. It is the representative-level proof of the relevant segment of Mayer--Vietoris, and allows the mere choices to be eliminated into vanishing of a cohomology class.
+
+\subsection{The lower degrees}
+Write $D^q$ for the compatible pairs
+\[
+ H^q(U;A)\times_{H^q(F;A)}H^q(V;A).
+\]
+The four marked restrictions induce a homomorphism
+\begin{equation}\label{eq:lower}
+ \theta_q:H^q(P;A)\oplus H^q(W;A)\longrightarrow D^q,
+\end{equation}
+with the sign convention $-l^*+r^*$ on each component.
+
+\begin{lemma}\label{lem:low}
+For $q=1,2$, the map \eqref{eq:lower} is an isomorphism. The restriction $H^q(V;A)\to H^q(F;A)$ is surjective for $q=0,1$.
+\end{lemma}
+\begin{proof}
+In degree one, use \eqref{eq:groups}. Characters of $Q_{16}$ have values $s,t$ at $a,u$ with $2s=2t=0$, and characters of $\Dic_3$ are determined by a value of order dividing four at $u$. The global parity character of $\widetilde O$ sends $a,u$ to the nontrivial element of $C_2$, while the axial sign character kills $a$. The abelianizations of $Q_{16}$, $\Dic_3$ and $\widetilde O$ are $C_2\times C_2$, $C_4$ and $C_2$, respectively. These follow from the binary group presentations or from the finite multiplication table. Compatibility on $C_4$ fixes the diagonal character once the axial one is fixed. The difference of the two characters on the ends, on the axial generators, has coordinates $(y,y-x)$ for $x,y\in A[2]$. This is an invertible transformation of $A[2]^2$. Thus \eqref{eq:lower} is an isomorphism in degree one. The diagonal abelianization restricts isomorphically to the common cyclic group, giving the stated surjectivity. Degree zero follows from connectedness.
+
+In degree two the computation is of central extensions. We describe the calculation by evaluating relators in central extensions with coefficients in $A$. For each cohomology class of the cyclic, binary octahedral or axial group one chooses lifts of its defining group words into the associated central extension. The relators evaluate in the central copy of $A$. Changing lifts changes the residues by doubles. For the cyclic group the residue is the square of a lift of its generator. For the binary octahedral group the residue is the value of $(ac)^2a^{-4}$ on the chosen lifts of $a,c$. For the axial group the two words on lifts of $a,u$ are $uau^{-1}a$ and $u^2a^{-4}$. These are words which are trivial in the respective finite groups. Their values lie in the central kernel. The calculation used in the proof has the following properties:
+\begin{enumerate}
+\item Each class merely admits a residue representative; the residue for a difference is the difference of the residues. If every residue is a double in $A$, the class vanishes.
+\item The class pulled back from $C_2$ with representative $s$ has cyclic residue $s$. Pullback along global parity gives binary octahedral residue $-s$. The axial sign character and the restriction of global parity have axial residues $(0,s)$ and $(s,-s)$, respectively.
+\item If the axial class is zero then both residues are doubles.
+\end{enumerate}
+ They follow by changing the lifts of the generators in the presentations and collecting the central terms. For example, the cyclic residue of the lift of the involution is its square in the central subgroup, and changing the lift by $a\in A$ adds $2a$. For the axial words the changes in the two central terms, when the lifts are changed by $x,y\in A$, are $2x$ and $2y-4x$. For the binary word on $a,c$ the change is $2y-2x$. The converse splitting tests use the finite group relations to construct sections of the extensions. The central word tests are constructed in \nolinkurl{ConcreteWordResidues.v}, \nolinkurl{SignClassWords.v} and \nolinkurl{WordClassDetection.v}; the comparison of the residue representatives of the pullbacks is \nolinkurl{BinaryAxialRestriction.v}.
+
+The classes of $P$ are generated by pullback from its classifying map $P\to BC_2$: the cone presentation and the universal two-element family give the extension of the degree-two class. In the retained calculation this is the comparison \nolinkurl{SmallPlaneClasses.generated}; the axial restriction calculation in \nolinkurl{ClassifiedSquare.chart} includes the identification with these plane classes. The word calculation can thus be applied to the plane leg as well.
+
+Here is how these word calculations imply the desired result. Write $s,t$ for representatives on the two end groups, using the negative sign for the binary residue. The axial difference has residues
+\[
+                          (t,-s-t).
+\]
+This transformation is invertible over any abelian group, with inverse $(p,q)\mapsto(-p-q,p)$. Given an axial class, choose a residue pair merely, use this inverse and the two end classes supplied by the cyclic representatives. The new axial class has the same residue, so the difference vanishes by (1). This proves surjectivity. If the axial difference vanishes, (3) implies that both entries of $(t,-s-t)$ are doubles; the inverse transformation shows that $s,t$ are doubles, so the two end classes vanish by (1). Thus the axial restriction difference is an isomorphism. A central extension of the diagonal group detected as split on the common cyclic subgroup splits on the whole diagonal group; this is the companion word calculation \nolinkurl{DiagonalBGInjection.diagonal}. Consequently restriction on degree-two diagonal classes is injective. Given a compatible axial and diagonal pair, invert the axial restriction difference. Its restrictions to the common cyclic subgroup agree with the given diagonal class, so injectivity identifies the diagonal component. This proves \eqref{eq:lower} in degree two.
+
+Finally, the passage from group cohomology to the indicated cohomology classes of frames uses their $1$-truncated $2$-truncations, and the specified coordinates of \eqref{eq:groups}. It is carried out in \nolinkurl{SmallOrbitExactness.exactness}.
+\end{proof}
+
+Mayer--Vietoris for the inner pushout $M$ and Lemma~\ref{lem:low} show that $H^q(M;A)\simeq D^q$ for $q=1,2$. Indeed the kernel of the restriction of $H^q(M;A)$ to the two ends is the cokernel of the difference in degree $q-1$, which vanishes by the last assertion. Thus the difference of restrictions from $P,W$ to $M$ is an isomorphism in degrees one and two.
+
+\subsection{The top degrees}
+The remaining calculation uses the covering degrees \eqref{eq:degrees}. The following lemma determines the restriction maps and the preceding Mayer--Vietoris difference map in the top degrees.
+
+\begin{lemma}\label{lem:upper}
+The following hold for any abelian coefficient group $A$.
+\begin{enumerate}
+\item $H^2(V;A)\to H^2(F;A)$ is surjective.
+\item The restriction $H^3(W;A)\to H^3(U;A)\oplus H^3(V;A)$ is injective and every compatible pair in its codomain is in its image.
+\item The difference $H^3(U;A)\oplus H^3(V;A)\to H^3(F;A)$ is surjective.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (1), pass to the $1$-truncations of the two frame spaces, which agree with their $2$-truncations. The inclusion of the common cyclic subgroup into $\Dic_3$ has index three. Transfer along its three cosets gives a homomorphism to the cyclic group; its restriction is an automorphism (the odd automorphism in the finite transfer calculation). Composing with its inverse gives a retraction at the level of the connected $1$-types. In the marked coordinates \nolinkurl{FlagSecondRestriction.extends} constructs the extension and its comparison. Applying this to $K(A,2)$ gives (1).
+
+For (2) and (3), use the flag presentation and flatten the circle bundle over its vertices, edges and triangles. In top degree a map into $K(A,3)$ is, up to homotopy, represented by data on oriented triangular chambers with the circle direction. This is the relative mapping-out calculation on the vertex links and the edges of the subdivided octahedron. The lower data can be chosen constant by connectivity of the target and the dimension estimates, and the remaining chamber coefficient belongs to the third homotopy group. The proof retains the boundary paths of these chamber representatives. The oriented chamber calculations are \nolinkurl{FrameTopCohomology.v} and \nolinkurl{FrameGenerators.v}.
+
+Under a finite covering of marked spaces, the pullback of such a representative has one copy on each lifted chamber. The count is the number of ways of supplying the omitted mark. The oriented incidence calculation gives the same sign on all lifted copies. The four multiplicities in \eqref{eq:degrees} thus yield the two coprime counts $4,3$ on the common marked space and $3,4$ on the unmarked space. Addition of chamber representatives and the identity $4-3=1$ give joint detection on the unmarked space, extension of a compatible pair to the unmarked space, and surjectivity of the difference on the common marked space. In integer coefficient coordinates the underlying calculation on a compatible pair $(x,y)$ is $4x=3y$: the common coefficient can be taken to be $y-x$, since $3(y-x)=x$ and $4(y-x)=y$. The difference $4w-3w=w$ gives the third assertion. These equations work over any abelian group.
+
+In the oriented chamber calculation, \nolinkurl{FrameChamberSquare.joint} and \nolinkurl{FrameChamberSquare.solve} construct respectively the joint detection and the compatible-pair extension, using the connected incidence and orientation calculations, while \nolinkurl{TopRestrictionDifference.difference} constructs the difference from a representative on the common marked space.
+\end{proof}
+
+By (1), the restriction from $H^3(M;A)$ identifies it with the compatible pairs in degree three, as in the lower degrees. By (2), $H^3(W;A)\to H^3(M;A)$ is an isomorphism. Also $H^3(P;A)=0$ by its dimension. Assertion (3) and the dimension bound on $U,V$ give $H^4(M;A)=0$ from the inner Mayer--Vietoris sequence.
+
+\begin{proposition}\label{prop:acyclic}
+For every small abelian group $A$,
+\[
+                        \widetilde H^q(E;A)=0
+                         \qquad(2\leq q\leq5).
+\]
+\end{proposition}
+\begin{proof}
+For the outer pushout use the Mayer--Vietoris tests at the beginning of the section. The difference maps from $P,W$ to $M$ in degrees one, two and three are isomorphisms by the preceding lemmas. In degree four the end groups vanish by dimension and $H^4(M;A)=0$ by the inner calculation. The end groups in degree five also vanish. Thus the kernel in each degree from two through five is zero and the difference in the preceding degree is surjective. This proves the result. The checked representative proofs are assembled as \nolinkurl{IntegralDegreeTests.verified} (degrees two to four) and \nolinkurl{MarkedTopTests.fifth_test}. The latter uses the difference with multiplicities four and three directly, followed by the dimension bound.
+\end{proof}
+
+\section{The delooping theorem}\label{sec:delooping}
+
+We finish the proof using a finite-dimensional form of the acyclicity criterion.
+\begin{lemma}\label{lem:acyclic}
+Let $X$ be a simply connected pointed type of homotopy dimension at most $d$, where $d\geq2$. Suppose $\widetilde H^q(X;A)=0$ for every abelian group $A$ in the universe of a small model of $X$ and $2\leq q\leq d$. Then $X$ is contractible.
+\end{lemma}
+\begin{proof}
+Work in the small model. If $X$ is $(q-1)$-connected, its $q$-truncation is a $K(\pi_q(X),q)$. Indeed it is a $q$-type with just that possible nonzero homotopy group; equivalently use the classification of connected truncated Eilenberg--Mac Lane types. Here $q\geq2$ so the coefficient group is abelian. The truncation unit of $X$, under this equivalence, represents an element of $\widetilde H^q(X;\pi_q(X))$. By hypothesis it is merely nullhomotopic. Eliminate into the proposition that the truncation is contractible: the nullhomotopy of the unit descends to the contraction by truncation induction into its identity types. Thus $X$ is $q$-connected. Iterate from simple connectedness up to $d$.
+
+For a chosen point $x_0$, the family $x\mapsto(x_0=x)$ is now $(d-1)$-connected. The dimension hypothesis supplies a mere section, which contracts $X$. Since $\isContr(X)$ is a proposition, the mere section suffices.
+\end{proof}
+
+To apply the lemma we use a small presentation of $E$ whose homotopy groups lie in the coefficient universe. This presentation is obtained by using the small classifying type of the finite group, the equivalent associated flag families and path fibres, and the cone presentation of $P$. Smallness is preserved by the finite sums and pushouts used above. The source transfers the vanishing tests and dimension bound along the equivalence with that presentation, in \nolinkurl{SmallOrbitPushout.v} and \nolinkurl{SmallCohomologyContraction.v}.
+
+Apply Lemma~\ref{lem:acyclic} with $d=5$ using Lemmas~\ref{lem:pi1}, \ref{lem:dim} and Proposition~\ref{prop:acyclic}. Thus $E$ is contractible. Proposition~\ref{prop:descent} now gives a family over $B$ with contractible total type. At the point represented by the basepoint of $P$ its fibre is the $2$-connected cover of $P$, pointedly equivalent to $\Sph^3$ by Section~\ref{sec:octa}. Lemma~\ref{lem:bundle} supplies the pointed loop equivalence and connectedness of $B$. This proves Theorem~\ref{thm:main}.
+
+\section{Consequences}\label{sec:consequences}
+
+\subsection{Quaternionic multiplication and projective spaces}
+Fix the inverse pointed equivalence $e:\Sph^3\simeq_*\Omega B$. Put
+\[
+                 x\cdot y=e^{-1}(e(x)\cdot e(y)).
+\]
+The specified inverse laws of $e$ transfer the loop units, inversion and associator. The pentagon is obtained by transporting the pentagon of concatenation. For the latter one may prove the equality for strings of composable paths with variable endpoints, by path induction on all the paths; the identity string supplies the normalized filler. The same construction gives normalized higher rebracketing comparisons, including the five-input associahedron. The formalization supplies the pentagon, unit triangle and five-input compatibility.
+
+There is a uniform projective-space construction from the pointed delooping, in the manner of the iterated joins in Milnor's universal-bundle construction \cite{milnor}. For $b:B$ put $L_b=(b_0=b)$. Let $L_b^{*(n+1)}$ be the iterated join of $n+1$ copies, and define
+\[
+ \HP^n=\sum_{b:B}L_b^{*(n+1)},\qquad
+ p_n:\sum_{(b,z):\HP^n}L_b\longrightarrow\HP^n.
+\]
+The projection $\HP^n\to B$ classifies the family $p_n$. Each fibre of $p_n$ is merely equivalent to $\Sph^3$. There is a specified equivalence of its total space with the join $L_{b_0}^{*(n+1)}$, since the sum $\sum_b L_b$ is contractible. Explicitly transport the join coordinate along the inverse of the given path $b_0=b$; the inverse inserts the reflexivity path. The sphere join formula thus identifies the total space of $p_n$ with $\Sph^{4n+3}$.
+
+Flatten the next join $L_b^{*(n+1)}*L_b$. The left sum is $\HP^n$, the right sum is $\sum_b L_b$, and the overlap sum is the total space of $p_n$. Its projections are $p_n$ and the map forgetting the join coordinate. The right sum is contractible, so we obtain an equivalence
+\begin{equation}\label{eq:proj}
+             \HP^{n+1}\simeq\operatorname{Cofib}(p_n)
+\end{equation}
+whose computation on the inclusion of $\HP^n$ is the cofiber inclusion. In particular $\HP^0\simeq\one$, $\HP^1\simeq\Sph^4$, and $\HP^2$ is the cofiber of the corresponding projection $\Sph^7\to\Sph^4$. Collapsing the lower stage in \eqref{eq:proj} gives $\HP^{n+1}/\HP^n\simeq_*\Sph^{4n+4}$.
+
+On $\HP^1$ the meridian computation of the classifier is the inverse of the loop represented by the join coordinate. Thus the path-space family is the Hopf family for the loop-induced multiplication, with the order and inversion of the transition determined by this computation. Its extension over $\HP^2$ retains the transition data. This supplies the quaternionic projective tower associated to the specific $B$ constructed above.
+
+The infinite stage is equivalent to $B$. Sequential colimits commute with the dependent sum over the fixed base \cite{sequential}. Over $b$, the sequence of joins is connected by the left join inclusions. If $L_b$ has a point, each inclusion is nullhomotopic by the join meridians to that point in the right factor. A sequential colimit of such a sequence is contractible: one may shift each stage once, replace the transition maps by the chosen constant maps by the homotopy invariance of the sequential colimit, and contract the colimit of the constant-map sequence. In the latter colimit the path from a point of stage $n$ to the centre of the next stage is the structure path, and the centres are linked by those same paths; the colimit eliminator gives a contraction. Connectedness of $B$ gives a mere point of $L_b$ and contractibility of the colimit is a proposition. We therefore have
+\[
+                         \HP^\infty\simeq_* B.
+\]
+
+\subsection{The Cayley--Dickson multiplication}
+We now fix the sphere/join coordinates used for the first doubling in \cite{br}. Let $\mu_{\mathrm{CD}}$ be that multiplication on $\Sph^3$, and $h_{\mathrm{CD}}:\Sph^7\to\Sph^4$ the corresponding Hopf projection. Let $j:\Sph^4\to B$ denote the bottom classifying map of \eqref{eq:proj}. The selected comparison in the formalization proves the following statement for these specific maps.
+\begin{theorem}\label{thm:CD}
+There is a specified homotopy from the constant map at $b_0$ to $j\circ h_{\mathrm{CD}}$. In the specified sphere coordinates the original Cayley--Dickson multiplication agrees with the loop-induced multiplication. Hence it admits an associativity homotopy.
+\end{theorem}
+The proof constructs the nullhomotopy using the chosen longitude paths.
+
+Clutching compares the two multiplications by testing the attachment into $B$. With the fixed sphere and bottom-cell coordinates, the attachment criterion relates the nullhomotopy to the family of comparison paths of the multiplications. In the geometric proof the comparison is reduced to the longitude diagrams of the two sphere products. The equatorial circle is the join of two two-element sets; simultaneous sign exchange there has a specified homotopy to the identity, obtained by following two successive edges of the square. The two hemispheres extend this circle motion to squares. The comparison uses common equatorial caps for the squares at both poles.
+
+The cap comparison is done first in the equatorial circle, where its path types are sets. The two specified caps agree when they have the same boundary there. Their images in the sphere give common candidates at the poles. To identify a hemisphere cap with the corresponding image, compare the two readings of the column, one through the disk and one through the sphere. The join computation identifies the unmarked column; the boundary paths of the marked square are restored using interchange, including the inverse-path computation on the reversed edge. The two resulting cubes identify the hemisphere caps with the common equatorial images. Gluing the hemisphere squares and evaluating the longitude diagrams yields a specified comparison of the products. The clutching criterion supplies the displayed nullhomotopy of the attachment.
+
+The full cap cubes are the closed terms in \nolinkurl{CDCarrierCapCubes.v}; \nolinkurl{CDSelectedAttaching.v} assembles them. The theorem is the public nullhomotopy and multiplication comparison in \nolinkurl{CDSelectedNullhomotopy.v}. The associativity comparison follows by using the specified comparison at each inner and outer product and using the loop associator, followed by the reverse comparison at the other bracketing.
+
+\subsection{Further doubling}
+To apply the Cayley--Dickson theorem of \cite{br}, one also needs the conjugation and negation laws of its imaginaroid. In the loop-induced coordinates, suspension reflection is compared with loop inversion. The identity and reversed-product laws then follow from the loop inverse laws. The specified negation homotopy to the identity supplies its compatibility with multiplication. Together with the associator this supplies the hypotheses of the doubling construction. For the original product use the associator just constructed with its original sphere reflection and imaginaroid data. Consequently the join $\Sph^3*\Sph^3\simeq\Sph^7$ has an H-space structure and the Hopf construction gives a pointed projection
+\[
+                    \Sph^{15}\longrightarrow\Sph^8
+\]
+with specified pointed fibre $\Sph^7$. Its cofiber is the synthetic Cayley plane of this construction, and the quotient by its bottom sphere is $\Sph^{16}$.
+
+\section{Formalization}
+
+The module \nolinkurl{SyntheticS3Delooping.v} constructs the pointed type, its connectedness and the loop equivalence of Theorem~\ref{thm:main}. The Rocq release uses ordinary Coq-HoTT and Rocq 9.0.1 with SProp disabled. Its clean build includes the public clients \nolinkurl{Reference.v} and \nolinkurl{Selected.v}, recursive kernel checking and assumption reports. The Cubical Agda development verifies the delooping and the selected comparison with the Cayley--Dickson product. The client \nolinkurl{ThirdProjectionClient.agda} checks the agreement of the pointed octonionic projections after three doublings.
+
+The Rocq supplement \nolinkurl{TorusAndCells.v} identifies the pointed fibre of the maximal-torus map $K(\Z,2)\to_* B$ with $\Sph^2$ and computes the successive cell quotients in Section~\ref{sec:consequences} using the same loop coordinate. The Thom supplements in both systems compute the integral cup-square for the quaternionic and octonionic projections in their specified Thom bases.
+
+The descent argument in Section~\ref{sec:descent} and the finite-dimensional acyclicity criterion in Section~\ref{sec:delooping} apply to other diagrams. The geometric input in this example consists of the polar chart comparison and the central-extension and oriented chamber calculations, for which we use the indicated formal proof terms.
+
+\begin{thebibliography}{9}
+\bibitem{br} U. Buchholtz and E. Rijke, \emph{The Cayley--Dickson construction in homotopy type theory}, Higher Structures \textbf{2} (2018), no.~1, 30--41. \href{https://doi.org/10.21136/HS.2018.02}{doi:10.21136/HS.2018.02}.
+\bibitem{rp} U. Buchholtz and E. Rijke, \emph{The real projective spaces in homotopy type theory}, 2017. \href{https://arxiv.org/abs/1704.05770}{arXiv:1704.05770}.
+\bibitem{highergroups} U. Buchholtz, F. van Doorn and E. Rijke, \emph{Higher groups in homotopy type theory}, 2018. \href{https://arxiv.org/abs/1802.04315}{arXiv:1802.04315}.
+\bibitem{licatafinster} D.~R. Licata and E. Finster, \emph{Eilenberg--MacLane spaces in homotopy type theory}, Proc. LICS, 2014, 66:1--66:9. \href{https://doi.org/10.1145/2603088.2603153}{doi:10.1145/2603088.2603153}.
+\bibitem{milnor} J. Milnor, \emph{Construction of universal bundles, II}, Ann. of Math. (2) \textbf{63} (1956), 430--436.
+\bibitem{mo} S. Mimram and E. Oleon, \emph{Hypercubical manifolds in homotopy type theory}, Math. Structures Comput. Sci. \textbf{36} (2026), e27. \href{https://arxiv.org/abs/2506.19402}{arXiv:2506.19402}.
+\bibitem{sequential} K. Sojakova, F. van Doorn and E. Rijke, \emph{Sequential colimits in homotopy type theory}, Proc. 35th Annual ACM/IEEE Symposium on Logic in Computer Science (LICS), 2020, 845--858. \href{https://doi.org/10.1145/3373718.3394801}{doi:10.1145/3373718.3394801}.
+\bibitem{hott} The Univalent Foundations Program, \emph{Homotopy Type Theory: Univalent Foundations of Mathematics}, Institute for Advanced Study, 2013. \url{https://homotopytypetheory.org/book/}.
+\end{thebibliography}
+\end{document}

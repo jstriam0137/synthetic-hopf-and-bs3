@@ -1,0 +1,148 @@
+{
+  "baseline_archive_sha256": "0ad45851ac85c86ae555b12d9d6a13f047715966c3d4b13502fa400dbc1e3f6e",
+  "candidate": {
+    "all": {
+      "bytes": 3035824,
+      "deterministic_deflate9_zip_bytes": 845078,
+      "files": 375,
+      "lines": 73815
+    },
+    "client": {
+      "bytes": 9163,
+      "deterministic_deflate9_zip_bytes": 1517,
+      "files": 1,
+      "lines": 138
+    },
+    "hott": {
+      "bytes": 2011863,
+      "deterministic_deflate9_zip_bytes": 552789,
+      "files": 154,
+      "lines": 55799
+    },
+    "project": {
+      "bytes": 1014798,
+      "deterministic_deflate9_zip_bytes": 290816,
+      "files": 220,
+      "lines": 17878
+    }
+  },
+  "changed_original_public_declarations_missing": {},
+  "changed_sources": {
+    "project/Carriers/Collage15.v": {
+      "added_names": [],
+      "missing_names": [],
+      "new_bytes": 27306,
+      "old_bytes": 18397
+    },
+    "project/Cochains/FieldReindexing.v": {
+      "added_names": [
+        "reindex_pointwise",
+        "reindex_section",
+        "reindex_section_factor",
+        "reindex_sigma"
+      ],
+      "missing_names": [],
+      "new_bytes": 2253,
+      "old_bytes": 0
+    },
+    "project/Cochains/SectionPost12.v": {
+      "added_names": [],
+      "missing_names": [],
+      "new_bytes": 2346,
+      "old_bytes": 1849
+    },
+    "project/Cochains/SectionPost13.v": {
+      "added_names": [],
+      "missing_names": [],
+      "new_bytes": 2394,
+      "old_bytes": 1881
+    },
+    "project/Cochains/SectionPost14.v": {
+      "added_names": [],
+      "missing_names": [],
+      "new_bytes": 2442,
+      "old_bytes": 1913
+    },
+    "project/Cochains/SectionStageExcision.v": {
+      "added_names": [],
+      "missing_names": [],
+      "new_bytes": 56325,
+      "old_bytes": 102352
+    },
+    "project/Cochains/SourceComparison14.v": {
+      "added_names": [
+        "shadow_lift_constant13",
+        "shadow_lift_constant14"
+      ],
+      "missing_names": [],
+      "new_bytes": 4412,
+      "old_bytes": 3177
+    },
+    "project/Cochains/SourceComparison15.v": {
+      "added_names": [],
+      "missing_names": [],
+      "new_bytes": 2023,
+      "old_bytes": 2246
+    },
+    "project/Cochains/SourceExtension.v": {
+      "added_names": [
+        "MatchingExtension",
+        "based_contraction",
+        "isequiv_map_extension",
+        "map_extension",
+        "source_extension",
+        "target_extension"
+      ],
+      "missing_names": [],
+      "new_bytes": 4151,
+      "old_bytes": 0
+    },
+    "project/Cochains/SourceLayer.v": {
+      "added_names": [
+        "source_layer"
+      ],
+      "missing_names": [],
+      "new_bytes": 1967,
+      "old_bytes": 0
+    },
+    "project/Cochains/SourceOrigin12.v": {
+      "added_names": [
+        "shadow_lift_constant10",
+        "shadow_lift_constant11",
+        "shadow_lift_constant12",
+        "shadow_lift_constant8",
+        "shadow_lift_constant9"
+      ],
+      "missing_names": [],
+      "new_bytes": 5277,
+      "old_bytes": 0
+    }
+  },
+  "lost_source_paths": [],
+  "original": {
+    "all": {
+      "bytes": 3056743,
+      "deterministic_deflate9_zip_bytes": 840193,
+      "files": 371,
+      "lines": 73985
+    },
+    "client": {
+      "bytes": 9163,
+      "deterministic_deflate9_zip_bytes": 1517,
+      "files": 1,
+      "lines": 138
+    },
+    "hott": {
+      "bytes": 2011863,
+      "deterministic_deflate9_zip_bytes": 552789,
+      "files": 154,
+      "lines": 55799
+    },
+    "project": {
+      "bytes": 1035717,
+      "deterministic_deflate9_zip_bytes": 285931,
+      "files": 216,
+      "lines": 18048
+    }
+  }
+}

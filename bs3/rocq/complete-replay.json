@@ -1,0 +1,29 @@
+{
+  "scope": "all stages of replay.sh through final verification",
+  "command": [
+    "bash",
+    "/home/user/octo-bs3-optimization-20261128/release-stock-bs3-laptop-r2/package/replay.sh",
+    "/home/user/octo-bs3-optimization-20261128/release-stock-bs3-laptop-r2/replay"
+  ],
+  "exit": 0,
+  "started_utc": "2026-11-29T18:53:46.879763+00:00",
+  "monotonic_seconds": 4432.240507862996,
+  "user_cpu_seconds": 5399.065985,
+  "system_cpu_seconds": 88.607217,
+  "peak_sampled_aggregate_rss_kib": 4670520,
+  "peak_sampled_process_swap_kib": 968,
+  "sample_interval_seconds": 0.25,
+  "installed_toolchain_seconds_included": 0,
+  "package_manifest_sha256": "7178285c73cbdd4ac6685a938a45cca26b0457be32cd1580fced88b4cee24e19",
+  "two_hour_pass": true,
+  "source_audit_sha256": "d2c0866eb575a9743e6d0e0d242deaa42e9991f9f2de977a24b65c4ac3e02ba5",
+  "verified_files_sha256": {
+    "receipt.json": "406009c52b71049776d5ea0f07d6ce211147a00a64ff2a37c4b64212fb25af53",
+    "steps.json": "739f5df79cc991529fbd3150669d76e018c054dd5cfbc295897b580c2846c30f",
+    "kernel-context.txt": "cdad43bc4763a6fb191f6bb2e8dfdf6b09eebc042c6a1178d48d1dae181d79bd",
+    "inputs.json": "2a7d8e74167d1a429933a99cbfaa40e4f85c26c74665788c6b3b826306e49047",
+    "Selected-assumptions.json": "7c8c4cd3adfac176d892db265e244303405e8503b70e9deb4743f5e5c6bc49e8",
+    "Reference-assumptions.json": "efe9c12259e4452b434f006fa2441f20525a93ed5a861a7261476e28213c5f3a",
+    "logs/kernel-no.log": "7964ca5014339f1908370f431d3023228ce86e6f16a805c87a9597e6c528ade7"
+  }
+}

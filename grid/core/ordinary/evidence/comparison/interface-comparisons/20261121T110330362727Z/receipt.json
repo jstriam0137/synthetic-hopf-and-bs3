@@ -1,0 +1,60 @@
+{
+  "scope": "external interface comparison over two independent warm ordinary-HoTT project trees",
+  "entries": [
+    {
+      "tree": "/home/user/octo-c151-20261120/rocq/optimize-rocq-2imus0_5",
+      "label": "original",
+      "exit": 0,
+      "command": [
+        "/home/user/octo-c151-20261120/toolchain/prefix/bin/rocq",
+        "compile",
+        "-q",
+        "-time",
+        "-noinit",
+        "-indices-matter",
+        "-disallow-sprop",
+        "-R",
+        "hott",
+        "HoTT",
+        "-Q",
+        "project",
+        "SyntheticHopf",
+        "-Q",
+        "client",
+        "Independent",
+        "client/OriginalExcisionContracts.v"
+      ],
+      "source_sha256": "14902067b982bb74cad43eb2e8751001885efbac0e9a10be256942617ea8c6e6",
+      "log_sha256": "53959359fb8d867b306a0e9a941bfcdb76ab0075575c7d894497ce3129d74fea",
+      "object_sha256": "29bc9a5b4da697a9d53e4171ab7acae2465113f110cf7687cc44ecb8b7c0af99"
+    },
+    {
+      "tree": "/home/user/octo-c151-20261120/rocq/optimize-closure-hkvdcti4",
+      "label": "candidate",
+      "exit": 0,
+      "command": [
+        "/home/user/octo-c151-20261120/toolchain/prefix/bin/rocq",
+        "compile",
+        "-q",
+        "-time",
+        "-noinit",
+        "-indices-matter",
+        "-disallow-sprop",
+        "-R",
+        "hott",
+        "HoTT",
+        "-Q",
+        "project",
+        "SyntheticHopf",
+        "-Q",
+        "client",
+        "Independent",
+        "client/OriginalExcisionContracts.v"
+      ],
+      "source_sha256": "14902067b982bb74cad43eb2e8751001885efbac0e9a10be256942617ea8c6e6",
+      "log_sha256": "a49e21ce79f5ad89bf62948afc353f64ef1c05be4b5c145242f7ed481dcbf127",
+      "object_sha256": "6ca20cc57f8896a38edbce9e6861a111c7cdac2fee1a1202326bbd230d4117d9"
+    }
+  ],
+  "status": "passed"
+}

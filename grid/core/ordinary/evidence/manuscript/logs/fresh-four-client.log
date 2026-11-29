@@ -1,0 +1,517 @@
+Chars 69 - 217 [From~HoTT~Require~Import~Basic...] 0.052 secs (0.042u,0.009s)
+Chars 218 - 314 [From~SyntheticHopf~Require~Imp...] 0.056 secs (0.047u,0.009s)
+Chars 315 - 338 [Unset~Allow~StrictProp.] 0. secs (0.u,0.s)
+Chars 339 - 367 [#[local]~Open~Scope~path_scope.] 0. secs (0.u,0.s)
+Chars 368 - 383 [Module~RealRow.] 0. secs (0.u,0.s)
+Chars 386 - 398 [Section~Row.] 0. secs (0.u,0.s)
+Chars 401 - 423 [Context~`{Univalence}.] 0. secs (0.u,0.s)
+Chars 426 - 488 [Definition~hspace~:~IsHSpace~(...] 0. secs (0.u,0.s)
+Chars 491 - 601 [Definition~multiply~:~Sphere@{...] 0. secs (0.u,0.s)
+Chars 604 - 664 [Definition~unit~:~Sphere@{Set}...] 0. secs (0.u,0.s)
+Chars 667 - 750 [Definition~left_unit~x~:~multi...] 0. secs (0.u,0.s)
+Chars 753 - 838 [Definition~right_unit~x~:~mult...] 0. secs (0.u,0.s)
+Chars 841 - 937 [Definition~coherent~:~@IsCoher...] 0. secs (0.u,0.s)
+Chars 940 - 1016 [Definition~left_division~x~:=~...] 0. secs (0.u,0.s)
+Chars 1019 - 1097 [Definition~right_division~y~:=...] 0. secs (0.u,0.s)
+Chars 1100 - 1176 [Definition~projection~:~Sphere...] 0. secs (0.u,0.s)
+Chars 1179 - 1249 [Definition~family~:~Sphere@{Se...] 0. secs (0.u,0.s)
+Chars 1252 - 1361 [Definition~total~:~{z~:~Sphere...] 0. secs (0.u,0.s)
+Chars 1364 - 1459 [Definition~compatibility~u~:~p...] 0.001 secs (0.001u,0.s)
+Chars 1462 - 1551 [Definition~north_chart~:~Spher...] 0. secs (0.u,0.s)
+Chars 1554 - 1643 [Definition~south_chart~:~Spher...] 0. secs (0.u,0.s)
+Chars 1646 - 1779 [Definition~clutch~x~y~:~~~tran...] 0.001 secs (0.u,0.s)
+Chars 1782 - 1870 [Definition~fiber~z~:~hfiber~pr...] 0. secs (0.u,0.s)
+Chars 1873 - 1979 [Definition~north_fiber~:~hfibe...] 0. secs (0.u,0.s)
+Chars 1982 - 2088 [Definition~south_fiber~:~hfibe...] 0. secs (0.u,0.s)
+Chars 2091 - 2211 [Definition~all_fibers~z~:~mere...] 0. secs (0.u,0.s)
+Chars 2214 - 2222 [End~Row.] 0. secs (0.u,0.s)
+Chars 2223 - 2235 [End~RealRow.] 0. secs (0.u,0.s)
+Chars 2236 - 2254 [Module~ComplexRow.] 0. secs (0.u,0.s)
+Chars 2257 - 2269 [Section~Row.] 0. secs (0.u,0.s)
+Chars 2272 - 2294 [Context~`{Univalence}.] 0. secs (0.u,0.s)
+Chars 2297 - 2362 [Definition~hspace~:~IsHSpace~(...] 0. secs (0.u,0.s)
+Chars 2365 - 2478 [Definition~multiply~:~Sphere@{...] 0. secs (0.u,0.s)
+Chars 2481 - 2544 [Definition~unit~:~Sphere@{Set}...] 0. secs (0.u,0.s)
+Chars 2547 - 2633 [Definition~left_unit~x~:~multi...] 0. secs (0.u,0.s)
+Chars 2636 - 2724 [Definition~right_unit~x~:~mult...] 0. secs (0.u,0.s)
+Chars 2727 - 2826 [Definition~coherent~:~@IsCoher...] 0. secs (0.u,0.s)
+Chars 2829 - 2908 [Definition~left_division~x~:=~...] 0. secs (0.u,0.s)
+Chars 2911 - 2992 [Definition~right_division~y~:=...] 0. secs (0.u,0.s)
+Chars 2995 - 3074 [Definition~projection~:~Sphere...] 0. secs (0.u,0.s)
+Chars 3077 - 3150 [Definition~family~:~Sphere@{Se...] 0. secs (0.u,0.s)
+Chars 3153 - 3265 [Definition~total~:~{z~:~Sphere...] 0. secs (0.u,0.s)
+Chars 3268 - 3366 [Definition~compatibility~u~:~p...] 0.001 secs (0.001u,0.s)
+Chars 3369 - 3461 [Definition~north_chart~:~Spher...] 0. secs (0.u,0.s)
+Chars 3464 - 3556 [Definition~south_chart~:~Spher...] 0. secs (0.u,0.s)
+Chars 3559 - 3695 [Definition~clutch~x~y~:~~~tran...] 0.001 secs (0.001u,0.s)
+Chars 3698 - 3789 [Definition~fiber~z~:~hfiber~pr...] 0. secs (0.u,0.s)
+Chars 3792 - 3901 [Definition~north_fiber~:~hfibe...] 0. secs (0.u,0.s)
+Chars 3904 - 4013 [Definition~south_fiber~:~hfibe...] 0. secs (0.u,0.s)
+Chars 4016 - 4139 [Definition~all_fibers~z~:~mere...] 0. secs (0.u,0.s)
+Chars 4142 - 4150 [End~Row.] 0. secs (0.u,0.s)
+Chars 4151 - 4166 [End~ComplexRow.] 0. secs (0.u,0.s)
+Chars 4167 - 4188 [Module~QuaternionRow.] 0. secs (0.u,0.s)
+Chars 4191 - 4203 [Section~Row.] 0. secs (0.u,0.s)
+Chars 4206 - 4228 [Context~`{Univalence}.] 0. secs (0.u,0.s)
+Chars 4231 - 4301 [Definition~hspace~:~IsHSpace~(...] 0. secs (0.u,0.s)
+Chars 4304 - 4420 [Definition~multiply~:~Sphere@{...] 0. secs (0.u,0.s)
+Chars 4423 - 4489 [Definition~unit~:~Sphere@{Set}...] 0. secs (0.u,0.s)
+Chars 4492 - 4581 [Definition~left_unit~x~:~multi...] 0. secs (0.u,0.s)
+Chars 4584 - 4675 [Definition~right_unit~x~:~mult...] 0. secs (0.u,0.s)
+Chars 4678 - 4780 [Definition~coherent~:~@IsCoher...] 0. secs (0.u,0.s)
+Chars 4783 - 4865 [Definition~left_division~x~:=~...] 0. secs (0.u,0.s)
+Chars 4868 - 4952 [Definition~right_division~y~:=...] 0. secs (0.u,0.s)
+Chars 4955 - 5039 [Definition~projection~:~Sphere...] 0. secs (0.u,0.s)
+Chars 5042 - 5118 [Definition~family~:~Sphere@{Se...] 0. secs (0.u,0.s)
+Chars 5121 - 5236 [Definition~total~:~{z~:~Sphere...] 0. secs (0.u,0.s)
+Chars 5239 - 5340 [Definition~compatibility~u~:~p...] 0.001 secs (0.001u,0.s)
+Chars 5343 - 5438 [Definition~north_chart~:~Spher...] 0. secs (0.u,0.s)
+Chars 5441 - 5536 [Definition~south_chart~:~Spher...] 0. secs (0.u,0.s)
+Chars 5539 - 5678 [Definition~clutch~x~y~:~~~tran...] 0.001 secs (0.001u,0.s)
+Chars 5681 - 5775 [Definition~fiber~z~:~hfiber~pr...] 0. secs (0.u,0.s)
+Chars 5778 - 5890 [Definition~north_fiber~:~hfibe...] 0. secs (0.u,0.s)
+Chars 5893 - 6005 [Definition~south_fiber~:~hfibe...] 0. secs (0.u,0.s)
+Chars 6008 - 6134 [Definition~all_fibers~z~:~mere...] 0. secs (0.u,0.s)
+Chars 6137 - 6145 [End~Row.] 0. secs (0.u,0.s)
+Chars 6146 - 6164 [End~QuaternionRow.] 0. secs (0.u,0.s)
+Chars 6165 - 6184 [Module~OctonionRow.] 0. secs (0.u,0.s)
+Chars 6187 - 6199 [Section~Row.] 0. secs (0.u,0.s)
+Chars 6202 - 6224 [Context~`{Univalence}.] 0. secs (0.u,0.s)
+Chars 6227 - 6295 [Definition~hspace~:~IsHSpace~(...] 0. secs (0.u,0.s)
+Chars 6298 - 6412 [Definition~multiply~:~Sphere@{...] 0. secs (0.u,0.s)
+Chars 6415 - 6479 [Definition~unit~:~Sphere@{Set}...] 0. secs (0.u,0.s)
+Chars 6482 - 6569 [Definition~left_unit~x~:~multi...] 0. secs (0.u,0.s)
+Chars 6572 - 6661 [Definition~right_unit~x~:~mult...] 0. secs (0.u,0.s)
+Chars 6664 - 6764 [Definition~coherent~:~@IsCoher...] 0. secs (0.u,0.s)
+Chars 6767 - 6847 [Definition~left_division~x~:=~...] 0. secs (0.u,0.s)
+Chars 6850 - 6932 [Definition~right_division~y~:=...] 0. secs (0.u,0.s)
+Chars 6935 - 7018 [Definition~projection~:~Sphere...] 0. secs (0.u,0.s)
+Chars 7021 - 7095 [Definition~family~:~Sphere@{Se...] 0. secs (0.u,0.s)
+Chars 7098 - 7212 [Definition~total~:~{z~:~Sphere...] 0. secs (0.u,0.s)
+Chars 7215 - 7314 [Definition~compatibility~u~:~p...] 0.001 secs (0.001u,0.s)
+Chars 7317 - 7410 [Definition~north_chart~:~Spher...] 0. secs (0.u,0.s)
+Chars 7413 - 7506 [Definition~south_chart~:~Spher...] 0. secs (0.u,0.s)
+Chars 7509 - 7646 [Definition~clutch~x~y~:~~~tran...] 0.001 secs (0.001u,0.s)
+Chars 7649 - 7741 [Definition~fiber~z~:~hfiber~pr...] 0. secs (0.u,0.s)
+Chars 7744 - 7854 [Definition~north_fiber~:~hfibe...] 0. secs (0.u,0.s)
+Chars 7857 - 7967 [Definition~south_fiber~:~hfibe...] 0. secs (0.u,0.s)
+Chars 7970 - 8094 [Definition~all_fibers~z~:~mere...] 0. secs (0.u,0.s)
+Chars 8097 - 8105 [End~Row.] 0. secs (0.u,0.s)
+Chars 8106 - 8122 [End~OctonionRow.] 0. secs (0.u,0.s)
+@RealRow.total
+     : forall H : Univalence, {z : Sphere 1 & RealRow.family z} <~> Sphere 1
+Chars 8123 - 8144 [Check~@RealRow.total.] 0. secs (0.u,0.s)
+@RealRow.clutch
+     : forall (H : Univalence) (x : Susp Empty) (y : Sphere 0),
+       transport RealRow.family (merid x) (RealRow.north_chart y) =
+       RealRow.south_chart (RealRow.multiply x y)
+Chars 8145 - 8167 [Check~@RealRow.clutch.] 0. secs (0.u,0.s)
+@RealRow.all_fibers
+     : forall (H : Univalence) (z : Sphere 1),
+       merely (hfiber RealRow.projection z <~> Sphere 0)
+Chars 8168 - 8194 [Check~@RealRow.all_fibers.] 0. secs (0.u,0.s)
+Axioms:
+istrunc_truncation :
+  forall (n : trunc_index) (A : Type), IsTrunc n (Trunc n A)
+isequiv_equiv_path :
+  Univalence -> forall A B : Type, IsEquiv (equiv_path A B)
+isequiv_apD10 :
+  Funext ->
+  forall (A : Type) (P : A -> Type) (f g : forall x : A, P x), IsEquiv apD10
+GraphQuotient.GraphQuotient.gqglue :
+  forall (A : Type) (R : A -> A -> Type) (a b : A),
+  R a b ->
+  GraphQuotient.GraphQuotient.gq a = GraphQuotient.GraphQuotient.gq b
+Univalence_implies_Funext : Univalence -> Funext
+Univalence : Type0
+GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue :
+  forall (A : Type) (R : A -> A -> Type)
+  (P : GraphQuotient.GraphQuotient.GraphQuotient R -> Type)
+  (gq' : forall a : A, P (GraphQuotient.GraphQuotient.gq a))
+  (gqglue' : forall (a b : A) (s : R a b),
+             transport P (GraphQuotient.GraphQuotient.gqglue s) (gq' a) =
+             gq' b)
+  (a b : A) (s : R a b),
+  apD (GraphQuotient.GraphQuotient.GraphQuotient_ind P gq' gqglue')
+    (GraphQuotient.GraphQuotient.gqglue s) =
+  gqglue' a b s
+Funext : Type0
+Chars 8195 - 8223 [Print~Assumptions~real_hopf.] 0.176 secs (0.167u,0.009s)
+@ComplexRow.total
+     : forall H : Univalence,
+       {z : Sphere 2 & ComplexRow.family z} <~> Sphere 3
+Chars 8224 - 8248 [Check~@ComplexRow.total.] 0. secs (0.u,0.s)
+@ComplexRow.clutch
+     : forall (H : Univalence) (x : Susp (Susp Empty)) 
+       (y : Sphere 1),
+       transport ComplexRow.family (merid x) (ComplexRow.north_chart y) =
+       ComplexRow.south_chart (ComplexRow.multiply x y)
+Chars 8249 - 8274 [Check~@ComplexRow.clutch.] 0. secs (0.u,0.s)
+@ComplexRow.all_fibers
+     : forall (H : Univalence) (z : Sphere 2),
+       merely (hfiber ComplexRow.projection z <~> Sphere 1)
+Chars 8275 - 8304 [Check~@ComplexRow.all_fibers.] 0. secs (0.u,0.s)
+Axioms:
+istrunc_truncation :
+  forall (n : trunc_index) (A : Type), IsTrunc n (Trunc n A)
+isequiv_equiv_path :
+  Univalence -> forall A B : Type, IsEquiv (equiv_path A B)
+isequiv_apD10 :
+  Funext ->
+  forall (A : Type) (P : A -> Type) (f g : forall x : A, P x), IsEquiv apD10
+GraphQuotient.GraphQuotient.gqglue :
+  forall (A : Type) (R : A -> A -> Type) (a b : A),
+  R a b ->
+  GraphQuotient.GraphQuotient.gq a = GraphQuotient.GraphQuotient.gq b
+Univalence_implies_Funext : Univalence -> Funext
+Univalence : Type0
+GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue :
+  forall (A : Type) (R : A -> A -> Type)
+  (P : GraphQuotient.GraphQuotient.GraphQuotient R -> Type)
+  (gq' : forall a : A, P (GraphQuotient.GraphQuotient.gq a))
+  (gqglue' : forall (a b : A) (s : R a b),
+             transport P (GraphQuotient.GraphQuotient.gqglue s) (gq' a) =
+             gq' b)
+  (a b : A) (s : R a b),
+  apD (GraphQuotient.GraphQuotient.GraphQuotient_ind P gq' gqglue')
+    (GraphQuotient.GraphQuotient.gqglue s) =
+  gqglue' a b s
+Funext : Type0
+Chars 8305 - 8336 [Print~Assumptions~complex_hopf.] 0.194 secs (0.193u,0.s)
+@QuaternionRow.total
+     : forall H : Univalence,
+       {z : Sphere 4 & QuaternionRow.family z} <~> Sphere 7
+Chars 8337 - 8364 [Check~@QuaternionRow.total.] 0. secs (0.u,0.s)
+@QuaternionRow.clutch
+     : forall (H : Univalence) (x : Susp (Susp (Susp (Susp Empty))))
+       (y : Sphere 3),
+       transport QuaternionRow.family (merid x) (QuaternionRow.north_chart y) =
+       QuaternionRow.south_chart (QuaternionRow.multiply x y)
+Chars 8365 - 8393 [Check~@QuaternionRow.clutch.] 0. secs (0.u,0.s)
+@QuaternionRow.all_fibers
+     : forall (H : Univalence) (z : Sphere 4),
+       merely (hfiber QuaternionRow.projection z <~> Sphere 3)
+Chars 8394 - 8426 [Check~@QuaternionRow.all_fibers.] 0. secs (0.u,0.s)
+Axioms:
+istrunc_truncation :
+  forall (n : trunc_index) (A : Type), IsTrunc n (Trunc n A)
+isequiv_equiv_path :
+  Univalence -> forall A B : Type, IsEquiv (equiv_path A B)
+isequiv_apD10 :
+  Funext ->
+  forall (A : Type) (P : A -> Type) (f g : forall x : A, P x), IsEquiv apD10
+GraphQuotient.GraphQuotient.gqglue :
+  forall (A : Type) (R : A -> A -> Type) (a b : A),
+  R a b ->
+  GraphQuotient.GraphQuotient.gq a = GraphQuotient.GraphQuotient.gq b
+Univalence_implies_Funext : Univalence -> Funext
+Univalence : Type0
+GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue :
+  forall (A : Type) (R : A -> A -> Type)
+  (P : GraphQuotient.GraphQuotient.GraphQuotient R -> Type)
+  (gq' : forall a : A, P (GraphQuotient.GraphQuotient.gq a))
+  (gqglue' : forall (a b : A) (s : R a b),
+             transport P (GraphQuotient.GraphQuotient.gqglue s) (gq' a) =
+             gq' b)
+  (a b : A) (s : R a b),
+  apD (GraphQuotient.GraphQuotient.GraphQuotient_ind P gq' gqglue')
+    (GraphQuotient.GraphQuotient.gqglue s) =
+  gqglue' a b s
+Funext : Type0
+Chars 8427 - 8463 [Print~Assumptions~quaternionic...] 0.158 secs (0.158u,0.s)
+@OctonionRow.total
+     : forall H : Univalence,
+       {z : Sphere 8 & OctonionRow.family z} <~> Sphere 15
+Chars 8464 - 8489 [Check~@OctonionRow.total.] 0. secs (0.u,0.s)
+@OctonionRow.clutch
+     : forall (H : Univalence)
+       (x : Susp (Susp (Susp (Susp (Susp (Susp (Susp (Susp Empty))))))))
+       (y : Sphere 7),
+       transport OctonionRow.family (merid x) (OctonionRow.north_chart y) =
+       OctonionRow.south_chart (OctonionRow.multiply x y)
+Chars 8490 - 8516 [Check~@OctonionRow.clutch.] 0. secs (0.u,0.s)
+@OctonionRow.all_fibers
+     : forall (H : Univalence) (z : Sphere 8),
+       merely (hfiber OctonionRow.projection z <~> Sphere 7)
+Chars 8517 - 8547 [Check~@OctonionRow.all_fibers.] 0. secs (0.u,0.s)
+Axioms:
+istrunc_truncation :
+  forall (n : trunc_index) (A : Type), IsTrunc n (Trunc n A)
+isequiv_equiv_path :
+  Univalence -> forall A B : Type, IsEquiv (equiv_path A B)
+isequiv_apD10 :
+  Funext ->
+  forall (A : Type) (P : A -> Type) (f g : forall x : A, P x), IsEquiv apD10
+GraphQuotient.GraphQuotient.gqglue :
+  forall (A : Type) (R : A -> A -> Type) (a b : A),
+  R a b ->
+  GraphQuotient.GraphQuotient.gq a = GraphQuotient.GraphQuotient.gq b
+Univalence_implies_Funext : Univalence -> Funext
+Univalence : Type0
+GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue :
+  forall (A : Type) (R : A -> A -> Type)
+  (P : GraphQuotient.GraphQuotient.GraphQuotient R -> Type)
+  (gq' : forall a : A, P (GraphQuotient.GraphQuotient.gq a))
+  (gqglue' : forall (a b : A) (s : R a b),
+             transport P (GraphQuotient.GraphQuotient.gqglue s) (gq' a) =
+             gq' b)
+  (a b : A) (s : R a b),
+  apD (GraphQuotient.GraphQuotient.GraphQuotient_ind P gq' gqglue')
+    (GraphQuotient.GraphQuotient.gqglue s) =
+  gqglue' a b s
+Funext : Type0
+Chars 8548 - 8582 [Print~Assumptions~octonionic_h...] 0.156 secs (0.156u,0.s)
+@finite_multiplication
+     : Univalence ->
+       forall a : HopfAlgebra,
+       Sphere (algebra_dimension a) ->
+       Sphere (algebra_dimension a) -> Sphere (algebra_dimension a)
+Chars 8583 - 8612 [Check~@finite_multiplication.] 0. secs (0.u,0.s)
+Axioms:
+isequiv_apD10 :
+  Funext ->
+  forall (A : Type) (P : A -> Type) (f g : forall x : A, P x), IsEquiv apD10
+GraphQuotient.GraphQuotient.gqglue :
+  forall (A : Type) (R : A -> A -> Type) (a b : A),
+  R a b ->
+  GraphQuotient.GraphQuotient.gq a = GraphQuotient.GraphQuotient.gq b
+Univalence_implies_Funext : Univalence -> Funext
+Univalence : Type0
+GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue :
+  forall (A : Type) (R : A -> A -> Type)
+  (P : GraphQuotient.GraphQuotient.GraphQuotient R -> Type)
+  (gq' : forall a : A, P (GraphQuotient.GraphQuotient.gq a))
+  (gqglue' : forall (a b : A) (s : R a b),
+             transport P (GraphQuotient.GraphQuotient.gqglue s) (gq' a) =
+             gq' b)
+  (a b : A) (s : R a b),
+  apD (GraphQuotient.GraphQuotient.GraphQuotient_ind P gq' gqglue')
+    (GraphQuotient.GraphQuotient.gqglue s) =
+  gqglue' a b s
+Funext : Type0
+Chars 8613 - 8653 [Print~Assumptions~finite_multi...] 0.042 secs (0.042u,0.s)
+@isequiv_finite_left_translation
+     : forall (H : Univalence) (a : HopfAlgebra)
+       (x : Sphere (algebra_dimension a)),
+       IsEquiv (finite_multiplication a x)
+Chars 8654 - 8693 [Check~@isequiv_finite_left_tra...] 0. secs (0.u,0.s)
+Axioms:
+istrunc_truncation :
+  forall (n : trunc_index) (A : Type), IsTrunc n (Trunc n A)
+isequiv_equiv_path :
+  Univalence -> forall A B : Type, IsEquiv (equiv_path A B)
+isequiv_apD10 :
+  Funext ->
+  forall (A : Type) (P : A -> Type) (f g : forall x : A, P x), IsEquiv apD10
+GraphQuotient.GraphQuotient.gqglue :
+  forall (A : Type) (R : A -> A -> Type) (a b : A),
+  R a b ->
+  GraphQuotient.GraphQuotient.gq a = GraphQuotient.GraphQuotient.gq b
+Univalence_implies_Funext : Univalence -> Funext
+Univalence : Type0
+GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue :
+  forall (A : Type) (R : A -> A -> Type)
+  (P : GraphQuotient.GraphQuotient.GraphQuotient R -> Type)
+  (gq' : forall a : A, P (GraphQuotient.GraphQuotient.gq a))
+  (gqglue' : forall (a b : A) (s : R a b),
+             transport P (GraphQuotient.GraphQuotient.gqglue s) (gq' a) =
+             gq' b)
+  (a b : A) (s : R a b),
+  apD (GraphQuotient.GraphQuotient.GraphQuotient_ind P gq' gqglue')
+    (GraphQuotient.GraphQuotient.gqglue s) =
+  gqglue' a b s
+Funext : Type0
+Chars 8694 - 8744 [Print~Assumptions~isequiv_fini...] 0.184 secs (0.184u,0.s)
+@isequiv_finite_right_translation
+     : forall (H : Univalence) (a : HopfAlgebra)
+       (y : Sphere (algebra_dimension a)),
+       IsEquiv
+         (fun x : Sphere (algebra_dimension a) => finite_multiplication a x y)
+Chars 8745 - 8785 [Check~@isequiv_finite_right_tr...] 0. secs (0.u,0.s)
+Axioms:
+istrunc_truncation :
+  forall (n : trunc_index) (A : Type), IsTrunc n (Trunc n A)
+isequiv_equiv_path :
+  Univalence -> forall A B : Type, IsEquiv (equiv_path A B)
+isequiv_apD10 :
+  Funext ->
+  forall (A : Type) (P : A -> Type) (f g : forall x : A, P x), IsEquiv apD10
+GraphQuotient.GraphQuotient.gqglue :
+  forall (A : Type) (R : A -> A -> Type) (a b : A),
+  R a b ->
+  GraphQuotient.GraphQuotient.gq a = GraphQuotient.GraphQuotient.gq b
+Univalence_implies_Funext : Univalence -> Funext
+Univalence : Type0
+GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue :
+  forall (A : Type) (R : A -> A -> Type)
+  (P : GraphQuotient.GraphQuotient.GraphQuotient R -> Type)
+  (gq' : forall a : A, P (GraphQuotient.GraphQuotient.gq a))
+  (gqglue' : forall (a b : A) (s : R a b),
+             transport P (GraphQuotient.GraphQuotient.gqglue s) (gq' a) =
+             gq' b)
+  (a b : A) (s : R a b),
+  apD (GraphQuotient.GraphQuotient.GraphQuotient_ind P gq' gqglue')
+    (GraphQuotient.GraphQuotient.gqglue s) =
+  gqglue' a b s
+Funext : Type0
+Chars 8786 - 8837 [Print~Assumptions~isequiv_fini...] 0.133 secs (0.133u,0.s)
+@sphere_hspace
+     : Univalence ->
+       forall a : HopfAlgebra, IsHSpace (psphere (algebra_dimension a))
+Chars 8838 - 8859 [Check~@sphere_hspace.] 0. secs (0.u,0.s)
+Axioms:
+istrunc_truncation :
+  forall (n : trunc_index) (A : Type), IsTrunc n (Trunc n A)
+isequiv_equiv_path :
+  Univalence -> forall A B : Type, IsEquiv (equiv_path A B)
+isequiv_apD10 :
+  Funext ->
+  forall (A : Type) (P : A -> Type) (f g : forall x : A, P x), IsEquiv apD10
+GraphQuotient.GraphQuotient.gqglue :
+  forall (A : Type) (R : A -> A -> Type) (a b : A),
+  R a b ->
+  GraphQuotient.GraphQuotient.gq a = GraphQuotient.GraphQuotient.gq b
+Univalence_implies_Funext : Univalence -> Funext
+Univalence : Type0
+GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue :
+  forall (A : Type) (R : A -> A -> Type)
+  (P : GraphQuotient.GraphQuotient.GraphQuotient R -> Type)
+  (gq' : forall a : A, P (GraphQuotient.GraphQuotient.gq a))
+  (gqglue' : forall (a b : A) (s : R a b),
+             transport P (GraphQuotient.GraphQuotient.gqglue s) (gq' a) =
+             gq' b)
+  (a b : A) (s : R a b),
+  apD (GraphQuotient.GraphQuotient.GraphQuotient_ind P gq' gqglue')
+    (GraphQuotient.GraphQuotient.gqglue s) =
+  gqglue' a b s
+Funext : Type0
+Chars 8860 - 8892 [Print~Assumptions~sphere_hspace.] 0.141 secs (0.141u,0.s)
+@sphere_unit_coherence
+     : forall (H : Univalence) (a : HopfAlgebra),
+       IsCoherent (psphere (algebra_dimension a))
+Chars 8893 - 8922 [Check~@sphere_unit_coherence.] 0. secs (0.u,0.s)
+Axioms:
+istrunc_truncation :
+  forall (n : trunc_index) (A : Type), IsTrunc n (Trunc n A)
+isequiv_equiv_path :
+  Univalence -> forall A B : Type, IsEquiv (equiv_path A B)
+isequiv_apD10 :
+  Funext ->
+  forall (A : Type) (P : A -> Type) (f g : forall x : A, P x), IsEquiv apD10
+GraphQuotient.GraphQuotient.gqglue :
+  forall (A : Type) (R : A -> A -> Type) (a b : A),
+  R a b ->
+  GraphQuotient.GraphQuotient.gq a = GraphQuotient.GraphQuotient.gq b
+Univalence_implies_Funext : Univalence -> Funext
+Univalence : Type0
+GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue :
+  forall (A : Type) (R : A -> A -> Type)
+  (P : GraphQuotient.GraphQuotient.GraphQuotient R -> Type)
+  (gq' : forall a : A, P (GraphQuotient.GraphQuotient.gq a))
+  (gqglue' : forall (a b : A) (s : R a b),
+             transport P (GraphQuotient.GraphQuotient.gqglue s) (gq' a) =
+             gq' b)
+  (a b : A) (s : R a b),
+  apD (GraphQuotient.GraphQuotient.GraphQuotient_ind P gq' gqglue')
+    (GraphQuotient.GraphQuotient.gqglue s) =
+  gqglue' a b s
+Funext : Type0
+Chars 8923 - 8963 [Print~Assumptions~sphere_unit_...] 0.17 secs (0.17u,0.s)
+@hopf_projection
+     : Univalence ->
+       forall a : HopfAlgebra,
+       Sphere (hopf_total_dimension (algebra_dimension a)) ->
+       Sphere (algebra_dimension a).+1%nat
+Chars 8964 - 8987 [Check~@hopf_projection.] 0. secs (0.u,0.s)
+Axioms:
+istrunc_truncation :
+  forall (n : trunc_index) (A : Type), IsTrunc n (Trunc n A)
+isequiv_equiv_path :
+  Univalence -> forall A B : Type, IsEquiv (equiv_path A B)
+isequiv_apD10 :
+  Funext ->
+  forall (A : Type) (P : A -> Type) (f g : forall x : A, P x), IsEquiv apD10
+GraphQuotient.GraphQuotient.gqglue :
+  forall (A : Type) (R : A -> A -> Type) (a b : A),
+  R a b ->
+  GraphQuotient.GraphQuotient.gq a = GraphQuotient.GraphQuotient.gq b
+Univalence_implies_Funext : Univalence -> Funext
+Univalence : Type0
+GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue :
+  forall (A : Type) (R : A -> A -> Type)
+  (P : GraphQuotient.GraphQuotient.GraphQuotient R -> Type)
+  (gq' : forall a : A, P (GraphQuotient.GraphQuotient.gq a))
+  (gqglue' : forall (a b : A) (s : R a b),
+             transport P (GraphQuotient.GraphQuotient.gqglue s) (gq' a) =
+             gq' b)
+  (a b : A) (s : R a b),
+  apD (GraphQuotient.GraphQuotient.GraphQuotient_ind P gq' gqglue')
+    (GraphQuotient.GraphQuotient.gqglue s) =
+  gqglue' a b s
+Funext : Type0
+Chars 8988 - 9022 [Print~Assumptions~hopf_project...] 0.157 secs (0.157u,0.s)
+@hopf_meridian
+     : forall (H : Univalence) (a : HopfAlgebra)
+       (x y : Sphere (algebra_dimension a)),
+       transport (hopf_family a) (merid x) (equiv_hopf_north a y) =
+       equiv_hopf_south a (sphere_multiplication a x y)
+Chars 9023 - 9044 [Check~@hopf_meridian.] 0. secs (0.u,0.s)
+Axioms:
+istrunc_truncation :
+  forall (n : trunc_index) (A : Type), IsTrunc n (Trunc n A)
+isequiv_equiv_path :
+  Univalence -> forall A B : Type, IsEquiv (equiv_path A B)
+isequiv_apD10 :
+  Funext ->
+  forall (A : Type) (P : A -> Type) (f g : forall x : A, P x), IsEquiv apD10
+GraphQuotient.GraphQuotient.gqglue :
+  forall (A : Type) (R : A -> A -> Type) (a b : A),
+  R a b ->
+  GraphQuotient.GraphQuotient.gq a = GraphQuotient.GraphQuotient.gq b
+Univalence_implies_Funext : Univalence -> Funext
+Univalence : Type0
+GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue :
+  forall (A : Type) (R : A -> A -> Type)
+  (P : GraphQuotient.GraphQuotient.GraphQuotient R -> Type)
+  (gq' : forall a : A, P (GraphQuotient.GraphQuotient.gq a))
+  (gqglue' : forall (a b : A) (s : R a b),
+             transport P (GraphQuotient.GraphQuotient.gqglue s) (gq' a) =
+             gq' b)
+  (a b : A) (s : R a b),
+  apD (GraphQuotient.GraphQuotient.GraphQuotient_ind P gq' gqglue')
+    (GraphQuotient.GraphQuotient.gqglue s) =
+  gqglue' a b s
+Funext : Type0
+Chars 9045 - 9077 [Print~Assumptions~hopf_meridian.] 0.155 secs (0.155u,0.s)
+@merely_spherical_hopf_fibers
+     : forall (H : Univalence) (a : HopfAlgebra)
+       (z : Sphere (algebra_dimension a).+1%nat),
+       merely (hfiber (hopf_projection a) z <~> Sphere (algebra_dimension a))
+Chars 9078 - 9114 [Check~@merely_spherical_hopf_f...] 0. secs (0.u,0.s)
+Axioms:
+istrunc_truncation :
+  forall (n : trunc_index) (A : Type), IsTrunc n (Trunc n A)
+isequiv_equiv_path :
+  Univalence -> forall A B : Type, IsEquiv (equiv_path A B)
+isequiv_apD10 :
+  Funext ->
+  forall (A : Type) (P : A -> Type) (f g : forall x : A, P x), IsEquiv apD10
+GraphQuotient.GraphQuotient.gqglue :
+  forall (A : Type) (R : A -> A -> Type) (a b : A),
+  R a b ->
+  GraphQuotient.GraphQuotient.gq a = GraphQuotient.GraphQuotient.gq b
+Univalence_implies_Funext : Univalence -> Funext
+Univalence : Type0
+GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue :
+  forall (A : Type) (R : A -> A -> Type)
+  (P : GraphQuotient.GraphQuotient.GraphQuotient R -> Type)
+  (gq' : forall a : A, P (GraphQuotient.GraphQuotient.gq a))
+  (gqglue' : forall (a b : A) (s : R a b),
+             transport P (GraphQuotient.GraphQuotient.gqglue s) (gq' a) =
+             gq' b)
+  (a b : A) (s : R a b),
+  apD (GraphQuotient.GraphQuotient.GraphQuotient_ind P gq' gqglue')
+    (GraphQuotient.GraphQuotient.gqglue s) =
+  gqglue' a b s
+Funext : Type0
+Chars 9115 - 9162 [Print~Assumptions~merely_spher...] 0.154 secs (0.154u,0.s)

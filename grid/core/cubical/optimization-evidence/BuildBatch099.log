@@ -1,0 +1,27 @@
+Checking BuildBatch099 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/private-build-modules/BuildBatch099.agda).
+ Checking Hopf.Cochains.CanonicalEvaluation3 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Cochains/CanonicalEvaluation3.agda).
+  Checking Hopf.Cochains.CanonicalExtensionData3 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Cochains/CanonicalExtensionData3.agda).
+ 358,441,688,688 bytes allocated in the heap
+  12,511,198,472 bytes copied during GC
+     171,851,544 bytes maximum residency (24 sample(s))
+         295,144 bytes maximum slop
+             429 MiB total memory in use (0 MiB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0      9868 colls,     0 par   11.002s  11.016s     0.0011s    0.0223s
+  Gen  1        24 colls,     0 par    1.206s   1.206s     0.0502s    0.1160s
+
+  TASKS: 4 (1 bound, 3 peak workers (3 total), using -N1)
+
+  SPARKS: 0 (0 converted, 0 overflowed, 0 dud, 0 GC'd, 0 fizzled)
+
+  INIT    time    0.001s  (  0.001s elapsed)
+  MUT     time  119.736s  (119.413s elapsed)
+  GC      time   12.207s  ( 12.222s elapsed)
+  EXIT    time    0.001s  (  0.000s elapsed)
+  Total   time  131.944s  (131.635s elapsed)
+
+  Alloc rate    2,993,602,677 bytes per MUT second
+
+  Productivity  90.7% of total user, 90.7% of total elapsed
+

@@ -1,0 +1,18 @@
+{
+  "os": "Linux",
+  "kernel": "5.15.167.4-microsoft-standard-WSL2",
+  "cpu": {
+    "Architecture:": "x86_64",
+    "CPU(s):": "32",
+    "Model name:": "Intel(R) Core(TM) i9-14900HX",
+    "Thread(s) per core:": "2",
+    "Core(s) per socket:": "16",
+    "Socket(s):": "1"
+  },
+  "wsl_memory": {
+    "MemTotal": "28737340 kB",
+    "SwapTotal": "7340032 kB"
+  },
+  "validation_overlap": "Agda acceptance, Rocq acceptance, and a separate Dune compile overlap.",
+  "timing_caution": "Shared hardware; these measurements do not isolate language or optimization effects."
+}

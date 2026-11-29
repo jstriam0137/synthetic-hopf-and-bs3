@@ -1,0 +1,215 @@
+\section{Coherent sections, comparison and normalization}\label{app:coherence}
+
+\subsection{The graded section tower}
+
+Let cells have a rank in the natural numbers and an inclusive face
+relation. A certificate \(\operatorname{cert}_U(p)\) asserts the
+membership in \(U\) of every inclusive face of \(p\). In particular,
+restricting a certificate is precomposition with the relevant
+face inclusion. Write \(b_{p,u}(s)\) for the restriction of a
+lower section to the proper boundary of \(p\).
+
+Suppressing the explicit grading and regional parameters, the
+successor has the schematic dependent-sum form
+\[
+\Coh^{n+1}(U;X)=
+ \sum_{s:\Coh^n(U;X)}
+ \prod_{\substack{p\\ \operatorname{rank}(p)=n}}
+ \prod_{u:\operatorname{cert}_U(p)}
+ \sum_{x:X}\bigl(b_{p,u}(s)=\const_{\partial p}(x)\bigr),
+\qquad \Coh^0(U;X)=\mathbf1.
+\]
+The path in the last factor is part of the section. Its lower
+boundary has already been constructed. Restrictions, coefficient
+maps and constants are defined simultaneously with the tower.
+Rank bounds prove stabilization beyond the largest cell rank.
+The source expands the finite successors explicitly to make the
+elaboration cost manageable.
+
+\begin{lemma}[Contractible extension fibre]
+If \(c:X\to B\) is an equivalence, then for every \(b:B\) the
+type \(\sum_{x:X}(b=c(x))\) is contractible.
+\end{lemma}
+\begin{proof}
+Path reversal gives an equivalence with the ordinary fibre
+\(\sum_{x:X}(c(x)=b)\). Fibres of an equivalence are contractible.
+\end{proof}
+
+Applying this lemma to a constant-section equivalence supplies
+the local filling at one carrier. Taking products supplies all
+cells of one rank. A forgetful map that removes these
+contractible choices is an equivalence. In the collage
+presentation the second forgetful comparison also removes a
+contractible type of inclusion witnesses. Inverting the proved
+equivalences gives the reader used to construct the operation.
+
+\source{ordinary/rocq/project/Cochains/GradedSections.v}
+\source{ordinary/rocq/project/Carriers/CollageInversion3.v}
+
+\subsection{What a complete comparison contains}
+
+Suppose two successor sections have lower data \(s,t\), coefficient
+values \(x,y\), and matching paths \(a,b\). A comparison must
+contain a lower comparison \(v\), a coefficient relation witness
+\(w:R(x,y)\), and a matching equation of the form
+\[
+\operatorname{transport}_2
+   (R,a,b,\res(v))=\operatorname{constantRelation}(w).
+\]
+This equation asserts compatibility with the entire matching
+paths. For the equality relation it cannot be replaced by merely
+\(x=y\). Applying this structure at each successor produces the
+whole-section comparison consumed by the evaluation theorem.
+
+In the Agda presentation, a normalized map is a map together
+with its specified action on constants. Its equality is an
+equality in that dependent pair. A proof about only the first
+projection would not establish the normalized-map comparison.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzcd}[column sep=large,row sep=large]
+b(s) \arrow[r,"a"] \arrow[d,"\res(v)"'] &
+\const(x) \arrow[d,"\const(w)"]\\
+b(t) \arrow[r,"b"'] & \const(y)
+\end{tikzcd}
+\caption{The matching square at a successor. The formal relation
+uses dependent transports when the coefficient relation is general.
+The square is data to be proved, not a consequence of knowing
+only its endpoints.}
+\end{figure}
+
+The retained normalized successor source is organized around specified
+restriction and constant marks with reflexivity readbacks, using explicit
+definitions and path induction. The checked instances of this invariant
+are recorded in Appendix~\ref{app:verification}; its full higher witness
+tower has not yet been accepted. A separate, partially checked approach
+retains nontrivial transported marks and constructs their coherences;
+Appendix~\ref{app:transported-witness-invariant} states that experimental
+invariant. Neither approach asserts that arbitrary matching paths are
+equal, or assumes that function extensionality on pointwise reflexivity
+computes judgmentally to reflexivity.
+The full retained argument appears in the recovered technical
+appendices.
+
+\input{appendices/source-graph}
+
+\input{appendices/height13-marked}
+
+\subsection{Equivalence detection by a coefficient test}
+
+For an endomap \(u:A\to A\), assume precomposition
+\[
+      (-\circ u):(A\to A)\longrightarrow(A\to A)
+\]
+is an equivalence. Choose the preimage \(v\) of the identity,
+so \(v\circ u=\id\). Precomposing \(u\circ v\) and \(\id\)
+by \(u\) gives equal maps. Injectivity of the same equivalence
+then gives \(u\circ v=\id\). Thus \(u\) is an equivalence.
+
+The higher-sphere proof obtains the needed observations through
+a probe \(q:\Sphere^n\to\Omega\Sigma\Sphere^n\).
+Freudenthal supplies the connectivity required for the relevant
+postcomposition map. The candidate inverse and its equations
+can be lifted with propositional truncation. Since
+\(\IsEquiv(u)\) is a proposition, the truncated choices suffice.
+The source proves the precise connectivity inequalities in its
+own index conventions.
+
+\source{ordinary/rocq/project/Homotopy/SphereProbes.v:
+detects_by_connected_post, high_sphere_probe_detects}
+
+\subsection{Normalizing the unit}
+
+Let \(m:A\times A\to A\), fix \(e:A\), and set
+\[
+                  L(y)=m(e,y),\qquad R(x)=m(x,e).
+\]
+Assume \(L\) and \(R\) are equivalences. Define
+\[
+       \widehat\mu(x,y)
+           =L^{-1}\bigl(m(R^{-1}(L(x)),y)\bigr).
+\]
+Because \(L(e)=R(e)\), the inverse law for \(R\) reduces the
+left unit calculation to \(L^{-1}L(y)=y\). The right unit
+calculation reduces the middle expression to
+\(R(R^{-1}(L(x)))\), and then to \(L(x)\). These are specified
+paths built from the equivalence data.
+
+Every normalized left translation is a raw left translation
+followed by \(L^{-1}\). A normalized right translation is
+\[
+              L^{-1}\circ m(-,y)\circ R^{-1}\circ L.
+\]
+Thus both division properties are preserved.
+
+Independently chosen unit homotopies need not agree at \(e\).
+Here is the path-level adjustment used in the cubical
+normalization. Given
+\(l(x):\widehat\mu(e,x)=x\) and
+\(r(x):\widehat\mu(x,e)=x\), set
+\[
+r'(x)=
+ \ap_{\widehat\mu(x,-)}(r(e))^{-1}\cdot
+ \ap_{\widehat\mu(x,-)}(l(e))\cdot r(x).
+\]
+The endpoints match because both \(l(e)\) and \(r(e)\) run from
+\(\widehat\mu(e,e)\) to \(e\). Let \(f=\widehat\mu(e,-)\).
+Naturality of \(l:f\sim\id\) at \(r(e)\) gives
+\[
+ \ap_f(r(e))\cdot l(e)=l(f(e))\cdot r(e).
+\]
+Naturality at \(l(e)\), with right cancellation, gives
+\(\ap_f(l(e))=l(f(e))\). Substitution and left cancellation
+give \(l(e)=r'(e)\). The multiplication is unchanged.
+
+The Rocq version uses the adjoint triangle for its specified
+inverse, then transfers the resulting coherent structure to
+the preferred sphere point. Neither proof uses associativity
+of \(m\).
+
+\source{ordinary/rocq/project/Homotopy/SphericalNormalization.v;
+ordinary/rocq/project/Homotopy/SphericalCoherence.v}
+\source{cubical/agda/src/Hopf/Homotopy/HSpaceNormalization.agda}
+
+\input{appendices/native-frames}
+
+\subsection{The terminal reader is determined coordinatewise}
+
+The terminal calibration aims to identify the decoded maps
+\[
+ F_L,F_R:Q^3\longrightarrow Q\times Q,\qquad Q=\Sphere^3.
+\]
+The intended equations are
+\[
+         F_L(x,y,z)=(m(x,y),z),\qquad
+         F_R(x,y,z)=(x,m(y,z)).
+\]
+The right equation preserves the actual order of all three
+factors. It cannot be obtained by silently permuting a left
+calculation.
+
+For a permitted coefficient type \(X\), let
+\(\rho_{A,X}:(A\to X)\simeq\Coh(A;X)\) denote the complete
+chart. Define
+\[
+ F_*=\rho_{Q^3,Q\times Q}^{-1}
+       \bigl(\readout_{*,Q\times Q}
+          (\rho_{Q\times Q,Q\times Q}(\id))\bigr).
+\]
+Coefficient naturality and the chart inverse law give
+\[
+ \readout_{*,X}(\rho_{Q\times Q,X}(h))
+       =\rho_{Q^3,X}(h\circ F_*).
+\]
+Apply this to the two projections \(h=\mathsf{pr}_1,\mathsf{pr}_2\).
+The native pin and unchanged-coordinate calculations identify
+both components. Product extensionality reconstructs \(F_*\),
+and substituting \(h=m\) gives the desired bracketed product.
+
+This argument uses the already available H-space and its
+uniform loop coordinates as coefficient tools. It does not
+assume the quaternionic associator that it is trying to
+construct. The source architecture is explicit, but the
+complete chain remains subject to the verification status
+in Appendix~\ref{app:verification}.

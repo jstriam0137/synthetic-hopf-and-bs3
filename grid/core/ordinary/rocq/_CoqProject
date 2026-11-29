@@ -1,0 +1,5 @@
+-noinit
+-indices-matter
+-disallow-sprop
+-R hott HoTT
+-Q project SyntheticHopf

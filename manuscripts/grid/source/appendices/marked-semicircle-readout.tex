@@ -1,0 +1,29 @@
+\paragraph{Checked private adapter for marked semicircles.}
+A separate continuation check isolates the path bookkeeping needed for the
+historical semicircle comparison.  For
+$\nu:\operatorname{Susp}(\mathbf{1})\to\operatorname{Susp}(A)$,
+$a:A$, and the specified pole paths $n:\nu N=N$ and $s:\nu S=S$,
+the adapter takes a whole path
+\[
+ (\nu N,\nu S,\operatorname{ap}_{\nu}(\mathrm{merid}\,\mathtt{tt}))
+   =(N,S,\mathrm{merid}\,a)
+ \quad\text{in }\sum_{x:\operatorname{Susp}(A)}
+                    \sum_{y:\operatorname{Susp}(A)}(x=y),
+\]
+together with identifications of its two projected paths with $n$ and $s$.
+It produces exactly
+$\operatorname{ap}_{\nu}(\mathrm{merid}\,\mathtt{tt})\mathbin{@}s
+ =n\mathbin{@}\mathrm{merid}\,a$.
+Suspension induction then gives a homotopy to
+$\operatorname{Susp}(\lambda\_\!:\mathbf{1}.a)$ whose values at both poles
+are the prescribed paths.  A companion constructor composes the existing
+marked-stage and suspension-domain naturality theorems while retaining the
+whole overlap path and its constant calibration.  Ordinary compilation and
+an independent recursive check passed for this private 73-source scope;
+all three unsafe-mode reports were empty.  The exact source, source hashes,
+and completed receipt are retained under
+\path{review-2026-11-22/experimental-marked-semicircle-readout/}, with the
+binding recorded in \texttt{ACCEPTANCE.json} and
+\texttt{FROZEN-MANIFEST.json}.  This result supplies an adapter, not the
+native geometric input: the actual half-circle equator readback and the
+identification of its pole paths with the fixed $n,s$ remain to be proved.

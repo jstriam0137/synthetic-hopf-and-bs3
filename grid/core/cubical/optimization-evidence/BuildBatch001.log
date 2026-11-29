@@ -1,0 +1,108 @@
+Checking BuildBatch001 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/private-build-modules/BuildBatch001.agda).
+ Checking Cubical.HITs.Susp.Properties (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/HITs/Susp/Properties.agda).
+  Checking Cubical.HITs.Join (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/HITs/Join.agda).
+   Checking Cubical.HITs.Join.Base (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/HITs/Join/Base.agda).
+    Checking Cubical.HITs.S1 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/HITs/S1.agda).
+     Checking Cubical.HITs.S1.Base (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/HITs/S1/Base.agda).
+      Checking Cubical.Data.Int (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Data/Int.agda).
+       Checking Cubical.Data.Int.Base (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Data/Int/Base.agda).
+        Checking Cubical.Data.Fin.Base (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Data/Fin/Base.agda).
+       Checking Cubical.Data.Int.Properties (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Data/Int/Properties.agda).
+        Checking Cubical.Data.Fin.Properties (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Data/Fin/Properties.agda).
+         Checking Cubical.Functions.Surjection (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Functions/Surjection.agda).
+         Checking Cubical.Algebra.AbGroup.Base (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Algebra/AbGroup/Base.agda).
+          Checking Cubical.Algebra.Monoid (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Algebra/Monoid.agda).
+           Checking Cubical.Algebra.Monoid.Base (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Algebra/Monoid/Base.agda).
+            Checking Cubical.Algebra.Semigroup (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Algebra/Semigroup.agda).
+             Checking Cubical.Algebra.Semigroup.Base (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Algebra/Semigroup/Base.agda).
+              Checking Cubical.Reflection.RecordEquiv (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Reflection/RecordEquiv.agda).
+              Checking Cubical.Displayed.Base (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Displayed/Base.agda).
+               Checking Cubical.Relation.Binary (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Relation/Binary.agda).
+                Checking Cubical.Relation.Binary.Base (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Relation/Binary/Base.agda).
+                 Checking Cubical.Functions.Logic (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Functions/Logic.agda).
+                 Checking Cubical.HITs.SetQuotients.Base (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/HITs/SetQuotients/Base.agda).
+                Checking Cubical.Relation.Binary.Properties (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Relation/Binary/Properties.agda).
+              Checking Cubical.Displayed.Auto (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Displayed/Auto.agda).
+               Checking Cubical.Displayed.Subst (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Displayed/Subst.agda).
+               Checking Cubical.Displayed.Morphism (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Displayed/Morphism.agda).
+               Checking Cubical.Displayed.Constant (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Displayed/Constant.agda).
+               Checking Cubical.Displayed.Function (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Displayed/Function.agda).
+                Checking Cubical.Functions.Implicit (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Functions/Implicit.agda).
+                Checking Cubical.Displayed.Sigma (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Displayed/Sigma.agda).
+               Checking Cubical.Displayed.Generic (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Displayed/Generic.agda).
+               Checking Cubical.Displayed.Unit (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Displayed/Unit.agda).
+               Checking Cubical.Displayed.Universe (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Displayed/Universe.agda).
+              Checking Cubical.Displayed.Record (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Displayed/Record.agda).
+               Checking Cubical.Displayed.Properties (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Displayed/Properties.agda).
+               Checking Cubical.Displayed.Prop (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Displayed/Prop.agda).
+          Checking Cubical.Algebra.CommMonoid (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Algebra/CommMonoid.agda).
+           Checking Cubical.Algebra.CommMonoid.Base (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Algebra/CommMonoid/Base.agda).
+           Checking Cubical.Algebra.CommMonoid.Properties (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Algebra/CommMonoid/Properties.agda).
+          Checking Cubical.Algebra.Group (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Algebra/Group.agda).
+           Checking Cubical.Algebra.Group.Base (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Algebra/Group/Base.agda).
+           Checking Cubical.Algebra.Group.Properties (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Algebra/Group/Properties.agda).
+          Checking Cubical.Algebra.Group.Morphisms (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Algebra/Group/Morphisms.agda).
+           Checking Cubical.Algebra.Group.DirProd (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Algebra/Group/DirProd.agda).
+          Checking Cubical.Algebra.Group.MorphismProperties (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Algebra/Group/MorphismProperties.agda).
+     Checking Cubical.HITs.S1.Properties (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/HITs/S1/Properties.agda).
+    Checking Cubical.HITs.S3 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/HITs/S3.agda).
+     Checking Cubical.HITs.S3.Base (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/HITs/S3/Base.agda).
+   Checking Cubical.HITs.Join.Properties (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/HITs/Join/Properties.agda).
+    Checking Cubical.HITs.Pushout (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/HITs/Pushout.agda).
+     Checking Cubical.HITs.Pushout.Base (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/HITs/Pushout/Base.agda).
+      Checking Cubical.HITs.Susp.Base (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/HITs/Susp/Base.agda).
+       Checking Cubical.HITs.S2.Base (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/HITs/S2/Base.agda).
+     Checking Cubical.HITs.Pushout.Properties (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/HITs/Pushout/Properties.agda).
+      Checking Cubical.HITs.Pushout.Flattening (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/HITs/Pushout/Flattening.agda).
+     Checking Cubical.HITs.Pushout.KrausVonRaumer (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/HITs/Pushout/KrausVonRaumer.agda).
+    Checking Cubical.Homotopy.Loopspace (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Homotopy/Loopspace.agda).
+     Checking Cubical.Functions.Morphism (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Functions/Morphism.agda).
+     Checking Cubical.HITs.Truncation (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/HITs/Truncation.agda).
+      Checking Cubical.HITs.Truncation.Base (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/HITs/Truncation/Base.agda).
+       Checking Cubical.Data.NatMinusOne (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Data/NatMinusOne.agda).
+        Checking Cubical.Data.NatMinusOne.Base (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Data/NatMinusOne/Base.agda).
+        Checking Cubical.Data.NatMinusOne.Properties (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Data/NatMinusOne/Properties.agda).
+       Checking Cubical.HITs.Sn.Base (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/HITs/Sn/Base.agda).
+      Checking Cubical.HITs.Truncation.Properties (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/HITs/Truncation/Properties.agda).
+       Checking Cubical.Foundations.Equiv.PathSplit (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Foundations/Equiv/PathSplit.agda).
+       Checking Cubical.Modalities.Modality (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Modalities/Modality.agda).
+       Checking Cubical.HITs.Nullification (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/HITs/Nullification.agda).
+        Checking Cubical.HITs.Nullification.Base (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/HITs/Nullification/Base.agda).
+        Checking Cubical.HITs.Nullification.Properties (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/HITs/Nullification/Properties.agda).
+         Checking Cubical.HITs.Localization (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/HITs/Localization.agda).
+          Checking Cubical.HITs.Localization.Base (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/HITs/Localization/Base.agda).
+          Checking Cubical.HITs.Localization.Properties (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/HITs/Localization/Properties.agda).
+        Checking Cubical.HITs.Nullification.Topological (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/HITs/Nullification/Topological.agda).
+       Checking Cubical.HITs.GroupoidTruncation (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/HITs/GroupoidTruncation.agda).
+        Checking Cubical.HITs.GroupoidTruncation.Base (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/HITs/GroupoidTruncation/Base.agda).
+        Checking Cubical.HITs.GroupoidTruncation.Properties (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/HITs/GroupoidTruncation/Properties.agda).
+       Checking Cubical.HITs.2GroupoidTruncation (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/HITs/2GroupoidTruncation.agda).
+        Checking Cubical.HITs.2GroupoidTruncation.Base (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/HITs/2GroupoidTruncation/Base.agda).
+        Checking Cubical.HITs.2GroupoidTruncation.Properties (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/HITs/2GroupoidTruncation/Properties.agda).
+      Checking Cubical.HITs.Truncation.FromNegTwo (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/HITs/Truncation/FromNegTwo.agda).
+       Checking Cubical.HITs.Truncation.FromNegTwo.Base (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/HITs/Truncation/FromNegTwo/Base.agda).
+       Checking Cubical.HITs.Truncation.FromNegTwo.Properties (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/HITs/Truncation/FromNegTwo/Properties.agda).
+  42,221,208,160 bytes allocated in the heap
+   3,444,515,824 bytes copied during GC
+     267,321,592 bytes maximum residency (16 sample(s))
+         372,488 bytes maximum slop
+             571 MiB total memory in use (0 MiB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0      1227 colls,     0 par    2.833s   2.835s     0.0023s    0.0092s
+  Gen  1        16 colls,     0 par    0.361s   0.361s     0.0226s    0.0766s
+
+  TASKS: 4 (1 bound, 3 peak workers (3 total), using -N1)
+
+  SPARKS: 0 (0 converted, 0 overflowed, 0 dud, 0 GC'd, 0 fizzled)
+
+  INIT    time    0.001s  (  0.001s elapsed)
+  MUT     time   12.456s  ( 12.430s elapsed)
+  GC      time    3.194s  (  3.196s elapsed)
+  EXIT    time    0.000s  (  0.000s elapsed)
+  Total   time   15.651s  ( 15.627s elapsed)
+
+  Alloc rate    3,389,616,061 bytes per MUT second
+
+  Productivity  79.6% of total user, 79.5% of total elapsed
+

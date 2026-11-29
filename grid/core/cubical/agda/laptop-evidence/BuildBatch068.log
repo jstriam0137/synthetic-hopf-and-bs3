@@ -1,0 +1,26 @@
+Checking BuildBatch068 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/private-build-modules/BuildBatch068.agda).
+ Checking C152NaturalTower.NativeEnvironment6 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C152NaturalTower/NativeEnvironment6.agda).
+  91,030,199,568 bytes allocated in the heap
+  15,144,890,520 bytes copied during GC
+     546,373,368 bytes maximum residency (28 sample(s))
+       1,011,736 bytes maximum slop
+            1076 MiB total memory in use (0 MiB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0     21156 colls,     0 par    6.423s   6.430s     0.0003s    0.0032s
+  Gen  1        28 colls,     0 par    1.588s   1.592s     0.0569s    0.2122s
+
+  TASKS: 4 (1 bound, 3 peak workers (3 total), using -N1)
+
+  SPARKS: 0 (0 converted, 0 overflowed, 0 dud, 0 GC'd, 0 fizzled)
+
+  INIT    time    0.001s  (  0.000s elapsed)
+  MUT     time   17.432s  ( 17.392s elapsed)
+  GC      time    8.011s  (  8.022s elapsed)
+  EXIT    time    0.000s  (  0.001s elapsed)
+  Total   time   25.444s  ( 25.416s elapsed)
+
+  Alloc rate    5,221,956,474 bytes per MUT second
+
+  Productivity  68.5% of total user, 68.4% of total elapsed
+

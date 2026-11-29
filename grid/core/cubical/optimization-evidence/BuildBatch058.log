@@ -1,0 +1,67 @@
+Checking BuildBatch058 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/private-build-modules/BuildBatch058.agda).
+ Checking Hopf.Carriers.Induction.CarrierExtensionData12Constants (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierExtensionData12Constants.agda).
+  Checking Hopf.Carriers.Induction.CarrierRestrictionData12 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierRestrictionData12.agda).
+   Checking Hopf.Carriers.Induction.CarrierRestrictionDataInterface11 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierRestrictionDataInterface11.agda).
+    Checking Hopf.Carriers.Induction.CarrierRestrictionDataIdentities11 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierRestrictionDataIdentities11.agda).
+     Checking Hopf.Carriers.Induction.CarrierRestrictionDataComposition11 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierRestrictionDataComposition11.agda).
+      Checking Hopf.Carriers.Induction.CarrierRestrictionDataCompositionPath11 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierRestrictionDataCompositionPath11.agda).
+       Checking Hopf.Carriers.Induction.CarrierRestrictionData11 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierRestrictionData11.agda).
+        Checking Hopf.Carriers.Induction.CarrierRestrictionDataInterface10 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierRestrictionDataInterface10.agda).
+         Checking Hopf.Carriers.Induction.CarrierRestrictionDataIdentities10 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierRestrictionDataIdentities10.agda).
+          Checking Hopf.Carriers.Induction.CarrierRestrictionDataComposition10 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierRestrictionDataComposition10.agda).
+           Checking Hopf.Carriers.Induction.CarrierRestrictionDataCompositionPath10 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierRestrictionDataCompositionPath10.agda).
+            Checking Hopf.Carriers.Induction.CarrierRestrictionData10 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierRestrictionData10.agda).
+             Checking Hopf.Carriers.Induction.CarrierRestrictionDataInterface9 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierRestrictionDataInterface9.agda).
+              Checking Hopf.Carriers.Induction.CarrierRestrictionDataIdentities9 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierRestrictionDataIdentities9.agda).
+               Checking Hopf.Foundations.InductiveIdentityPathMap (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Foundations/InductiveIdentityPathMap.agda).
+          Checking Hopf.Carriers.Induction.CarrierRestrictionDataRestriction10 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierRestrictionDataRestriction10.agda).
+     Checking Hopf.Carriers.Induction.CarrierRestrictionDataRestriction11 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierRestrictionDataRestriction11.agda).
+  Checking Hopf.Carriers.Induction.CarrierExtensionDataNormalizedCell11 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierExtensionDataNormalizedCell11.agda).
+   Checking Hopf.Carriers.Induction.CarrierExtensionData11 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierExtensionData11.agda).
+    Checking Hopf.Carriers.Induction.CarrierExtensionData11Constants (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierExtensionData11Constants.agda).
+     Checking Hopf.Carriers.Induction.CarrierExtensionDataNormalizedCell10 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierExtensionDataNormalizedCell10.agda).
+      Checking Hopf.Carriers.Induction.CarrierExtensionData10 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierExtensionData10.agda).
+       Checking Hopf.Carriers.Induction.CarrierExtensionData10Constants (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierExtensionData10Constants.agda).
+        Checking Hopf.Carriers.Induction.CarrierExtensionDataCellInterface9 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierExtensionDataCellInterface9.agda).
+         Checking Hopf.Carriers.Induction.CarrierExtensionDataSourceIdentity9 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierExtensionDataSourceIdentity9.agda).
+         Checking Hopf.Carriers.Induction.CarrierExtensionDataAmbientIdentity9 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierExtensionDataAmbientIdentity9.agda).
+       Checking Hopf.Carriers.Induction.CarrierExtensionDataLaws10 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierExtensionDataLaws10.agda).
+        Checking Hopf.Carriers.Induction.CarrierExtensionDataSourceSignature10 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierExtensionDataSourceSignature10.agda).
+         Checking Hopf.Carriers.Induction.CarrierExtensionDataSource10 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierExtensionDataSource10.agda).
+          Checking Hopf.Carriers.Induction.CarrierExtensionDataAmbient10 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierExtensionDataAmbient10.agda).
+           Checking Hopf.Carriers.Induction.CarrierExtensionDataAmbientTyped10 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierExtensionDataAmbientTyped10.agda).
+      Checking Hopf.Carriers.Induction.CarrierExtensionDataSourceIdentity10 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierExtensionDataSourceIdentity10.agda).
+      Checking Hopf.Carriers.Induction.CarrierExtensionDataAmbientIdentity10 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierExtensionDataAmbientIdentity10.agda).
+      Checking Hopf.Carriers.Induction.CarrierExtensionDataConstantIdentity10 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierExtensionDataConstantIdentity10.agda).
+    Checking Hopf.Carriers.Induction.CarrierExtensionDataLaws11 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierExtensionDataLaws11.agda).
+     Checking Hopf.Carriers.Induction.CarrierExtensionDataSourceSignature11 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierExtensionDataSourceSignature11.agda).
+      Checking Hopf.Carriers.Induction.CarrierExtensionDataSource11 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierExtensionDataSource11.agda).
+       Checking Hopf.Carriers.Induction.CarrierExtensionDataAmbient11 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierExtensionDataAmbient11.agda).
+        Checking Hopf.Carriers.Induction.CarrierExtensionDataAmbientTyped11 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierExtensionDataAmbientTyped11.agda).
+   Checking Hopf.Carriers.Induction.CarrierExtensionDataSourceIdentity11 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierExtensionDataSourceIdentity11.agda).
+   Checking Hopf.Carriers.Induction.CarrierExtensionDataAmbientIdentity11 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierExtensionDataAmbientIdentity11.agda).
+   Checking Hopf.Carriers.Induction.CarrierExtensionDataConstantIdentity11 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierExtensionDataConstantIdentity11.agda).
+1,118,213,671,200 bytes allocated in the heap
+  26,859,055,520 bytes copied during GC
+     984,946,264 bytes maximum residency (34 sample(s))
+       2,611,624 bytes maximum slop
+            1964 MiB total memory in use (0 MiB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0     31283 colls,     0 par   20.671s  20.691s     0.0007s    0.0368s
+  Gen  1        34 colls,     0 par    2.849s   2.849s     0.0838s    0.8042s
+
+  TASKS: 4 (1 bound, 3 peak workers (3 total), using -N1)
+
+  SPARKS: 0 (0 converted, 0 overflowed, 0 dud, 0 GC'd, 0 fizzled)
+
+  INIT    time    0.001s  (  0.001s elapsed)
+  MUT     time  301.189s  (300.519s elapsed)
+  GC      time   23.520s  ( 23.540s elapsed)
+  EXIT    time    0.001s  (  0.000s elapsed)
+  Total   time  324.711s  (324.060s elapsed)
+
+  Alloc rate    3,712,661,838 bytes per MUT second
+
+  Productivity  92.8% of total user, 92.7% of total elapsed
+

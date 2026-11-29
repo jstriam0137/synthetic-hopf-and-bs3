@@ -1,0 +1,68 @@
+From HoTT Require Import Basics Types Pointed Homotopy.CayleyDickson Spaces.Spheres.
+From OctonionicHopf Require Import JoinRec2Cube GroupSpheroid SpheroidSuspCayleyDickson ComplexStage QuaternionStage QuaternionCoherentStage.
+From OctonionicHopf Require Import DependentCubeHorn SquareCylinder.
+From OctonionicHopf Require Import AlternateHeterogeneousHopf824 HeterogeneousProjection.
+From OctonionicHopf Require Import HeterogeneousNaturality HeterogeneousTower.
+Unset Allow StrictProp.
+Check @Join_rec2_sq_beta_cube.
+Check @connected_hspace_inverse_distropp.
+Check @connected_associative_hspace_spheroid.
+Check @spheroid_susp_cd_beta_cube_normalized.
+Check @imaginaroid_sphere0.
+Check @quaternion_equiv_sphere3.
+Check @coherent_quaternion_hspace.
+Check @coherent_quaternion_beta_cube.
+Print Assumptions Join_rec2_sq_beta_cube.
+Print Assumptions connected_associative_hspace_spheroid.
+Print Assumptions spheroid_susp_cd_beta_cube_normalized.
+Print Assumptions imaginaroid_sphere0.
+Print Assumptions coherent_quaternion_beta_cube.
+Check @contr_dcube_right_fillers.
+Check @equiv_dcube_right_filler.
+Check @equiv_dcube_right_filler_beta.
+Check @equiv_cube_cylinder_corner.
+Check @cube_cylinder_concat_corner.
+Check @cube_cylinder_naturality_homotopy_square.
+Print Assumptions contr_dcube_right_fillers.
+Print Assumptions equiv_dcube_right_filler.
+Print Assumptions equiv_dcube_right_filler_beta.
+Print Assumptions equiv_cube_cylinder_corner.
+Print Assumptions cube_cylinder_concat_corner.
+Print Assumptions cube_cylinder_naturality_homotopy_square.
+Check @hetero_forward_transport824.
+Check @hetero_family_total_join824.
+Check @hetero_flatten_over_base.
+Check @hetero_raw_fiber.
+Print Assumptions connected_hspace_inverse_distropp.
+Print Assumptions quaternion_equiv_sphere3.
+Print Assumptions coherent_quaternion_hspace.
+Print Assumptions hetero_forward_transport824.
+Print Assumptions hetero_family_total_join824.
+Print Assumptions hetero_flatten_over_base.
+Print Assumptions hetero_raw_fiber.
+Check @hetero_pairing_square.
+Check @hetero_pairing_equiv_action.
+Check @hetero_isotopy_left.
+Check @hetero_isotopy_right.
+Check @hetero_isotopy_fibers.
+Check @hetero_isotopy_clutching.
+Print Assumptions hetero_pairing_square.
+Print Assumptions hetero_pairing_equiv_action.
+Print Assumptions hetero_isotopy_left.
+Print Assumptions hetero_isotopy_right.
+Print Assumptions hetero_isotopy_fibers.
+Print Assumptions hetero_isotopy_clutching.
+Check @hetero_clutching_morphism.
+Check @hetero_clutching_north.
+Check @hetero_clutching_south.
+Check @hetero_clutching_meridian_beta.
+Check @hetero_join_square.
+Check @hetero_flatten_naturality.
+Check @hetero_family_join_naturality.
+Print Assumptions hetero_clutching_morphism.
+Print Assumptions hetero_clutching_north.
+Print Assumptions hetero_clutching_south.
+Print Assumptions hetero_clutching_meridian_beta.
+Print Assumptions hetero_join_square.
+Print Assumptions hetero_flatten_naturality.
+Print Assumptions hetero_family_join_naturality.

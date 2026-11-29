@@ -1,0 +1,14 @@
+{
+  "observed_utc": "2026-11-28T00:30:04.008924+00:00",
+  "packager_sha256": "c81c1c6cfcb9b83ac0c0baba567799666136c6e745625e1c931221029fbdea9a",
+  "syntax_parsed": true,
+  "uniform_notice_sha256": "4acc035cf3443379645165744b0686fe58175600947dc0a1e53948813292ead3",
+  "same_notice_verified_in_original_archive_paths": [
+    "uniform-hopf-optimization/historical-supplements/LICENSE",
+    "uniform-hopf-optimization/historical-supplements/chat-handoff/release/LICENSE"
+  ],
+  "change": "Future Agda closures containing uniform namespaces retain the exact original uniform MIT notice, separately from the unresolved BS3 grant. All review packages include the explicitly non-effective proposed BS3 text referenced by licensing decision.",
+  "proof_gate_change": false,
+  "existing_saved_packages_unchanged": true,
+  "full_native_package_gate": "pending actual cold acceptance"
+}

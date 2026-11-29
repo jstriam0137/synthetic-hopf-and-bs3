@@ -1,0 +1,7 @@
+Checking SyntheticGeometry.VertexLinks (/home/user/octo-bs3-optimization-20261128/supplement-agda-planes-clean-after-stock-r2/project/SyntheticGeometry/VertexLinks.agda).
+ Checking SyntheticGeometry.Cellular.FlagPresentation (/home/user/octo-bs3-optimization-20261128/supplement-agda-planes-clean-after-stock-r2/project/SyntheticGeometry/Cellular/FlagPresentation.agda).
+ Checking SyntheticGeometry.Cellular.ColoredCaps (/home/user/octo-bs3-optimization-20261128/supplement-agda-planes-clean-after-stock-r2/project/SyntheticGeometry/Cellular/ColoredCaps.agda).
+  Checking SyntheticGeometry.Cellular.FlagSubcomplex (/home/user/octo-bs3-optimization-20261128/supplement-agda-planes-clean-after-stock-r2/project/SyntheticGeometry/Cellular/FlagSubcomplex.agda).
+  Checking SyntheticGeometry.Cellular.CapGluing (/home/user/octo-bs3-optimization-20261128/supplement-agda-planes-clean-after-stock-r2/project/SyntheticGeometry/Cellular/CapGluing.agda).
+  Checking SyntheticGeometry.Cellular.CapLabels (/home/user/octo-bs3-optimization-20261128/supplement-agda-planes-clean-after-stock-r2/project/SyntheticGeometry/Cellular/CapLabels.agda).
+ Checking SyntheticGeometry.BS3.Polar.CircleTruncation (/home/user/octo-bs3-optimization-20261128/supplement-agda-planes-clean-after-stock-r2/project/SyntheticGeometry/BS3/Polar/CircleTruncation.agda).

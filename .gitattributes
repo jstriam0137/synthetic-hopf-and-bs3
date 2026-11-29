@@ -1,0 +1,4 @@
+# Preserve the original bytes, including line endings, of the verified inputs.
+* -text
+*.zip binary
+*.gz binary

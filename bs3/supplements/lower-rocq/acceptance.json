@@ -1,0 +1,10 @@
+{
+  "archive_sha256": "4ffa413b91ee42f63d0204028a23bdba426d507adb3921562b44ed793c9602ab",
+  "status": "passed",
+  "receipt": "../evidence/tower-doubling-of6d4sop/receipt.json",
+  "receipt_sha256": "d429ad7f4a93d786b1d250d8af937ba91f55fb3dd5df1b79fd16d3349d37b600",
+  "seconds": 100.47424758799025,
+  "modules": 173,
+  "peak_sampled_tree_rss_kib": 511232,
+  "peak_sampled_tree_swap_kib": 0
+}

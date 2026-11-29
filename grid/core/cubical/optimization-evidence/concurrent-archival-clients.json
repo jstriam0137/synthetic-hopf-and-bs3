@@ -1,0 +1,185 @@
+{
+  "scope": "Independent single-process laptop Agda historical component (includes failed/different source revisions), from client logs and monotonic per-command receipts. No RAM or CPU peak sampler was attached to these processes.",
+  "commands": [
+    {
+      "trial": "checked-history-x338iz3b",
+      "run": "20261121T130149414676Z",
+      "client": "DetectedKanComparison",
+      "exit": 0,
+      "monotonic_wall_sec": 25.508921431028284,
+      "log_creation_utc": "2026-11-21T13:01:50.0887134Z",
+      "log_last_write_utc": "2026-11-21T13:02:15.2834627Z",
+      "log_sha256": "63f92fcfa016db4c426abfae0eab593fb04a5f6a14a636e2bb1df26aa2d73200"
+    },
+    {
+      "trial": "checked-history-x338iz3b",
+      "run": "20261121T130149414676Z",
+      "client": "DetectedChoice",
+      "exit": 0,
+      "monotonic_wall_sec": 25.223728728014976,
+      "log_creation_utc": "2026-11-21T13:02:15.6628614Z",
+      "log_last_write_utc": "2026-11-21T13:02:38.9020368Z",
+      "log_sha256": "9005e2e1238572255d535f8a8a87dda4a4c00bb02193fbdf74a25ca751458f8a"
+    },
+    {
+      "trial": "checked-history-x338iz3b",
+      "run": "20261121T130149414676Z",
+      "client": "DetectedCollar",
+      "exit": 42,
+      "monotonic_wall_sec": 0.7781915729865432,
+      "log_creation_utc": "2026-11-21T13:02:40.9444996Z",
+      "log_last_write_utc": "2026-11-21T13:02:41.6960932Z",
+      "log_sha256": "489b3b135cd18ac9a3951d98478da4b3541b37522109639172faff04c16793ec"
+    },
+    {
+      "trial": "client-final-rp4ojngn",
+      "run": "20261121T130328102988Z",
+      "client": "DetectedKanComparison",
+      "exit": 0,
+      "monotonic_wall_sec": 27.711959186941385,
+      "log_creation_utc": "2026-11-21T13:03:28.7203666Z",
+      "log_last_write_utc": "2026-11-21T13:03:56.0858659Z",
+      "log_sha256": "0a0ea8bf5fd170ee24f66110c7186d075da1119b3bd9ad4c87858f1518c9d6fb"
+    },
+    {
+      "trial": "client-final-rp4ojngn",
+      "run": "20261121T130328102988Z",
+      "client": "DetectedChoice",
+      "exit": 0,
+      "monotonic_wall_sec": 27.154295136919245,
+      "log_creation_utc": "2026-11-21T13:03:56.4944657Z",
+      "log_last_write_utc": "2026-11-21T13:04:21.6120360Z",
+      "log_sha256": "e9cef1ca312282fcf3884b14f7fe347b649cf7bffcc4bd7b906df4b02dd00130"
+    },
+    {
+      "trial": "client-final-rp4ojngn",
+      "run": "20261121T130328102988Z",
+      "client": "DetectedCollar",
+      "exit": 0,
+      "monotonic_wall_sec": 0.8736126499716192,
+      "log_creation_utc": "2026-11-21T13:04:23.6943538Z",
+      "log_last_write_utc": "2026-11-21T13:04:24.4576377Z",
+      "log_sha256": "9bda8081cedc121fd3a10bb586b4773f72f9252193c8d0f3c5ee96090306fffa"
+    },
+    {
+      "trial": "client-release-t6k46u2t",
+      "run": "20261121T125957714421Z",
+      "client": "DetectedKanComparison",
+      "exit": 0,
+      "monotonic_wall_sec": 28.158874438959174,
+      "log_creation_utc": "2026-11-21T12:59:58.3510069Z",
+      "log_last_write_utc": "2026-11-21T13:00:26.1944073Z",
+      "log_sha256": "2ea9ed141cf81dd9bb82849b1cd549051a6f0f74d8b66b797d5d4c10639fe642"
+    },
+    {
+      "trial": "client-release-t6k46u2t",
+      "run": "20261121T125957714421Z",
+      "client": "DetectedChoice",
+      "exit": 0,
+      "monotonic_wall_sec": 27.00773911899887,
+      "log_creation_utc": "2026-11-21T13:00:26.5657712Z",
+      "log_last_write_utc": "2026-11-21T13:00:51.5157086Z",
+      "log_sha256": "9053978fadf096649f86440addd3b122c64bfbb90dab51648ae2d02b40de52b0"
+    },
+    {
+      "trial": "client-release-t6k46u2t",
+      "run": "20261121T125957714421Z",
+      "client": "DetectedCollar",
+      "exit": 42,
+      "monotonic_wall_sec": 0.8228551460197195,
+      "log_creation_utc": "2026-11-21T13:00:53.6223556Z",
+      "log_last_write_utc": "2026-11-21T13:00:54.3884878Z",
+      "log_sha256": "05c4783213bbaca7b6f5f552de9fb7adeb8070648cbad61783969d6dfb2aa6d9"
+    },
+    {
+      "trial": "cubical-client-tcz68_g6",
+      "run": "20261121T125523980407Z",
+      "client": "DetectedKanComparison",
+      "exit": 42,
+      "monotonic_wall_sec": 0.20634455408435315,
+      "log_creation_utc": "2026-11-21T12:55:24.9014610Z",
+      "log_last_write_utc": "2026-11-21T12:55:25.0249606Z",
+      "log_sha256": "fc41f62446db8bcd0651d6ff82ebd0cbbf64107e0797d1b018c7bd7a42044a14"
+    },
+    {
+      "trial": "cubical-client-tcz68_g6",
+      "run": "20261121T125523980407Z",
+      "client": "DetectedChoice",
+      "exit": 42,
+      "monotonic_wall_sec": 0.12256298202555627,
+      "log_creation_utc": "2026-11-21T12:55:25.0876117Z",
+      "log_last_write_utc": "2026-11-21T12:55:25.1795770Z",
+      "log_sha256": "9e45ba1085a2a3912c6bfce0b4650a1eec92aa89091e99e192e926da63675999"
+    },
+    {
+      "trial": "cubical-client-tcz68_g6",
+      "run": "20261121T125523980407Z",
+      "client": "DetectedCollar",
+      "exit": 42,
+      "monotonic_wall_sec": 0.12106282101012766,
+      "log_creation_utc": "2026-11-21T12:55:25.2233110Z",
+      "log_last_write_utc": "2026-11-21T12:55:25.3257039Z",
+      "log_sha256": "2ab2a03623a857a1c9a609a9a22f7ca549b1cb2d7b785be9eaba849ab7fc09a5"
+    },
+    {
+      "trial": "cubical-client-tcz68_g6",
+      "run": "20261121T125559002087Z",
+      "client": "DetectedKanComparison",
+      "exit": 42,
+      "monotonic_wall_sec": 26.159254066995345,
+      "log_creation_utc": "2026-11-21T12:55:59.5689137Z",
+      "log_last_write_utc": "2026-11-21T12:56:25.6450459Z",
+      "log_sha256": "d0d7b1a18dca5c890e35acd2d9d19de32316a0e5433e7b6534332b737f40581f"
+    },
+    {
+      "trial": "cubical-client-tcz68_g6",
+      "run": "20261121T125559002087Z",
+      "client": "DetectedChoice",
+      "exit": 42,
+      "monotonic_wall_sec": 25.52392344805412,
+      "log_creation_utc": "2026-11-21T12:56:25.7575256Z",
+      "log_last_write_utc": "2026-11-21T12:56:51.1928378Z",
+      "log_sha256": "42ed1b3cc3f8856fd95eddee38ad4296b3d2ca1b3f3cf48c1fd94f7e11dc68b8"
+    },
+    {
+      "trial": "cubical-client-tcz68_g6",
+      "run": "20261121T125559002087Z",
+      "client": "DetectedCollar",
+      "exit": 42,
+      "monotonic_wall_sec": 0.476927712908946,
+      "log_creation_utc": "2026-11-21T12:56:51.2927310Z",
+      "log_last_write_utc": "2026-11-21T12:56:51.7467521Z",
+      "log_sha256": "d32b25198beffc39a92b29962f8a1f7b5b7384dd7b3c5627347a412fac9233f2"
+    },
+    {
+      "trial": "reconciled-wvzq06_k",
+      "run": "20261121T125813151345Z",
+      "client": "DetectedKanComparison",
+      "exit": 0,
+      "monotonic_wall_sec": 26.107543022022583,
+      "log_creation_utc": "2026-11-21T12:58:13.8688596Z",
+      "log_last_write_utc": "2026-11-21T12:58:39.6686197Z",
+      "log_sha256": "73e821aa6d7834fdacb276c5f46790b54767dc9fe6f4a2a5298044bbc3122fe4"
+    },
+    {
+      "trial": "reconciled-wvzq06_k",
+      "run": "20261121T125813151345Z",
+      "client": "DetectedChoice",
+      "exit": 0,
+      "monotonic_wall_sec": 26.812122722971253,
+      "log_creation_utc": "2026-11-21T12:58:40.0346186Z",
+      "log_last_write_utc": "2026-11-21T12:59:04.8183647Z",
+      "log_sha256": "57f21a7b7ba911e89e41258f06abbdbf89d1ab07570b20fc9f837e61002d9e7d"
+    },
+    {
+      "trial": "reconciled-wvzq06_k",
+      "run": "20261121T125813151345Z",
+      "client": "DetectedCollar",
+      "exit": 42,
+      "monotonic_wall_sec": 0.5289004039950669,
+      "log_creation_utc": "2026-11-21T12:59:06.8987121Z",
+      "log_last_write_utc": "2026-11-21T12:59:07.3961761Z",
+      "log_sha256": "9c4b406d714ff7e07c123a08ea1af2a81064edeeb5df7929c919a9e6c3a33be5"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "status": "complete",
+  "backups": {
+    "rocq": "/mnt/c/Users/user/Desktop/m/octo/work-20260919/uniform-hopf-library/migration-input/library-layout-validated/rocq",
+    "agda": "/mnt/c/Users/user/Desktop/m/octo/work-20260919/uniform-hopf-library/migration-input/library-layout-validated/agda"
+  },
+  "layout_release": {
+    "archive": "/mnt/c/Users/user/Desktop/m/octo/work-20260919/uniform-hopf-releases/uniform-synthetic-hopf-20261120T215816.650308Z-validated.zip",
+    "sha256": "5e761d43ae39a32bf1d5dc115364a88acb96fd116bd7ab89d478e70f986d3ef4",
+    "status": "validated",
+    "created_utc": "20261120T215816.650308Z"
+  },
+  "checks": {
+    "rocq-names": {
+      "status": "complete",
+      "pid": 130681,
+      "language": "rocq",
+      "native": "/home/user/hopf-library-20261120/rocq-names-20261120T200211Z",
+      "active": null,
+      "passed": [
+        "Spheres.Hopf"
+      ],
+      "attempts": [
+        {
+          "module": "Spheres.Hopf",
+          "status": "passed",
+          "exit_code": 0,
+          "elapsed_seconds": 2516.300668740063
+        }
+      ],
+      "started_at": 1795204934.3986464,
+      "compiler_driver_pid": 130682,
+      "elapsed_seconds": 2516.300668740063,
+      "compiled_objects": 371,
+      "exit_code": 0,
+      "receipt": "/home/user/hopf-library-20261120/rocq-names-20261120T200211Z/ordinary-hopf-8h_wj2od/logs/receipt.json"
+    },
+    "agda-names": {
+      "status": "complete",
+      "pid": 131089,
+      "language": "agda",
+      "native": "/home/user/hopf-library-20261120/agda-names-20261120T203654Z",
+      "active": null,
+      "passed": [
+        "Hopf.Spheres.HopfSpheres"
+      ],
+      "attempts": [
+        {
+          "module": "Hopf.Spheres.HopfSpheres",
+          "status": "passed",
+          "exit_code": 0,
+          "elapsed_seconds": 4812.729816623032
+        }
+      ],
+      "started_at": 1795207025.3071892,
+      "compiler_driver_pid": 132129,
+      "elapsed_seconds": 4812.729816623032,
+      "compiled_objects": 890,
+      "exit_code": 0,
+      "receipt": "/home/user/hopf-library-20261120/agda-names-20261120T203654Z/octo-source-agda-a3p8eayw/receipt.json"
+    },
+    "dune-names": {
+      "status": "complete",
+      "pid": 131239,
+      "command": [
+        "/home/user/octo-c151-20261120/toolchain/prefix/bin/dune",
+        "build",
+        "--root",
+        "/home/user/hopf-library-20261120/dune-names-20261120T201602Z/package",
+        "-j",
+        "2",
+        "@all"
+      ],
+      "native": "/home/user/hopf-library-20261120/dune-names-20261120T201602Z",
+      "language": "rocq",
+      "active": null,
+      "passed": [
+        "Spheres.Hopf"
+      ],
+      "attempts": [],
+      "scope": "Fresh Dune compile of the same sources; recursive acceptance audit is separate.",
+      "child_pid": 131240,
+      "elapsed_seconds": 1467.9908036519773,
+      "compiled_objects": 371,
+      "exit_code": 0,
+      "seconds": 1467.9908023480093
+    }
+  },
+  "final_release": {
+    "archive": "/mnt/c/Users/user/Desktop/m/octo/work-20260919/uniform-hopf-releases/uniform-synthetic-hopf-20261120T220123.711919Z-validated.zip",
+    "sha256": "ecbebe4dce74081093b830ae59eda4276687fa7686a9faa65d0f4c32e2678450",
+    "status": "validated",
+    "created_utc": "20261120T220123.711919Z"
+  }
+}

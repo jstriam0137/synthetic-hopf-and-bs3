@@ -1,0 +1,574 @@
+\section{Written closure of the three-zone comparison via normalized
+marks}\label{written-closure-of-the-three-zone-comparison-via-normalized-marks}
+
+\subsection{Status and scope}\label{status-and-scope}
+
+This branch constructs the four complete three-zone comparison witnesses
+for the \textbf{normalized auxiliary maps}, and then the literal
+reader-composition theorem. The higher modules are explicit written Rocq
+terms. They have not all been compiled. The current receipt inventory,
+rather than this mathematical audit, determines compilation status.
+
+The strict computation claims below describe the retained witness
+choices at the heights where their complete mark modules have been
+checked. At remaining heights they specify the intended source
+invariant, whose conversion checks are still required. They do not
+apply automatically to the transported witness choices investigated
+separately in Appendix~\ref{app:transported-witness-invariant}.
+
+This is a replacement of the auxiliary comparison route. It does not
+assert that the new witnesses inhabit \code{CoherentComparisonFields10},
+whose component maps use separately selected constant paths. The new
+record is \code{WrittenNormalizedComparisonFields10}; it has a written
+producer \code{written_normalized_comparison_fields10}. The
+reader-composition theorem has the literal retained reader endpoints, so
+subsequent endpoint assembly can use it without identifying the two
+auxiliary witness choices.
+
+The public composition theorem is
+
+\begin{verbatim}
+written_literal_three_zone_reader_composition10
+  G X control U V W data s
+\end{verbatim}
+
+in \code{WrittenSuccessor/WrittenComposition10.v}. It has no
+comparison-witness argument. The conditions in \code{data} are the
+geometric rank, local solidity, carrier-image, and three-zone
+containment conditions already constructed by
+\code{InitialThreeZoneInputs.v}; they are not the desired endpoint
+equalities.
+
+\subsection{Why this branch has strictly normalized
+marks}\label{why-this-branch-has-strictly-normalized-marks}
+
+The earlier coherent branch deliberately selected regional constant
+paths by function extensionality and restriction from a universal
+region. Its higher calibrations are genuine nontrivial paths. Those
+paths cannot be erased.
+
+The \code{NormalizedMaps0} through \code{NormalizedMaps10} branch has a
+different constructor. Its sections require no \code{Funext}. In
+particular, no \code{path_forall} occurs in the definitions of its maps,
+restriction marks, or constant marks. This fact is essential: an
+axiomatic function-extensionality path on pointwise reflexivity need not
+be judgmentally reflexivity.
+
+For every one of the eight maps, the following simultaneous
+computational invariant holds at height n:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Its specified restriction mark is judgmentally reflexivity.
+\item
+  Its specified constant mark is judgmentally reflexivity.
+\item
+  Its successor sends each cell \code{(x,p)} to \code{(x, ap f p)}, with
+  the appropriate repeated inclusion indices.
+\item
+  Restriction of the map is exactly reindexing; the two orders of region
+  restriction agree by the same lambda term.
+\end{enumerate}
+
+The invariant is about transparent proof terms in this finite source. It
+does not assert proof irrelevance for arbitrary paths with the same
+endpoints.
+
+\subsubsection{Base case}\label{base-case}
+
+The eight maps are \code{u,d,k,j,l,r,sf,sb}. At height zero, \code{u} is
+the actual inner \code{collage_shadow15}; \code{d} is the actual target
+projection; \code{l} is the actual \code{shadow_lift15} after the source
+prefix; \code{r} is the identity; and \code{k,j,sf,sb} have Unit
+codomain.
+
+The constant marks for \code{u} and \code{l} are respectively
+\code{normalized_project_constant15} and
+\code{normalized_lift_constant15}. Their bodies are \code{idpath}, and
+both modules have successful parent receipts:
+
+\begin{itemize}
+\tightlist
+\item
+  \code{check-20261122T053956214790Z}: \code{NormalizedProjectOrigin.v};
+\item
+  \code{check-20261122T054016738952Z}: \code{NormalizedLiftOrigin.v}.
+\end{itemize}
+
+The first of these checks was expensive; an earlier combined run
+accepted the project-constant declaration in roughly 745 seconds before
+failing on a separate missing import. That earlier aggregate failure is
+not used as the successful module receipt.
+
+The other six base constant marks and all base restriction marks have
+literal reflexivity bodies.
+
+\subsubsection{Successor for the constant
+mark}\label{successor-for-the-constant-mark}
+
+The actual normalized source defines the successor constant mark by
+
+\[
+\beta_{n+1}
+ = \operatorname{ap}_{\mathrm{decode}}
+     \bigl(\mathrm{based\_contraction}
+       (o_n,(f_n(\mathrm{const}_n x),\beta_n))\bigr).
+\]
+
+Here the complete preceding constant path is retained. The definition of
+\code{SourceExtension.based_contraction} is exactly:
+
+\begin{verbatim}
+destruct s as [z p]. destruct p. reflexivity.
+\end{verbatim}
+
+By the induction hypothesis, \code{beta_n} reduces to reflexivity. Its
+two endpoints therefore have the same normal form. The displayed based
+path is the center \code{(o_n,refl)}, whose contraction computes to
+reflexivity. Applying \code{decode} also computes to reflexivity. This
+proves the successor invariant without a function-extensionality
+computation rule.
+
+\subsubsection{Successor for the restriction
+mark}\label{successor-for-the-restriction-mark}
+
+The actual normalized source constructs a whole dependent \code{Shape}
+containing the lower map value and all lower restriction paths. The path
+in this shape is built as
+
+\begin{verbatim}
+path_sigma' _ previous_cut (idpath after.2)
+\end{verbatim}
+
+and the new restriction mark is \code{ap encode lower}. At reflexive
+\code{previous_cut}, the sigma path computes to reflexivity. Hence so
+does its image under \code{encode}. This proof keeps the entire
+dependent shape; it is not a comparison only of cell values.
+
+The map itself applies \code{marked_edge} with these two marks. The
+defining transport with reflexive endpoint marks reduces to
+\code{ap f p}, establishing the third part of the invariant. All
+remaining regional arguments are passed by literal reindexing, giving
+the fourth part.
+
+\code{NormalizationKernel.v} records precisely these three local
+reduction rules. \code{WrittenFlatMarks0.v} through
+\code{WrittenFlatMarks10.v} state the corresponding equalities for the
+eight actual normalized map families, with explicit \code{idpath} terms.
+Their uncompiled higher terms are part of the written construction, not
+additional hypotheses.
+
+\subsection{Complete relation
+witnesses}\label{complete-relation-witnesses}
+
+For a complete matching relation R, maps f,g,f',g', and a section
+
+\[
+w(s):R(f'(f(s)),g'(g(s))),
+\]
+
+identity elimination on an \textbf{arbitrary complete matching path}
+\code{p:s=t} gives
+
+\[
+\operatorname{transport}_2
+ \bigl(R,\operatorname{ap}_{f'}(\operatorname{ap}_f p),
+          \operatorname{ap}_{g'}(\operatorname{ap}_g p),w(s)\bigr)
+ = w(t).
+\]
+
+This is the existing checked
+\code{marked_matching_composite_naturality}. Its body is
+\code{destruct p; reflexivity}. It makes no truncation assumption on R
+or on the matching path. At \code{p=refl} its proof computes to
+reflexivity.
+
+Each of the four witnesses is now defined inductively as the preceding
+witness paired with, at each cell, the value path \code{refl} and the
+displayed whole-relation naturality proof. The cases are:
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Family & First pair of maps & Second pair of maps \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Triangle & u,d & k,j \\
+F square & native collage-shadow,l & sf,k \\
+B square & native collage-shadow,r & sb,j \\
+Source square & native left/right source lifts & sf,sb \\
+\end{longtable}
+
+The native collage-shadow and source-lift maps in these formulas have
+the same structural matching-path action after unfolding their retained
+based normalizers. The initial normalizers are reflexivity; their
+recursive based contractions have the computation rule just audited.
+These native maps and their full matching data have not been replaced by
+value-only maps.
+
+At height zero, all four relations are Unit, with witness \code{tt}. At
+height one the checked parent triangle and F-square implementations use
+\code{path_contr} in this Unit-valued \textbf{base} relation as a
+conversion shortcut. This is valid: Unit is contractible, and at its
+constant input both endpoints are \code{tt}, so the chosen
+\code{path_contr tt tt} computes to reflexivity. No higher P\_n fiber is
+treated as a proposition or as contractible. The written branch reuses
+those checked first-stage producers, with uniform whole-path J at stages
+two through ten.
+
+\subsection{Restriction, constants, and
+iteration}\label{restriction-constants-and-iteration}
+
+The witness equations are not deferred inputs. They are included as
+written definitions in \code{WrittenWitnessMarks0} through
+\code{WrittenWitnessMarks10}:
+
+\[
+P_n(\mathrm{res})(w_n(s))=w_n(\mathrm{res}(s)),
+\qquad
+w_n(\mathrm{const}_n x)=P_{n,\mathrm{const}}(\mathrm{refl}_x).
+\]
+
+The following reduction argument specifies the retained strict witness
+invariant. Each height must be checked for the actual chosen witness;
+acceptance of its normalized endpoint maps alone does not certify these
+witness marks.
+
+For restriction, both sides select the same cell and compose the same
+inclusion functions. The lower witness agrees by induction; the J proof
+on the selected matching path is identical on both sides.
+
+For constants, every actual matching path is reflexivity. The lower
+witness is the constant relation by induction. Whole-path J reduces to
+reflexivity, and the value path is reflexivity, so the entire dependent
+pair computes to the specified relation constant. This includes every
+lower matching square.
+
+The retained strict source submits these laws with \code{idpath} proof
+terms and uses the same proposed reductions for their
+constant/restriction and restriction/composition compatibilities.
+Where the complete mark module is accepted, the kernel has checked the
+required conversions for those chosen terms. Extending this invariant
+through the remaining heights still requires those checks. A
+transported presentation with new function paths instead needs the
+explicit coherence equations of
+Appendix~\ref{app:transported-witness-invariant}.
+
+The four height-ten witnesses supply
+\code{written_normalized_comparison_fields10}. This is a closed written
+record producer, with the ordinary HoTT and geometric parameters, rather
+than a record whose missing fields are supplied as assumptions.
+
+\subsection{Literal reader
+composition}\label{literal-reader-composition}
+
+\code{WrittenComposition10.v} carries these four witnesses through the
+same equivalence and span argument as the retained composition client:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Use the five normalized equivalence towers to place the direct and
+  nested readers in a common three-zone room.
+\item
+  Apply the F-square, triangle, inverse B-square, and inverse
+  source-square to compare their whole source shadows.
+\item
+  Use equivalence injectivity to recover equality of the full source
+  cochains.
+\item
+  Identify the inner span with the actual height-fifteen reader and its
+  exact source-padding inverse.
+\item
+  Apply the retained reader-span observation comparison to obtain the
+  literal source-ten reader equation.
+\end{enumerate}
+
+No equality between the normalized maps and the newer independently
+marked coherent maps is used. The final equality has the original actual
+readers at both endpoints, which is the required interface for initial
+endpoint assembly.
+
+The written source contains all five normalized equivalence towers
+through ten as inherited dependencies. Their proofs apply the marked
+successor equivalence and the actual carrier-image contraction. These
+are mathematical equivalence proofs; they do not infer equivalence
+merely from coincident cell values. The successful checks through height
+two provide a concrete test of this template. Higher compilation remains
+to be completed.
+
+\subsection{What this does and does not
+finish}\label{what-this-does-and-does-not-finish}
+
+This closes the three-zone reader-composition construction \textbf{at
+the audited written-source level}, subject to ordinary uncompiled-source
+typing and conversion verification. It removes the four \emph{auxiliary
+comparison-witness} premises from the initial cochain-reader route.
+
+It is not by itself an inhabitant of the four final
+\code{QuaternionicEndpointCalibrations} fields. The actual sphere
+endpoint instances still have to be bound to the initial cochain
+equations, and the terminal nested-product comparisons have their own
+carrier/coefficient construction. Those integration tasks are separate
+files owned by the root and terminal branches of this continuation.
+
+The historical Buchholtz--Rijke multiplication boundary is also
+independent of this witness induction.
+
+\subsection{Verification and optimization
+boundary}\label{verification-and-optimization-boundary}
+
+The parent audit contains successful modules for both height-fifteen
+base constant conversions, normalized maps through two, normalized
+equivalences through two, and first-stage normalized witnesses. Later
+normalized tests reported conversion timeouts, including the
+second-stage witness module; they did not provide a counterexample to
+the simultaneous normalization invariant.
+
+This continuation deliberately does not spend long runs rechecking those
+expansions. Compiler failures that expose an actual typing problem are
+corrected; higher timeouts remain recorded. The implementation
+bottleneck is that the conversion checker can repeatedly unfold the
+large inner height-fifteen types while establishing the small
+reflexivity computations. A future optimized implementation can factor
+the normalized maps into a shared structural successor and expose the
+flat marks as small opaque lemmas, while preserving these exact public
+reader endpoints.
+
+No claim that the complete new branch has passed the kernel is made
+here.
+
+\subsection{Binding the literal initial sphere
+readers}\label{binding-the-literal-initial-sphere-readers}
+
+The initial reader equality is used by the endpoint cylinder assembly at
+specific monomorphic universe instances. These instances must be
+compared to the retained small geometry; merely displaying the same
+geometry formula at freshly inferred universes does not establish the
+endpoint fields.
+
+The continuation now factors that binding into three commuting diagrams.
+The root integration branch supplies the outer reader diagram. The
+modules below supply the cylinder diagram and both chart diagrams.
+
+\subsubsection{Cylinder values and the identical region
+path}\label{cylinder-values-and-the-identical-region-path}
+
+\code{AssemblySphereInstances.v} extracts the actual polynomial
+functions and the retained target section and source decoder from the
+accepted endpoint terms. \code{AssemblySafeRegions.v} compares actual
+and retained safe-region membership. The comparison is made on the raw
+polynomial sign witnesses and the finite boundary predicate, then passed
+through the ordinary decidable-incidence reflection. It does not require
+equality of large geometry records.
+
+\code{CylinderCarrierInstances.v} does the same for every output box of
+the cylinder carrier. \code{CylinderReaderTransport.v} proves the
+general transport square for the height-fifteen value map, followed by
+its exact inverse height truncation to a seventeen-layer section. It
+takes arbitrary paths of source and target regions and of the carrier
+family. After path induction, the only varying data are solidity,
+inclusion, and height certificates; those are proposition-valued. Full
+coefficient matching paths are not asserted to be proposition-valued.
+
+\code{CylinderPaddedReadback.v} identifies the literal local cylinder
+reader with this value-and-padding form using the retained
+\code{local_collage_value15_agrees_global}. The resulting checked public
+equations in \code{CylinderReadback.v} are
+
+\begin{verbatim}
+assembly_left_cylinder_reader_retag
+assembly_right_cylinder_reader_retag
+\end{verbatim}
+
+They accept an \textbf{arbitrary} path from the actual safe region to
+its small copy. The root specializes them to the very same
+\code{assembly_left_cylinder_region_path} and
+\code{assembly_right_cylinder_region_path} that occur in the
+outer-reader transport equation. These transports therefore cancel by
+ordinary identity elimination; no comparison of independently chosen
+matching homotopies is needed. The separate target-region transport is
+identified by the root's checked \code{TargetSectionTransport.v}.
+
+\subsubsection{Target chart: checked certificate
+comparison}\label{target-chart-checked-certificate-comparison}
+
+The target chart first identifies the finite active-coordinate boundary
+with four opposing walls and then applies \code{first_wall_equiv}. Its
+preparation is an iterated finite product of \code{IsEquiv (const17 b)}
+for the required regions b. \code{WallChartCertificates.v} proves that
+such a preparation is an hProp by induction on the wall list. The
+corresponding statement for nested pairs and triples of wall lists is
+also checked.
+
+\code{TargetChartControls.v} extracts each exact constructor instance.
+\code{TargetChartPrograms.v} abstracts its preparation certificate
+before reducing finite list and sphere-control definitions. This is
+essential: expanding the rectangle proofs themselves is unnecessary. The
+actual and retained programs with a common preparation are judgmentally
+equal after these finite reductions, and
+\code{TargetChartProgramEquality.v} checks that assertion. The actual
+preparation and retained preparation are then compared by the checked
+hProp result, and the equality is mapped through the \textbf{whole}
+chart constructor.
+
+This yields the checked equations
+
+\begin{verbatim}
+assembly_left_target_section_same
+assembly_right_target_section_same
+\end{verbatim}
+
+in \code{AssemblyTargetSection.v}. The proof changes an argument of the
+complete chart constructor. It consequently carries along that
+constructor's chosen restriction and constant homotopies; it does not
+replace individual paths by proof irrelevance.
+
+\subsubsection{Source decoder: checked complete-chart comparison}
+\label{source-decoder-complete-written-certificate-comparison}
+
+The source comparison uses the complete triple-wall chart followed by
+\code{truncate10}. Its preparation data consist of the rank-ten bound
+on the triple boundary and the nested rectangle-solidity preparation for
+the three wall systems. \code{SourceChartControls.v} extracts these inputs;
+\code{SourceChartInputTypes.v} normalizes their finite predicates; and
+\code{SourceChartProgramHProp.v} proves that their common product is an
+hProp. The rectangle component ranges over twelve walls, with
+\code{IsEquiv (const17 b)} at every leaf.
+
+The recovered syntactic abstraction did not expose every hidden copy of a
+rectangle certificate at another universe instance. The accepted revision
+therefore compares the actual \emph{complete, unexpanded equivalences}
+before publishing the normalized inverse aliases. Write these equivalences
+as $E_L,E_R,E_0$, where $E_0$ is the retained chart. The definitions
+\code{source_literal_left_charts} and
+\code{source_literal_right_charts} establish
+\[
+ E_L=E_0,\qquad E_R=E_0.
+\]
+These are checked literal equalities at shared admissible instances of the
+actual constructors. They are not new hypotheses supplied by a client.
+
+The normalized decoder names are then the inverses of these exact
+instances. Three separate readback paths identify them with the original
+raw assembly-left, assembly-right and retained decoder expressions.
+The reflexivity witness explicitly expands only the inverse alias;
+this avoids forcing conversion to unfold a large shared chart on one
+side first. The normal \code{Defined} closures check each complete path.
+The internal preparation wrappers return those complete charts as constant
+functions, and all three preparation-program readbacks are also retained
+and checked. This is an explicit refactoring of the auxiliary program
+presentation, not an assertion that the old programs agreed for arbitrary
+preparation arguments.
+
+Applying inversion to the two whole-equivalence paths gives the public
+conclusions in \code{AssemblyDecoderEquality.v}:
+\begin{verbatim}
+assembly_left_decoder_same
+assembly_right_decoder_same
+\end{verbatim}
+Their statements identify the actual normalized inverse decoders with the
+retained inverse decoder and take no calibration or chart-comparison
+premise. The chosen inverse evidence travels with the complete equivalence;
+no proof-irrelevance argument is applied to cochains or matching paths.
+The finite chart still has the ordered map
+\[
+ f\longmapsto (z,y,x\longmapsto f(x,(y,z))),
+\]
+so the right-associated product retains its actual factor order.
+
+The five changed modules and their affected immediate consumers passed
+the ordinary selected 588-module check in
+\code{evidence/check-20261122T204300357685Z/receipt.json}.
+This run includes all raw and program readbacks, both public decoder
+equalities, \code{AssemblySphereReadback.v} and
+\code{TerminalChartReadback.v}. This decoder refactor preserves the
+then-existing 950-module transitive import closure. A later, independent
+marked-witness optimization adds two dependencies, as recorded in the
+verification appendix. The selected ordinary acceptance does not replace
+the still-pending complete final-client and recursive checks.
+
+\subsubsection{What differs in the source universe
+instances}\label{what-differs-in-the-source-universe-instances}
+
+The actual source chart carries seven additional universe annotations in
+its intermediate \code{cochain17}; the retained source-ten output type
+is already common. Inspection of the retained definitions locates the
+annotations precisely. At heights eleven through fifteen, each extra
+annotation occurs only in \code{proper_region}, whose body is
+\code{fun q => proper q p}. The active sigma, coefficient, and
+matching-identity universes remain \code{Set}. Heights sixteen and
+seventeen inherit these five annotations and add two more annotations of
+the same kind.
+
+\code{CochainPhantomCopies.v} provides a separate \textbf{checked} audit
+at arbitrary cell type, incidence maps, region, and coefficient type. It
+declares ghost universes g0 through g6 with strict constraints
+\code{Set < gi}, then checks identity casts from the corresponding
+annotated cochain types to the all-\code{Set} copies at every height
+eleven through seventeen. Base \code{cochain10}, \code{res10}, and
+\code{const10} remain opaque in this audit. Thus the successful casts
+cannot come from solving those ghost levels equal to Set, and they do
+not hide a new resizing axiom.
+
+The stage-seventeen frame has the ghost annotations at positions
+13,14,15,16,17,23,29 (zero-based positions in its thirty-entry universe
+instance), exactly the positions found in the actual assembly source
+chart. The successful module check took about 6.4 seconds; its
+stage-seventeen cast took about 5.2 seconds. Repeating this conversion
+independently at every leaf of a concrete twelve-wall preparation is a
+substantial cost. The accepted complete-chart comparison avoids that
+repeated expansion while retaining explicit readbacks to the actual raw
+decoder instances. \code{SourceChartTinyAudit.v},
+\code{SourceChartTinyNormalize.v}, and \code{SourceWallTemplates.v} are
+diagnostic/optimization experiments, not additional premises or
+dependencies of the final decoder construction. Their timeouts are
+recorded and are not counted as successful validation.
+
+The checked hProp theorem allows replacement of preparation arguments
+when they have genuinely been exposed as arguments of the same complete
+constructor. The accepted decoder now has its own exact complete-chart
+and readback checks at the actual instances. The small phantom-universe
+audits explain why resizing is unnecessary; they are separate supporting
+results, not substitutes for those complete checks.
+
+\subsubsection{Retained readback and initial endpoint
+integration}\label{retained-readback-and-initial-endpoint-integration}
+
+\code{AssemblySphereReadback.v} checks the literal retained identity
+
+\begin{verbatim}
+retained_small_quaternionic_ternary_reader Q idmap
+ = retained_decoder_normalized
+     (small_relaxed_reader10 Q retained_section_normalized).
+\end{verbatim}
+
+Its public name is \code{retained_small_sphere_readback}. The root
+combines this identity with the no-field initial cochain construction,
+the same-path outer and cylinder transport squares, and the chart
+comparisons to write the actual two initial endpoint fields. The source
+decoder and retained readback modules now have successful exact-source
+ordinary checks. The complete initial endpoint producers still depend on
+the remaining successor witnesses and transport consumers; their source
+definitions are not promoted to a complete-client acceptance claim by
+these local chart results.
+
+\subsection{Extension of the normalized successor to height
+thirteen}\label{extension-of-the-normalized-successor-to-height-thirteen}
+
+The root's \code{WrittenComposition13} branch extends the same
+normalized successor templates to stages eleven, twelve, and thirteen
+for the fine terminal coarsening. A source audit confirmed that the
+matching-cell rank at stage n is n-1, all four relation-square indices
+advance together, and the source-fifteen prefix at stage thirteen takes
+exactly two projections. The simultaneous normalization invariant of
+sections 1--3 applies without a new higher coherence premise. Direct
+imports of the current room, relation, and map modules are required;
+transitive \code{Require Import} is not relied on to export their local
+names. This import issue was corrected in both the height-ten consumer
+and the root's height-thirteen branch. This audit is not a receipt for
+checking the full height-thirteen dependency chain.

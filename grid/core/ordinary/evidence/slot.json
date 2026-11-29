@@ -1,0 +1,9 @@
+{
+  "status": "released",
+  "gate_armed_utc": "2026-11-21T11:07:00.633622+00:00",
+  "predecessor_state": "/mnt/c/Users/user/Desktop/m/octo/work-20260919/uniform-hopf-optimization/agda/runs/schedule-20261121T0941Z/state.json",
+  "pid": 141896,
+  "released_utc": "2026-11-21T11:16:02.111417+00:00",
+  "predecessor_terminal": "interrupted",
+  "remaining_predecessor_compilers": []
+}

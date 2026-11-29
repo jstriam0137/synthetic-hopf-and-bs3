@@ -1,0 +1,11 @@
+(** The coefficient action is defined on small cochains. At its wall
+    interface the cochain universes must agree in both charts. Retain
+    inferred larger universes for lists of regions and chart parameters. *)
+From SyntheticHopf Require Import Geometry.DoubleWallModel Geometry.WallTransfer Geometry.WallPost.
+Unset Allow StrictProp.
+Notation small_first_wall_equiv := (first_wall_equiv@{_ Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set _ Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set _ Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set}) (only parsing).
+Notation small_second_wall_chart := (second_wall_chart@{_ Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set _ Set Set Set Set _ Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set _ Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set _ Set Set Set Set Set Set Set Set Set Set Set Set Set Set _ Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set}) (only parsing).
+Notation small_first_ready := (Geometry.DoubleWallModel.first_ready@{_ Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set _}) (only parsing).
+Notation small_outer_coefficients := (Geometry.DoubleWallModel.outer_coefficients@{_ Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set _ Set Set Set Set Set _ Set Set Set Set Set Set Set Set Set Set Set Set Set Set _ Set Set Set Set Set Set Set Set Set Set Set Set Set Set Set}) (only parsing).
+Notation small_wall_chart_post := (wall_chart_post@{_}) (only parsing).
+Notation small_wall_chart_restriction := (wall_chart_restriction@{_}) (only parsing).

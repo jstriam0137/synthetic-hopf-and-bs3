@@ -1,0 +1,5 @@
+No se puede cargar el archivo C:\Users\user\Desktop\m\octo\work-20260919\geometric\finiteposet\review-20261120\checkpoi
+nt-reproduction\sample_rocq_host.ps1 porque la ejecuci¢n de scripts est  deshabilitada en este sistema. Para obtener 
+m s informaci¢n, consulta el tema about_Execution_Policies en https:/go.microsoft.com/fwlink/?LinkID=135170.
+    + CategoryInfo          : SecurityError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : UnauthorizedAccess

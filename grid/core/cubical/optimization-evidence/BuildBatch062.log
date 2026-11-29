@@ -1,0 +1,34 @@
+Checking BuildBatch062 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/private-build-modules/BuildBatch062.agda).
+ Checking Hopf.Carriers.Induction.CarrierExtensionData8 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierExtensionData8.agda).
+  Checking Hopf.Carriers.Induction.CarrierExtensionData8Constants (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierExtensionData8Constants.agda).
+   Checking Hopf.Carriers.Induction.CarrierRestrictionData8 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierRestrictionData8.agda).
+  Checking Hopf.Carriers.Induction.CarrierExtensionDataLaws8 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierExtensionDataLaws8.agda).
+   Checking Hopf.Carriers.Induction.CarrierExtensionDataSourceSignature8 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierExtensionDataSourceSignature8.agda).
+    Checking Hopf.Carriers.Induction.CarrierExtensionDataSource8 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierExtensionDataSource8.agda).
+     Checking Hopf.Carriers.Induction.CarrierExtensionDataAmbient8 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Induction/CarrierExtensionDataAmbient8.agda).
+     Checking Hopf.Foundations.NormalizedPostComposite (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Foundations/NormalizedPostComposite.agda).
+    Checking Hopf.Foundations.NormalizedStrictComposite (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Foundations/NormalizedStrictComposite.agda).
+ 112,803,750,592 bytes allocated in the heap
+  33,785,476,472 bytes copied during GC
+     907,564,472 bytes maximum residency (92 sample(s))
+       2,787,912 bytes maximum slop
+            1838 MiB total memory in use (0 MiB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0      3233 colls,     0 par   19.584s  19.589s     0.0061s    0.0432s
+  Gen  1        92 colls,     0 par    7.288s   7.288s     0.0792s    0.7729s
+
+  TASKS: 4 (1 bound, 3 peak workers (3 total), using -N1)
+
+  SPARKS: 0 (0 converted, 0 overflowed, 0 dud, 0 GC'd, 0 fizzled)
+
+  INIT    time    0.001s  (  0.001s elapsed)
+  MUT     time   35.177s  ( 35.069s elapsed)
+  GC      time   26.872s  ( 26.877s elapsed)
+  EXIT    time    0.001s  (  0.001s elapsed)
+  Total   time   62.052s  ( 61.948s elapsed)
+
+  Alloc rate    3,206,706,958 bytes per MUT second
+
+  Productivity  56.7% of total user, 56.6% of total elapsed
+

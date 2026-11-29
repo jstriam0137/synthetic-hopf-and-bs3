@@ -1,0 +1,50 @@
+{
+  "baseline_zip_sha256": "0ad45851ac85c86ae555b12d9d6a13f047715966c3d4b13502fa400dbc1e3f6e",
+  "baseline_manifest_sha256": "7a2ed0e4f9a97a23222b79fd59a9c26bcf6bf13877b5625482258df08f1b8607",
+  "changes": {
+    "project/Carriers/Collage15.v": {
+      "original": "53bc30a04ba8800e51e26bfa60cc978aa9a1a0a8abbc1d82a0c32d65ee7c08c8",
+      "candidate": "f90885c19bb60f7141ddaec563e644df8fde92bbc89906fd7a81ef8ba9901efa"
+    },
+    "project/Cochains/FieldReindexing.v": {
+      "original": null,
+      "candidate": "79487324143322f7172d0a4a43b38d7f1beb13f6b9a79fc9f8de66cf3d176731"
+    },
+    "project/Cochains/SectionPost12.v": {
+      "original": "5a96060cabfa009f80a85f22e0c1b16005f318eab1e094942dc6a9610e5b5a46",
+      "candidate": "571c782aa0289ba6fc7e8c88fd88b63a4434d6d122331552c85b4c6c07534fa7"
+    },
+    "project/Cochains/SectionPost13.v": {
+      "original": "da4efdb8c1d2daa93b0df87f6c3f89e42ce4bd86cabefe9fb936f9d929401a05",
+      "candidate": "acb083d6f6f4e29b14c61345cd3c8d9abea29a51e78a6f31945438bb4d332359"
+    },
+    "project/Cochains/SectionPost14.v": {
+      "original": "cab8d4aaa93e52795a5e0d8b8bd75cdf6b4612583c3d808c0a460b0ee62b7e93",
+      "candidate": "8426036489991df11771f5405d7edd0cda30997ce4576be7cc9f46d3abdb7e3a"
+    },
+    "project/Cochains/SectionStageExcision.v": {
+      "original": "e8c6fa8f9479af1dacbfdadbdbd81fde1c48abadb6b2e5d2c98030cf6ffad4dd",
+      "candidate": "da87a7d26dc38e7530468682c2870ea8e6aee4f4ee402532b921c464805052be"
+    },
+    "project/Cochains/SourceComparison14.v": {
+      "original": "783253c4c8124fd56e415756f925ae0e01c05a0d2ceb1a7622933d20e9c6bff1",
+      "candidate": "3fa4172a4c35e8cb2dcdc2591eca9d485e4ab2a240566e72925ad4bbe5f870f4"
+    },
+    "project/Cochains/SourceComparison15.v": {
+      "original": "4a46025a795f3f26382eb80518260c1ccc47563ab67bba68c30f8fe03ac99c20",
+      "candidate": "cb8a8d7cb1b5d680fe0e5c4b6e0443abfcb05314ed004d206a26a3e1c8e4b856"
+    },
+    "project/Cochains/SourceExtension.v": {
+      "original": null,
+      "candidate": "4afdc40f892665614e8452ddc379a86b67ff76fb0bf1a142f8a11d3e45f63c67"
+    },
+    "project/Cochains/SourceLayer.v": {
+      "original": null,
+      "candidate": "192de8b8a369baa4a054772a2f719aae0ccb5c90f51693febbe6381d71162c19"
+    },
+    "project/Cochains/SourceOrigin12.v": {
+      "original": null,
+      "candidate": "a18dff6e3a8b32acf80113c054f7def8e12425e6e077001b0764de149b52109f"
+    }
+  }
+}

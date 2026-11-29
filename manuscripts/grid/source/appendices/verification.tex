@@ -1,0 +1,117 @@
+\section{Verification ledger for this draft}\label{app:verification}
+
+\subsection{Preserved evidence}
+
+The review checked the supplied bytes against their manifests and
+the bindings between manifests, command logs and retained receipts.
+Table~\ref{tab:verification} records those scopes. These are
+historical compiler results whose artifact bindings have been
+audited here; they are not new full rebuilds in the current session.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}p{.24\linewidth}p{.20\linewidth}Y@{}}
+\toprule
+Scope & Retained result & Binding checked during this review\\
+\midrule
+Ordinary four-case core & 375 modules; passed;
+\(1000.407\) s &
+All source hashes and receipt manifest digest agree; accepted
+scope includes public clients, recursive kernel check and audit.\\
+Cubical four-case core & 782 nonbuiltin sources;
+\(2007.681\) s &
+All 923 manifest files and 131 compiler-log hashes agree;
+graph has 803 nodes including 21 builtins.\\
+Later ordinary Thom/kernel & 485 sources; passed;
+\(2421.202\) s &
+All source hashes, receipt manifest digest and 488 command-log
+hashes agree, with successful recursive check and audit.\\
+Later Cubical Thom/kernel & 808 nonbuiltin sources;
+\(4769.218\) s &
+All 821 distributed-file hashes and 188 command-log hashes
+agree; the 829-node graph matches. All checking groups and
+the external joint client have successful final exits.\\
+Checkpoint-07 & 916 supplementary sources &
+All 2,878 manifest-listed files initially match; its 460 baseline
+and 475 preceding-continuation sources match the inherited pins
+before the explicitly recorded review edits.\\
+\bottomrule
+\end{tabularx}
+\caption{Preserved verification scopes. The timings are not
+cross-language benchmarks and exclude installation of the compiler.}
+\label{tab:verification}
+\end{table}
+
+At the recovered checkpoint snapshot, among its 330 retained
+receipts, 199 supplementary sources have an individual successful ordinary
+command, and 197 also match that command's complete recorded
+dependency-source snapshot. No recursive check receipt for the
+checkpoint's new full branch is present. The checkpoint includes
+older per-file summaries whose broader evidence partly resides
+in the preceding archive; those summaries are preserved as
+reported historical coverage.
+
+The retained 250 unsuccessful attempts are development history,
+not 250 current failing modules. They must not be compared
+directly with the later running queue as if both were censuses
+of the same source snapshot.
+
+\subsection{The later remote queue}
+
+The user supplied a queue snapshot at 17:08:03 UTC on
+22 November 2026. It reports 950
+requested entries: 698 compiled, one failed, two running,
+232 queued and 17 blocked. The reported failed path is
+\code{proofs/WrittenIntegration/RelaxedOuterGeometry.v}.
+The two long-running modules are
+\code{WrittenSuccessor/SourceChartPrograms.v} and
+\code{WrittenSuccessor/TerminalReaderBinding.v}.
+
+A later snapshot at 18:16:58 UTC reports
+705 compiled, two failed, two running, 224 queued and 17 blocked.
+The additional failure is
+\code{WrittenSuccessor/TerminalTripleNative.v}; the running
+targets are \code{WrittenSuccessor/WrittenWitnesses2.v} and
+\code{WrittenTerminal/AugmentedGeometryReader.v}.
+These snapshots describe another machine. This review does
+not have its terminal receipt or the exact failure logs.
+Local repairs are tested against the supplied checkpoint;
+no claim is made that the live remote queue has been changed.
+
+\subsection{New local verification}
+
+\input{verification-update.tex}
+
+The added marked-suspension domain-naturality adapter also passed
+an ordinary check and recursive validation of its independent
+72-module closure. The ordinary source command took 0.666 seconds;
+the recursive check took 2.792 seconds. Its receipt is
+\code{evidence/check-20261122T173823125239Z/receipt.json}.
+The revised inventory has \reviewSupplementaryCount{} supplementary
+proof files and \reviewStagedCount{} staged sources. In addition to the
+916 recovered proof files, it includes the unchanged independent client,
+this adapter and the marked witness-naturality helper. The adapter is
+independent of the final client's revised
+\reviewFinalClosureCount{}-module closure. The current inventory and import
+counts are generated from the source-matching dependency graph.
+
+\input{appendices/final-gates.tex}
+
+\subsection{Source audit and remaining endpoints}
+
+The latest nested-comment-aware lexical scan of all
+\reviewSupplementaryCount{} current supplementary proof files found no project \code{Axiom}, \code{Parameter},
+\code{Admitted}, \code{Abort}, or disabled guard, positivity
+or universe checking commands. This supports source review;
+it is not a type check and does not establish consistency of
+the foundational primitives.
+
+The complete final client remains the acceptance gate for
+the calibration record, ternary comparison, normalized
+associator, aligned ninth-defect nullity, second projective
+stage and specialized doubling. The marked historical
+comparison retains the four edge families and one mixed
+family discussed in the recovered argument. The full
+Moufang law, unlimited delooping, independent orientation
+comparisons and exact stable orders are not inferred from
+the established results.

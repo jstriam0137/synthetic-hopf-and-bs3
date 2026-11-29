@@ -1,0 +1,10 @@
+{
+  "release": "/mnt/c/Users/user/Desktop/m/octo/work-20260919/uniform-hopf-releases/uniform-synthetic-hopf-20261120T220609.795186Z-validated.zip",
+  "archive_sha256": "0ad45851ac85c86ae555b12d9d6a13f047715966c3d4b13502fa400dbc1e3f6e",
+  "validated_tree": "/home/user/hopf-library-20261120/rocq-names-20261120T200211Z/ordinary-hopf-8h_wj2od",
+  "source_files": 371,
+  "dev": "/home/user/octo-c151-20261120/rocq/optimize-rocq-2imus0_5",
+  "source_only_candidate": "/mnt/c/Users/user/Desktop/m/octo/work-20260919/uniform-hopf-optimization/rocq/candidate",
+  "manifest_sha256": "7a2ed0e4f9a97a23222b79fd59a9c26bcf6bf13877b5625482258df08f1b8607",
+  "baseline_receipt_sha256": "f4228b6a988fbd4c0fe7d53b2a283564e15a136c9beeb3d7cda65b9885f3a913"
+}

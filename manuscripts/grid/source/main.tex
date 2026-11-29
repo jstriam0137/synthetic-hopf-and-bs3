@@ -1,0 +1,133 @@
+\documentclass[11pt,a4paper]{article}
+\PassOptionsToPackage{obeyspaces}{url}
+\usepackage[margin=27mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array,tabularx,enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz,tikz-cd}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,decorations.pathreplacing}
+\usepackage{fvextra,seqsplit}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl,hyperref,fancyhdr}
+\hypersetup{colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,
+urlcolor=MidnightBlue,pdftitle={Uniform synthetic Hopf fibrations from finite carriers},
+pdfauthor={Draft prepared for author review}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{3em}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Uniform synthetic Hopf fibrations}
+\fancyhead[R]{\small Working draft}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{qualification}[theorem]{Qualification}
+\newcommand{\Sphere}{\mathbb S}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\OO}{\mathbb O}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\id}{\mathsf{id}}
+\newcommand{\Id}{\mathsf{id}}
+\newcommand{\ap}{\mathsf{ap}}
+\newcommand{\Contr}{\mathsf{isContr}}
+\newcommand{\IsEquiv}{\mathsf{isEquiv}}
+\newcommand{\const}{\mathsf{const}}
+\newcommand{\res}{\mathsf{res}}
+\newcommand{\Coh}{\mathsf C}
+\newcommand{\col}{\mathsf{Coll}}
+\newcommand{\sh}{\mathsf{Sh}}
+\newcommand{\lift}{\mathsf{lift}}
+\newcommand{\readout}{\mathsf R}
+\newcommand{\type}{\mathcal U}
+\newcommand{\inv}{^{-1}}
+\newcommand{\hfib}{\mathsf{hfib}}
+\newcommand{\trunc}[1]{\left\|#1\right\|}
+\newcommand{\code}[1]{\ifmmode\text{\small\nolinkurl{#1}}\else{\small\nolinkurl{#1}}\fi}
+\newcommand{\source}[1]{\par\smallskip{\footnotesize\noindent\textbf{Source anchor.} \code{#1}}\par}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\DefineVerbatimEnvironment{verbatim}{Verbatim}{fontsize=\footnotesize,
+breaklines=true,breakanywhere=true,frame=single,rulecolor=\color{black!15}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\tikzset{box/.style={draw=MidnightBlue!65,rounded corners=2pt,
+fill=MidnightBlue!3,align=center,inner sep=7pt},
+arrow/.style={-{Latex[length=2mm]},thick,draw=MidnightBlue}}
+\input{review-provenance.tex}
+\title{\textbf{Uniform synthetic Hopf fibrations}\\[4pt]
+\large From finite coordinate carriers to coherent sphere multiplication}
+\author{Initial expository manuscript for author review}
+\date{23 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The real, complex, quaternionic and octonionic Hopf fibrations have the same
+dimension pattern but arise from algebras with progressively weaker laws.
+We explain a uniform construction in homotopy type theory that starts with
+one finite coordinate multiplication, constructs a coherent multiplication on
+sphere models, and then applies the synthetic Hopf construction. The main
+result gives, for \(d=0,1,3,7\), an H-space structure on the standard
+\(d\)-sphere and a family over \(\Sphere^{d+1}\) with total space equivalent
+to \(\Sphere^{2d+1}\). Both a Cubical Agda implementation and an ordinary
+Rocq/Coq-HoTT implementation have retained source-bound verification
+evidence. The principal geometric step replaces analytic normalization by
+signed finite carriers; its essential homotopical step compares complete
+coherent sections, including their boundary paths. We also describe the
+verified Thom cup-square and critical suspension-kernel supplements,
+and explain the additional coherence needed for a quaternionic associator
+and a comparison with the historical Cayley--Dickson construction.
+Technical definitions, exact interfaces, verification boundaries and
+reproduction instructions are collected in the appendices.
+\end{abstract}
+\begin{center}
+\fcolorbox{MidnightBlue!25}{MidnightBlue!3}{%
+\begin{minipage}{.91\linewidth}\small
+\textbf{Draft scope.} The established four-case Hopf construction and the
+verified supplements are distinguished throughout from the recovered
+quaternionic source branch whose complete final client has not yet been
+verified in this review. A written proof body is not a successful compiler
+receipt. The historical multiplication comparison still has explicit
+geometric obligations. This draft makes no priority claim and no assertion
+that the two assistants' chosen operations have been identified.
+\end{minipage}}
+\end{center}
+\tableofcontents
+\clearpage
+\input{chapters/overview}
+\input{chapters/construction}
+\input{chapters/supplements}
+\input{chapters/literature}
+\input{chapters/perspective}
+\clearpage
+\appendix
+\input{appendices/contracts}
+\input{appendices/finite-proof}
+\input{appendices/coherence-proof}
+\input{appendices/thom-kernel}
+\input{appendices/reproduction}
+\input{appendices/verification}
+\input{appendices/transported-witness-experiment}
+\input{appendices/recovered-introduction}
+\input{appendices/recovered/written-successor}
+\input{appendices/recovered/written-integration}
+\input{appendices/recovered/written-factorization}
+\input{appendices/recovered/written-terminal}
+\input{appendices/recovered/written-br}
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

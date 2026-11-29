@@ -1,0 +1,28 @@
+Checking BuildBatch080 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/private-build-modules/BuildBatch080.agda).
+ Checking C152PrincipalCells.Source7 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C152PrincipalCells/Source7.agda).
+  Checking C152PrincipalCells.Components7 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C152PrincipalCells/Components7.agda).
+   Checking C152PrincipalCells.ValueBoundary7 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C152PrincipalCells/ValueBoundary7.agda).
+  49,726,706,184 bytes allocated in the heap
+   9,512,035,008 bytes copied during GC
+     914,023,872 bytes maximum residency (21 sample(s))
+       1,740,264 bytes maximum slop
+            1996 MiB total memory in use (0 MiB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0     11581 colls,     0 par    4.463s   4.467s     0.0004s    0.0068s
+  Gen  1        21 colls,     0 par    0.990s   0.990s     0.0471s    0.2514s
+
+  TASKS: 4 (1 bound, 3 peak workers (3 total), using -N1)
+
+  SPARKS: 0 (0 converted, 0 overflowed, 0 dud, 0 GC'd, 0 fizzled)
+
+  INIT    time    0.000s  (  0.000s elapsed)
+  MUT     time   11.135s  ( 11.115s elapsed)
+  GC      time    5.453s  (  5.457s elapsed)
+  EXIT    time    0.000s  (  0.000s elapsed)
+  Total   time   16.589s  ( 16.573s elapsed)
+
+  Alloc rate    4,465,654,296 bytes per MUT second
+
+  Productivity  67.1% of total user, 67.1% of total elapsed
+

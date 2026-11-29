@@ -1,0 +1,224 @@
+\section{The Thom and critical-suspension supplements}\label{app:thom-kernel}
+
+The later research release supersedes the original core manuscript's
+statement that the integral cup square remains open. Its source and
+evidence must be cited separately from that earlier release.
+The results below concern the actual finite projections and use
+the coefficient operations fixed in their implementations
+\cite{ProjectThom2026}.
+
+\subsection{A representative-level cofiber identity}
+
+Let \(p:A\to B\), and let
+\[
+        C_p=\operatorname{Pushout}(\mathbf1\leftarrow A\to B)
+\]
+be pointed at its cone point. Suppose \(Y,Z\) are pointed types,
+\(X\) is a type, and \(m:X\to(Y\to_* Z)\) is a coefficient
+pairing pointed in its second variable.
+For \(a:B\to X\) and \(u:C_p\to_*Y\), define
+\(\operatorname{act}(a,u):C_p\to_*Z\) by taking the cone point
+to the base point, a bottom point \(b\) to \(m(a(b))(u(b))\),
+and using the image under \(u\) of the cofiber glue, followed
+by the specified pointedness path of \(m(a(b))\), to define
+the glue path. For \(v:C_p\to X\), the pointwise cup representative is
+\[
+              t\longmapsto m(v(t))(u(t)).
+\]
+Pushout induction gives a \emph{pointed} homotopy
+\[
+       v\smile u\simeq_*\operatorname{act}(j^*v,u).
+\]
+The glue case is a path-induction calculation using the
+right-zero path of the coefficient pairing and the path that
+trivializes \(u\) at the cone point. The theorem retains these
+paths; it is not just equality on the bottom sphere.
+
+Putting \(v=u\) gives the representative-level identity
+\[
+                 u\smile u\simeq_*\operatorname{act}(j^*u,u).
+\]
+For the constructed Thom representative, the action is the Thom
+map \(\Phi\). Passing to homotopy classes yields
+\(U^2=\Phi(e)\), with \(e=j^*U\).
+
+\source{research-thom-kernel/rocq/ThomCup.v:
+cofiber_cup_restriction_pointed, cofiber_thom_square}
+
+\subsection{Integral pairing, orientation and generators}
+
+The ordinary implementation uses the Eilenberg--Mac Lane types
+\(K(\ZZ,n)\). Its integral coefficient pairing is obtained from
+the universal property of the fundamental sphere class.
+\code{normalized_cup_unique} proves uniqueness of the pairing
+under the specified sphere normalization. Thus the result
+concerns that normalized integral cup product, not an arbitrary
+operation assigned the same name.
+
+For a spherical family over a simply connected base, a chosen
+chart at the base point determines the fibrewise orientation
+data needed here. Away from the base point the available
+spherical-fibre witnesses are merely existential. The
+orientation and Thom constructions eliminate those truncations
+only into the required proposition-valued or appropriately
+truncated targets.
+
+The finite applications use the published
+\code{quaternionic_projection} and
+\code{octonionic_projection}. Their northern fibre charts,
+merely spherical fibres and connected bases instantiate the
+generic construction. The generator arguments show that the
+Euler class gives an isomorphism on the relevant integral
+degree group. The Thom group isomorphism carries it to the
+upper square class. A separate lower-class argument proves
+that the Thom class itself generates lower cohomology.
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Projection & Lower class & Upper class & Coefficient in Thom bases\\
+\midrule
+\(\Sphere^7\to\Sphere^4\) & \(U\in H^4\) & \(U^2\in H^8\) & \(+1\)\\
+\(\Sphere^{15}\to\Sphere^8\) & \(U\in H^8\) & \(U^2\in H^{16}\) & \(+1\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Fixing the upper generator through this construction does not
+prove its sign relative to an independently selected classical
+top-cell generator. The draft therefore states the induced-basis
+coefficient explicitly. It also avoids inferring a homotopy
+equivalence of the cofiber with a classical projective plane
+from its cohomology.
+
+\source{research-thom-kernel/rocq-applications/FiniteThom.v;
+CupNormalization.v; ThomLower.v; FiniteGenerators.v}
+\source{research-thom-kernel/agda/HopfResearch/FiniteThom.agda}
+
+\subsection{The James stage and the Whitehead boundary}
+
+For a pointed space \(A\), the second James stage is the pushout
+of the wedge inclusion \(A\vee A\to A\times A\) along the fold
+\(A\vee A\to A\). The retained proof compares its bottom
+inclusion with the suspension unit into \(\Omega\Sigma A\).
+Homotopy excision and the geometric fibre of the wedge inclusion
+control the critical homotopy group. This is the synthetic
+James-construction route developed in Brunerie's thesis
+\cite{james1955,brunerie2016}.
+
+For \(A=\Sphere^n\), \(n\geq2\), the comparison identifies the
+attaching class with the specified Whitehead square. The
+ordinary proof records the two positive factors in its folded
+join path. The cubical proof uses the pinned library's pointed
+Whitehead operation. These are explicit convention checks,
+not a substitution of an unspecified generator with the same
+cyclic subgroup.
+
+The resulting public statement is
+\[
+\begin{split}
+&E:\pi_{2n-1}(\Sphere^n)\twoheadrightarrow
+                      \pi_{2n}(\Sphere^{n+1}),\\
+&\bigl(E(x)=0\bigr)\simeq
+  \trunc{\sum_{m:\ZZ}m[\iota_n,\iota_n]=x}.
+\end{split}
+\]
+The group is set-valued, and kernel membership is a proposition.
+The existential integer remains truncated. The code provides
+both implications and the surjectivity theorem, not merely a
+definition of the putative kernel.
+
+\source{research-thom-kernel/rocq-applications/BrunerieTheorem.v}
+\source{research-thom-kernel/rocq-whitehead/BrunerieConvention.v}
+\source{research-thom-kernel/agda-kernel/src/HopfKernel/Brunerie.agda}
+
+\subsection{The remaining stable-order inputs}
+
+For the actual quaternionic Hopf class
+\(h\in\pi_7(\Sphere^4)\), set
+\(t=2h-\varepsilon[\iota_4,\iota_4]\). The retained criterion
+needs an orientation \(\varepsilon\), exact order \(12\) of
+this \(t\), and reflection of zero by suspension on its
+twelve candidate multiples. Those inputs imply exact order
+\(24\) of \(E(h)\), transported through the stable tower.
+For the octonionic class in \(\pi_{15}(\Sphere^8)\), replace
+\(12\) by \(120\) and \(24\) by \(240\).
+
+The kernel theorem establishes the form of an element killed by
+suspension. The current interfaces do not yet assemble all the
+remaining inputs; the survival field admits the further reduction
+explained below. The binary sixth-loop comparison and the ternary
+ninth-loop associativity defect also live in different
+mapping problems from this Whitehead correction.
+All three should retain their own names and source contracts.
+
+\subsection{Deriving survival from a nonzero Whitehead evaluation}
+\label{app:torsion-reflection}
+
+The separate fields in the retained stable-order records should not be
+read as independent mathematical obstructions. The following is a
+mathematical deduction from the indicated interfaces; it is not a newly
+compiled theorem of this project.
+
+Let \(A,B\) be abelian groups, let \(E:A\to B\) and
+\(H:A\to\ZZ\) be homomorphisms, and choose \(w\in A\).
+Suppose that, for every \(x\in A\),
+\[
+ E(x)=0\quad\Longrightarrow\quad
+ \trunc{\sum_{m:\ZZ}mw=x},
+ \qquad H(w)\ne0.
+\]
+Then \(E\) is injective on \(\ker H\). Indeed, if
+\(E(x)=0\) and \(H(x)=0\), a witness \(mw=x\) gives
+\[
+ 0=H(x)=mH(w).
+\]
+Integer cancellation gives \(m=0\), hence \(x=0\).
+The conclusion is an equality in the set underlying \(A\), so it is
+proposition-valued. We may therefore eliminate the truncated existence
+of \(m\) into this conclusion; no integer is chosen globally and no
+choice principle is used. Applying the same argument to a difference
+proves the asserted injectivity.
+
+Every torsion element belongs to \(\ker H\): if \(Nt=0\)
+for \(N>0\), then \(NH(t)=0\) and torsion-freeness of
+\(\ZZ\) gives \(H(t)=0\). It follows that
+\[
+ E(kt)=0\quad\Longrightarrow\quad kt=0
+ \qquad(k\in\ZZ).
+\]
+Thus \(E\) is injective on the torsion subgroup. In particular, the
+existing exact-order hypothesis \(12\), respectively \(120\), for
+the correction \(t\) would supply the zero-reflection field on all
+of its candidate multiples. A positive annihilator already suffices
+for this implication; minimality of the order and the evaluation of
+\(H\) on the chosen Hopf projection are not needed here.
+
+The required additive invariant is available in the retained Agda
+library as \code{GroupHom-HopfInvariant-}\(\pi'\); parameters \(2\)
+and \(6\) give the critical groups of \(\Sphere^4\) and
+\(\Sphere^8\). The kernel theorem and order records use the same
+pointed square \([\mathrm{id},\mathrm{id}]\) and the same
+suspension homomorphisms. There is therefore no additional
+Whitehead-sign comparison on this Agda route. The missing topological
+input is nonvanishing of this invariant on that chosen square in
+dimensions \(4\) and \(8\). The usual absolute-value evaluation
+\(\lvert H(w)\rvert=2\) would suffice; fixing its sign is unnecessary.
+The supplied library's explicit Whitehead evaluation treats only
+\(\Sphere^2\). The Thom coefficient \(+1\) in the induced bases
+is a separate result and currently provides neither the missing
+square evaluation nor its comparison with the library's fixed
+Hopf-invariant generators.
+
+Accordingly, the retained interfaces still request a survival field,
+but the source-level work can be organized as the square-nonvanishing
+lemma followed by the algebraic deduction above. This does not compute
+the correction orders \(12\) and \(120\), the corresponding stable
+orders \(24\) and \(240\), or generators of an entire stable stem.
+
+\source{historical-supplements/chat-handoff/release/cubical/Cubical/Homotopy/HopfInvariant/Homomorphism.agda}
+\source{historical-supplements/chat-handoff/release/cubical/Cubical/Homotopy/HopfInvariant/Brunerie.agda}
+\source{historical-supplements/chat-handoff/release/agda/src/HopfStable/QuaternionicObligations.agda}
+\source{agda/comparison/src/Hopf/Comparisons/OctonionicCorrection.agda}
+\source{research-thom-kernel/agda-kernel/src/HopfKernel/Brunerie.agda}
+\source{research-thom-kernel/agda/HopfResearch/SphericalThom.agda}

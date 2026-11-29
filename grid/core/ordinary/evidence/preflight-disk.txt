@@ -1,0 +1,3 @@
+Filesystem     1024-blocks      Used Available Capacity Mounted on
+C:\              988513276 942459304  46053972      96% /mnt/c
+/dev/sdc        1055762868  78773588 923285808       8% /

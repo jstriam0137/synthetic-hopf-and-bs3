@@ -1,0 +1,49 @@
+Checking BuildBatch003 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/private-build-modules/BuildBatch003.agda).
+ Checking Cubical.Data.List (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Data/List.agda).
+  Checking Cubical.Data.List.Properties (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Data/List/Properties.agda).
+   Checking Cubical.HITs.SetTruncation (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/HITs/SetTruncation.agda).
+    Checking Cubical.HITs.SetTruncation.Base (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/HITs/SetTruncation/Base.agda).
+     Checking Cubical.Foundations.Pointed (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Foundations/Pointed.agda).
+      Checking Cubical.Foundations.Pointed.Properties (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Foundations/Pointed/Properties.agda).
+      Checking Cubical.Foundations.Pointed.FunExt (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Foundations/Pointed/FunExt.agda).
+       Checking Cubical.Foundations.Pointed.Homotopy (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Foundations/Pointed/Homotopy.agda).
+        Checking Cubical.Foundations.Equiv.Fiberwise (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Foundations/Equiv/Fiberwise.agda).
+        Checking Cubical.Homotopy.Base (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Homotopy/Base.agda).
+      Checking Cubical.Foundations.Pointed.Homogeneous (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Foundations/Pointed/Homogeneous.agda).
+       Checking Cubical.Structures.Pointed (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Structures/Pointed.agda).
+    Checking Cubical.HITs.SetTruncation.Properties (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/HITs/SetTruncation/Properties.agda).
+     Checking Cubical.HITs.PropositionalTruncation (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/HITs/PropositionalTruncation.agda).
+      Checking Cubical.HITs.PropositionalTruncation.Properties (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/HITs/PropositionalTruncation/Properties.agda).
+       Checking Cubical.Data.FinData (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Data/FinData.agda).
+        Checking Cubical.Data.FinData.Properties (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Data/FinData/Properties.agda).
+         Checking Cubical.Data.Nat.Order.Inductive (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Data/Nat/Order/Inductive.agda).
+          Checking Cubical.Data.Bool (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Data/Bool.agda).
+           Checking Cubical.Data.Bool.Properties (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Data/Bool/Properties.agda).
+            Checking Cubical.Functions.Involution (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Functions/Involution.agda).
+         Checking Cubical.Data.Maybe (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Data/Maybe.agda).
+          Checking Cubical.Data.Maybe.Properties (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/Data/Maybe/Properties.agda).
+      Checking Cubical.HITs.PropositionalTruncation.MagicTrick (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/dependencies/cubical/Cubical/HITs/PropositionalTruncation/MagicTrick.agda).
+   8,205,355,776 bytes allocated in the heap
+     748,847,536 bytes copied during GC
+     156,021,384 bytes maximum residency (9 sample(s))
+         273,784 bytes maximum slop
+             290 MiB total memory in use (0 MiB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0       230 colls,     0 par    0.601s   0.601s     0.0026s    0.0052s
+  Gen  1         9 colls,     0 par    0.140s   0.140s     0.0156s    0.0675s
+
+  TASKS: 4 (1 bound, 3 peak workers (3 total), using -N1)
+
+  SPARKS: 0 (0 converted, 0 overflowed, 0 dud, 0 GC'd, 0 fizzled)
+
+  INIT    time    0.001s  (  0.001s elapsed)
+  MUT     time    2.545s  (  2.542s elapsed)
+  GC      time    0.741s  (  0.741s elapsed)
+  EXIT    time    0.000s  (  0.000s elapsed)
+  Total   time    3.286s  (  3.284s elapsed)
+
+  Alloc rate    3,224,216,171 bytes per MUT second
+
+  Productivity  77.4% of total user, 77.4% of total elapsed
+

@@ -1,0 +1,8 @@
+Chars 0 - 83 [From~HoTT~Require~Import~Basic...] 0.126 secs (0.088u,0.038s)
+Chars 85 - 116 [#[local]~Open~Scope~pointed_sc...] 0. secs (0.u,0.s)
+Chars 117 - 146 [#[local]~Open~Scope~trunc_scope.] 0. secs (0.u,0.s)
+Chars 268 - 326 [Definition~selfmaps~(A~:~Type)...] 0.001 secs (0.u,0.s)
+Chars 368 - 465 [Definition~ev~(A~:~pType)~:~se...] 0.002 secs (0.001u,0.s)
+Chars 529 - 631 [Definition~evfib~{X~:~pType}~{...] 0.003 secs (0.002u,0.001s)
+Chars 704 - 841 [Definition~pevfib~{A~X~:~pType...] 0.004 secs (0.u,0.004s)
+Chars 886 - 941 [Definition~ev1~(A~:~pType)~:=~...] 0.001 secs (0.u,0.001s)

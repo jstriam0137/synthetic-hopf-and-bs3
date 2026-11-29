@@ -1,0 +1,28 @@
+Checking BuildBatch088 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/private-build-modules/BuildBatch088.agda).
+ Checking Hopf.Carriers.Refinement.Local.CarrierRefinementEvaluation6 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Refinement/Local/CarrierRefinementEvaluation6.agda).
+  Checking Hopf.Cochains.CochainPathComposition6 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Cochains/CochainPathComposition6.agda).
+  Checking Hopf.Carriers.Refinement.Local.CarrierRefinementLocalEvaluation6 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Refinement/Local/CarrierRefinementLocalEvaluation6.agda).
+ 637,678,240,760 bytes allocated in the heap
+  34,161,034,248 bytes copied during GC
+   2,264,095,640 bytes maximum residency (52 sample(s))
+       6,374,504 bytes maximum slop
+            4352 MiB total memory in use (0 MiB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0     18810 colls,     0 par   24.422s  24.472s     0.0013s    0.0150s
+  Gen  1        52 colls,     0 par    6.392s   6.393s     0.1229s    2.2899s
+
+  TASKS: 4 (1 bound, 3 peak workers (3 total), using -N1)
+
+  SPARKS: 0 (0 converted, 0 overflowed, 0 dud, 0 GC'd, 0 fizzled)
+
+  INIT    time    0.001s  (  0.001s elapsed)
+  MUT     time  175.791s  (175.371s elapsed)
+  GC      time   30.814s  ( 30.864s elapsed)
+  EXIT    time    0.001s  (  0.001s elapsed)
+  Total   time  206.607s  (206.237s elapsed)
+
+  Alloc rate    3,627,470,843 bytes per MUT second
+
+  Productivity  85.1% of total user, 85.0% of total elapsed
+

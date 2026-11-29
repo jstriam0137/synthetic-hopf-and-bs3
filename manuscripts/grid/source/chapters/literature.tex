@@ -1,0 +1,270 @@
+\section{Historical and mathematical context}
+\label{lit:context}
+
+The construction belongs to three interacting lines of work: multiplication on
+spheres and the classical Hopf fibrations; synthetic homotopy theory in a
+univalent foundation; and explicit, mechanically checked control of finite
+coherence data. Its supplementary results meet two further subjects,
+projective stages of homotopy associative spaces and the cohomological and
+unstable homotopy invariants of sphere maps. Keeping these lines distinct
+clarifies which ingredients are inherited, what the finite construction
+supplies, and which comparisons still need a proof. The review below covers
+the directly relevant classical and synthetic literature, including published
+developments available on 23 November 2026. It supports a mathematical
+comparison of methods, rather than a claim of historical priority for the
+present formalization.
+
+\subsection{The four classical Hopf fibrations}
+
+Hopf's papers established the foundational examples of maps between spheres
+and the invariant bearing his name \cite{hopf1931,hopf1935}. The familiar
+division-algebra description organizes the fibrations by
+$\mathbb R,\mathbb C,\mathbb H,\mathbb O$, with unit-sphere dimensions
+$0,1,3,7$. Hurwitz's composition theorem explains the restriction to algebra
+dimensions $1,2,4,8$ in the positive-definite norm-composition setting
+\cite{hurwitz1898}. Baez gives a detailed account of the octonions and their
+relations to projective geometry, Clifford algebras and exceptional structures
+\cite{baez2002octonions}. That algebraic restriction and the topological
+classification of sphere multiplications are different theorems.
+
+The geometry of the classical fibrations also deserves a separate viewpoint.
+Gluck, Warner and Ziller describe their great-sphere fibres and symmetry
+groups \cite{gluckwarnerziller1986}. The circle-fibre picture in
+Section~\ref{sec:overview} illustrates that classical geometry using explicit
+coordinates; it does not impose coordinates on the synthetic construction.
+
+The topological classification belongs to Adams's Hopf-invariant-one theorem: in the classical
+homotopy theory of spaces, the positive-dimensional spheres admitting an
+$H$-space structure are $S^1,S^3,S^7$, with $S^0$ the separate disconnected
+case \cite{adams1960}. The present development constructs the four examples;
+it does not formalize their exclusivity. Moreover, a construction of a family
+whose base, fibre and total space have specified sphere types is different
+from identifying its projection with a preselected coordinate formula. The
+word ``octonionic'' here records the eight-coordinate algebraic input and the
+dimension pattern. A comparison with an externally chosen classical
+projection is a separate statement about maps.
+
+\subsection{The synthetic Hopf construction and its quaternionic predecessor}
+
+The HoTT Book develops the circle Hopf fibration and the general synthetic
+Hopf construction in Section~8.5
+\cite{hottbook2013}. Its basic mechanism glues a family over a suspension
+using equivalences obtained from multiplication, then identifies the total
+space with a join. An arbitrary unital operation is not by itself a family
+of equivalences. In the connected case one can propagate equivalence of a
+unit translation using connectedness; a disconnected example requires a
+separate argument. The finite real case in this project supplies that
+argument by its actual four-entry multiplication table.
+
+Buchholtz and Rijke constructed a synthetic $H$-space structure on $S^3$,
+and hence a quaternionic Hopf fibration, using a modified Cayley--Dickson
+construction \cite{buchholtzrijke2018}. Their central object is a
+Cayley--Dickson imaginaroid, whose suspension and join support the required
+multiplication and coherence. Their development was formalized in Lean.
+It is the closest direct predecessor for the quaternionic part of this work.
+It does not supply an automatic repeated doubling yielding the octonionic
+case: additional coherence is required for that step.
+
+The finite-carrier method has a different immediate input. It transports
+certified arithmetic information through bounded coherent sections and
+carrier comparisons, then constructs and normalizes a multiplication on
+each of the four standard sphere types \cite{ProjectCore2026}. Comparison
+with the \emph{specified} Buchholtz--Rijke multiplication therefore has
+substance. An equivalence between the underlying three-sphere models does
+not determine a multiplicative equivalence. The historical comparison must
+retain the join boundary paths and their markings as well as the values of
+the maps; the archived supplementary route explicitly isolates those
+obligations \cite{ProjectCheckpoint2026}.
+
+\subsection{Carriers, extension arguments and coherent sections}
+
+There is a useful classical analogy with carrier methods. Eilenberg and
+Steenrod's acyclic-carrier theorem constructs and compares chain maps by
+extending along cells whose assigned carriers have suitable homological
+vanishing \cite[p.~171, Theorem~5.7]{eilenbergsteenrod1952}.
+Eilenberg and Mac Lane developed the related acyclic-models method for
+constructing natural transformations and homotopies \cite{eilenbergmaclane1953}.
+These methods explain the familiar pattern ``local extension followed by
+global comparison.'' They are not theorems imported into the present
+formal proof.
+
+Here the coefficient object is a type $X$, and the object called a
+\emph{cochain} is a coherent section, including its matching paths. It need
+not be an element of an abelian group. The decisive local property is that
+the constant-section map is an equivalence; the associated extension types
+are then contractible. This gives a stronger, type-valued specification
+than the mere vanishing of homology groups. In particular, acyclicity of a
+classical carrier would not justify dropping any of the matching paths.
+
+Shulman's theory of inverse diagrams and Reedy-style matching objects gives
+the relevant structural context for this bookkeeping
+\cite{shulman2015inverse}. The comparison is conceptual: the project
+constructs the required finite towers internally, with explicit rank bounds
+and restriction maps. It does not claim an internal construction of arbitrary
+semi-simplicial types. More recent work of Ljungstr{\"o}m and Pujet develops
+constructive cellular approximation and cellular homology in HoTT, including
+a Hurewicz approximation theorem, with key results mechanized in Cubical Agda
+\cite{ljungstrompujet2026}. That work supplies an important neighboring
+framework for finite geometric arguments; an equivalence between its cellular
+presentation and this project's specific section towers has not been asserted.
+
+\subsection{Why the two implementations have different proof shapes}
+
+HoTT treats identities as paths and iterated identities as higher homotopies.
+Univalence relates equivalences of types to identities of types. The simplicial
+model constructed by Kapulkin and Lumsdaine, following Voevodsky, provides
+a foundational semantic setting for these ideas
+\cite{kapulkinlumsdaine2021}. Such a semantics explains interpretation of
+the foundational language; it does not, on its own, identify every
+implementation-specific map with a classical map.
+
+The ordinary Rocq development uses Coq-HoTT's infrastructure for univalence,
+function extensionality and higher inductive types. Bauer and collaborators
+describe the design of that library, including universe polymorphism and
+private inductive types \cite{bauer2017hott}. The relevant dependency
+is the pinned source revision, not an unspecified current installation
+\cite{coqhott}. Consequently, an endpoint's assumption report and the
+dependency closure checked by the kernel are part of its mathematical
+reproducibility record.
+
+Cohen, Coquand, Huber and M{\"o}rtberg gave a constructive cubical
+interpretation of univalence \cite{cohen2018cubical}; Coquand, Huber and
+M{\"o}rtberg extended the account to higher inductive types including
+suspensions, pushouts and truncations \cite{coquand2018hit}.
+Vezzosi, M{\"o}rtberg and Abel describe the implementation of computational
+univalence and higher inductive types in Cubical Agda
+\cite{vezzosi2021cubicalagda}. These developments explain why an equality
+that needs an explicit transport calculation in one implementation may
+compute directly in the other. The project's safe Cubical implementation
+uses this infrastructure and its pinned Cubical library \cite{cubical}.
+
+Explicit cubical reasoning also has an earlier role inside ordinary HoTT:
+Licata and Brunerie organized squares, cubes and dependent paths as reusable
+abstractions \cite{licatabrunerie2015}. M{\"o}rtberg and Pujet subsequently
+demonstrated how native cubical computation simplifies major synthetic
+homotopy constructions \cite{mortbergpujet2020}. The mechanization of
+Blakers--Massey by Hou (Favonia), Finster, Licata and Lumsdaine is another
+major precedent for retaining complete coherence while proving a synthetic
+connectivity theorem \cite{favonia2016blakers}. These are relevant proof
+techniques and foundations; the finite sign estimates and carrier adapters
+still require their own proofs in each assistant.
+
+\subsection{Associativity, projective stages and delooping}
+
+There are several homotopy classes of unital multiplications even on a fixed
+three-sphere. James's study of multiplications on spheres makes clear why
+associativity of one multiplication cannot be assigned to another without
+comparison \cite{james1957}. An associator for the literal finite product
+must relate its two actual three-variable composites. The supplement's
+endpoint-calibration construction is designed to produce precisely that
+homotopy \cite{ProjectCheckpoint2026}.
+
+The relation between multiplication, associativity and projective stages is
+classical. Milnor's universal-bundle construction uses iterated joins
+\cite{milnor1956}; Dold and Lashof extend the framework to principal
+quasi-fibrations \cite{doldlashof1959}. Stasheff organizes the coherence
+requirements into $A_n$-structures: multiplication, an associating homotopy,
+and then successive higher compatibility conditions
+\cite{stasheff1963a,stasheff1963b}. The next coherence after an associator
+already compares the ways of reassociating four factors. Thus producing
+one projective stage with total space $S^{11}$ is not the same as producing
+an entire classifying space or a full delooping of the finite quaternionic
+operation.
+
+Synthetic projective constructions also have direct precedents.
+Buchholtz and Rijke build real projective spaces together with their
+tautological families, using an inductive mapping-cone construction
+\cite{buchholtzrijke2017}. Buchholtz, van Doorn and Rijke treat higher
+groups through pointed connected deloopings and study stabilization
+\cite{buchholtzvandoornrijke2018}. These works help distinguish the
+finite successor constructed here from the stronger package of coherence
+needed to continue indefinitely. No octonionic associator is used in the
+four-case Hopf construction.
+
+\subsection{Suspension, the James construction and stable questions}
+
+Freudenthal's suspension theorem supplies the classical stabilization range
+\cite{freudenthal1938}. For connected pointed spaces, James's
+reduced-product construction models the loop space of a suspension by words of finite length
+\cite{james1955}. Both ideas have substantial synthetic incarnations.
+Brunerie's thesis develops the James construction, suspension, cup products,
+the Hopf invariant and the Gysin sequence in a proof of
+$\pi_4(S^3)\cong\mathbb Z/2\mathbb Z$ \cite{brunerie2016}.
+Ljungstr{\"o}m and M{\"o}rtberg give a complete Cubical Agda formalization
+using a modified proof and computable variants of the Brunerie number
+\cite{ljungstrom2023brunerie}. The project's complex comparison should
+be placed in that established computational lineage.
+
+The attached critical-suspension supplement gives a concrete synthetic
+version of the first unstable boundary statement. For $d\geq2$, the map
+\[
+ E:\pi_{2d-1}(S^d)\longrightarrow\pi_{2d}(S^{d+1})
+\]
+is surjective, and its kernel consists of the integer multiples of the
+Whitehead square, with the existence of a multiple expressed propositionally.
+The project also binds its chosen projections to the relevant homotopy
+classes and tracks the sign convention in the folded join word
+\cite{ProjectThom2026}. This is finer than quoting an abstract exact
+sequence: it records which concrete element and which boundary convention
+are used.
+
+Whitehead's generalized Hopf invariant and Toda's composition methods are
+the appropriate classical context for the remaining unstable and stable
+calculations \cite{whitehead1950,toda1962}. The project's order criteria
+for the actual quaternionic and octonionic projections isolate additional
+geometric inputs concerning a Whitehead correction and its survival under
+suspension. The familiar orders $24$ and $240$ therefore remain targets of
+those criteria, not consequences of the fibration dimensions alone.
+Even the exact order of a particular element would not, without a generation
+argument, compute an entire stable stem. Appendix~\ref{app:torsion-reflection}
+explains how the critical-kernel theorem reduces the reflection condition
+for a correction of finite order to a nonvanishing evaluation on the
+chosen Whitehead square.
+
+\subsection{Thom classes, cup squares and the Hopf invariant}
+
+Thom's work on sphere bundles and cohomology operations is the historical
+setting for the Thom isomorphism and its characteristic-class applications
+\cite{thom1952}. Synthetic cohomology has meanwhile acquired independent
+formal foundations. Buchholtz and Hou (Favonia) compare cellular and
+axiomatic cohomology for finite cell complexes
+\cite{buchholtzfavonia2020}. Brunerie, Ljungstr{\"o}m and M{\"o}rtberg
+develop integral cohomology and the graded-commutative cup-product structure
+in Cubical Agda \cite{brunerie2022cohomology}; Lamiaux, Ljungstr{\"o}m
+and M{\"o}rtberg construct and compute cohomology rings
+\cite{lamiaux2023rings}. The later account by Ljungstr{\"o}m and
+M{\"o}rtberg extends the computational synthetic theory to arbitrary
+coefficients \cite{ljungstrom2025cohomology}.
+
+The newer supplement in the present archive proves the relation
+$U\smile U=\Phi(e)$ for the actual finite projections. In the quaternionic
+and octonionic cofibres, its chosen lower class and its square are integral
+generators in degrees $(4,8)$ and $(8,16)$ respectively
+\cite{ProjectThom2026}. The coefficient is $+1$ in the induced Thom
+bases. Its sign against an independently fixed top-cell orientation is an
+additional comparison problem. This is a substantial advance over merely
+computing the additive cohomology groups; it still does not identify the
+whole cofiber with a specified classical projective plane or prove the
+stable order of the attaching map.
+
+Ljungstr{\"o}m and W{\"a}rn's construction of Steenrod squares through
+unordered joins, including stability, Cartan's formula and Adem relations,
+is a further recent development relevant to the larger synthetic
+classification programme \cite{ljungstromwarn2025}. It should not be
+treated as an implicit formal proof of Adams's theorem. Cohomology
+operations, a cup-square calculation for a particular map, comparison
+with a classical representative, and classification of all possible
+representatives remain different mathematical achievements.
+
+\subsection{Position of the present contribution}
+
+The distinctive package is the uniform finite construction of the four
+sphere multiplications, their coherent units and translation equivalences,
+followed by established synthetic Hopf assembly, with independently checked
+implementations of the stated endpoints. The supplements refine that
+package by binding cohomology and homotopy calculations to the actual
+projections, and by developing an explicit associator for the actual finite
+quaternionic product. Their precise verification status is part of the
+statement. The literature supplies the surrounding concepts and comparison
+targets; the source and evidence appendices identify the additional
+constructions and the obligations that remain within this project.

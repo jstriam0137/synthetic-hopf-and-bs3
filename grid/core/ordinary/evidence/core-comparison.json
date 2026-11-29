@@ -1,0 +1,433 @@
+{
+  "optimized": {
+    "client_log_sha256": "942bbd3ac033f7c56744d328f76cc2d7a26eade19d4e82b9cd2ae09a674044d8",
+    "client_source_sha256": "0078a05887ffd0748334a6569a72f686561e33c1ce9673aa260a9798c980adea",
+    "closure_sha256": "8637f0b21683fed77ec52e98964d2a02fef58687cc3b29757fea1d69aabf6a18",
+    "context_axioms": [
+      "HoTT.Basics.Overture.Funext",
+      "HoTT.Basics.Overture.PropResizing",
+      "HoTT.Basics.Overture.isequiv_apD10",
+      "HoTT.Basics.Overture.issmall_hprop",
+      "HoTT.Colimits.GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue",
+      "HoTT.Colimits.GraphQuotient.GraphQuotient.gqglue",
+      "HoTT.Modalities.Localization.LocalizationHIT.Localize_ind_islocal_localize_beta",
+      "HoTT.Modalities.Localization.LocalizationHIT.islocal_localize",
+      "HoTT.Spaces.TwoSphere.TwoSphere.TwoSphere_ind_beta_surf",
+      "HoTT.Spaces.TwoSphere.TwoSphere.surf",
+      "HoTT.Truncations.Core.Trunc.istrunc_truncation",
+      "HoTT.Types.Universe.Univalence",
+      "HoTT.Types.Universe.Univalence_implies_Funext",
+      "HoTT.Types.Universe.isequiv_equiv_path"
+    ],
+    "cpu_kernel_seconds": 38.622091,
+    "cpu_user_seconds": 1677.85009,
+    "files": {
+      "/home/user/octo-c151-20261120/toolchain/prefix/bin/rocq": "80880f71e097283e7bc221e5e5639204b48a7714473ca22bc71668a6b03d36d3",
+      "/home/user/octo-c151-20261120/toolchain/prefix/bin/rocqchk": "ea4aac6aa53b5d59ce60a5487182176fcada26f7d6ba2bf6ad04ece65d4ba273",
+      "/home/user/octo-c151-20261120/toolchain/prefix/lib/rocq-runtime/rocqworker": "2b89af9d95c7b9c53b1d5ab548febf747389e466fec1ebd0ca5627ffa3cbdfcf"
+    },
+    "jobs": 6,
+    "kernel_log_sha256": "4a16655bee3612dd698da397a5c4916766c3dc9a5126e93ef30ba0770566c182",
+    "kernel_seconds": 444.822092493996,
+    "object_bytes": {
+      "client": 27620,
+      "hott": 13561501,
+      "project": 5822090
+    },
+    "objects": {
+      "client": 1,
+      "hott": 154,
+      "project": 220
+    },
+    "peak_sum_rss_kib": 2290952,
+    "peak_sum_swap_kib": 0,
+    "receipt_sha256": "1590a9c8122d363fc5af42099abfe9525e83b1ede65f50dba216238ef07d4f71",
+    "reports": {
+      "client/HopfSpheresClient.v": [
+        {
+          "axioms": [
+            "Funext",
+            "GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue",
+            "GraphQuotient.GraphQuotient.gqglue",
+            "Univalence",
+            "Univalence_implies_Funext",
+            "isequiv_apD10",
+            "isequiv_equiv_path",
+            "istrunc_truncation"
+          ],
+          "command": "Print Assumptions real_hopf."
+        },
+        {
+          "axioms": [
+            "Funext",
+            "GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue",
+            "GraphQuotient.GraphQuotient.gqglue",
+            "Univalence",
+            "Univalence_implies_Funext",
+            "isequiv_apD10",
+            "isequiv_equiv_path",
+            "istrunc_truncation"
+          ],
+          "command": "Print Assumptions complex_hopf."
+        },
+        {
+          "axioms": [
+            "Funext",
+            "GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue",
+            "GraphQuotient.GraphQuotient.gqglue",
+            "Univalence",
+            "Univalence_implies_Funext",
+            "isequiv_apD10",
+            "isequiv_equiv_path",
+            "istrunc_truncation"
+          ],
+          "command": "Print Assumptions quaternionic_hopf."
+        },
+        {
+          "axioms": [
+            "Funext",
+            "GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue",
+            "GraphQuotient.GraphQuotient.gqglue",
+            "Univalence",
+            "Univalence_implies_Funext",
+            "isequiv_apD10",
+            "isequiv_equiv_path",
+            "istrunc_truncation"
+          ],
+          "command": "Print Assumptions octonionic_hopf."
+        },
+        {
+          "axioms": [
+            "Funext",
+            "GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue",
+            "GraphQuotient.GraphQuotient.gqglue",
+            "Univalence",
+            "Univalence_implies_Funext",
+            "isequiv_apD10"
+          ],
+          "command": "Print Assumptions finite_multiplication."
+        },
+        {
+          "axioms": [
+            "Funext",
+            "GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue",
+            "GraphQuotient.GraphQuotient.gqglue",
+            "Univalence",
+            "Univalence_implies_Funext",
+            "isequiv_apD10",
+            "isequiv_equiv_path",
+            "istrunc_truncation"
+          ],
+          "command": "Print Assumptions isequiv_finite_left_translation."
+        },
+        {
+          "axioms": [
+            "Funext",
+            "GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue",
+            "GraphQuotient.GraphQuotient.gqglue",
+            "Univalence",
+            "Univalence_implies_Funext",
+            "isequiv_apD10",
+            "isequiv_equiv_path",
+            "istrunc_truncation"
+          ],
+          "command": "Print Assumptions isequiv_finite_right_translation."
+        },
+        {
+          "axioms": [
+            "Funext",
+            "GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue",
+            "GraphQuotient.GraphQuotient.gqglue",
+            "Univalence",
+            "Univalence_implies_Funext",
+            "isequiv_apD10",
+            "isequiv_equiv_path",
+            "istrunc_truncation"
+          ],
+          "command": "Print Assumptions sphere_hspace."
+        },
+        {
+          "axioms": [
+            "Funext",
+            "GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue",
+            "GraphQuotient.GraphQuotient.gqglue",
+            "Univalence",
+            "Univalence_implies_Funext",
+            "isequiv_apD10",
+            "isequiv_equiv_path",
+            "istrunc_truncation"
+          ],
+          "command": "Print Assumptions sphere_unit_coherence."
+        },
+        {
+          "axioms": [
+            "Funext",
+            "GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue",
+            "GraphQuotient.GraphQuotient.gqglue",
+            "Univalence",
+            "Univalence_implies_Funext",
+            "isequiv_apD10",
+            "isequiv_equiv_path",
+            "istrunc_truncation"
+          ],
+          "command": "Print Assumptions hopf_projection."
+        },
+        {
+          "axioms": [
+            "Funext",
+            "GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue",
+            "GraphQuotient.GraphQuotient.gqglue",
+            "Univalence",
+            "Univalence_implies_Funext",
+            "isequiv_apD10",
+            "isequiv_equiv_path",
+            "istrunc_truncation"
+          ],
+          "command": "Print Assumptions hopf_meridian."
+        },
+        {
+          "axioms": [
+            "Funext",
+            "GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue",
+            "GraphQuotient.GraphQuotient.gqglue",
+            "Univalence",
+            "Univalence_implies_Funext",
+            "isequiv_apD10",
+            "isequiv_equiv_path",
+            "istrunc_truncation"
+          ],
+          "command": "Print Assumptions merely_spherical_hopf_fibers."
+        }
+      ]
+    },
+    "source_audit_sha256": "7c60003abcdf50d91764e4a85f2c63f49f3bffce94ae62f610780e793e036e46",
+    "source_manifest_sha256": "cb44ee0c152b14ac00c8c150ed4552abfb64f210d872648066cc848d119e4eed",
+    "swap_activity": {
+      "pswpin": 0,
+      "pswpout": 0
+    },
+    "versions": "The Rocq Prover, version 9.0.1\ncompiled with OCaml 4.14.2",
+    "wall_seconds": 1000.4072758730035
+  },
+  "original": {
+    "client_log_sha256": "c71ba93476ab7c8405ae2c5f194d7e670ae9f0fa0dae76c4bad69fff2b2d3db3",
+    "client_source_sha256": "0078a05887ffd0748334a6569a72f686561e33c1ce9673aa260a9798c980adea",
+    "closure_sha256": "7e73fa8fed8226dd232127dec5a7b26af5b1b521ce88adee91383ba362b21463",
+    "context_axioms": [
+      "HoTT.Basics.Overture.Funext",
+      "HoTT.Basics.Overture.PropResizing",
+      "HoTT.Basics.Overture.isequiv_apD10",
+      "HoTT.Basics.Overture.issmall_hprop",
+      "HoTT.Colimits.GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue",
+      "HoTT.Colimits.GraphQuotient.GraphQuotient.gqglue",
+      "HoTT.Modalities.Localization.LocalizationHIT.Localize_ind_islocal_localize_beta",
+      "HoTT.Modalities.Localization.LocalizationHIT.islocal_localize",
+      "HoTT.Spaces.TwoSphere.TwoSphere.TwoSphere_ind_beta_surf",
+      "HoTT.Spaces.TwoSphere.TwoSphere.surf",
+      "HoTT.Truncations.Core.Trunc.istrunc_truncation",
+      "HoTT.Types.Universe.Univalence",
+      "HoTT.Types.Universe.Univalence_implies_Funext",
+      "HoTT.Types.Universe.isequiv_equiv_path"
+    ],
+    "cpu_kernel_seconds": 18.29529,
+    "cpu_user_seconds": 3291.233185,
+    "files": {
+      "/home/user/octo-c151-20261120/toolchain/prefix/bin/rocq": "80880f71e097283e7bc221e5e5639204b48a7714473ca22bc71668a6b03d36d3",
+      "/home/user/octo-c151-20261120/toolchain/prefix/bin/rocqchk": "ea4aac6aa53b5d59ce60a5487182176fcada26f7d6ba2bf6ad04ece65d4ba273",
+      "/home/user/octo-c151-20261120/toolchain/prefix/lib/rocq-runtime/rocqworker": "2b89af9d95c7b9c53b1d5ab548febf747389e466fec1ebd0ca5627ffa3cbdfcf"
+    },
+    "jobs": 6,
+    "kernel_log_sha256": "4f9ea7ec535fe4043280f8f006ae479a698d5f2134619e317482a7a55ccacd8c",
+    "kernel_seconds": 1096.6459029049147,
+    "object_bytes": {
+      "client": 27620,
+      "hott": 13561501,
+      "project": 5774214
+    },
+    "objects": {
+      "client": 1,
+      "hott": 154,
+      "project": 216
+    },
+    "peak_sum_rss_kib": 2291176,
+    "peak_sum_swap_kib": 0,
+    "receipt_sha256": "f4228b6a988fbd4c0fe7d53b2a283564e15a136c9beeb3d7cda65b9885f3a913",
+    "reports": {
+      "client/HopfSpheresClient.v": [
+        {
+          "axioms": [
+            "Funext",
+            "GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue",
+            "GraphQuotient.GraphQuotient.gqglue",
+            "Univalence",
+            "Univalence_implies_Funext",
+            "isequiv_apD10",
+            "isequiv_equiv_path",
+            "istrunc_truncation"
+          ],
+          "command": "Print Assumptions real_hopf."
+        },
+        {
+          "axioms": [
+            "Funext",
+            "GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue",
+            "GraphQuotient.GraphQuotient.gqglue",
+            "Univalence",
+            "Univalence_implies_Funext",
+            "isequiv_apD10",
+            "isequiv_equiv_path",
+            "istrunc_truncation"
+          ],
+          "command": "Print Assumptions complex_hopf."
+        },
+        {
+          "axioms": [
+            "Funext",
+            "GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue",
+            "GraphQuotient.GraphQuotient.gqglue",
+            "Univalence",
+            "Univalence_implies_Funext",
+            "isequiv_apD10",
+            "isequiv_equiv_path",
+            "istrunc_truncation"
+          ],
+          "command": "Print Assumptions quaternionic_hopf."
+        },
+        {
+          "axioms": [
+            "Funext",
+            "GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue",
+            "GraphQuotient.GraphQuotient.gqglue",
+            "Univalence",
+            "Univalence_implies_Funext",
+            "isequiv_apD10",
+            "isequiv_equiv_path",
+            "istrunc_truncation"
+          ],
+          "command": "Print Assumptions octonionic_hopf."
+        },
+        {
+          "axioms": [
+            "Funext",
+            "GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue",
+            "GraphQuotient.GraphQuotient.gqglue",
+            "Univalence",
+            "Univalence_implies_Funext",
+            "isequiv_apD10"
+          ],
+          "command": "Print Assumptions finite_multiplication."
+        },
+        {
+          "axioms": [
+            "Funext",
+            "GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue",
+            "GraphQuotient.GraphQuotient.gqglue",
+            "Univalence",
+            "Univalence_implies_Funext",
+            "isequiv_apD10",
+            "isequiv_equiv_path",
+            "istrunc_truncation"
+          ],
+          "command": "Print Assumptions isequiv_finite_left_translation."
+        },
+        {
+          "axioms": [
+            "Funext",
+            "GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue",
+            "GraphQuotient.GraphQuotient.gqglue",
+            "Univalence",
+            "Univalence_implies_Funext",
+            "isequiv_apD10",
+            "isequiv_equiv_path",
+            "istrunc_truncation"
+          ],
+          "command": "Print Assumptions isequiv_finite_right_translation."
+        },
+        {
+          "axioms": [
+            "Funext",
+            "GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue",
+            "GraphQuotient.GraphQuotient.gqglue",
+            "Univalence",
+            "Univalence_implies_Funext",
+            "isequiv_apD10",
+            "isequiv_equiv_path",
+            "istrunc_truncation"
+          ],
+          "command": "Print Assumptions sphere_hspace."
+        },
+        {
+          "axioms": [
+            "Funext",
+            "GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue",
+            "GraphQuotient.GraphQuotient.gqglue",
+            "Univalence",
+            "Univalence_implies_Funext",
+            "isequiv_apD10",
+            "isequiv_equiv_path",
+            "istrunc_truncation"
+          ],
+          "command": "Print Assumptions sphere_unit_coherence."
+        },
+        {
+          "axioms": [
+            "Funext",
+            "GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue",
+            "GraphQuotient.GraphQuotient.gqglue",
+            "Univalence",
+            "Univalence_implies_Funext",
+            "isequiv_apD10",
+            "isequiv_equiv_path",
+            "istrunc_truncation"
+          ],
+          "command": "Print Assumptions hopf_projection."
+        },
+        {
+          "axioms": [
+            "Funext",
+            "GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue",
+            "GraphQuotient.GraphQuotient.gqglue",
+            "Univalence",
+            "Univalence_implies_Funext",
+            "isequiv_apD10",
+            "isequiv_equiv_path",
+            "istrunc_truncation"
+          ],
+          "command": "Print Assumptions hopf_meridian."
+        },
+        {
+          "axioms": [
+            "Funext",
+            "GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue",
+            "GraphQuotient.GraphQuotient.gqglue",
+            "Univalence",
+            "Univalence_implies_Funext",
+            "isequiv_apD10",
+            "isequiv_equiv_path",
+            "istrunc_truncation"
+          ],
+          "command": "Print Assumptions merely_spherical_hopf_fibers."
+        }
+      ]
+    },
+    "source_audit_sha256": "5cab34513825e6a794238e3ca75efcfdbba034f29b7f876c809e638a79f242bd",
+    "source_manifest_sha256": "7a2ed0e4f9a97a23222b79fd59a9c26bcf6bf13877b5625482258df08f1b8607",
+    "swap_activity": {
+      "pswpin": 0,
+      "pswpout": 0
+    },
+    "versions": "The Rocq Prover, version 9.0.1\ncompiled with OCaml 4.14.2",
+    "wall_seconds": 2508.1434974248987
+  },
+  "percent_reduction": {
+    "cpu_kernel_seconds": -111.10401092302989,
+    "cpu_user_seconds": 49.02062553188555,
+    "kernel_seconds": 59.43794698765545,
+    "peak_sum_rss_kib": 0.00977663872177432,
+    "wall_seconds": 60.113634770095175
+  },
+  "same_client_source": true,
+  "same_compiler_files": true,
+  "same_endpoint_assumptions": true,
+  "same_kernel_context": true
+}

@@ -1,0 +1,7 @@
+{
+  "proof_sources_unchanged": true,
+  "historical_evidence": "Frozen archives retain original evidence; generated copies excluded.",
+  "absent_scheduler_anchors_removed": 114,
+  "rocq_schedule": "Historical costs remapped to current paths for subsequent builds.",
+  "current_runs": "Immutable native snapshots retain their original scheduling metadata."
+}

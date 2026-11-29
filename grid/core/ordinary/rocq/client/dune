@@ -1,0 +1,4 @@
+(rocq.theory
+ (name Independent)
+ (stdlib no)
+ (theories HoTT SyntheticHopf))

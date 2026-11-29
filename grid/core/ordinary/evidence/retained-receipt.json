@@ -1,0 +1,69 @@
+{
+  "scope": "All four core cases, all core public interfaces and the original manuscript extension; single clean laptop clock",
+  "start_utc": "2026-11-21T11:16:02.730615+00:00",
+  "limit_seconds": 7200,
+  "jobs": 6,
+  "commands": [
+    {
+      "label": "core",
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "/home/user/octo-c151-20261120/rocq/measurement-optimization-08hqhgrj/core/build.py",
+        "--jobs",
+        "6",
+        "--work-parent",
+        "/home/user/octo-c151-20261120/rocq/measurement-optimization-08hqhgrj/runs/retained-hopf-vz4ch13q"
+      ],
+      "exit": 0,
+      "start": 0.00477243191562593,
+      "seconds": 1000.8798215030693,
+      "log_sha256": "bfdc2df7b95338ee81d473b77e1c90aced4235ea96c694fd9f2f8a81ae1d223b"
+    },
+    {
+      "label": "manuscript",
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "/home/user/octo-c151-20261120/rocq/measurement-optimization-08hqhgrj/manuscript/build.py",
+        "/home/user/octo-c151-20261120/rocq/measurement-optimization-08hqhgrj/runs/retained-hopf-vz4ch13q/ordinary-hopf-fmppk7hh",
+        "--output",
+        "/home/user/octo-c151-20261120/rocq/measurement-optimization-08hqhgrj/runs/retained-hopf-vz4ch13q/manuscript"
+      ],
+      "exit": 0,
+      "start": 1000.8872363129631,
+      "seconds": 464.2741719830083,
+      "log_sha256": "2d7910d3748b2a8f0c997a91517a3e44fd42500aba5a1881ebdc54ec9389c730"
+    }
+  ],
+  "core_directory": "/home/user/octo-c151-20261120/rocq/measurement-optimization-08hqhgrj/core",
+  "manuscript_directory": "/home/user/octo-c151-20261120/rocq/measurement-optimization-08hqhgrj/manuscript",
+  "driver_sha256": "20a707156f378319fe43c6522a81703f1d2c2992e108e6d6a6d83a17bf76d61c",
+  "core_manifest_sha256": "cb44ee0c152b14ac00c8c150ed4552abfb64f210d872648066cc848d119e4eed",
+  "addon_manifest_sha256": "1f686627144d8acd67218d78a4292d79384cf307963dd948e254b1b7eae6ba2b",
+  "initial_swap_counters": {
+    "pswpin": 0,
+    "pswpout": 0
+  },
+  "initial_meminfo": "MemTotal:       28737340 kB\nMemFree:        19529152 kB\nMemAvailable:   25406076 kB\nBuffers:          283380 kB\nCached:          4740088 kB\nSwapCached:            0 kB\nActive:          2568796 kB\nInactive:        4720568 kB\nActive(anon):       2272 kB\nInactive(anon):  2266780 kB\nActive(file):    2566524 kB\nInactive(file):  2453788 kB\nUnevictable:           0 kB\nMlocked:               0 kB\nSwapTotal:       7340032 kB\nSwapFree:        7340032 kB\nDirty:                 0 kB\nWriteback:             0 kB\nAnonPages:       2265912 kB\nMapped:           143728 kB\nShmem:              3156 kB\nKReclaimable:    1285328 kB\nSlab:            1484800 kB\nSReclaimable:    1285328 kB\nSUnreclaim:       199472 kB\nKernelStack:        7296 kB\nPageTables:         8720 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    21708700 kB\nCommitted_AS:    3754680 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       31484 kB\nVmallocChunk:          0 kB\nPercpu:            14976 kB\nAnonHugePages:   1959936 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      351232 kB\nDirectMap2M:    25862144 kB\nDirectMap1G:    12582912 kB\n",
+  "core_seconds": 1000.4072758730035,
+  "core_receipt": "ordinary-hopf-fmppk7hh/logs/receipt.json",
+  "core_receipt_sha256": "1590a9c8122d363fc5af42099abfe9525e83b1ede65f50dba216238ef07d4f71",
+  "proof_validation": "passed",
+  "manuscript_seconds": 464.24225213599857,
+  "manuscript_receipt_sha256": "422a3debf71c598fd154a977b1015f1a4307fe999ec9e317618c99672d2e4cb9",
+  "modules": 401,
+  "seconds": 1465.1634368019877,
+  "sampled_aggregate": {
+    "rss_kib": 2308900,
+    "swap_kib": 0
+  },
+  "sample_period_seconds": 0.2,
+  "swap_counters_final": {
+    "pswpin": 0,
+    "pswpout": 0
+  },
+  "user_cpu_seconds": 2148.807781,
+  "system_cpu_seconds": 44.023488,
+  "acceptance": "passed"
+}

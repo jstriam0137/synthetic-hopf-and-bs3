@@ -1,0 +1,310 @@
+\section{Binding the written construction to the actual endpoints}
+\label{sec:actual-endpoints}
+
+\subsection{The target fixes the implementation}
+
+Let $Q=S^3$, let $\mu$ be the retained
+\code{finite_multiplication QuaternionAlgebra}, and let $\tau$ be the
+retained direct ternary multiplication.  The existing endpoint assembly
+contains four specified maps $L_0,L_1,R_0,R_1:Q^3\to Q$, and paths
+$h_L:L_0\sim L_1$ and $h_R:R_0\sim R_1$.  The required calibrations are
+\[
+ L_0\sim\tau,\qquad L_1\sim\mu(\mu(-,-),-),\qquad
+ R_0\sim\tau,\qquad R_1\sim\mu(-,\mu(-,-)).
+ \tag{E1}
+\]
+These maps are the projections of the packages
+\code{left_endpoint_path_data} and \code{right_endpoint_path_data}.
+Extracting both endpoints from a single occurrence of the existing
+homotopy fixes the actual universe instances used by that homotopy.
+Independently instantiating a similarly named reader at smaller universes
+would not, on its own, establish (E1).
+
+For example, the literal left initial endpoint has the form
+\[
+ L_0(x,y,z)
+ =D_L\bigl(R_L(C_L(s_L))\bigr)(x,(y,z)).
+ \tag{E2}
+\]
+Here $s_L$ is the actual target chart applied to the identity of $Q$,
+$C_L$ is the actual cylinder reader with its source padding, $R_L$ is the
+actual endpoint reader, and $D_L$ is the actual source-chart inverse.
+The retained module \code{AssemblyInitialReaderMetadata.v} proves (E2)
+by unfolding the endpoint definitions and extracting their precise terms.
+The right endpoint has the corresponding expression.
+
+The new uniform composition theorem concerns a small, explicitly specified
+instance of these readers.  Connecting it to (E2) therefore requires
+comparisons of carriers, regions, certificates, charts, and their inverses.
+These comparisons are mathematical data, even when the differences arose
+from elaboration of universe parameters.
+
+\subsection{Finite signed-carrier comparisons}
+
+The endpoint carrier is a rectangle defined by finitely many signed
+coordinate decisions.  The actual and small presentations use retagged
+finite coordinate types.  The comparison does not enumerate all vertices.
+For each coordinate, a vertex function is precomposed with the explicit
+coordinate retagging; the coordinate bounds and the polynomial values
+then agree after case analysis on the finite axis.  This gives both
+directions of the signed-cell predicate.
+
+The elementary decision lemma used here is the following.  If $P$ and $Q$
+have specified decisions and maps $P\to Q$ and $Q\to P$, then the two
+decision trees with the same positive and negative outputs have equal
+outputs.  Proof: inspect the two decisions.  In the two agreeing branches
+use reflexivity; the two crossed branches contradict the given maps.
+No equality of proof witnesses is required for this argument.
+
+\code{EndpointCarrierInstances.v} and
+\code{RightEndpointCarrierInstances.v} apply this lemma to the four
+quaternionic coordinate bounds.  Their conclusions identify the
+\emph{membership types} of the actual and small endpoint carriers at each
+source cell.  The safe-region and cylinder-carrier modules perform the
+corresponding finite comparisons for the inner cylinder.  Keeping the
+polynomial sign decision opaque is essential to practical checking: the
+proof compares the two decision procedures using their input predicates,
+rather than evaluating the procedures on every possible vertex.
+
+\subsection{Regions and proof-bearing metadata}
+
+A decidable region consists of a membership predicate, proofs that its
+fibers are propositions, decisions, and closure under faces.  The following
+two facts justify all subsequent transport choices.
+
+\begin{lemma}[Region extensionality]
+Suppose $U$ and $V$ are decidable regions on the same face relation, and
+$e_p:U(p)=V(p)$ for every cell $p$.  With function extensionality there is
+a path $U=V$ whose first component is the induced path between membership
+functions.
+\end{lemma}
+\begin{proof}
+Apply function extensionality to $e_p$.  After eliminating the resulting
+membership-function path, the remaining fields lie in propositions:
+being a proposition is a proposition, deciding a proposition is a
+proposition, and the closure condition is a dependent product of
+propositions.  Their paths supply the remaining record components.
+\end{proof}
+
+\begin{lemma}[Uniqueness of membership-predicate transports]
+Assume univalence.  If $U,V:C\to\mathcal U_0$ are proposition-valued,
+then any two paths $p,q:U=V$ are equal.  Consequently, for every family
+$F:(C\to\mathcal U_0)\to\mathcal U$ and $a:F(U)$,
+\[
+ \mathsf{transport}_F(p,a)=\mathsf{transport}_F(q,a).
+ \tag{E3}
+\]
+In particular, a loop in a fixed proposition-valued membership family
+acts trivially on $F(U)$.
+\end{lemma}
+\begin{proof}
+For proposition types $A,B$, univalence identifies $A=B$ with $A\simeq B$.
+The latter is a proposition: two forward functions into $B$ agree by
+function extensionality, and equivalence witnesses are propositions.
+Thus $A=B$ is a proposition.  Applying the function-extensionality
+equivalence to $p,q$, the desired equality is pointwise this fact.
+Applying $r\mapsto\mathsf{transport}_F(r,a)$ gives (E3).
+\end{proof}
+
+The source implements the second lemma in
+\code{PredicateTransport.v}.  It also proves by identity elimination that
+transport along a region path agrees with transport along the induced
+membership-function path.  These statements do not make arbitrary paths
+in $Q$ or in a cochain type unique.  Cochains retain their complete
+matching data; only the proposition-valued indexing predicates are
+being identified.
+
+\subsection{Transport of the literal reader}
+
+Fix a collage grading $G$, coefficient type $X$, source predicate $U$,
+target region $V$, and carrier family $B$.  The literal reader is obtained
+from the same finite collage, shadow, and source-comparison operations as
+in the optimized library.  The choices of proper-face inclusion,
+local solidity, and carrier-image certificates all lie in propositions.
+It follows that changing any of these certificates with its endpoints
+fixed gives a path between the resulting reader functions.
+
+More generally, let
+\[
+ e_U:U_0=U_1,\qquad e_B:B_0=B_1,\qquad e_V:V_0=V_1.
+\]
+There is a commuting transport square
+\[
+ \mathsf{transport}_{\Coh_{10}(-;X)}
+       (e_U,R_0(s))
+ =R_1\bigl(\mathsf{transport}_{\Coh_{17}(-;X)}(e_V,s)\bigr).
+ \tag{E4}
+\]
+Its proof first eliminates the three equality paths.  The remaining
+proof-bearing inputs then agree by their propositionality, so the entire
+reader expressions agree.  This argument identifies the whole reader;
+it is not an induction discarding its matching paths.
+
+The new \code{CarrierReaderTransport.v} proves (E4) for the literal
+height-ten endpoint reader.  \code{CylinderReaderTransport.v} supplies
+the height-fifteen and source-padding variants.  To compare a local and a
+global presentation, the source explicitly uses the established equality
+of the local and global collage target equivalences, before applying
+the transport square.  It does not equate two inverses merely because
+they have equivalent endpoints.
+
+\code{ActualEndpointCochainSquares.v} specializes (E4) to both actual
+endpoint readers, using the constructed carrier and safe-region paths.
+Thus these specialized squares no longer accept an unspecified region
+equality or a reader-comparison field as an input.
+
+\subsection{Why finite predicate normalization matters}
+
+The actual and small source predicates reduce to the same finite
+intersection of wall predicates.  Their cochain types are nevertheless
+large enough that unconstrained conversion may attempt to unfold many
+levels of the section tower before recognizing this fact.  The source
+therefore normalizes only the wall lists, coordinate patterns, and region
+membership operations, while keeping the section tower opaque.
+
+This yields a common source cochain type and a common target cochain type.
+The source-region paths in \code{EndpointRegions.v} then have reflexive
+proof terms.  Their transport acts as the identity.  At the target, an
+arbitrary constructed region path is compared with this finite normalized
+path by (E3).  The computational result is independent of the particular
+proof of region extensionality.
+
+Chart values require one further argument.  Their finite preparation data
+are iterated products of local solidity assertions, hence propositions.
+Two instances of the same chart program therefore agree after replacing
+their preparation certificates.  A comparison of their forward
+equivalences induces the corresponding comparison of inverse functions.
+This argument is preferable to asking conversion to expand the entire
+chart construction and every embedded rectangular-contractibility proof.
+
+\subsection{The initial endpoint diagram}
+
+Let lower-case notation denote the small instances of the source decoder,
+outer reader, cylinder reader, and target section.  The complete initial
+comparison follows the five equations
+\begin{align*}
+ D_L R_L C_L(s_L)
+ & =D_L r_L\bigl(\mathsf{transport}(C_L(s_L))\bigr),\\
+ & =D_L r_L\bigl(c_L(\mathsf{transport}(s_L))\bigr),\\
+ & =d\,r_L(c_L(s)),\\
+ & =d\,r_{\tau}(s),\\
+ & =\tau.
+\end{align*}
+The first line is the actual endpoint transport square, the second the
+actual cylinder square, and the third the target and source chart
+comparisons with membership transports removed.  The fourth line is
+\code{written_literal_three_zone_reader_composition10}, which has a
+written producer for all four normalized relation witnesses.  The last
+line is the retained ternary sphere readback.  The right endpoint uses
+the same diagram with the right cylinder and outer carrier.
+
+This decomposition is also a precise audit rule: a closed proof of the
+uniform composition theorem establishes the fourth line, but cannot
+replace the actual chart and cylinder comparisons in the other lines.
+The machine-readable source inventory and the final status section state
+which complete diagram specializations are present in this snapshot.
+
+\subsection{Terminal endpoints require spatial comparison}
+
+For the terminal endpoint, coefficient naturality alone gives
+\[
+ R_{Y}(f_*s)=f_*R_X(s).
+\]
+The desired nested multiplication also changes the source chart and pins
+the unused outside factors.  Its additional comparison is a spatial
+one.  On each cap rectangle $B$ the necessary equation has the form
+\[
+ R_B\bigl(\rho_{\mathrm{target},B}(p)\bigr)
+  =\rho_{\mathrm{source},B}\bigl(p\circ\mu_{\mathrm{raw}}\bigr),
+ \tag{E5}
+\]
+with the retained ordered-product charts, the actual inner multiplication,
+and all cap/equator restriction marks.  The spatial relation construction
+described separately in this manuscript is designed to construct (E5)
+by restriction to pinned vertices, native reader comparison across the
+resulting grids, and full boundary inversion.
+
+Once the complete cap and equator readbacks are available, the retained
+\code{SpanStage.v} lifts the comparison through all outside wall stages
+using a single whole-boundary room.  It must receive the actual readbacks;
+the existence of a contractible rectangle, by itself, does not identify
+the two ordered-product chart programs.  This is the distinction between
+local geometric solidity and calibration to the published multiplication.
+
+The concrete source file \code{InitialCalibrations.v} now writes both
+\code{written_calibrate_left_initial} and
+\code{written_calibrate_right_initial}. Neither producer takes a
+chart comparison, reader equality, or calibration record as an argument.
+Their uncompiled dependencies are reported separately. The source-decoder
+comparison now has its own successful ordinary receipt, but the complete
+normalized witness chain and remaining transport consumers must also pass
+before these initial endpoint producers can be described as checked.
+
+The source-decoder audit does not rely on universe resizing. The seven
+extra universe slots inherited by the actual upper cochain types occur
+only in conversion-irrelevant copies of the proper-region definition.
+\code{CochainPhantomCopies.v} checks explicit identity casts through
+height seventeen with each ghost universe strictly larger than Set,
+keeping the lower height-ten tower opaque. The companion
+\code{CochainPhantomConstants.v} checks the entire constant function,
+including its matching paths, across these copies. Hidden certificate
+copies made the recovered syntactic abstraction incomplete as a compilation
+strategy. The accepted source instead names the complete literal chart
+comparisons before publishing the inverse aliases, and checks every
+readback to the original raw decoders. The public inverse comparison and
+its immediate consumers now pass the selected 588-module ordinary scope
+described in Appendix~ef{app:verification}. These whole-chart receipts
+are separate from the smaller phantom-universe audits.
+
+\subsection{Changing the whole ranked geometry}
+
+The pin arguments change the incidence and rank presentation as well as
+the carrier regions. A transport theorem with fixed grading is therefore
+insufficient. The checked \code{GeometryReaderTransport.v} packages a
+collage geometry together with its source predicate, target region,
+reflexive-face map, proper-face carrier inclusions, rank bound, local
+solidity, and image data. The literal reader is a dependent function
+of this single package.
+
+For a path $e:d=d'$ of packages, identity elimination gives, at full
+source heights fifteen and seventeen,
+\[
+ \mathsf{transport}_{\mathrm{out}}(e,R_d(a))
+  =R_{d'}\bigl(\mathsf{transport}_{\mathrm{in}}(e,a)\bigr).
+\]
+This transports the whole matching tower. A package path is constructed
+from the geometry path and the induced path of its dependent metadata.
+Once source and target regions agree, the remaining certificate data
+are propositions (with proposition-valued diagonal incidence for the
+reflexive-face choice). Thus the pin comparison needs geometric paths
+and membership equivalences, not an assumed final reader equality.
+
+\subsection{Uniqueness of the induced frame transport}
+
+There is a second, more precise, transport issue. A reader package and a
+wall-chart package can describe the same source cochains while reaching
+that description by different paths of metadata. The checked module
+\code{CochainFrame.v} resolves this issue with the cell type held fixed.
+A frame consists of the proper incidence, inclusive incidence, weakening
+map, rank function, and source-membership predicate:
+\[
+ F=(\prec,\preceq,w,r,U),\qquad
+ C^{17}(F;X)=C^{17}_{\prec,\preceq,w,r}(U;X).
+\]
+If the two incidence families and $U$ of the final frame are
+proposition-valued, then for any initial frame $F$ and final frame $G$,
+the type $F=G$ is a proposition. To prove this, expand the frame as its
+dependent sum. Univalence identifies equality of proposition-valued
+incidence families with pointwise equivalences; these equivalence types
+are propositions. Weakening maps have proposition-valued codomains, rank
+functions have set-valued codomains, and the same univalence argument
+handles membership. The dependent-sum path equivalence then proves the
+claim for the complete frame.
+
+Consequently two paths $e,e':F=G$ induce the same transport on
+$C^{17}(F;X)$, for arbitrary $X$. A separate identity-elimination lemma
+identifies transport through a larger metadata package with transport
+along its projected frame path. Together these results align the actual
+reader and wall-chart transports without discarding, truncating, or
+asserting uniqueness of any path in $X$. Holding the cell type fixed is
+essential: the theorem does not identify arbitrary permutations of cells.

@@ -1,0 +1,42 @@
+Checking BuildBatch083 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/private-build-modules/BuildBatch083.agda).
+ Checking Hopf.Carriers.RankBounded.CanonicalEvaluation8 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/RankBounded/CanonicalEvaluation8.agda).
+
+/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Boundary/Extension/Seed8.agda:6.41-61: warning: -W[no]ModuleDoesntExport
+The module Cubical.Foundations.HLevels doesn't export the
+following:
+  isProp→PathP
+when scope checking the declaration
+  open import Cubical.Foundations.HLevels using (isProp→PathP)
+
+———— All done; warnings encountered ————————————————————————
+
+/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Boundary/Extension/Seed8.agda:6.41-61: warning: -W[no]ModuleDoesntExport
+The module Cubical.Foundations.HLevels doesn't export the
+following:
+  isProp→PathP
+when scope checking the declaration
+  open import Cubical.Foundations.HLevels using (isProp→PathP)
+   9,079,903,728 bytes allocated in the heap
+   1,308,396,016 bytes copied during GC
+     938,344,096 bytes maximum residency (10 sample(s))
+       1,729,032 bytes maximum slop
+            1320 MiB total memory in use (0 MiB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0       210 colls,     0 par    0.783s   0.783s     0.0037s    0.0268s
+  Gen  1        10 colls,     0 par    0.147s   0.148s     0.0148s    0.0720s
+
+  TASKS: 4 (1 bound, 3 peak workers (3 total), using -N1)
+
+  SPARKS: 0 (0 converted, 0 overflowed, 0 dud, 0 GC'd, 0 fizzled)
+
+  INIT    time    0.000s  (  0.000s elapsed)
+  MUT     time    2.946s  (  2.942s elapsed)
+  GC      time    0.930s  (  0.931s elapsed)
+  EXIT    time    0.001s  (  0.001s elapsed)
+  Total   time    3.878s  (  3.874s elapsed)
+
+  Alloc rate    3,081,630,065 bytes per MUT second
+
+  Productivity  76.0% of total user, 75.9% of total elapsed
+

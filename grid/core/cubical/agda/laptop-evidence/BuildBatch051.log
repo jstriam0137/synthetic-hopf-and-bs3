@@ -1,0 +1,26 @@
+Checking BuildBatch051 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/private-build-modules/BuildBatch051.agda).
+ Checking C151.OpaquePathComposition (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/OpaquePathComposition.agda).
+     143,668,424 bytes allocated in the heap
+      15,336,144 bytes copied during GC
+       6,247,056 bytes maximum residency (5 sample(s))
+          53,888 bytes maximum slop
+              14 MiB total memory in use (0 MiB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0        27 colls,     0 par    0.008s   0.008s     0.0003s    0.0011s
+  Gen  1         5 colls,     0 par    0.018s   0.018s     0.0035s    0.0057s
+
+  TASKS: 4 (1 bound, 3 peak workers (3 total), using -N1)
+
+  SPARKS: 0 (0 converted, 0 overflowed, 0 dud, 0 GC'd, 0 fizzled)
+
+  INIT    time    0.000s  (  0.000s elapsed)
+  MUT     time    0.047s  (  0.047s elapsed)
+  GC      time    0.025s  (  0.025s elapsed)
+  EXIT    time    0.000s  (  0.000s elapsed)
+  Total   time    0.073s  (  0.073s elapsed)
+
+  Alloc rate    3,032,105,254 bytes per MUT second
+
+  Productivity  64.5% of total user, 64.6% of total elapsed
+

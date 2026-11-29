@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "If you use these formal developments, please cite the version you used and acknowledge the relevant underlying libraries."
+title: "Synthetic Hopf fibrations in Rocq and Cubical Agda"
+type: software
+version: "0.1.0"
+authors:
+  - name: "Hopf library contributors"

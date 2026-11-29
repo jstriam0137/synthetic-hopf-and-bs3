@@ -1,0 +1,887 @@
+\section{The historical product: explicit phase factorization and boundary reduction}
+
+This section records complete source constructions for the arithmetic phase
+factorization, its full finite-reader consequence, parameterized native target
+actions, and the three remaining vertex paths.  It does not assert a complete
+comparison of the published finite multiplication with the historical first
+doubling.  The remaining marked edge and mixed families are identified below.
+
+\subsection{A division-free phase factorization}
+
+Work over the retained commutative coordinate ring $R$.  A complex label is a
+pair $(x_0,x_1)$ with the ordinary polynomial multiplication and conjugation,
+and write $n(x)=x_0^2+x_1^2$.  The raw BR pair coordinates use $a+jb$; the
+retained Hamilton coordinates are obtained by
+\[
+ \Phi(q_0,q_1,q_2,q_3)=(q_0,q_1,q_2,-q_3).
+\]
+For labels $a,b,c,d$ define
+\[
+ z=\bar c\,\bar a\,d\,\bar b,
+ \qquad L(u)=-ac\,u,\qquad R(v)=cb\,v.
+\]
+If $n(a)=n(b)=n(c)=N$, then the following equality is proved by polynomial
+normalization in \texttt{PhaseFactorization.v}:
+\[
+ \Phi\bigl((L\oplus R)
+       D(N^2,z;t_0,t_1,s_0,s_1)\bigr)
+ =N^2\,\Bigl(\Phi(t_0a,t_1b)\cdot\Phi(s_0c,s_1d)\Bigr).
+ \tag{BR1}
+\]
+Here the dot on the right is the actual retained Hamilton quaternion
+polynomial, and the normalized diamond is
+\[
+ D(\delta,z;t_0,t_1,s_0,s_1)
+ =\bigl(-\delta t_0s_0+z t_1s_1,
+              \delta t_1s_0+z t_0s_1\bigr)
+\]
+in complex-pair notation.  All terms in (BR1) are polynomials.  In particular,
+there is no appeal to division, real numbers, or an unformalized normalization
+of coordinates.
+
+For completeness, the factorization before imposing equal norms is also
+proved.  Its first complex coordinate is
+\[
+ ac\,\delta t_0s_0-n(a)n(c)\,d\bar b\,t_1s_1,
+\]
+and its second is
+\[
+ cb\,\delta t_1s_0+n(b)n(c)\,\bar a d\,t_0s_1.
+\]
+Putting $\delta=N^2$ gives (BR1).  The fourth-coordinate reflection is passed
+through scalar multiplication and the pair product by the already retained
+reflection theorem, with a new explicit scalar-commutation proof.
+
+The norm calculations are included as complete source proofs:
+\[
+ n(z)=N^4\quad\text{if also }n(d)=N,
+ \qquad
+ \| (L\oplus R)q\|^2=N^2\|q\|^2.
+ \tag{BR2}
+\]
+Consequently the phase action preserves nonvanishing when $N$ is positive.
+
+Different rational-circle denominators are removed algebraically.  Suppose
+$n(a)=d_a^2$, $n(b)=d_b^2$, $n(c)=d_c^2$, and $n(d)=d_d^2$.  Put
+$D=d_ad_bd_cd_d$ and multiply each label by the product of the other three
+denominators.  The four resulting labels all have squared norm $D^2$.
+The four equalities are proved individually in the source, so (BR1) applies
+with $N=D^2$.  Positivity is needed only when passing to signed carriers, not
+for any of these ring identities.
+
+\subsection{Positive homogeneity preserves the whole polynomial reader}
+
+The passage from arithmetic to the actual finite-cochain implementation is
+not left as an informal assertion.  Let $f,g$ be quaternion-valued maps on
+the vertices of an $n$-dimensional grid, and suppose
+\[
+       g(v)=\lambda(v)f(v),\qquad \lambda(v)>0.
+ \tag{BR3}
+\]
+The scale may depend on the vertex.  At each vertex and each coordinate,
+positive multiplication preserves the literal integer strict-sign type.
+Thus the signed-coordinate predicates for $f$ and $g$ agree on every source
+cell.  The two directions are supplied explicitly, and the signed output
+rectangles consequently include into each other.  A source cell safe for
+$f$ is safe for $g$ by transporting its specified signed coordinate.
+
+\texttt{HomogeneousPolynomialReader.v} applies the retained local
+carrier-refinement comparison to these inclusions.  The target is the
+literal quaternionic target, with its full cochain17 input.  The comparison
+first gives the complete source prefix at height ten.  When the source rank
+is below ten, the explicit source-height equivalence reflects that equality
+to the full cochain15 output.  The result is
+\[
+       \operatorname{read}_{f,X}(s)
+       =\operatorname{read}_{g,X}(s)
+ \tag{BR4}
+\]
+for every coefficient type $X$ in the retained small universe and every
+target section $s$.  In particular (BR4) retains all matching paths and
+their lower squares.  It is not merely equality of vertex values or a
+truncation of the result.
+
+\texttt{PhaseProductReader.v} instantiates this theorem for six source
+coordinates, the Hamilton product polynomial in (BR1), and its factored
+phase-diamond polynomial.  Its hypotheses are the three common-norm
+equalities, positivity of $N$, and inclusion of the chosen source region
+in the signed-safe region of the product polynomial.  There is no assumed
+reader equality or multiplication comparison.  The source dimension bound
+$6<10$ is proved in the module.  Its conclusion is equality of the two
+actual full polynomial readers.
+
+This is the arithmetic reader comparison required by the proposed global
+phase argument.  Binding its six coordinate parameters to the published
+join charts remains a separate construction.
+
+\subsection{Native phase actions with complete gluing marks}
+
+Let $E:A*B\simeq Q$ be a specified equivalence, and let $l:A\to A$ and
+$r:B\to B$.  Define the actual map
+\[
+       A_{l,r}=E\circ(l*r)\circ E^{-1}:Q\longrightarrow Q.
+\]
+There is a specified homotopy
+\[
+       \beta_x:A_{l,r}(Ex)=E((l*r)x),
+\]
+obtained by applying $E\circ(l*r)$ to the section equation of $E$.
+Naturality of this homotopy gives the full marked join-gluing square
+\[
+ \operatorname{ap}_{A_{l,r}}\operatorname{ap}_E(\operatorname{jglue}(a,b))
+       \cdot\beta_{\operatorname{joinr}b}
+ =\beta_{\operatorname{joinl}a}\cdot
+       \operatorname{ap}_E(\operatorname{jglue}(la,rb)).
+ \tag{BR5}
+\]
+The constructor computation for the join map occurs explicitly in this
+equation; it is not discarded as a proof-irrelevant mark.
+
+For the already checked native quaternionic join equivalence, the full
+native chart equation is
+\[
+       \mathcal S(A_{l,r})=\mathcal J(E\circ(l*r)),
+ \tag{BR6}
+\]
+where $\mathcal S$ is the actual ordered sphere chart and $\mathcal J$ the
+actual normalized native join chart.  This follows by applying the retained
+whole-chart comparison to $A_{l,r}$ and then applying the join chart to
+$\beta$.  Equations (BR5)--(BR6) are written and checked in
+\texttt{ParametricJoinAction.v}.
+
+Both equations are also supplied for arbitrary external parameter types:
+for $l_p,r_p$, equation (BR6) is a path between the complete functions of
+$p$.  This automatically retains all parameter paths and higher paths.
+It avoids a new abstract assumption of naturality in the phase variables.
+It does not identify the polynomial matrix action in (BR1) with this
+chart-defined action: that geometric reader/chart comparison still needs
+to be constructed.
+
+\subsection{Actual producers for the remaining vertex paths}
+
+There is a useful reduction of the original eight-field boundary problem.
+Let $F,G:A*B\to C*D\to Y$ and fix the already constructed family
+\[
+       h_{LL}(a,c):F(\operatorname{joinl}a,\operatorname{joinl}c)
+                =G(\operatorname{joinl}a,\operatorname{joinl}c).
+\]
+Choose anchors $a_0:A$ and $c_0:C$.  For a path $p:y=y'$ transport a
+comparison in the second variable by
+\[
+ T_2(x,p,h)=\operatorname{ap}_{F(x,-)}(p)^{-1}
+                    \cdot h\cdot\operatorname{ap}_{G(x,-)}(p),
+\]
+and define $T_1$ analogously.  The remaining vertex families have explicit
+producers:
+\begin{align*}
+ h_{LR}(a,d)&=T_2(\operatorname{joinl}a,
+                       \operatorname{jglue}(c_0,d),h_{LL}(a,c_0)),\\
+ h_{RL}(b,c)&=T_1(\operatorname{jglue}(a_0,b),
+                       \operatorname{joinl}c,h_{LL}(a_0,c)),\\
+ h_{RR}(b,d)&=T_1(\operatorname{jglue}(a_0,b),
+                       \operatorname{joinr}d,h_{LR}(a_0,d)).
+\end{align*}
+Path induction proves that the two orders of transport in $h_{RR}$ agree.
+All three families are instantiated to the actual two quaternionic maps
+and every specified right-circle adjustment $r$, keeping the previously
+checked $LL$ path fixed.  No new geometric hypothesis is used for these
+three vertex producers.
+
+These canonical choices do not introduce an additional extension
+obstruction.  Any full homotopy extending $h_{LL}$ agrees with the three
+families by naturality.  Function extensionality turns those comparisons
+into paths of vertex families, and transport along those paths retargets
+the entire boundary record, including its mixed field.  Conversely, a
+boundary with the canonical vertices directly supplies a boundary of the
+original type.  Both directions are implemented in
+\texttt{FixedVertexBoundary.v}.
+
+The remaining record \texttt{ActualQuaternionRemainingCoherence} therefore
+has exactly four edge-pathover families and one mixed pathover.  Its
+consumer returns the full actual multiplication square and computes to
+the fixed $LL$ comparison.  There is no supplied inhabitant of this
+five-field record.
+
+\subsection{A literal phase-matrix carrier on the native pair cover}
+
+The matrix action can now be placed on a concrete source and its outputs
+bound to the actual native pair cover.  Use ten radius-$64$ coordinates,
+grouped into five complex pairs $A,B,C,L,R$.  The first three pairs lie on
+their square boundaries.  The last four coordinates lie on the boundary
+of the quaternionic cube.  Its two source caps are obtained by requiring,
+respectively, the $L$ pair or the $R$ pair to lie on its square boundary.
+The other pair remains a disk.  Their common intersection retains both
+circle factors.
+
+The source has dimension at most
+\[
+             1+1+1+(1+2)=6.
+\]
+This bound is proved by the native cell-rank functions, and not by counting
+only the formal parameters of a displayed formula.  The new
+\texttt{PhaseMatrixGrid.v} gives the actual decidable source regions,
+their binary cover, all coordinate selectors, and this rank bound.
+
+Conjugating the BR pair action by the retained reflection $\Phi$, which
+negates the Hamilton $q_k$ coordinate, gives
+\[
+ \Phi A_{a,b,c}\Phi^{-1}(u,v)
+       =\bigl(-acu,\,\overline c\,\overline b\,v\bigr).
+ \tag{BR7}
+\]
+\texttt{PhaseMatrixFormula.v} proves equality with this literal polynomial;
+in particular the two right-block conjugations are part of the theorem.
+The theorem does not silently replace the right action by $cbv$ in
+Hamilton coordinates.
+
+The complex three-factor sign certificate has also been supplied with
+independent conjugation flags on all its inputs.  Conjugation preserves
+coordinate magnitudes and the unit-cell variation bound.  The retained
+radius-$64$ quaternionic ternary certificate therefore applies; support
+in the complex plane excludes its two extraneous quaternionic axes.
+On the left source cap this produces a uniform signed first-pair
+coordinate of $-acu$; on the right cap it produces a uniform signed
+second-pair coordinate of $\overline c\,\overline b\,v$.
+
+Crucially, the actual polynomial output rectangle enforces \emph{every}
+uniform strict coordinate sign.  Consequently the whole output rectangle
+lies in the corresponding native target cap.  On the intersection both
+conditions hold, so the whole rectangle lies in the native target torus.
+These are the closed producers
+\texttt{phase\_matrix\_output\_left},
+\texttt{phase\_matrix\_output\_right}, and
+\texttt{phase\_matrix\_output\_overlap}; they are not proposed carrier
+inclusions left as fields.  The same certificate proves safety of every
+source cell.
+
+\texttt{PhaseMatrixReader.v} defines the resulting actual cochain-$15$
+reader and its two cap and overlap readers.  The retained mixed source
+and target naturality theorem proves all four whole restriction
+comparisons.  In particular the native left cap chart restricts through
+the full native torus mark.  No source matching path is discarded in
+these comparisons.  Coefficient naturality for this matrix family is
+written by specializing the heterogeneous graph theorem in
+\texttt{PhaseMatrixCoefficient.v}; its long upstream graph construction
+has a separate compilation status.
+
+\subsection{Native four-circle charts and a generator reduction}
+
+The cap chart is no longer an unspecified representation theorem.
+\texttt{FourWallModel.v} iterates the retained three-wall coefficient
+construction once more.  \texttt{PhaseCapCharts.v} supplies all of its
+rectangle hypotheses on the concrete ten-coordinate source.  Rectangle
+solidity retains the unused disk, and yields actual equivalences
+\[
+ ((S^1)^4\to X)\simeq
+       \operatorname{Sections}_{17}(\text{source cap};X)
+   \simeq \operatorname{Sections}_{15}(\text{source cap};X).
+ \tag{BR8}
+\]
+The variable order of these curried charts is cap circle, $C$, $B$, $A$.
+Apply the cap reader at coefficient type $S^1$ to the identity map of the
+native target circle, then decode by (BR8).  This defines actual maps
+$\ell,r:(S^1)^4\to S^1$, with their whole cochain readback equations.
+\texttt{DecodedPhaseActions.v} contains both closed definitions.
+
+There is a useful reduction of their remaining calibration.  Let
+$F,G:(S^1)^4\to Z$ be two already defined maps to a $1$-type, and choose
+$p:F(N,N,N,N)=G(N,N,N,N)$.  Suppose for each of the four coordinate axes
+there is a homotopy between the actual restrictions of $F$ and $G$, whose
+value at $N$ is specified to be $p$.  Then there is a homotopy $F\simeq G$
+which computes to $p$ and recovers all four axis homotopies.  Any two such
+full homotopies agreeing at the base point are equal.
+
+Here is a direct HoTT proof.  Circle induction constructs the homotopy in
+one circle variable from its value at $N$ and a dependent path over the
+circle generator.  The required dependent-path type is a proposition,
+because it is an equality between paths in a $1$-type.  A proposition
+over the other connected circle factors extends from their common base
+point.  At that point the required dependent path is the dependent
+application of the supplied axis homotopy, transported along its stated
+base mark.  Repeating this step four times gives the desired homotopy.
+Its restriction to a supplied axis agrees with the supplied homotopy by
+the same proposition-valued circle induction.  Finally equality between
+two resulting homotopies is proposition-valued, and extends from the
+common base point.  \texttt{FourCircleExtensionality.v} supplies and checks
+these terms, including all four axis laws and uniqueness.
+
+This argument compares maps that already exist.  It does not assert that
+arbitrary noncommuting loop assignments define a map out of a torus.
+For the present cap maps the target is $S^1$, so its $1$-truncation is
+provided by the retained univalence-based circle theory.
+
+\subsection{The exact geometric obligation that remains}
+
+The remaining cap calibration can therefore be reduced to four actual
+one-circle restrictions on each side, with their common base marks.
+Native $N$ is the low real-coordinate pole, represented by $(0,64)$;
+the unused pair is pinned at $(64,64)$.  Using the high pole $(128,64)$
+would give the wrong prescribed base mark.  The explicit coordinate pins
+and their region inclusions are supplied in
+\texttt{PhaseCoordinatePins.v}.  Their polynomial normal forms, with
+positive scalar factors, are written in \texttt{PhasePinArithmetic.v}.
+The variable order in the following table is the order of (BR8):
+\[
+\begin{array}{c|cccc}
+ & \text{cap} & C & B & A\\ \hline
+\text{left cap} & -x & -x & +1 & -x\\
+\text{right cap} & x & \overline x & \overline x & -1
+\end{array}
+\tag{BR9}
+\]
+The nonconstant entries have scalar factor $64^2$, and the constant
+entries have scalar factor $64^3$.  Thus the right reflection is fixed
+already at the literal polynomial level.
+
+What still has to be supplied is the native reader and wall-chart
+comparison along these pins, so that (BR9) becomes the specified
+one-circle homotopies of the \emph{decoded} cap maps, with their common
+base paths.  The generic spatial reindex construction is relevant to
+this step; a statement about the polynomial alone does not prove it.
+The marked torus comparison and the phase-parameterized diamond
+substitution must then use those same calibrations to bind the matrix
+reader to the join action of (BR5)--(BR6).
+
+Once this binding is constructed, the factorization (BR1), its full reader
+comparison (BR4), and the native chamber/pole contractions place each
+normalized phase sector in a specified contractible target family.  The
+marked-relative-section theorem can then be used for the required
+coherences.  Its use requires the actual factorization into that family;
+contractibility of the untransformed native chambers alone does not prove
+the binding.
+
+Thus the completed source additionally provides actual cap and torus
+carrier inclusions, four-circle source charts, actual decoded cap maps,
+and a marked generator-extensionality theorem.  It does not turn the
+remaining geometric binding or the five marked coherence families into
+a compiler optimization problem.  They remain mathematical source
+obligations.
+
+\subsection{Native site transport and the actual supported pins}
+
+The coordinate embeddings in (BR9) preserve rank.  On each closed lower
+cone, and on each proper lower cone, the inverse is the literal selector
+of the free coordinate pair.  \texttt{PhasePinCones.v} proves these
+statements on the native grid, including the equation
+\[
+ e\bigl(\operatorname{pick}(q)\bigr)=q\qquad(q\leq e(p)).
+\]
+The supported source is the actual cap intersected with the box fixing
+all three other circle coordinates to $(0,64)$ and fixing the unused
+quaternion pair to $(64,64)$.  Its cells have rank at most one.
+\texttt{PhasePinSupport.v} supplies its membership maps and retraction.
+This support restriction matters: the coordinate inclusion does not make
+the entire six-dimensional cap equivalent to its one-circle image.
+
+\texttt{MarkedSiteRetag.v} constructs an equality of marked ranked sites
+from pointwise inclusive-incidence equivalences, rank equalities, and
+membership equivalences.  Proper incidence is inclusive incidence times
+a strict rank inequality, so the same site path transports proper faces
+and weakening together.  Path induction gives full cochain transports
+at heights $13$, $15$, and $17$, their constant comparisons, their prefix
+comparisons, and their coefficient comparisons.  These terms are checked.
+\texttt{PhasePinRetag.v} checks their specialization to the actual pins.
+
+The high spatial consumers are written separately.
+\texttt{PhasePinPullback.v} gives the actual cap-axis pullback and the
+native circle-section equivalence on the supported subregion, with
+constant marks.  \texttt{PhaseTargetSpatialIdentity.v} obtains the
+two-certificate diagonal seed on the literal target cap chart by applying
+the full two-wall transfer at the identity coordinate map.
+\texttt{PhasePinReaderRelation.v} then specializes the spatial reader
+relation to the actual matrix reader and the actual pinned reader.
+No incidence, containment, solidity, or target seed is left as an input
+in that geometric specialization.  These consumers inherit the separate,
+not yet recursive, verification status of the high spatial chain.  The
+remaining comparison of the resulting source wall chart with the chosen
+axis restriction of (BR8) must still be made with its prescribed pole
+mark.
+
+\subsection{Rational unit representatives without equal native norms}
+
+A native square-boundary vertex does not have constant Euclidean norm.
+Consequently the common-norm hypotheses in (BR1) cannot be discharged by
+calling every native phase label a unit vector.  There is an explicit
+finite replacement that avoids square roots.  Write the centered native
+coordinates as $x,y\in[-64,64]$.  On the right or left side use
+\[
+ \begin{aligned}
+ P_{\mathrm{v},\epsilon}(y)&=
+       \bigl(\epsilon(128^2-y^2),\,256y\bigr),\\
+ D_{\mathrm{v}}(y)&=128^2+y^2.
+ \end{aligned}
+\]
+On the top or bottom side use
+\[
+ \begin{aligned}
+ P_{\mathrm{h},\epsilon}(x)&=
+       \bigl(384x,\,\epsilon(192^2-x^2)\bigr),\\
+ D_{\mathrm{h}}(x)&=192^2+x^2.
+ \end{aligned}
+\]
+Here $\epsilon=+1$ on the right/top and $-1$ on the left/bottom.
+The selector gives vertical sides priority at a corner.  At any corner
+the horizontal pair and its denominator are twice the vertical pair
+and its denominator.  The two presentations therefore give the same
+rational point.
+
+These formulas satisfy
+\[
+ \|P\|^2=D^2,\qquad D>0,
+\]
+and preserve both strict coordinate signs of the native vertex.  The
+norm equation is the multiplicativity of the complex norm applied to
+$(k,t)^2$, followed by a coordinate reflection or interchange.  Positivity
+uses $|t|\leq64<k$ for the real quadratic coordinate, and
+$k^2+t^2>0$ for the denominator.  The remaining coordinate is a positive
+multiple of $t$.  Thus this is a finite integer proof, with neither
+analytic normalization nor a new real-number development.
+
+\texttt{PythagoreanCircle.v} contains the selector, all four side formulas,
+the exact norm and positivity proofs, and the strict-sign equalities.
+\texttt{PythagoreanCarrier.v} derives the boundary witness for every
+vertex of every actual native circle cell, then identifies all signed
+output rectangles in both directions.  In particular this preserves
+\emph{all} output-sign constraints, not merely a selected safe chart.
+\texttt{LocalPolynomialSignReader.v} turns such source-local sign
+agreement into equality of the literal full cochain-$15$ polynomial
+readers; \texttt{PythagoreanReader.v} specializes it to this circle
+replacement.  The comparison retains every source matching path.
+
+For four phase labels let $D_a,D_b,D_c,D_d$ be these positive denominators
+and set $D=D_aD_bD_cD_d$.  Replace $P_a$ by
+$D_bD_cD_dP_a$, and similarly for the other labels.  All four squared
+norms are now exactly $N=D^2>0$.  The terms in
+\texttt{PythagoreanPhases.v} construct these four norm equations, the
+positivity proof, the norm equation for the phase word, and the literal
+Hamilton-product factorization (BR1).  The common-norm premise has
+therefore been replaced by explicit data from native square vertices.
+
+This algebraic replacement is not by itself the six-parameter diamond
+substitution.  The circle-reader identity must be composed through the
+actual multiplication readers and the chosen join parameter chart, with
+the native restriction marks.  Equal signs of individual phase labels
+do not imply equal signs of their products.  The native composition
+construction, with a common fine carrier, is what can justify that later
+step.  The archive records this distinction instead of silently applying
+individual sign equalities to a product polynomial.
+
+\subsection{A closed finite refinement for the six-parameter product}
+
+The existence of a sufficiently fine signed carrier is now a constructed
+integer theorem.  It is not an appeal to compactness, and it is not an
+input asking a later implementer to find a suitable subdivision.  Its
+source is a six-dimensional grid: four coordinates along the selected
+sides of the phase squares and two join coordinates.  Its mesh size can
+be very large, but its dimension remains six.
+
+Use $M$ for the positive mesh radius in this paragraph, to distinguish
+it from the common squared norm $N$ in (BR1).  For one selected side let
+$z\in[-M,M]$ be its moving coordinate.  Put $k=2M$ on a vertical side and
+$k=3M$ on a horizontal side.  The numerator is a reflection and, on a
+horizontal side, an interchange of the two coordinates of
+\[
+ (k+iz)^2=(k^2-z^2)+2kzi,
+ \qquad d=k^2+z^2.
+\]
+Its squared norm is $d^2$.  The four pairs of side flags determine a
+literal integer circuit for the product after common-denominator
+rescaling.  There are $4^4=256$ such side patches.  The circuit variables
+are the radius, the four side coordinates, and the two join coordinates.
+The latter use weights $(2M-t,t)$ and $(2M-s,s)$ with $0\leq t,s\leq2M$.
+
+The degree count is part of the written and checked proof.  A side
+numerator and its denominator have degree two.  A common-denominator
+phase has degree eight.  A quaternion input, including its join weight,
+has degree nine, and its product has degree eighteen.  The inductive
+predicate \texttt{HomogeneousCircuit} records this count for each
+constructor of the circuit.  No expansion into monomials and no
+casewise expansion of the 256 patches is needed.
+
+For completeness, the recursive integer estimates used by the proof
+can be stated independently of this example.  If $P$ is a circuit and
+all its variables have magnitude at most $B_i$, write $b_P(B)$ for its
+usual absolute-value bound.  Write $v_P(B,E)$ for a bound on the change
+when variable $i$ changes by at most $E_i$.  The clauses are
+\[
+\begin{array}{c|cc}
+P&b_P&v_P\\\hline
+c&|c|&0\\
+x_i&B_i&E_i\\
+P+Q&b_P+b_Q&v_P+v_Q\\
+-P&b_P&v_P\\
+PQ&b_Pb_Q&b_Pv_Q+b_Qv_P .
+\end{array}
+\]
+The product estimate follows by adding and subtracting $P(v)Q(w)$;
+therefore it bounds arbitrary pairs of integer samples and carries no
+analytic continuity assumption.  \texttt{IntegerCircuitBounds.v}
+implements these clauses and proves both estimates.
+
+Let $C$ be the sum, over the 256 side patches and four output coordinates,
+of $v_P(2,1)$.  This is a closed natural-number expression.  Each
+individual coordinate variation is at most $C$, simply because it is a
+summand of a finite sum of natural numbers.  The symbolic definition is
+preferable to computing and then printing an enormous decimal numeral.
+The homogeneity proof gives
+\[
+ v_P(2M,1)=M^{17}v_P(2,1)\leq C M^{17}.
+\]
+The complete implementation of this step is
+\code{HomogeneousCircuitGrowth.v};
+\code{UniformCircuitMesh.v} constructs $C$ and the single mesh
+\[
+ \boxed{M=2C+1.}
+\]
+This mesh works for every selected side patch.
+
+There is also a uniform lower bound for the energy, meaning the sum of
+the squares of the four integer output coordinates.  Every denominator
+satisfies $d\geq M^2$, so their product satisfies $D\geq M^8$.
+Common-denominator rescaling gives every phase numerator norm $D^2$.
+At least one of $2M-t$ and $t$ is at least $M$.  Consequently each
+quaternion input has energy at least $M^{18}$.  Multiplicativity of the
+quaternion norm gives product energy at least $M^{36}$.
+\texttt{RationalPhaseNorm.v} proves the exact norm formula, and
+\texttt{RationalPhaseEnergyLower.v} proves this lower estimate.  This
+argument specifically handles the unequal original square-circle norms.
+
+Since $M>2C$,
+\[
+ 4(CM^{17})^2<M^{36}.
+\]
+Thus at any lower vertex of a source cell some output coordinate has
+magnitude strictly greater than $CM^{17}$.  Every vertex of that cell
+changes each moving input coordinate by at most one.  The circuit
+variation estimate therefore preserves the strict sign of the selected
+output coordinate throughout that cell.  Finite sign decision and the
+four-axis choice produce the signed chart.  This establishes an actual
+inhabitant of \texttt{PolynomialSignedChart}, not merely a proposition
+that a suitable chart exists.
+
+The literal source box is $[0,2M]^6$.  Its first four vertex coordinates
+are centered by subtracting $M$, and its last two vertex coordinates are
+used directly as $t,s$.  \texttt{RationalPhasePatchGrid.v} proves all
+sample bounds and the within-cell change bound from the native grid
+vertex predicate.  \texttt{RationalPhaseSafePatch.v} then combines the
+exact circuit, its checked degree witness, the checked energy estimate,
+the finite coefficient sum, and this grid geometry.  The exported
+\texttt{rational\_patch\_signed\_chart} takes only the eight side flags
+and membership of the actual source cell in that box.  The companion
+\texttt{rational\_patch\_safe} and
+\texttt{rational\_patch\_actual\_output} construct the native safe-region
+inclusion and target-boundary inclusion.  There is no remaining
+separation, normalization, mesh-search, or energy hypothesis in these
+exports.  These files have successful ordinary-Rocq checks with
+\texttt{SProp} disabled; the receipt covering the final safe producer is
+\texttt{check-20261122T100812276135Z}.
+
+This supplies the local carrier needed for a geometric phase-diamond
+substitution.  Two later identifications are logically separate.  The
+side patches must be combined with their corner identifications, and
+the resulting parameter reader must be compared to the specific native
+circle and join charts, preserving their marked restrictions.  The
+signed-safe theorem alone does not identify that reader with the
+historical multiplication.
+
+\subsection{The normalization that the final square must retain}
+
+The signed polynomial readers in the preceding sections realize the raw
+finite Hamilton multiplication \texttt{finite\_multiplication}.  The
+boundary record for the historical comparison instead names the
+published operation \texttt{sphere\_multiplication}.  These operations
+must not be silently identified.  The latter is obtained by the exact
+unit-translation normalization in \texttt{SphericalNormalization.v},
+followed by the fixed pole-exchange equivalence.
+
+Explicitly, for a pointed raw magma $(X,e,m)$ with invertible unit
+translations, write $L(x)=m(e,x)$ and $R(x)=m(x,e)$.  The retained source
+defines
+\[
+ m^{\mathrm{u}}(x,y)=L^{-1}\bigl(m(R^{-1}(L(x)),y)\bigr).
+\]
+For the finite sphere the first chosen point is \texttt{South}.  If
+$e_n=\texttt{north\_to\_south\_equiv}\ n$, its published product at
+\texttt{North} is the transfer
+\[
+ m^{\mathrm{pub}}(x,y)=e_n^{-1}
+   \bigl(m^{\mathrm{u}}(e_nx,e_ny)\bigr).
+\]
+This formula includes the chosen inverse equivalences, rather than
+assuming that the geometric unit laws are judgmental equalities.
+The checked \texttt{normalized\_magma\_map} transfers a specified raw
+multiplication square and a specified unit path through this entire
+normalization.  It is the appropriate final consumer of a raw geometric
+comparison.
+
+Let $E_0:S^1*S^1\simeq S^3$ be the retained native geometric join
+equivalence.  The already checked candidate for the published
+comparison is exactly
+\[
+ E_{\mathrm N}=e_3^{-1}\,E_0\,(e_1*e_1),
+ \qquad E_{\mathrm N,r}=E_{\mathrm N}(\mathrm{id}*r).
+\]
+The four-coordinate reflection $\Phi(u,v)=(u,\bar v)$ is the change
+from the historical complex-pair formula to the Hamilton formula.  On
+raw native coordinates it negates the fourth coordinate.  The candidate
+$r$ provided in the retained source is the literal historical circle
+conjugation
+\texttt{actual\_circle\_conjugation}, defined with
+\texttt{conjugate\_susp} and the retained involution.  Establishing that
+this particular $r$, with both pole exchanges already inserted,
+realizes the required raw reflection is an actual marked right-chart
+comparison.  The availability of the involution and the polynomial
+reflection identity does not by itself prove that comparison.
+
+The native source pole also matters in the one-circle calculations:
+\texttt{North} is the low real pole with raw vector $(-64,0)$, whereas
+\texttt{South} is the high real pole.  This is why the pin table above
+contains negative and constant branches.  The checked left--left
+comparison already handles both unit normalizations and both pole
+exchanges through \texttt{ComplexQuaternionNormalizedLeft.v}.  A full
+extension must agree with that particular left--left path, and then
+supply the four edge families and mixed family of
+\texttt{ActualQuaternionRemainingCoherence}.  The new arithmetic carrier
+producers do not replace these prescribed chart and normalization
+paths.
+
+\subsection{Exact corner glue and the global native carrier}
+
+There is a useful improvement to the rational representatives.  Multiply
+both the numerator and denominator on each vertical side by $2$, and
+leave the horizontal sides unchanged.  At a corner of radius $M$, the
+unbalanced vertical pair is
+\[
+ ((\pm3M^2,\pm4M^2),5M^2),
+\]
+whereas the horizontal pair is
+\[
+ ((\pm6M^2,\pm8M^2),10M^2).
+\]
+The balanced pairs therefore agree exactly.  The agreement is a symbolic
+polynomial theorem at arbitrary integer radius, not a computation of a
+large concrete corner.  The checked terms are
+\texttt{balanced\_abstract\_corner\_num} and
+\texttt{balanced\_abstract\_corner\_den} in
+\texttt{BalancedPhaseAlgebra.v}.
+
+On a fixed four-side patch, let $k_a,k_b,k_c,k_d\in\{1,2\}$ be these
+balancing factors and let $K=k_ak_bk_ck_d$.  When each phase numerator
+and its denominator is multiplied by its $k_i$, common-denominator
+rescaling multiplies every equalized phase numerator by the same $K$.
+It multiplies the quaternion product by $K^2>0$.  The checked
+\texttt{phase\_common\_pair\_product\_rescale} proves this literal
+identity.  Consequently the checked positive-homogeneity theorem
+transfers all signs and the complete safe-region producer from the
+previous side-patch circuit.  No new mesh estimate is needed.
+
+\texttt{BalancedSquareSelector.v} chooses the vertical side first at a
+corner.  Its theorem \texttt{balanced\_square\_on\_side} says that the
+selected numerator and denominator agree with \emph{any} valid side
+formula at that vertex.  It is stronger than equality of signs.  The
+proof splits the finite equality tests in the selector and uses the
+symbolic balanced corner equations in the overlap cases.
+
+The global parameter region is now explicit.  In grid dimension ten,
+the first eight coordinates form four native square boundaries, and the
+last two form the two join intervals.  The native wall lists are in the
+fixed order $A,B,C,D$.  Its geometric rank is at most six.
+\texttt{RationalGlobalGrid.v} constructs this region, extracts one side
+for each circle on every source cell, and projects that cell and all its
+vertices to the corresponding six-dimensional side patch.  The side is
+chosen for the whole cell, before selecting an output chart.
+
+\texttt{RationalGlobalSafe.v} defines a single global polynomial-value
+function using the deterministic balanced square labels.  On every
+source cell, the exact selector comparison identifies it with the
+balanced side-patch product at every vertex.  Transporting the side-patch
+sign proof therefore constructs
+\texttt{rational\_global\_signed\_chart} and
+\texttt{rational\_global\_safe}, with no side-gluing, separation, or mesh
+hypothesis.  This is an actual global native signed carrier for four
+circle parameters and two join parameters.  Its whole source, and not
+only each selected patch, has rank at most six.
+
+The checked source files \texttt{RationalGlobalNorm.v} and
+\texttt{RationalGlobalDiamondReader.v} supply the common positive norm
+and specialize the positive-homogeneity reader comparison to this
+specific global source.  Their mathematical statement compares the
+literal global raw product polynomial with its phase-diamond
+factorization as an equality of the actual full cochain-15 readers.  The
+closed common norm, factorization, and reader consumer all passed ordinary
+Rocq compilation in \texttt{check-20261122T102009246452Z}.  This is a
+complete native reader theorem on the explicit global source, with no
+mesh, norm, or sign hypothesis.  It still does not replace the native-chart
+and historical mixed-mark calibration described next.
+
+\subsection{Audit of the historical mixed mark}
+
+The historical operation is not specified merely by four vertex values
+and four unmarked edges.  Its \texttt{Join\_rec2} definition contains a
+particular mixed square.  The retained \texttt{CayleyDickson.v} source
+first rewrites that square with its \texttt{lemma1}--\texttt{lemma4},
+pastes the chosen \texttt{Join\_rec\_beta\_jglue} paths, and then applies
+suspension induction to a diamond with variable
+$\bar c\,\bar a\,d\,\bar b$.  At the suspension poles it uses
+\texttt{diamond\_v\_sq} and \texttt{diamond\_h\_sq}; on the meridian
+it uses \texttt{diamond\_twist}.
+
+The retained geometric readback theorems prove that the polynomial
+meridian readers factor through native upper and lower chambers, decode
+them by the chamber constant chart, and compare their whole pole
+carriers.  These are strong inputs, but their conclusions do not mention
+the above \texttt{Susp\_ind} mixed square.  They do not yet prove that
+the chosen geometric diamond filler is the historical filler under the
+specified normalized join equivalence.
+
+There is already a complete \emph{abstract} chamber factorization of
+that historical square in the retained sources.  The theorem
+\texttt{br\_diamond\_natural} states functoriality of the full normalized
+diamond under suspension maps.  Its specialization along
+\(\operatorname{Susp}(\mathbf{1})\to\operatorname{Susp}(A)\) includes
+both pole squares and the meridian twist.
+\texttt{include\_chamber\_cube\_is\_twist} identifies any cube in the
+contractible abstract chamber with the chosen historical twist, retaining
+the boundary corrections.
+\texttt{recognizes\_chambered\_filler} is the exact comparison theorem for
+an independently constructed diamond family with specified pole marks.
+\texttt{MarkedChamberAssembly.v} also gives a complete abstract assembly
+into the literal historical operation.  None of those abstract facts is
+being left open here.
+
+The remaining bridge is between this abstract marked chamber and the
+literal native chamber/readout.  In particular, a native three-edge
+semicircle chart must agree with the appropriate
+\(\operatorname{Susp}(\mathbf{1})\to S^1\) map with \emph{both} pole
+comparisons, and the pair cover must carry their whole overlap path.
+A chart of the unmarked contractible chamber is insufficient: choosing
+its value at one endpoint fixes a map only up to an unmarked homotopy,
+and does not supply its prescribed second pole path or the comparison
+between two such paths.
+
+\texttt{NativeContractibleChamber.v} constructs an actual coefficient
+chart from the literal native pair cover.  Its caps and overlap use
+\texttt{chamber\_pair\_left\_solid},
+\texttt{chamber\_pair\_right\_solid}, and
+\texttt{chamber\_pair\_overlap\_solid}; the model is
+\(\operatorname{Susp}(\mathbf{1})*\operatorname{Susp}(\mathbf{1})\).
+The whole native cover cone, including its join-glue path, is written
+explicitly.  Applying its inverse to the restriction of the actual
+identity target section defines an actual ambient inclusion and its
+whole cover readout.  This construction does not claim the marked
+semicircle calibration just described.
+
+A contractible marked filler space can make the final comparison unique
+only after both candidates are in that same space with the same
+prescribed boundary.  The arithmetic factorization proved above supplies
+the native geometric candidate.  The retained abstract naturality theorem
+supplies the historical candidate in an abstract chamber.  What remains
+is their marked native-to-abstract chart identification, together with
+the native phase-action and right-reflection comparisons.  Once those
+comparisons are supplied, the existing chamber contractions and abstract
+recognizer apply; no new computation of a homotopy group is invoked by
+that final abstract step.
+
+As of this source snapshot no closed term of
+\texttt{ActualQuaternionRemainingCoherence} has been constructed.  Its
+four edge families and mixed family are genuine remaining proof
+obligations.  The global arithmetic carrier and factorization above
+remove their mesh and common-norm premises; they do not turn the
+historical mixed-mark identification into a compilation-only task.
+
+\subsection{A checked domain-naturality adapter}
+
+The reviewed continuation adds a small adapter for the complete marked
+suspension readout. For \(u:A\to B\) and \(f:\Sigma B\to P\), let
+\(\operatorname{meridian\_path}(f)\) be the function-valued path
+from the constant northern value to the constant southern value.
+Then
+\[
+ \ap_{(-\circ u)}\bigl(\operatorname{meridian\_path}(f)\bigr)
+ =\operatorname{meridian\_path}(f\circ\Sigma u).
+\]
+To prove the equality, apply function extensionality to its path
+components, use the meridian computation rule of the suspension
+functor, and then use functoriality of path application.
+
+The companion theorem \code{read_marks_suspension_domain} promotes
+this equation to equality in the whole marked pullback. The north
+and south endpoint marks and the constant marks are the original
+ones; only the equator is precomposed by \(u\). Thus this theorem
+preserves the complete pole data instead of comparing only the two
+unmarked maps. It specializes the domain-naturality principle already
+available for the suspension eliminator in the pinned HoTT library.
+
+Both declarations passed ordinary compilation, followed by a separate
+recursive check of their 72-module dependency closure, in
+\code{check-20261122T173823125239Z}. The adapter removes a generic
+bookkeeping step from a future native-chart calibration. It does not
+identify any actual native semicircle with the specified suspension
+map, nor does it inhabit any of the five complete fields of
+\code{ActualQuaternionRemainingCoherence}.
+
+\source{proofs/WrittenBR/MarkedSuspensionDomain.v:
+suspension_meridian_precompose, read_marks_suspension_domain}
+
+\subsection{Concrete remaining geometric equations}
+
+A first useful target is a decoded native semicircle
+\(\nu:\Sigma\mathbf1\to\Sphere^1\), together with its prescribed
+pole paths \(n:\nu(N)=N\) and \(s:\nu(S)=S\). For the selected
+\(a:\Sphere^0\), the required relative comparison is
+\[
+ \ap_{\nu}(\operatorname{merid}(*))\cdot s
+       =n\cdot\operatorname{merid}(a).
+\]
+This is the meridian square needed for suspension induction to
+identify the actual chart with the specified semicircle inclusion.
+It contains information about both chosen pole paths. The existence
+of an unmarked homotopy from a contractible domain does not prove
+this specified square. The new domain adapter gives the abstract
+readout equation once the actual native equator comparison, with
+its constant-section compatibility, has been constructed.
+
+The phase action has a similarly explicit frontier. In the source
+chart order \((\mathrm{cap},C,B,A)\), the retained coordinate
+calculation gives the following normal forms:
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Side & cap & \(C\) & \(B\) & \(A\)\\
+\midrule
+Left & \(-x\) & \(-x\) & \(+1\) & \(-x\)\\
+Right & \(x\) & \(\bar x\) & \(\bar x\) & \(-1\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The variable cases have positive scale \(64^2\), and the constant
+cases have scale \(64^3\). These are coordinate identities. To use
+the four-circle comparison theorem one must still construct the
+eight corresponding decoded axis homotopies with their common
+basepoint marks. The constant axes are useful first targets for
+the existing pin-reader restriction and constant-chart machinery.
+The four-circle theorem applies because its target is the circle,
+a 1-type; it does not directly solve the final three-sphere
+comparison.
+
+After the native phase and semicircle comparisons are available,
+the retained chamber recognizer offers a structured way to obtain
+the mixed coherence. For the actual decoded normalized diamond
+\(d\), choose shared pole identifications \(n,s\). At each
+\(a:\Sphere^0\), the recognizer needs a chamber cube \(r\) and
+the equality
+\[
+ \operatorname{change\_fiber\_endpoints}_{n,s}
+     \bigl(\operatorname{apD}d(\operatorname{merid}(a))\bigr)
+   =\operatorname{include\_chamber\_cube}(a,r).
+\]
+Contractibility then makes this already lifted and marked chamber
+cube canonical. It does not construct the displayed lift from
+the ambient endpoints alone. Applying the existing historical
+assembly and canonical-vertex retargeting to that correctly marked
+diamond would produce the four edge families and mixed family
+together, preserving their dependence and the specified LL path.
+
+\source{proofs/WrittenBR/PhasePinArithmetic.v;
+DecodedPhaseActions.v; HistoricalMarkedResidual.v;
+historical/BRDiamondNaturality.v}

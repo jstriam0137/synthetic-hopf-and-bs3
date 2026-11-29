@@ -1,0 +1,38 @@
+{
+  "changed_metadata": [
+    "README.md",
+    "build.py",
+    "core-proof-sources.json"
+  ],
+  "optimized_core_manifest": "cb44ee0c152b14ac00c8c150ed4552abfb64f210d872648066cc848d119e4eed",
+  "prior_core_manifest": "7a2ed0e4f9a97a23222b79fd59a9c26bcf6bf13877b5625482258df08f1b8607",
+  "proof_sources_unchanged": {
+    "client/SupplementClient.v": "710afb370b6f6cd2c08e9f0832afca64d4baf2951f8956edd07a4acb818aa8e1",
+    "hott-extra/Homotopy/ClassifyingSpace.v": "71c6c2e820570bb6de08d2ea77bda12937ab4a645ec5d2dd6ffb15a435d5dba9",
+    "hott-extra/Homotopy/EMSpace.v": "53f277ff351617f32613bd47ad95dd91e26dfdca40827245f7d9826d55c33a40",
+    "hott-extra/Homotopy/Wedge.v": "abc446c4091facbd0c8f8c3d547d2210285917df6e894c077c54cc76b949b683",
+    "hott-extra/Homotopy/WhiteheadsPrinciple.v": "d487e327a039ece465369d956691ba6499c109398d19ebe41e0ecd254c7ebe9d",
+    "hott-extra/WildCat/Coproducts.v": "976ac6981a76ad8784090ee7214f29f60009cfd8e9889a32f41378ed7e03fb9b",
+    "proofs/ChartChange/ChartChangeClient.v": "5ab5b792b6e021f6c31262f139cbcd307e8887f6648a4e785ed1ca0ed7e08882",
+    "proofs/ChartChange/ChartTransport.v": "00bfe0fa8fa36e8d9d61896afe715ae6ea7c0e87d246a887e166b504067dd32a",
+    "proofs/ChartChange/CoherentChartFormula.v": "7f7e02df1674a62867b0f2ef4d5eedabb29227d663f42c364387ad2b191627ca",
+    "proofs/ChartChange/ExactChartClient.v": "b4469e78a7c970566000879d7f881ed00251ef167c0487095baaa5e560107d53",
+    "proofs/ChartChange/ManuscriptChartFormula.v": "ffa4044cd10ed053b2fccd7ffccc8d0df5f0aad103b5d5d5b0bc2be8d23e3710",
+    "proofs/ChartChange/SphericalChartRecovery.v": "8ef5bb7400043dc2ad8a9f34e2fbf7396e3f574a05d15fe1616489b7628f8b95",
+    "proofs/HopfAttachment/HopfAttachment.v": "ec9c87bc8e063a1365437d2674252adb364d740f0d510b914c91eb571c823e10",
+    "proofs/HopfAttachment/HopfIntegralClasses.v": "d6f4187b3d717cfd05ffcde9c79a8fac93dca137f37e674181de5eef2ec55428",
+    "proofs/HopfAttachment/HopfIntegralGroups.v": "d4be50d1a42014aa94d1ffebfdaf78d375cbd76a38d6395dd27c7054acfb9c92",
+    "proofs/HopfAttachment/HopfIntegralVanishing.v": "720691fa3ea298e707314ff7818926f80762c2d4555690aa10f09c36d20fe4cb",
+    "proofs/HopfAttachment/ProjectiveAttachmentClient.v": "114b47747712a31f701b555bbb89d278c49a963d1f416774345c6bbd530feacc",
+    "proofs/OctonionicIdentities/FlexibilityClient.v": "ef43f120ac058f3e5713eed492710aaf1c5195105fcba371d6f66dc98730a94e",
+    "proofs/OctonionicIdentities/FlexibleMoufang.v": "5e0655619fd969a3fc469285a7b669159f2f14997d2611e813c0b6d7f04dca07",
+    "proofs/OctonionicIdentities/SuspensionAssociators.v": "ca805468c9e955e0dee69d3f776a7b5895ed9df3d7f552991ad194fcf10532c6",
+    "proofs/QuaternionicAssociativity/FiniteQuaternionAssociator.v": "c8c9778abfacf11076c01155d2ccb81b4c58f2284cff10d221c69f731fad6da8",
+    "proofs/QuaternionicAssociativity/FiniteQuaternionCoefficient.v": "7ef501abe26c66b567e37c6c5a6bd998af24bb5e1fca037577c3adf30a69745e",
+    "proofs/QuaternionicAssociativity/FiniteQuaternionCoordinates.v": "69da009bb3445eb47cd4441a811fdb8d262536fa0951a505f11401469f207502",
+    "proofs/QuaternionicAssociativity/FiniteQuaternionEightType.v": "5a4293469ed11b4f33f0612cfa47ac8d439591704872b2b500346559dd62be3e",
+    "proofs/QuaternionicAssociativity/FiniteQuaternionNestedBoxes.v": "01fff51fde8eeba68a4e1ec8c78b1b6e56615a086ebc4e409642d0bdfcf44cc2",
+    "proofs/QuaternionicAssociativity/NormalizedRawAssociativity.v": "250822d172965fbf60aac58e4d08b3085dff8f1182f881c0dee0c5b84613419e"
+  },
+  "reviewed_zip_sha256": "0ad45851ac85c86ae555b12d9d6a13f047715966c3d4b13502fa400dbc1e3f6e"
+}

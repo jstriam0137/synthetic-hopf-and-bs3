@@ -1,0 +1,6 @@
+Chars 0 - 89 [Require~Import~HoTT.Classes.in...] 0.108 secs (0.101u,0.007s)
+Chars 91 - 211 [Class~NaturalsToSemiRing@{i~j}...] 0.002 secs (0.001u,0.s)
+Chars 213 - 266 [Arguments~naturals_to_semiring...] 0. secs (0.u,0.s)
+Chars 268 - 722 [Class~Naturals~A~{Aap~:~Apart~...] 0.017 secs (0.017u,0.s)
+Chars 756 - 909 [Class~NatDistance~N~`{Plus~N}~...] 0.002 secs (0.002u,0.s)
+Chars 910 - 1051 [Definition~nat_distance~{N}~`{...] 0.002 secs (0.002u,0.s)

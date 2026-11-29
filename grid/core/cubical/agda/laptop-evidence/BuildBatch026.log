@@ -1,0 +1,51 @@
+Checking BuildBatch026 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/private-build-modules/BuildBatch026.agda).
+ Checking C152Rank.CarrierRefinement8 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C152Rank/CarrierRefinement8.agda).
+  Checking C152Frame.CarrierRefinement8 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C152Frame/CarrierRefinement8.agda).
+   Checking C152Terminal.Canonical8 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C152Terminal/Canonical8.agda).
+    Checking C152Terminal.Program8 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C152Terminal/Program8.agda).
+     Checking C151.CarrierEnvironmentNormalizedView8 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentNormalizedView8.agda).
+      Checking C151.NormalizedIdentityPostcomposition (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/NormalizedIdentityPostcomposition.agda).
+     Checking C152Retained.CarrierRefinementRetained7 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C152Retained/CarrierRefinementRetained7.agda).
+      Checking C151.InductiveIdentitySingleton (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/InductiveIdentitySingleton.agda).
+      Checking C152Retained.CarrierRefinementRetained7Core (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C152Retained/CarrierRefinementRetained7Core.agda).
+       Checking C151.CarrierEnvironmentNormalizedView7 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentNormalizedView7.agda).
+        Checking C151.CarrierEnvironmentLocalIdentity6 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentLocalIdentity6.agda).
+       Checking C151.CarrierRefinementRetained6 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierRefinementRetained6.agda).
+        Checking C151.CarrierRefinementRetained6Core (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierRefinementRetained6Core.agda).
+         Checking C151.CarrierEnvironmentNormalizedView6 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentNormalizedView6.agda).
+         Checking C151.CarrierRefinementRetained5 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierRefinementRetained5.agda).
+          Checking C151.CarrierEnvironmentNormalizedView5 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierEnvironmentNormalizedView5.agda).
+          Checking C151.CarrierRefinementRetainedLocal4 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierRefinementRetainedLocal4.agda).
+         Checking C151.CarrierRefinementRetainedIdentity5 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierRefinementRetainedIdentity5.agda).
+         Checking C151.CarrierRefinementRetainedComposition5 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierRefinementRetainedComposition5.agda).
+         Checking C151.InductiveIdentityPathP (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/InductiveIdentityPathP.agda).
+         Checking C151.CarrierRefinementRetainedLocal5 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierRefinementRetainedLocal5.agda).
+       Checking C152Retained.CarrierRefinementRetainedIdentity6 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C152Retained/CarrierRefinementRetainedIdentity6.agda).
+       Checking C152Retained.CarrierRefinementRetainedComposition6 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C152Retained/CarrierRefinementRetainedComposition6.agda).
+       Checking C151.CarrierRefinementRetainedLocal6 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C151/CarrierRefinementRetainedLocal6.agda).
+     Checking C152Retained.CarrierRefinementRetainedIdentity7 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C152Retained/CarrierRefinementRetainedIdentity7.agda).
+     Checking C152Retained.CarrierRefinementRetainedLocal7 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C152Retained/CarrierRefinementRetainedLocal7.agda).
+2,043,950,972,920 bytes allocated in the heap
+ 574,326,849,720 bytes copied during GC
+   1,757,853,608 bytes maximum residency (669 sample(s))
+       4,753,496 bytes maximum slop
+            3712 MiB total memory in use (0 MiB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0     464980 colls,     0 par   196.824s  197.008s     0.0004s    0.0037s
+  Gen  1       669 colls,     0 par   44.923s  44.928s     0.0672s    0.9157s
+
+  TASKS: 4 (1 bound, 3 peak workers (3 total), using -N1)
+
+  SPARKS: 0 (0 converted, 0 overflowed, 0 dud, 0 GC'd, 0 fizzled)
+
+  INIT    time    0.000s  (  0.000s elapsed)
+  MUT     time  400.589s  (399.510s elapsed)
+  GC      time  241.747s  (241.936s elapsed)
+  EXIT    time    0.001s  (  0.000s elapsed)
+  Total   time  642.337s  (641.447s elapsed)
+
+  Alloc rate    5,102,370,113 bytes per MUT second
+
+  Productivity  62.4% of total user, 62.3% of total elapsed
+

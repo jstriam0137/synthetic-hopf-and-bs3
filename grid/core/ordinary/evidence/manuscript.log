@@ -1,0 +1,32 @@
+EVIDENCE /home/user/octo-c151-20261120/rocq/measurement-optimization-08hqhgrj/runs/retained-hopf-vz4ch13q/manuscript
+dependencies 0 0.065
+hott-WildCat-Coproducts.v 0 0.291
+hott-Homotopy-Wedge.v 0 0.524
+hott-Homotopy-WhiteheadsPrinciple.v 0 0.225
+hott-Homotopy-ClassifyingSpace.v 0 0.631
+hott-Homotopy-EMSpace.v 0 0.197
+proofs-ChartChange-ChartTransport.v 0 0.662
+proofs-ChartChange-SphericalChartRecovery.v 0 0.247
+proofs-ChartChange-ChartChangeClient.v 0 0.678
+proofs-ChartChange-ManuscriptChartFormula.v 0 0.183
+proofs-ChartChange-CoherentChartFormula.v 0 0.279
+proofs-ChartChange-ExactChartClient.v 0 0.983
+proofs-QuaternionicAssociativity-FiniteQuaternionCoordinates.v 0 0.44
+proofs-QuaternionicAssociativity-FiniteQuaternionNestedBoxes.v 0 3.871
+proofs-QuaternionicAssociativity-FiniteQuaternionCoefficient.v 0 0.179
+proofs-QuaternionicAssociativity-FiniteQuaternionEightType.v 0 0.211
+proofs-QuaternionicAssociativity-NormalizedRawAssociativity.v 0 0.099
+proofs-QuaternionicAssociativity-FiniteQuaternionAssociator.v 0 0.781
+proofs-OctonionicIdentities-SuspensionAssociators.v 0 0.145
+proofs-OctonionicIdentities-FlexibleMoufang.v 0 0.153
+proofs-OctonionicIdentities-FlexibilityClient.v 0 1.07
+proofs-HopfAttachment-HopfAttachment.v 0 0.15
+proofs-HopfAttachment-HopfIntegralClasses.v 0 0.266
+proofs-HopfAttachment-HopfIntegralGroups.v 0 0.284
+proofs-HopfAttachment-HopfIntegralVanishing.v 0 1.174
+proofs-HopfAttachment-ProjectiveAttachmentClient.v 0 0.814
+fresh-four-client 0 2.009
+fresh-optional-client 0 2.009
+Optional assumption names: ClassifyingSpace.ClassifyingSpace.ClassifyingSpace_ind_beta_bloop, ClassifyingSpace.ClassifyingSpace.bloop, ClassifyingSpace.ClassifyingSpace.bloop_pp, ClassifyingSpace.ClassifyingSpace.istrunc_ClassifyingSpace, Funext, GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue, GraphQuotient.GraphQuotient.gqglue, Univalence, Univalence_implies_Funext, isequiv_apD10, isequiv_equiv_path, istrunc_truncation
+recursive-kernel 0 445.317
+PASSED /home/user/octo-c151-20261120/rocq/measurement-optimization-08hqhgrj/runs/retained-hopf-vz4ch13q/manuscript/receipt.json

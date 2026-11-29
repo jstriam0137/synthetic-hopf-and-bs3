@@ -1,0 +1,42 @@
+Checking BuildBatch090 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/private-build-modules/BuildBatch090.agda).
+ Checking C152Rank.NativeReadback8 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C152Rank/NativeReadback8.agda).
+
+/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C152SolidTerminal/Seed8.agda:6.41-61: warning: -W[no]ModuleDoesntExport
+The module Cubical.Foundations.HLevels doesn't export the
+following:
+  isProp→PathP
+when scope checking the declaration
+  open import Cubical.Foundations.HLevels using (isProp→PathP)
+
+———— All done; warnings encountered ————————————————————————
+
+/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C152SolidTerminal/Seed8.agda:6.41-61: warning: -W[no]ModuleDoesntExport
+The module Cubical.Foundations.HLevels doesn't export the
+following:
+  isProp→PathP
+when scope checking the declaration
+  open import Cubical.Foundations.HLevels using (isProp→PathP)
+   8,819,536,568 bytes allocated in the heap
+   2,264,768,424 bytes copied during GC
+     785,565,456 bytes maximum residency (16 sample(s))
+       1,853,064 bytes maximum slop
+            1436 MiB total memory in use (0 MiB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0      1705 colls,     0 par    1.030s   1.031s     0.0006s    0.0060s
+  Gen  1        16 colls,     0 par    0.125s   0.125s     0.0078s    0.0436s
+
+  TASKS: 4 (1 bound, 3 peak workers (3 total), using -N1)
+
+  SPARKS: 0 (0 converted, 0 overflowed, 0 dud, 0 GC'd, 0 fizzled)
+
+  INIT    time    0.001s  (  0.000s elapsed)
+  MUT     time    2.708s  (  2.698s elapsed)
+  GC      time    1.155s  (  1.156s elapsed)
+  EXIT    time    0.001s  (  0.001s elapsed)
+  Total   time    3.865s  (  3.856s elapsed)
+
+  Alloc rate    3,257,190,077 bytes per MUT second
+
+  Productivity  70.1% of total user, 70.0% of total elapsed
+

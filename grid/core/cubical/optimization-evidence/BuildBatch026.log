@@ -1,0 +1,26 @@
+Checking BuildBatch026 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/private-build-modules/BuildBatch026.agda).
+ Checking Hopf.Carriers.Boundary.Restriction.Precompose8 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Boundary/Restriction/Precompose8.agda).
+  36,818,625,400 bytes allocated in the heap
+   1,702,132,728 bytes copied during GC
+     610,341,104 bytes maximum residency (9 sample(s))
+       1,302,616 bytes maximum slop
+            1046 MiB total memory in use (0 MiB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0      1045 colls,     0 par    1.301s   1.302s     0.0012s    0.0188s
+  Gen  1         9 colls,     0 par    0.079s   0.079s     0.0088s    0.0282s
+
+  TASKS: 4 (1 bound, 3 peak workers (3 total), using -N1)
+
+  SPARKS: 0 (0 converted, 0 overflowed, 0 dud, 0 GC'd, 0 fizzled)
+
+  INIT    time    0.001s  (  0.000s elapsed)
+  MUT     time   10.205s  ( 10.187s elapsed)
+  GC      time    1.380s  (  1.381s elapsed)
+  EXIT    time    0.000s  (  0.001s elapsed)
+  Total   time   11.586s  ( 11.569s elapsed)
+
+  Alloc rate    3,607,956,544 bytes per MUT second
+
+  Productivity  88.1% of total user, 88.1% of total elapsed
+

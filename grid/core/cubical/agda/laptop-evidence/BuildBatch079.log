@@ -1,0 +1,26 @@
+Checking BuildBatch079 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/private-build-modules/BuildBatch079.agda).
+ Checking C152Observed.PureUnit8 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C152Observed/PureUnit8.agda).
+   2,737,543,448 bytes allocated in the heap
+     433,782,632 bytes copied during GC
+     167,596,240 bytes maximum residency (11 sample(s))
+         147,248 bytes maximum slop
+             274 MiB total memory in use (0 MiB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0       575 colls,     0 par    0.240s   0.240s     0.0004s    0.0026s
+  Gen  1        11 colls,     0 par    0.085s   0.085s     0.0077s    0.0399s
+
+  TASKS: 4 (1 bound, 3 peak workers (3 total), using -N1)
+
+  SPARKS: 0 (0 converted, 0 overflowed, 0 dud, 0 GC'd, 0 fizzled)
+
+  INIT    time    0.000s  (  0.000s elapsed)
+  MUT     time    0.807s  (  0.802s elapsed)
+  GC      time    0.324s  (  0.325s elapsed)
+  EXIT    time    0.000s  (  0.000s elapsed)
+  Total   time    1.132s  (  1.127s elapsed)
+
+  Alloc rate    3,392,480,459 bytes per MUT second
+
+  Productivity  71.3% of total user, 71.1% of total elapsed
+

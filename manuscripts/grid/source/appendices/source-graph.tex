@@ -1,0 +1,81 @@
+\subsection{A full graph witness for coefficient postcomposition}\label{app:source-graph}
+
+The structural coefficient action supplies a concrete example of a complete
+comparison. The modules
+\code{WrittenTerminal/GraphSource0.v} through
+\code{WrittenTerminal/GraphSource14.v} retain this path data explicitly.
+
+Fix $f:X\to Y$ and its graph relation $R_f(x,y)\equiv(fx=y)$.
+Let $P_n(f)$ denote the specified structural action on height-$n$ sections,
+and let $\mathcal R_n$ denote the corresponding full relation on sections.
+The desired witness has type
+\[
+ g_n(s):\mathcal R_n(R_f)\bigl(s,P_n(f)(s)\bigr).
+\]
+At height zero the relation has its canonical unit witness.  At the next
+height, the lower component is $g_n(s_0)$, where $s_0$ is the lower section.
+For every cell, the value component is the path
+$\operatorname{refl}_{f(x)}$.  The matching-square component is a whole
+transport path, constructed by the following general observation.
+
+For $R:A\to B\to\mathcal U$, write
+\[
+ T_R(p,q,w)\in R(a',b'),\qquad
+ p:a=a',\quad q:b=b',\quad w:R(a,b),
+\]
+for successive transport in the two arguments of $R$; universe levels
+are suppressed here. Given a function $h:A\to B$ and a section
+$w:\prod_{a:A}R(a,h(a))$, every $p:a=a'$ induces
+\[
+ T_R\bigl(p,\operatorname{ap}_h(p),w(a)\bigr)=w(a').
+\]
+Its chosen proof is path induction on $p$, with reflexivity at the base case.
+Its small-type instance is \code{heterogeneous_graph_transport}. Apply it with
+$R=\mathcal R_n(R_f)$, $h=P_n(f)$ and $w=g_n$, on the region below the
+current cell.  The structural definitions identify the graph witness of a restricted
+section with the restricted graph witness, and the graph witness at a
+constant section with the constant relation witness of
+$\operatorname{refl}_{f(x)}$. The ordinary coefficient action has the
+corresponding restriction and constant reductions. Consequently, when
+$p$ is the cell's existing path from the restricted lower section to a
+constant section, the displayed transport equation has exactly the
+required matching-field endpoints. These are computations of the chosen
+structural terms. The resulting comparison retains the original lower
+section, coefficient path and whole matching-square witness.
+
+The required lower restriction and constant expressions are the actual
+structural expressions used by the ordinary coefficient action through
+height fourteen.  Accordingly, these graph modules import
+\code{SyntheticHopf.Cochains.SectionPost14}.  A separately normalized
+constant convention cannot be substituted merely because its underlying
+vertexwise operation agrees: its chosen boundary paths would also need an
+explicit comparison.
+
+The graph witness also specifies how the eventual reader comparison is
+decoded.  For each $x$, the type $\sum_y(fx=y)$ is contractible.  With function
+extensionality, the checked functional-relation theorem therefore makes
+$\sum_t\mathcal R_{13}(R_f)(s,t)$ contractible for each source section $s$.
+Its two points $(P_{13}(f)(s),g_{13}(s))$ and $(t,z)$ determine a path;
+applying the first projection gives $P_{13}(f)(s)=t$.  This is
+\code{GraphReader13.source_graph_decode13}.  The reader argument supplies
+$z$ by transporting the full relation through its target-input equivalence,
+the actual carrier-forget map and the source-repeat equivalence.  Its target
+seed is the height-fourteen graph witness on the actual target section's
+height-fourteen prefix.  Taking the inverse decoded path and using the
+strict source dimension bound gives the original higher-section equation
+\[
+ \mathsf{read}_Y\bigl(P_{17}(f)(a)\bigr)
+ =P_{15}(f)\bigl(\mathsf{read}_X(a)\bigr).
+\]
+Contractibility is used for the whole
+functional relation fiber, not as an assertion that arbitrary coefficient
+paths or matching squares are propositions.
+
+The source expands this successor through height fourteen. The exact
+source versions accepted by the checker, and the status of the subsequent
+reader consumer, are recorded separately in Appendix~\ref{app:verification}.
+
+\source{proofs/WrittenTerminal/GraphSource0.v--GraphSource14.v}
+\source{ordinary/rocq/project/Cochains/SectionPost10.v--SectionPost14.v}
+
+\source{proofs/WrittenTerminal/GraphReader13.v: source_graph_decode13}

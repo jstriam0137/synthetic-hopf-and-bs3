@@ -1,0 +1,408 @@
+\begin{thebibliography}{47}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Adams(1960)]{adams1960}
+J.~F. Adams.
+\newblock On the non-existence of elements of {Hopf} invariant one.
+\newblock \emph{Annals of Mathematics}, 72\penalty0 (1):\penalty0 20--104,
+  1960.
+\newblock \doi{10.2307/1970147}.
+\newblock URL
+  \url{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/Adams-HI1.pdf}.
+
+\bibitem[Baez(2002)]{baez2002octonions}
+John~C. Baez.
+\newblock The octonions.
+\newblock \emph{Bulletin of the American Mathematical Society}, 39\penalty0
+  (2):\penalty0 145--205, 2002.
+\newblock \doi{10.1090/S0273-0979-01-00934-X}.
+\newblock URL \url{https://arxiv.org/abs/math/0105155}.
+
+\bibitem[Bauer et~al.(2017)Bauer, Gross, Lumsdaine, Shulman, Sozeau, and
+  Spitters]{bauer2017hott}
+Andrej Bauer, Jason Gross, Peter~LeFanu Lumsdaine, Michael Shulman, Matthieu
+  Sozeau, and Bas Spitters.
+\newblock The {HoTT} library: A formalization of homotopy type theory in {Coq}.
+\newblock In \emph{6th ACM SIGPLAN Conference on Certified Programs and Proofs
+  (CPP 2017)}, pages 164--172. ACM, 2017.
+\newblock \doi{10.1145/3018610.3018615}.
+\newblock URL
+  \url{https://jasongross.github.io/papers/2017-HoTT-formalization.pdf}.
+
+\bibitem[Brunerie(2016)]{brunerie2016}
+Guillaume Brunerie.
+\newblock \emph{On the Homotopy Groups of Spheres in Homotopy Type Theory}.
+\newblock PhD thesis, Universit{\'e} Nice Sophia Antipolis, 2016.
+\newblock URL \url{https://arxiv.org/abs/1606.05916}.
+
+\bibitem[Brunerie et~al.(2022)Brunerie, Ljungstr{\"o}m, and
+  M{\"o}rtberg]{brunerie2022cohomology}
+Guillaume Brunerie, Axel Ljungstr{\"o}m, and Anders M{\"o}rtberg.
+\newblock Synthetic integral cohomology in cubical {Agda}.
+\newblock In \emph{30th EACSL Annual Conference on Computer Science Logic (CSL
+  2022)}, volume 216 of \emph{Leibniz International Proceedings in
+  Informatics}, pages 11:1--11:19. Schloss Dagstuhl, 2022.
+\newblock \doi{10.4230/LIPIcs.CSL.2022.11}.
+\newblock URL
+  \url{https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.CSL.2022.11}.
+
+\bibitem[Buchholtz and {Hou (Favonia)}(2020)]{buchholtzfavonia2020}
+Ulrik Buchholtz and Kuen-Bang {Hou (Favonia)}.
+\newblock Cellular cohomology in homotopy type theory.
+\newblock \emph{Logical Methods in Computer Science}, 16\penalty0 (2):\penalty0
+  7:1--7:21, 2020.
+\newblock \doi{10.23638/LMCS-16(2:7)2020}.
+\newblock URL \url{https://lmcs.episciences.org/6518}.
+
+\bibitem[Buchholtz and Rijke(2017)]{buchholtzrijke2017}
+Ulrik Buchholtz and Egbert Rijke.
+\newblock The real projective spaces in homotopy type theory.
+\newblock In \emph{32nd Annual ACM/IEEE Symposium on Logic in Computer Science
+  (LICS 2017)}, pages 1--8. IEEE, 2017.
+\newblock \doi{10.1109/LICS.2017.8005146}.
+\newblock URL \url{https://arxiv.org/abs/1704.05770}.
+
+\bibitem[Buchholtz and Rijke(2018)]{buchholtzrijke2018}
+Ulrik Buchholtz and Egbert Rijke.
+\newblock The {Cayley--Dickson} construction in homotopy type theory.
+\newblock \emph{Higher Structures}, 2\penalty0 (1):\penalty0 30--41, 2018.
+\newblock \doi{10.21136/HS.2018.02}.
+\newblock URL \url{https://articles.math.cas.cz/10.21136/HS.2018.02}.
+
+\bibitem[Buchholtz et~al.(2018)Buchholtz, {van Doorn}, and
+  Rijke]{buchholtzvandoornrijke2018}
+Ulrik Buchholtz, Floris {van Doorn}, and Egbert Rijke.
+\newblock Higher groups in homotopy type theory.
+\newblock In \emph{33rd Annual ACM/IEEE Symposium on Logic in Computer Science
+  (LICS 2018)}, pages 205--214. ACM, 2018.
+\newblock \doi{10.1145/3209108.3209150}.
+\newblock URL \url{https://arxiv.org/abs/1802.04315}.
+
+\bibitem[Cohen et~al.(2018)Cohen, Coquand, Huber, and
+  M{\"o}rtberg]{cohen2018cubical}
+Cyril Cohen, Thierry Coquand, Simon Huber, and Anders M{\"o}rtberg.
+\newblock Cubical type theory: A constructive interpretation of the univalence
+  axiom.
+\newblock In \emph{21st International Conference on Types for Proofs and
+  Programs (TYPES 2015)}, volume~69 of \emph{Leibniz International Proceedings
+  in Informatics}, pages 5:1--5:34. Schloss Dagstuhl, 2018.
+\newblock \doi{10.4230/LIPIcs.TYPES.2015.5}.
+\newblock URL
+  \url{https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.TYPES.2015.5}.
+
+\bibitem[{Coq-HoTT contributors}(2026)]{coqhott}
+{Coq-HoTT contributors}.
+\newblock {Coq-HoTT}: A library for homotopy type theory, 2026.
+\newblock URL \url{https://github.com/HoTT/Coq-HoTT}.
+\newblock Software. Exact dependency revisions and file hashes are recorded in
+  the accompanying reproducibility manifest.
+
+\bibitem[Coquand et~al.(2018)Coquand, Huber, and M{\"o}rtberg]{coquand2018hit}
+Thierry Coquand, Simon Huber, and Anders M{\"o}rtberg.
+\newblock On higher inductive types in cubical type theory.
+\newblock In \emph{33rd Annual ACM/IEEE Symposium on Logic in Computer Science
+  (LICS 2018)}, pages 255--264. ACM, 2018.
+\newblock \doi{10.1145/3209108.3209197}.
+\newblock URL \url{https://arxiv.org/abs/1802.01170}.
+
+\bibitem[{Cubical contributors}(2026)]{cubical}
+{Cubical contributors}.
+\newblock The cubical {Agda} library, 2026.
+\newblock URL \url{https://github.com/agda/cubical}.
+\newblock Software. Exact dependency revisions and file hashes are recorded in
+  the accompanying reproducibility manifest.
+
+\bibitem[Dold and Lashof(1959)]{doldlashof1959}
+Albrecht Dold and Richard Lashof.
+\newblock Principal quasi-fibrations and fibre homotopy equivalence of bundles.
+\newblock \emph{Illinois Journal of Mathematics}, 3\penalty0 (2):\penalty0
+  285--305, 1959.
+\newblock \doi{10.1215/ijm/1255455128}.
+\newblock URL \url{https://doi.org/10.1215/ijm/1255455128}.
+
+\bibitem[Eilenberg and Mac~Lane(1953)]{eilenbergmaclane1953}
+Samuel Eilenberg and Saunders Mac~Lane.
+\newblock Acyclic models.
+\newblock \emph{American Journal of Mathematics}, 75\penalty0 (1):\penalty0
+  189--199, 1953.
+\newblock \doi{10.2307/2372628}.
+\newblock URL \url{https://doi.org/10.2307/2372628}.
+
+\bibitem[Eilenberg and Steenrod(1952)]{eilenbergsteenrod1952}
+Samuel Eilenberg and Norman Steenrod.
+\newblock \emph{Foundations of Algebraic Topology}.
+\newblock Princeton University Press, 1952.
+\newblock \doi{10.1515/9781400877492}.
+\newblock URL
+  \url{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/eilestee.pdf}.
+
+\bibitem[Freudenthal(1938)]{freudenthal1938}
+Hans Freudenthal.
+\newblock {{\"U}ber die Klassen der Sph{\"a}renabbildungen {I}. Gro{\ss}e
+  Dimensionen}.
+\newblock \emph{Compositio Mathematica}, 5:\penalty0 299--314, 1938.
+\newblock URL \url{https://www.numdam.org/item/CM_1938__5__299_0/}.
+
+\bibitem[Gluck et~al.(1986)Gluck, Warner, and Ziller]{gluckwarnerziller1986}
+Herman Gluck, Frank Warner, and Wolfgang Ziller.
+\newblock The geometry of the {Hopf} fibrations.
+\newblock \emph{L'Enseignement Math{\'e}matique}, 32:\penalty0 173--198, 1986.
+\newblock \doi{10.5169/seals-55085}.
+\newblock URL \url{https://doi.org/10.5169/seals-55085}.
+
+\bibitem[Hopf(1931)]{hopf1931}
+Heinz Hopf.
+\newblock {{\"U}ber die Abbildungen der dreidimensionalen Sph{\"a}re auf die
+  Kugelfl{\"a}che}.
+\newblock \emph{Mathematische Annalen}, 104:\penalty0 637--665, 1931.
+\newblock \doi{10.1007/BF01457962}.
+\newblock URL \url{https://doi.org/10.1007/BF01457962}.
+
+\bibitem[Hopf(1935)]{hopf1935}
+Heinz Hopf.
+\newblock {{\"U}ber die Abbildungen von Sph{\"a}ren auf Sph{\"a}ren niedrigerer
+  Dimension}.
+\newblock \emph{Fundamenta Mathematicae}, 25:\penalty0 427--440, 1935.
+\newblock \doi{10.4064/fm-25-1-427-440}.
+\newblock URL \url{https://doi.org/10.4064/fm-25-1-427-440}.
+
+\bibitem[{Hou (Favonia)} et~al.(2016){Hou (Favonia)}, Finster, Licata, and
+  Lumsdaine]{favonia2016blakers}
+Kuen-Bang {Hou (Favonia)}, Eric Finster, Daniel~R. Licata, and Peter~LeFanu
+  Lumsdaine.
+\newblock A mechanization of the {Blakers--Massey} connectivity theorem in
+  homotopy type theory.
+\newblock In \emph{31st Annual ACM/IEEE Symposium on Logic in Computer Science
+  (LICS 2016)}, pages 565--574. ACM, 2016.
+\newblock \doi{10.1145/2933575.2934545}.
+\newblock URL
+  \url{https://dlicata.wescreates.wesleyan.edu/pubs/ffll16blakers/ffll16blakers.pdf}.
+
+\bibitem[Hurwitz(1898)]{hurwitz1898}
+Adolf Hurwitz.
+\newblock {{\"U}ber die Composition der quadratischen Formen von beliebig
+  vielen Variabeln}.
+\newblock \emph{Nachrichten von der Gesellschaft der Wissenschaften zu
+  G{\"o}ttingen, Mathematisch-Physikalische Klasse}, pages 309--316, 1898.
+\newblock URL
+  \url{https://www.cs.toronto.edu/~yuvalf/Hurwitz%20Ueber%20die%20Komposition%20der%20quadratischen%20Formen.pdf}.
+\newblock Reprint uses modernized spelling in its heading.
+
+\bibitem[James(1955)]{james1955}
+I.~M. James.
+\newblock Reduced product spaces.
+\newblock \emph{Annals of Mathematics}, 62\penalty0 (1):\penalty0 170--197,
+  1955.
+\newblock \doi{10.2307/2007107}.
+\newblock URL
+  \url{https://webhomes.maths.ed.ac.uk/~v1ranick/papers/jamesred.pdf}.
+
+\bibitem[James(1957)]{james1957}
+I.~M. James.
+\newblock Multiplication on spheres ({II}).
+\newblock \emph{Transactions of the American Mathematical Society}, 84\penalty0
+  (2):\penalty0 545--558, 1957.
+\newblock \doi{10.2307/1992830}.
+\newblock URL \url{https://doi.org/10.2307/1992830}.
+
+\bibitem[Kapulkin and Lumsdaine(2021)]{kapulkinlumsdaine2021}
+Krzysztof Kapulkin and Peter~LeFanu Lumsdaine.
+\newblock The simplicial model of univalent foundations (after {Voevodsky}).
+\newblock \emph{Journal of the European Mathematical Society}, 23\penalty0
+  (6):\penalty0 2071--2126, 2021.
+\newblock \doi{10.4171/JEMS/1050}.
+\newblock URL \url{https://ems.press/journals/jems/articles/274693}.
+
+\bibitem[Lamiaux et~al.(2023)Lamiaux, Ljungstr{\"o}m, and
+  M{\"o}rtberg]{lamiaux2023rings}
+Thomas Lamiaux, Axel Ljungstr{\"o}m, and Anders M{\"o}rtberg.
+\newblock Computing cohomology rings in cubical {Agda}.
+\newblock In \emph{12th ACM SIGPLAN International Conference on Certified
+  Programs and Proofs (CPP 2023)}, pages 239--252. ACM, 2023.
+\newblock \doi{10.1145/3573105.3575677}.
+\newblock URL \url{https://doi.org/10.1145/3573105.3575677}.
+
+\bibitem[Licata and Brunerie(2015)]{licatabrunerie2015}
+Daniel~R. Licata and Guillaume Brunerie.
+\newblock A cubical approach to synthetic homotopy theory.
+\newblock In \emph{30th Annual ACM/IEEE Symposium on Logic in Computer Science
+  (LICS 2015)}, pages 92--103. IEEE, 2015.
+\newblock \doi{10.1109/LICS.2015.19}.
+\newblock URL \url{https://doi.org/10.1109/LICS.2015.19}.
+
+\bibitem[Ljungstr{\"o}m and M{\"o}rtberg(2023)]{ljungstrom2023brunerie}
+Axel Ljungstr{\"o}m and Anders M{\"o}rtberg.
+\newblock Formalizing {$\pi_4(S^3)\cong\mathbb{Z}/2\mathbb{Z}$} and computing a
+  {Brunerie} number in cubical {Agda}.
+\newblock In \emph{38th Annual ACM/IEEE Symposium on Logic in Computer Science
+  (LICS 2023)}, pages 1--13. IEEE, 2023.
+\newblock \doi{10.1109/LICS56636.2023.10175833}.
+\newblock URL \url{https://arxiv.org/abs/2302.00151}.
+\newblock Extended version: Formalising and Computing the Fourth Homotopy Group
+  of the 3-Sphere in Cubical Agda, arXiv:2302.00151v3, 2024.
+
+\bibitem[Ljungstr{\"o}m and M{\"o}rtberg(2025)]{ljungstrom2025cohomology}
+Axel Ljungstr{\"o}m and Anders M{\"o}rtberg.
+\newblock Computational synthetic cohomology theory in homotopy type theory.
+\newblock \emph{Mathematical Structures in Computer Science}, 35:\penalty0 e16,
+  2025.
+\newblock \doi{10.1017/S0960129525000131}.
+\newblock URL \url{https://doi.org/10.1017/S0960129525000131}.
+
+\bibitem[Ljungstr{\"o}m and Pujet(2026)]{ljungstrompujet2026}
+Axel Ljungstr{\"o}m and Lo{\"i}c Pujet.
+\newblock Cellular methods in homotopy type theory.
+\newblock In \emph{41st Annual Symposium on Logic in Computer Science (LICS
+  2026)}, volume 380 of \emph{Leibniz International Proceedings in
+  Informatics}, pages 66:1--66:25. Schloss Dagstuhl, 2026.
+\newblock \doi{10.4230/LIPIcs.LICS.2026.66}.
+\newblock URL
+  \url{https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.LICS.2026.66}.
+
+\bibitem[Ljungstr{\"o}m and W{\"a}rn(2025)]{ljungstromwarn2025}
+Axel Ljungstr{\"o}m and David W{\"a}rn.
+\newblock The {Steenrod} squares via unordered joins.
+\newblock In \emph{40th Annual ACM/IEEE Symposium on Logic in Computer Science
+  (LICS 2025)}, pages 289--300. IEEE, 2025.
+\newblock \doi{10.1109/LICS65433.2025.00029}.
+\newblock URL \url{https://doi.org/10.1109/LICS65433.2025.00029}.
+
+\bibitem[Milnor(1956)]{milnor1956}
+John Milnor.
+\newblock Construction of universal bundles, {II}.
+\newblock \emph{Annals of Mathematics}, 63\penalty0 (3):\penalty0 430--436,
+  1956.
+\newblock \doi{10.2307/1970012}.
+\newblock URL
+  \url{https://www.home.uni-osnabrueck.de/mfrankland/Math527/Milnor_Universal2.pdf}.
+
+\bibitem[M{\"o}rtberg and Pujet(2020)]{mortbergpujet2020}
+Anders M{\"o}rtberg and Lo{\"i}c Pujet.
+\newblock Cubical synthetic homotopy theory.
+\newblock In \emph{9th ACM SIGPLAN International Conference on Certified
+  Programs and Proofs (CPP 2020)}, pages 158--171. ACM, 2020.
+\newblock \doi{10.1145/3372885.3373825}.
+\newblock URL
+  \url{https://staff.math.su.se/anders.mortberg/papers/cubicalsynthetic.pdf}.
+
+\bibitem[Rijke(2025)]{rijke2025}
+Egbert Rijke.
+\newblock \emph{Introduction to Homotopy Type Theory}.
+\newblock Cambridge University Press, 2025.
+\newblock ISBN 9781108844161.
+\newblock URL \url{https://arxiv.org/abs/2212.11082}.
+
+\bibitem[Shulman(2015)]{shulman2015inverse}
+Michael Shulman.
+\newblock Univalence for inverse diagrams and homotopy canonicity.
+\newblock \emph{Mathematical Structures in Computer Science}, 25\penalty0
+  (5):\penalty0 1203--1277, 2015.
+\newblock \doi{10.1017/S0960129514000565}.
+\newblock URL \url{https://arxiv.org/abs/1203.3253}.
+
+\bibitem[Stasheff(1963{\natexlab{a}})]{stasheff1963a}
+James~Dillon Stasheff.
+\newblock Homotopy associativity of {$H$}-spaces. {I}.
+\newblock \emph{Transactions of the American Mathematical Society},
+  108\penalty0 (2):\penalty0 275--292, 1963{\natexlab{a}}.
+\newblock \doi{10.2307/1993608}.
+\newblock URL
+  \url{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/stasheff1.pdf}.
+
+\bibitem[Stasheff(1963{\natexlab{b}})]{stasheff1963b}
+James~Dillon Stasheff.
+\newblock Homotopy associativity of {$H$}-spaces. {II}.
+\newblock \emph{Transactions of the American Mathematical Society},
+  108\penalty0 (2):\penalty0 293--312, 1963{\natexlab{b}}.
+\newblock \doi{10.2307/1993609}.
+\newblock URL
+  \url{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/stasheff2.pdf}.
+
+\bibitem[{The present development}(2026{\natexlab{a}})]{ProjectCheckpoint2026}
+{The present development}.
+\newblock Quaternionic written closure: recovered checkpoint 07,
+  2026{\natexlab{a}}.
+\newblock Author-supplied work-in-progress source and evidence archive, 22
+  November 2026. Full final construction not covered by a completed recursive
+  receipt in this checkpoint.
+
+\bibitem[{The present development}(2026{\natexlab{b}})]{ProjectComparisons2026}
+{The present development}.
+\newblock Standard comparisons and stable-order interfaces for the finite
+  {Hopf} constructions, 2026{\natexlab{b}}.
+\newblock Author-supplied comparison sources, clients and evidence, 21 November
+  2026. Mathematical conclusions are qualified by the individual theorem
+  contracts and receipt scopes.
+
+\bibitem[{The present development}(2026{\natexlab{c}})]{ProjectCore2026}
+{The present development}.
+\newblock Uniform synthetic {Hopf} fibrations: optimized source and evidence
+  release, 2026{\natexlab{c}}.
+\newblock Author-supplied archive, 21 November 2026. Source manifests, pinned
+  dependencies, public clients and retained verification receipts are
+  identified in the reproduction appendix.
+
+\bibitem[{The present development}(2026{\natexlab{d}})]{ProjectThom2026}
+{The present development}.
+\newblock Integral {Thom} cup squares and the critical suspension kernel,
+  2026{\natexlab{d}}.
+\newblock Research supplement in the author-supplied optimization archive, 21
+  November 2026. Includes the ordinary 485-source release and the separate
+  Cubical research development.
+
+\bibitem[{The Rocq Development Team}(2025)]{rocqmanual901}
+{The Rocq Development Team}.
+\newblock The {Rocq} prover reference manual, version 9.0.1.
+\newblock Official documentation, section ``Performance-oriented tactic
+  variants'', 2025.
+\newblock URL
+  \url{https://rocq-prover.org/doc/v9.0/refman/proof-engine/tactics.html}.
+\newblock Accessed 22 November 2026; documents the kernel conversion check
+  performed by vm\_cast\_no\_check.
+
+\bibitem[{The Univalent Foundations Program}(2013)]{hottbook2013}
+{The Univalent Foundations Program}.
+\newblock \emph{Homotopy Type Theory: Univalent Foundations of Mathematics}.
+\newblock Institute for Advanced Study, 2013.
+\newblock URL \url{https://homotopytypetheory.org/book/}.
+
+\bibitem[Thom(1952)]{thom1952}
+Ren{\'e} Thom.
+\newblock Espaces fibr{\'e}s en sph{\`e}res et carr{\'e}s de {Steenrod}.
+\newblock \emph{Annales scientifiques de l'{\'E}cole Normale Sup{\'e}rieure},
+  69:\penalty0 109--182, 1952.
+\newblock \doi{10.24033/asens.998}.
+\newblock URL \url{https://archive.numdam.org/articles/10.24033/asens.998/}.
+
+\bibitem[Toda(1962)]{toda1962}
+Hirosi Toda.
+\newblock \emph{Composition Methods in Homotopy Groups of Spheres}, volume~49
+  of \emph{Annals of Mathematics Studies}.
+\newblock Princeton University Press, 1962.
+\newblock \doi{10.1515/9781400882625}.
+\newblock URL \url{https://www.jstor.org/stable/j.ctt1bgzb5t}.
+\newblock Original copyright 1962; some current publisher listings date the
+  edition 1963.
+
+\bibitem[Vezzosi et~al.(2021)Vezzosi, M{\"o}rtberg, and
+  Abel]{vezzosi2021cubicalagda}
+Andrea Vezzosi, Anders M{\"o}rtberg, and Andreas Abel.
+\newblock Cubical {Agda}: A dependently typed programming language with
+  univalence and higher inductive types.
+\newblock \emph{Journal of Functional Programming}, 31:\penalty0 e8, 2021.
+\newblock \doi{10.1017/S0956796821000034}.
+\newblock URL \url{https://doi.org/10.1017/S0956796821000034}.
+
+\bibitem[Whitehead(1950)]{whitehead1950}
+George~W. Whitehead.
+\newblock A generalization of the {Hopf} invariant.
+\newblock \emph{Annals of Mathematics}, 51\penalty0 (1):\penalty0 192--237,
+  1950.
+\newblock \doi{10.2307/1969506}.
+\newblock URL \url{https://doi.org/10.2307/1969506}.
+
+\end{thebibliography}

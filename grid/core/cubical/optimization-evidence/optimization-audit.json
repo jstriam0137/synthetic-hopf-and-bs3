@@ -1,0 +1,89 @@
+{
+  "baseline_zip_sha256": "0ad45851ac85c86ae555b12d9d6a13f047715966c3d4b13502fa400dbc1e3f6e",
+  "baseline_receipt": "uniform-hopf/validation/agda-names-20261120T203654Z/evidence/receipt.json",
+  "baseline_receipt_sha256": "a169da01c2ee03c70e92c13a01efa8167a16e6e89dc9084a8adc994892b243b4",
+  "candidate_manifest_sha256": "4a1d935b17547784fb77a399e979fcd845564ba116418162dc58291e7342c98f",
+  "candidate_receipt_sha256": "c5a7ce6ed373dde3f19dbc991e4f9c1216e1f9789015fa132964b0e90b762c23",
+  "baseline_seconds": 4808.796809953987,
+  "candidate_seconds": 2007.6813029710902,
+  "outer_seconds": 2007.8834701449377,
+  "improvement_seconds": 2801.1155069828965,
+  "speedup": 2.3951992793067474,
+  "reduction_percent": 58.24982043709389,
+  "changed_proof_sources": {
+    "src/Hopf/Carriers/Boundary/Frames/CarrierRefinementEvaluation8.agda": {
+      "old": "8a727ea4e5d16c42c6e8849b3bcc087f6d11dcc6b648630944c379f388b452e1",
+      "new": "159b02585cb2e79c4b5a80ea150a26587ec549249ac6b43aee1ba06808c12ffc"
+    },
+    "src/Hopf/Carriers/Boundary/Frames/CochainPathComposition8.agda": {
+      "old": "d9b98705e9d0a956020e57ad459b7a185c1ca5a64a2a61e8954ab32cca1915c2",
+      "new": "1fbca8699b63a98053572ba80fe67a3b1207950e66d9870cfe7b01c344e815e1"
+    },
+    "src/Hopf/Carriers/Boundary/Frames/FrameComposition.agda": {
+      "old": "006147ea7f9367778ac584fdc04fc146ded4b9b05b73467a5887b496e977ac4f",
+      "new": "4976e5ba2bd71605d4d5d5c5b2d11351e17e9b488766431a3559fcfc62323792"
+    },
+    "src/Hopf/Carriers/LocalOperators/CarrierRefinementEvaluation7.agda": {
+      "old": "1b9c7644893833979c1b4b1ebe7bd5312a63b0f8458a2c53e854284e95cc9786",
+      "new": "ec9e12484bcc24088d0d5c1624a334e420d23d06142383fd2ba60e2188f79be3"
+    },
+    "src/Hopf/Carriers/Refinement/Local/CarrierRefinementEvaluation6.agda": {
+      "old": "9aefcc6f46fa1e6d0cb3b660d1ce51f44b742822ec09dc8145f17e73ec478f61",
+      "new": "13bbb7ad57516577fdd9a1fad0f6b3bf97aaf2fedc8da2a5cf8c5c27e351eebf"
+    },
+    "src/Hopf/Foundations/NormalizedSourceComposition.agda": {
+      "old": "25108be4f5cdedafb0e827f913627d07e775585a6e22f86da96900475a46704c",
+      "new": "d2a2bfd4ffdad6f4d105ce8d3f1d18c81e609310d68af3977147ba3ea68bd18e"
+    }
+  },
+  "source_layers": {
+    "compiler": 21,
+    "project": 525,
+    "Cubical": 257
+  },
+  "graph_identical_to_baseline": true,
+  "portable_build_command": "AGDA=/path/to/pinned/agda python3 build.py",
+  "proof_sources": 782,
+  "public_endpoints": [
+    "src/Hopf/Spheres/Real.agda",
+    "src/Hopf/Spheres/Complex.agda",
+    "src/Hopf/Spheres/Quaternionic.agda",
+    "src/Hopf/Spheres/Octonionic.agda",
+    "src/Hopf/Spheres/HopfSpheres.agda"
+  ],
+  "external_clients": [
+    "client/Hopf/Tests/Spheres/RealClient.agda",
+    "client/Hopf/Tests/Spheres/ComplexClient.agda",
+    "client/Hopf/Tests/Spheres/QuaternionicClient.agda",
+    "client/Hopf/Tests/Spheres/OctonionicClient.agda",
+    "client/Hopf/Tests/Spheres/HopfSpheresClient.agda"
+  ],
+  "peak_sampled_aggregate_process_rss_kib": 12009564,
+  "baseline_peak_sampled_aggregate_rss_kib": 16029348,
+  "project_source_count": 525,
+  "baseline_project_bytes": 2750304,
+  "candidate_project_bytes": 2752277,
+  "candidate_user_seconds": 7707.177382,
+  "candidate_system_seconds": 105.815362,
+  "baseline_user_seconds": 8618.797184000001,
+  "baseline_system_seconds": 92.29514,
+  "peak_sampled_process_swap_kib": 0,
+  "wsl_swap_before": {
+    "pswpin": 0,
+    "pswpout": 0
+  },
+  "wsl_swap_after": {
+    "pswpin": 0,
+    "pswpout": 0
+  },
+  "windows_system_pagefile_kib": {
+    "first": 2074404,
+    "last": 2355724,
+    "max": 3095176,
+    "min_free_physical_kib": 3392080,
+    "samples": 201,
+    "first_utc": "2026-11-21T12:41:45.2136431Z",
+    "last_utc": "2026-11-21T13:15:12.8499788Z"
+  },
+  "licenses_and_context": "Parent notices and shared documentation come from the exact baseline ZIP. The tested package retains its authenticated historical laptop-evidence; the optimized run is under optimization-evidence."
+}

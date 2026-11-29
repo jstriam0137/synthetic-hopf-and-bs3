@@ -1,0 +1,369 @@
+A local Rocq 9.0.1 compiler was rebuilt from the exact pinned
+OCaml 4.14.2, findlib 1.9.8, Zarith 1.14 and Dune 3.23.1
+sources. All downloaded source hashes match the supplied
+pins. The newly built binary hashes are recorded separately;
+the strict release compiler pins were not changed.
+
+Three carrier adapters each receive the same one-line change:
+\code{Local Unset Universe Polymorphism.} becomes
+\code{Local Set Universe Polymorphism.}. They are
+\code{WrittenIntegration/RelaxedOuterGeometry.v},
+\code{WrittenIntegration/CoarsenedCellCarriers.v} and
+\code{WrittenIntegration/TerminalThreeZoneInputs.v}.
+The written hypotheses, conclusions and proof bodies are
+unchanged; the exported universe instances are now polymorphic,
+so their consumers must be rebuilt.
+
+The original geometry file exceeded a 120-second ordinary
+compilation limit. Its repaired source passed in 1.620 seconds,
+then passed the separate recursive check of its 260-module
+dependency closure in 560.534 seconds. This recursive closure
+still matches all relevant final sources after the other two
+edits. The accepted log reports empty lists for type-in-type,
+unsafe fixpoints and assumed positivity.
+
+A second selected ordinary run checked the coarsened-cell
+carrier, the three-zone inputs and the then-unchanged full-reader
+consumer in 1.896, 2.373 and 0.879 seconds respectively. Its
+combined selected dependency closure contains 287 modules;
+that run did not request recursive checking of the enlarged
+closure. These timings concern the named commands, not a
+complete clean build.
+
+The exact receipts are
+\code{evidence/check-20261122T172026298879Z/receipt.json}
+and \code{evidence/check-20261122T173104430323Z/receipt.json}.
+The patch, original and repaired source hashes, dependency
+impact list, and source-guarded application helper accompany
+the draft. These checks certify the stated scopes; they do
+not by themselves certify the full \reviewFinalClosureCount{}-module
+final client.
+
+A further checked optimization concerns
+\code{WrittenSuccessor/PaddedSpanReadback.v}. Its context already
+fixes the cell and coefficient types in \code{Type0}. Giving the
+relevant equivalence, collage and height-15 cochain constants
+explicit \code{Set} universe instances keeps that scope and the
+same proof composition, while avoiding expensive conversion.
+Here \code{Set} and \code{Type0} name a universe; they do not
+assert that the coefficient type is an \code{IsHSet} or remove
+any of its higher paths.
+The original declaration passed in 383.370 seconds; the annotated
+source passed in 0.818 seconds. The selected ordinary receipt
+\code{evidence/check-20261122T175632993929Z/receipt.json} covers
+a 220-module closure and did not request a recursive check.
+
+The reader \code{WrittenTerminal/AugmentedGeometryReader.v}
+also passed after making the arguments of an existing
+\code{ap}/\code{path_ishprop} proof explicit. Both bound proofs
+inhabit the same proposition-valued rank-bound type; their
+identification is then mapped through the existing padding
+equivalence and local reader. This use of propositionality
+concerns geometric dimension bounds, not the cochain matching
+paths. The selected ordinary 225-module closure passed, with
+1.174 seconds for the target command; its receipt is
+\code{evidence/check-20261122T180712744728Z/receipt.json}.
+
+Two inherited constant-map lemmas,
+\code{TernarySuccessor/NormalizedLiftOrigin.v} and
+\code{TernarySuccessor/NormalizedProjectOrigin.v}, needed a
+different conversion optimization. Their statements still
+identify the retained lift or projection of a constant with
+the corresponding retained constant. The proof supplies
+explicit reflexivity, transparently closed with \code{Defined},
+using \code{vm_cast_no_check} to select kernel VM conversion.
+This tactic defers an elaborator-side conversion check to
+the kernel; it does not accept a false cast at proof closure
+\citep{rocqmanual901}. Their actual source commands passed in
+1.368 and 0.766 seconds, respectively, and both print as
+closed under the global context. The selected combined
+closure has 117 modules. Its separate recursive check passed
+in 310.083 seconds with the documented kernel VM option enabled,
+recorded in
+\code{evidence/check-20261122T182320350931Z/receipt.json}.
+The reports for type-in-type, unsafe fixpoints and assumed
+positivity are all empty. The earlier default-conversion run
+was interrupted and retained as such; it is not counted as a
+completed recursive check.
+
+The inherited \code{TernarySuccessor/NormalizedMaps1.v} needed
+another elaboration optimization: its 24 \code{exact} closings
+become \code{exact_no_check}, retaining the same proof terms,
+statements and transparent \code{Defined} closures. The latter
+still kernel-check the full terms; the optimization removes
+duplicate tactic-level conversion \citep{rocqmanual901}.
+The actual source passed in 14.929 seconds, in a selected
+232-module ordinary closure, recorded in
+\code{evidence/check-20261122T182718116332Z/receipt.json}.
+The same narrowly scoped optimization in
+\code{TernarySuccessor/NormalizedMaps2.v} passed in 27.941 seconds,
+in a selected 233-module ordinary closure, recorded in
+\code{evidence/check-20261122T183221282390Z/receipt.json}.
+The corresponding \code{NormalizedMaps3.v} passed in 85.458 seconds
+in its 234-module ordinary closure, recorded in
+\code{evidence/check-20261122T185814179855Z/receipt.json}.
+Separate recursive receipts for these enlarged scopes are not
+claimed here.
+
+These edits explicitly revise \reviewParentRevised{} inherited parent sources.
+Of the 475 sources preserved in the recovered checkpoint,
+\reviewParentUnchanged{} remain byte-identical in this revision. Original copies,
+before/after hashes and exact source-matching ordinary receipts
+for the revised files are recorded in
+\code{evidence/source-revisions.json}. The optimized baseline's
+460 source pins and the original parent manifest are unchanged.
+
+The new-branch modules \code{WrittenTerminal/SpatialRelation13.v}
+through \code{SpatialRelation17.v} likewise benefit from directing
+their constant-restriction reflexivity checks to kernel VM conversion.
+Every statement, sigma component and boundary path is retained, as
+is each original universe setting. Their ordinary target commands
+took 1.069, 1.629, 1.870, 2.321 and 4.373 seconds. The encompassing
+109-module recursive closure passed in 256.165 seconds with empty
+unsafe-category reports, recorded in
+\code{evidence/check-20261122T185408810596Z/receipt.json}.
+The earlier independent stage-13 recursive receipt remains at
+\code{evidence/check-20261122T183309848120Z/receipt.json}.
+
+The long-running \code{WrittenSuccessor/WrittenWitnesses2.v}
+also passed a focused ordinary check. Its four complete relation
+witnesses are presented as nested dependent-pair fields, with the
+same predecessor witnesses and the same induction on the whole
+matching path. Explicit reflexivity identifies the coefficient
+with itself; it does not identify arbitrary coefficient paths.
+The actual source passed in 57.125 seconds in a 243-module selected
+closure, recorded in
+\code{evidence/check-20261122T184258833359Z/receipt.json}.
+All four constructors print as closed under the global context.
+This timing belongs to the recorded local dependency versions,
+including the reviewed normalization optimizations; it is not a
+prediction for a remote build with different parent objects.
+
+The next normalization stages expose a separate source of cost: unused
+universe parameters inherited through the preceding exports. At stage eight,
+some restriction constants carried more than fifty thousand such parameters.
+The review inspects their constraints before choosing any instances; it does
+not assume that every universe in the project may be set equal to
+\code{Set}. For the native normalization tower, the required predecessor
+instances are admissible at \code{Set}. Giving them explicitly in stages
+four through nine retains every map and structural cut/point term, and
+keeps the exported signatures small. The selected ordinary scope of 240
+modules passed. The six target commands took approximately 11.1, 19.5,
+41.0, 85.3, 140.8 and 272.7 seconds. The canonical-module prototype receipt
+is preserved at
+\code{evidence/check-20261122T194741008575Z/receipt.json}, with an explicit
+promotion note. After the exact checked source bytes were promoted, the
+stock current-tree checker verified all source and dependency fingerprints
+on reuse in \code{evidence/check-20261122T200357380016Z/receipt.json}.
+This second receipt is a checked reuse of completed objects, not a claim
+that the expensive proof terms were compiled twice.
+The same explicit-instance strategy subsequently checked
+\code{NormalizedMaps10.v} in 606.593 seconds. Only that completed
+command is claimed from the preserved running-prefix snapshot of its
+larger prototype receipt; the completed attempt also accepted stage eleven
+before rejecting an erroneous private stage-twelve annotation. That rejected
+candidate was never promoted. The exact stage-ten source and its current
+dependency scope separately
+pass stock reuse at
+\code{evidence/check-20261122T201606467356Z/receipt.json}.
+
+The complete ordinary \code{CoherentComposition10.v} closure of 356
+modules passed in \code{evidence/check-20261122T191546696488Z/receipt.json}.
+Seven of its eight component chains pass through stage ten unchanged.
+For \code{Coherent_l6.v} through \code{Coherent_l10.v}, all seven original
+path expressions are retained and their actual endpoints are supplied
+explicitly. These repairs change elaboration, not the selected path
+concatenations. \code{WrittenWitnesses3.v} also passed in 237.669 seconds
+in its 245-module ordinary scope; its four complete constructors print
+as closed under the global context. The first three witness-mark modules
+have ordinary acceptance receipts as well. These accepted low-stage
+results do not certify the higher witness tower.
+
+Two further ordinary branches are relevant to the remote failures.
+First, seven helper modules from \code{EndpointComparisonAssembly.v}
+through \code{SourceChartPrograms.v} now keep their universe parameters
+polymorphic. Their expressions and proof bodies are unchanged. The
+selected 580-module scope passed in 13.057 seconds, with 1.620 seconds for
+the source-program target, in
+\code{evidence/check-20261122T193110593419Z/receipt.json}.
+That receipt concerns the earlier helper versions and does not include
+the later inverse-decoder equality. The separately accepted complete-chart
+refactor is recorded below.
+
+Second, the original \code{TerminalTripleNative.v} has a reproducible
+missing-import error at the natural-number comparison notation. A direct
+\code{HoTT.Spaces.Nat.Core} import resolves that error, after which the
+old certificate-expansion proof exposes a much more expensive chart
+comparison. The accepted repair names a reflexive equality of the actual
+literal charts and makes the two internal preparation wrappers constant
+at those complete charts. The native wrapper uses the already checked
+instance from the named equality. Both public chart endpoints, both
+readbacks, the original monomorphic setting and the final four-part path
+composition are retained. This is an explicit auxiliary-program refactor,
+not an assertion that the earlier programs agreed at arbitrary inputs.
+The repaired actual module passed in 3.077 seconds in a 583-module
+ordinary scope, recorded in
+\code{evidence/check-20261122T195322570737Z/receipt.json}.
+A separate 3.480-second diagnostic also checks it with the earlier
+source-chart helpers. No complete recursive check of this enlarged
+scope is claimed. Four \code{Equiv}-binder annotations in its later
+consumer \code{FinalPinnedProductLaws.v} pass focused interface checks;
+the complete consumer remains pending.
+
+Finally, the graph relation tower through stage nine passes with thirty
+one-line universe-polymorphism changes and unchanged mathematical bodies.
+Its actual receipt is
+\code{evidence/check-20261122T191659136402Z/receipt.json}.
+The left and right unchanged-disk adapters require a direct
+\code{WallModel} import and four explicit coefficient-type arguments each;
+both revised sources pass. The inherited
+\code{Height13/Parallel11.v} and \code{Height13/DirectParallel12.v} also
+pass after giving the actual domain and codomain families to the same
+\code{equiv_functor_sigma'} terms. The higher graph, witness, geometric
+refinement and complete calibration consumers remain separate acceptance
+gates. None of these partial results is substituted for the final client.
+
+The target-chart support chain subsequently passed twelve one-line
+universe-polymorphism changes with the original expressions retained.
+Each supporting file has its own successful canonical-module command;
+a stock current-tree audit then checked exact reuse of the 609-module
+selected scope in
+\code{evidence/check-20261122T202007892314Z/receipt.json}.
+The 5.714-second audit is a fingerprinted reuse check, not a fresh build
+of 609 modules. The terminal triple repair was also checked against these
+new supports in 4.279 seconds. A further actual-source refresh against
+the accepted decoder prefix passed in
+\code{evidence/check-20261122T204515247137Z/receipt.json}.
+The final \code{RelaxedOuterPublished.v} comparison has its separate
+receipt below. The full-reader helper now keeps its universe parameters polymorphic;
+its earlier 287-module receipt above concerns the preceding source version.
+The higher graph continuation has also accepted the individual
+\code{GraphCollage10.v}, \code{GraphBaseEquiv10.v},
+\code{GraphCollage11.v} and \code{GraphBaseEquiv11.v} commands.
+The enclosing run then timed out in \code{GraphCollage12.v}; it is
+retained as a failed larger scope, not counted as stage-thirteen acceptance.
+
+
+\subsection{Accepted decoder and terminal comparison scopes}
+
+The five-file decoder refactor described in the recovered technical
+appendix passed its actual 588-module ordinary scope in
+\code{evidence/check-20261122T204300357685Z/receipt.json}.
+The run recompiled the changed source and affected immediate consumers,
+reusing only matching prerequisite objects. Its total time was 33.949
+seconds; \code{AssemblyDecoderEquality.v} took 0.724 seconds and
+\code{TerminalChartReadback.v} took 22.278 seconds. This acceptance
+includes all three raw decoder readbacks, all three preparation-program
+readbacks and both public inverse-decoder equalities. It does not assert
+that all 588 sources were freshly compiled in that run. The checked
+dependency graphs show that this decoder refactor leaves the original
+950-module import closure unchanged. The later witness optimization
+described below has its own explicit dependency additions.
+
+The terminal binding retains both original statements and both original
+concatenation proof bodies. Nine small helper modules keep their universe
+parameters polymorphic; \code{TerminalReaderBinding.v} additionally keeps
+\code{region_sum} locally opaque during conversion. The latter change
+prevents finite source predicates from expanding while the normalized
+decoder domain and endpoint-reader codomain are unified. It does not
+change the region or its membership proof. The actual 591-module ordinary
+scope was refreshed after the decoder refactor in
+\code{evidence/check-20261122T204338312091Z/receipt.json};
+the target command took 3.450 seconds.
+
+Four terminal consumers---\code{AssemblyTerminalReadback.v},
+\code{CylinderPaddedReadback.v}, \code{CanonicalTerminalReaders.v} and
+\code{TerminalCanonicalReadback.v}---also passed their recorded selected
+611-module ordinary scope. Their original path expressions remain; the
+changes concern local universe mode and, for the final readback, the same
+finite-region conversion boundary. The original receipt is
+\code{evidence/check-20261122T203959585329Z/receipt.json}.
+A current-tree refresh against the latest decoder and cylinder helpers
+then passed in \code{evidence/check-20261122T205611595479Z/receipt.json};
+\code{TerminalCanonicalReadback.v} was actually recompiled in 15.166
+seconds in that refresh.
+
+The cylinder transport branch similarly needs four universe-mode changes
+in \code{CylinderInstances.v}, \code{CylinderCarrierInstances.v},
+\code{CylinderRegions.v} and \code{CylinderReadback.v}. Every original
+body and the exact carrier-equality path are retained. The canonical
+592-module scope passed in 26.937 seconds, including the unchanged
+\code{ActualCylinderBinding.v}; the promoted sources passed stock
+current-tree reuse in
+\code{evidence/check-20261122T205611656437Z/receipt.json}.
+
+The outer publication comparison now passes separately. Its direct
+\code{GridRegions} import resolves the predicate notation; explicit
+actual finite instances and a generic section proof avoid repeated
+inference through large published encodings. The same two path components
+and the public constructor without calibration inputs are retained.
+The actual 610-module scope was refreshed against the decoder metadata in
+\code{evidence/check-20261122T204429706411Z/receipt.json};
+\code{RelaxedOuterPublished.v} took 13.272 seconds. The local opacity
+declarations control conversion only. No new axiom or assumed encoding
+comparison is added.
+
+\subsection{Further accepted finite-tower prefixes}
+
+The complete \code{WrittenWitnesses4.v} passed its selected 247-module
+ordinary scope in
+\code{evidence/check-20261122T200642840640Z/receipt.json}.
+The target took 1221.131 seconds, including 1188.172 seconds for its
+\code{f}-square. All four constructors print as closed under the global
+context. This keeps the fieldwise presentation and induction on each
+whole matching path; the added direct \code{SourceComparison7} import
+makes the required identifiers available. Higher witness modules remain
+separate checking obligations.
+
+The accepted normalization tower now reaches stage twelve.
+For \code{WrittenComposition13/NormalizedMaps11.v}, the canonical command
+took 1370.899 seconds. The exact source and dependency fingerprints
+passed the current-tree 246-module stock reuse check in
+\code{evidence/check-20261122T204542882487Z/receipt.json}.
+This stage retains its original monomorphic export mode and all original
+map, cut and point expressions; admissible native predecessor instances
+are explicit. Stage twelve subsequently passed its canonical ordinary
+command in 2421.674 seconds. Its exact promoted source passes the stock
+current-tree scope in
+\code{evidence/check-20261122T213606030440Z/receipt.json}.
+The successful stage-twelve command is preserved separately as an immutable
+prefix of the still-running stage-thirteen attempt; it is not a claim that
+stage thirteen passed. The unchanged normalized equivalence constructors
+through twelve also pass their selected scopes.
+
+The spatial relation's collage, base-equivalence and source-equivalence
+towers now have an accepted twelve-file prefix through stage three.
+Their current-tree 146-module ordinary scope passes in
+\code{evidence/check-20261122T204543909418Z/receipt.json}.
+All fields and whole matching transports are retained. The constant
+constructors use a fieldwise presentation, with VM conversion confined
+to the original inner reflexivity term. The first successor, which had
+exceeded a 180-second original check, compiled in 4.662 seconds in this
+presentation. Higher spatial stages remain under test.
+
+These are selected ordinary acceptances. Separate recursive checks have
+the exact smaller scopes recorded here; a full
+\reviewFinalClosureCount{}-module ordinary and recursive final-client
+acceptance is still pending.
+
+
+Two higher graph source-equivalence constructors also pass with their
+actual sigma families supplied explicitly to the existing
+\code{equiv_functor_sigma'} and \code{equiv_isequiv} terms.
+\code{GraphSourceEquiv10.v} and \code{GraphSourceEquiv11.v} took
+50.347 and 181.078 seconds. Their exact promoted sources pass the
+current-tree 143-module ordinary scope in
+\code{evidence/check-20261122T205946495430Z/receipt.json}.
+No new path, opacity declaration or VM cast occurs in this repair.
+
+The inherited \code{Height13/FullJoint11.v} has likewise passed its
+133-module actual-source ordinary scope, with 304.410 seconds for the
+target, in \code{evidence/check-20261122T205044721317Z/receipt.json}.
+Its constant and forget-map constructors are presented field by field,
+with the same lower terms, reflexivity and complete \code{match_transport}
+path. Ordinary \code{Defined} closures retain all kernel checks.
+This is the twenty-second explicit inherited-source revision; its original
+bytes, final source hash and successful command are recorded in the
+parent provenance ledger.
+
+\input{verification-latest.tex}

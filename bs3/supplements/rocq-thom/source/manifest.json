@@ -1,0 +1,181 @@
+{
+  "core": "1da1dc45ced03fe385a9d8379fe19a519bffbe56ddb29197d726763fae814a53",
+  "mounts": {
+    "OctonionicIdentities": "OctonionicIdentities",
+    "QuaternionicAssociativity": "QuaternionicAssociativity",
+    "additive": "SupplementCohomology",
+    "client": "BS3Research",
+    "geometry": "",
+    "hott": "HoTT",
+    "james": "JamesStage",
+    "laws": "SupplementReuse",
+    "proofs/HopfAttachment": "HopfAttachment",
+    "research": "HopfResearch",
+    "whitehead": "WhiteheadCell"
+  },
+  "origins": {
+    "OctonionicIdentities/SuspensionAssociators.v": [
+      "uniform manuscript"
+    ],
+    "QuaternionicAssociativity/FiniteQuaternionCoefficient.v": [
+      "uniform manuscript"
+    ],
+    "additive/CayleyPlaneCohomology.v": [
+      "BS3 supplement"
+    ],
+    "additive/CheckCayleyCohomology.v": [
+      "BS3 supplement"
+    ],
+    "additive/SphericalAttachmentCohomology.v": [
+      "BS3 supplement"
+    ],
+    "client/BS3Charts.v": [
+      "Rocq Thom and Brunerie transfer"
+    ],
+    "client/BS3SphericalConsequences.v": [
+      "Rocq Thom and Brunerie transfer"
+    ],
+    "geometry/ThomAdditive.v": [
+      "Rocq Thom and Brunerie transfer"
+    ],
+    "geometry/ThomCup.v": [
+      "Rocq Thom and Brunerie transfer"
+    ],
+    "geometry/ThomEuler.v": [
+      "Rocq Thom and Brunerie transfer"
+    ],
+    "geometry/ThomIntegralGroup.v": [
+      "Rocq Thom and Brunerie transfer"
+    ],
+    "geometry/ThomIsomorphism.v": [
+      "Rocq Thom and Brunerie transfer"
+    ],
+    "geometry/ThomOrientation.v": [
+      "Rocq Thom and Brunerie transfer"
+    ],
+    "hott/Homotopy/Wedge.v": [
+      "Rocq Thom and Brunerie transfer",
+      "uniform manuscript"
+    ],
+    "hott/WildCat/Coproducts.v": [
+      "Rocq Thom and Brunerie transfer",
+      "uniform manuscript"
+    ],
+    "james/JamesTwo.v": [
+      "Rocq Thom and Brunerie transfer"
+    ],
+    "james/JoinConnectivity.v": [
+      "Rocq Thom and Brunerie transfer"
+    ],
+    "laws/AttachmentConnectivity.v": [
+      "BS3 supplement"
+    ],
+    "laws/CheckReusableConsequences.v": [
+      "BS3 supplement"
+    ],
+    "laws/QuaternionicAndOctonionicLaws.v": [
+      "BS3 supplement"
+    ],
+    "laws/SuspensionLaws.v": [
+      "BS3 supplement"
+    ],
+    "proofs/HopfAttachment/HopfAttachment.v": [
+      "Rocq Thom and Brunerie transfer"
+    ],
+    "proofs/HopfAttachment/HopfIntegralClasses.v": [
+      "Rocq Thom and Brunerie transfer"
+    ],
+    "proofs/HopfAttachment/HopfIntegralGroups.v": [
+      "Rocq Thom and Brunerie transfer"
+    ],
+    "research/BrunerieTheorem.v": [
+      "Rocq Thom and Brunerie transfer"
+    ],
+    "research/FiniteGenerators.v": [
+      "Rocq Thom and Brunerie transfer"
+    ],
+    "research/FiniteThom.v": [
+      "Rocq Thom and Brunerie transfer"
+    ],
+    "research/IntegralCup.v": [
+      "Rocq Thom and Brunerie transfer"
+    ],
+    "research/JamesKernel.v": [
+      "Rocq Thom and Brunerie transfer"
+    ],
+    "research/ProjectionClasses.v": [
+      "Rocq Thom and Brunerie transfer"
+    ],
+    "research/SphereDegree.v": [
+      "Rocq Thom and Brunerie transfer"
+    ],
+    "research/SuspensionKernel.v": [
+      "Rocq Thom and Brunerie transfer"
+    ],
+    "research/ThomLower.v": [
+      "Rocq Thom and Brunerie transfer"
+    ],
+    "research/WhiteheadKernel.v": [
+      "Rocq Thom and Brunerie transfer"
+    ],
+    "whitehead/BrunerieConvention.v": [
+      "Rocq Thom and Brunerie transfer"
+    ],
+    "whitehead/WhiteheadCommutator.v": [
+      "Rocq Thom and Brunerie transfer"
+    ],
+    "whitehead/WhiteheadFiber.v": [
+      "Rocq Thom and Brunerie transfer"
+    ],
+    "whitehead/WhiteheadSphere.v": [
+      "Rocq Thom and Brunerie transfer"
+    ]
+  },
+  "roots": {
+    "additive/CheckCayleyCohomology.v": "SupplementCohomology.CheckCayleyCohomology",
+    "client/BS3SphericalConsequences.v": "BS3Research.BS3SphericalConsequences",
+    "laws/CheckReusableConsequences.v": "SupplementReuse.CheckReusableConsequences"
+  },
+  "sources": {
+    "OctonionicIdentities/SuspensionAssociators.v": "ca805468c9e955e0dee69d3f776a7b5895ed9df3d7f552991ad194fcf10532c6",
+    "QuaternionicAssociativity/FiniteQuaternionCoefficient.v": "7ef501abe26c66b567e37c6c5a6bd998af24bb5e1fca037577c3adf30a69745e",
+    "additive/CayleyPlaneCohomology.v": "1bae12ddc8db005f798e5726b3843643a01349eb22981454733cca0237f7e95a",
+    "additive/CheckCayleyCohomology.v": "4da6c2580109f39c54276534abbd755a3cdb83db31f55a62714d7fd7690db628",
+    "additive/SphericalAttachmentCohomology.v": "83486ca769413d8068e9b1cde0e53eb932814ee7872081ac9300cc39a10398d3",
+    "client/BS3Charts.v": "8ae21073860a282f7dba77caa8f1b47c5f784ca4aa6d0857ae140926c660d3c6",
+    "client/BS3SphericalConsequences.v": "6d5eed35cec5661c51200fd033a4b3ff1c8749ef292844481d6ee968f93ae111",
+    "geometry/ThomAdditive.v": "d3d0a9de8147234a49891e81b5c4b286fda7da94fd0828bdad5748190ac025f8",
+    "geometry/ThomCup.v": "58cfe0cd821958f2d8dc7401fc597baafdc91411f849b4964f078fcf6f6fd3a1",
+    "geometry/ThomEuler.v": "b00cf92144b7ba61248f465e9000c3bd39873d0cf81ddb3e2657819a0e90a144",
+    "geometry/ThomIntegralGroup.v": "3b37f6a86bab9b6a6da95a3248ec33bdff4febc9cfd6d7d7641f982fe952764d",
+    "geometry/ThomIsomorphism.v": "5c3e99826ef40b2dadd3e0813e1d079a2ebb37c1ebce752890aa3596f342071e",
+    "geometry/ThomOrientation.v": "09a0558baaacda758f4a3f70373f93cd41860d5352f174f9195bf3b97c8f720c",
+    "hott/Homotopy/Wedge.v": "abc446c4091facbd0c8f8c3d547d2210285917df6e894c077c54cc76b949b683",
+    "hott/WildCat/Coproducts.v": "976ac6981a76ad8784090ee7214f29f60009cfd8e9889a32f41378ed7e03fb9b",
+    "james/JamesTwo.v": "f448220378280831c9cba2ca2a14ba0723eb8554a657ae447af1dcb75d02d306",
+    "james/JoinConnectivity.v": "be24d90bb7c6c8eb1a0680ce260219bad3d6615a8fb7abcd05b57506548bbd87",
+    "laws/AttachmentConnectivity.v": "fe2027098807e82e0159b45ddd4a314825ceac918403ceaa9892c14918f70fd0",
+    "laws/CheckReusableConsequences.v": "bcc714386676a36a08aa43e254c0cd2bfc3d79de756e799f0fbfcd0d7dde68ac",
+    "laws/QuaternionicAndOctonionicLaws.v": "d7aa2ae7f13170ad29723005f9993363d0cca84894680b4ffe01e51e024a4f8a",
+    "laws/SuspensionLaws.v": "53fcd5eeec11bdf207a1711831c0307b42ba8842d14a689d424d1aa4964608d7",
+    "proofs/HopfAttachment/HopfAttachment.v": "61b866f875e9bfbdd15de399f7ba16c682fe1f2461a319ef1b01bc62f1943971",
+    "proofs/HopfAttachment/HopfIntegralClasses.v": "7321187da1e516cde35d0ab810f84995c17877dc0933a03fba7c9e90d29be2ec",
+    "proofs/HopfAttachment/HopfIntegralGroups.v": "c3b345b88484e99dc84481baf781b16d10117cdccef2009609fcb9db4f1e46c9",
+    "research/BrunerieTheorem.v": "abb6614edf5d98e5a03b1ceea5323443c4fbefc9afa4b76e647a30fbdc082ae2",
+    "research/FiniteGenerators.v": "01317e7a7a5cd9ea8a12503705fcf46f1745fde0224d7ef77b625ee02f3ff0c2",
+    "research/FiniteThom.v": "842c135513ebc9d10e6f22172997c3b0a448e23ec35872f6e5eba8b5f9f581ae",
+    "research/IntegralCup.v": "a26a8c460fb39b82f2f6c2d02c1ce6bae9fbb2e6004387ed346744b3ef74e1b9",
+    "research/JamesKernel.v": "881a53e39326fa160f62e0cd751e653e9e17485246362632b2ece14e7eadc21a",
+    "research/ProjectionClasses.v": "e5ea758125361c6d01b90ea420ef4021c0544d0a38d769d70c7fc1e7751dd18c",
+    "research/SphereDegree.v": "b4d88c7bee2138994ab6b422ff5f7cf236f6bdf29be95fa3ad9668f0d743b3a9",
+    "research/SuspensionKernel.v": "46638a0403ef03e15ee7770ddf3ceddafc49fe80b0e1c67d49dd72f3f4618564",
+    "research/ThomLower.v": "9d136dfa39e6abc5adcf4aa2b37baf58479b34f436d55ec68657d210f361a50a",
+    "research/WhiteheadKernel.v": "afe5be3dd566f984a7f567c4c3db9db509c0412e2a54d59fb3c6f372ca89a427",
+    "whitehead/BrunerieConvention.v": "e04925dfce5466dfa35adb3dfbed700f28ba2b3aa26176dddef57a30531e75bf",
+    "whitehead/WhiteheadCommutator.v": "5c14dc18e6f900232058a98bf7ed96a81a9d63e283b6021fac8b92edf9f31a7b",
+    "whitehead/WhiteheadFiber.v": "a07a5e974f83aba43c1e19736d4e02de7db55445698c42f6cc84045c5a9ac7c0",
+    "whitehead/WhiteheadSphere.v": "448c49bd3b9ea105b02e379279d2af55dcf5a0e1d71887ba8a756fe60fa1c49a"
+  },
+  "thom_transfer": "83fd2a5623d149d835c589f7d915ea5069638c1a616e18e9f8282462431687a9",
+  "uniform_grid": "fcfe4202aec33660d56ac6ffb5b93c63394ce1788a8de7f347872c584b177ec1"
+}

@@ -1,0 +1,185 @@
+\section{From finite coordinates to a sphere operation}\label{sec:construction}
+
+\subsection{The algebra supplies a margin}
+
+The arithmetic begins with a bilinear multiplication on eight integer
+coordinates, containing the scalar, complex and quaternionic blocks as
+special cases. Its squared norm satisfies
+\[
+             N(xy)=N(x)N(y),\qquad N(x)=\sum_{i=1}^{8}x_i^2.
+\]
+This is a polynomial identity. In the ordinary development, a verified
+ring procedure produces a proof term which the kernel checks. The
+coordinate convention and full estimate appear in
+Appendix~\ref{app:finite}.
+
+Consider unit mesh cells in a cube of radius \(64\). For input vectors
+on the appropriate cube boundaries, the norm identity forces some
+coordinate of their product to have magnitude greater than \(1024\).
+Within one product cell, each output coordinate changes by at most
+\(1024\). Thus at least one coordinate keeps a strict sign throughout
+that cell. This margin estimate replaces division by a real-valued
+length in the classical construction.
+
+The surviving signs prescribe a target rectangle. A positive sign pins
+the corresponding coordinate to the positive boundary face; a negative
+sign pins it to the negative face; an undecided coordinate remains free.
+Inactive coordinates stay at their midpoint. Since at least one active
+coordinate is pinned, the rectangle lies in the boundary. Passing to a
+face of the source cell can only strengthen the sign information.
+The assignment is therefore compatible with taking faces.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.9]
+\draw[step=.4,gray!25] (0,0) grid (2.4,2.4);
+\draw[thick] (0,0) rectangle (2.4,2.4);
+\filldraw[fill=Orange!25,draw=Orange!80!black,thick] (.8,1.2) rectangle (1.2,1.6);
+\node at (1.2,-.45) {a source cell \(p\)};
+\draw[arrow] (2.9,1.2) -- node[above,align=center] {persistent\\positive sign} (6.1,1.2);
+\draw[thick] (6.6,0) rectangle (9,2.4);
+\draw[very thick,MidnightBlue] (9,0) -- (9,2.4);
+\node[MidnightBlue,right] at (9.15,1.2) {\(T(p)\)};
+\node at (7.8,-.45) {a target boundary rectangle};
+\node[font=\small,align=center] at (4.5,-1.15)
+{Faces of \(p\) have smaller allowed target regions.};
+\end{tikzpicture}
+\caption{A two-dimensional schematic of a signed carrier. In the actual
+construction the source is a product of boundary regions and the target
+has up to eight active coordinates. The picture illustrates the rule,
+not a numerical sampling argument.}
+\label{fig:carrier}
+\end{figure}
+
+\subsection{An allowed region must carry coherent data}
+
+Allowed rectangles do not by themselves define a continuous or synthetic
+map. The bridge is a system of coherent sections on cells. With
+coefficients in a type \(X\), a section records a value at each cell,
+together with a path identifying the already specified boundary data
+with the constant section at that value. Higher stages retain the
+earlier paths and the equations connecting them.
+
+The source calls these objects \emph{cochains}. They are not abelian
+cochains or elements of a cochain complex. They are finite
+homotopy-coherent sections with arbitrary type-valued coefficients.
+The graded construction stops at a height dictated by a rank bound on
+the cells. A source certificate includes the required membership of all
+faces, so restriction is ordinary reindexing.
+
+The local condition is that the constant-section map
+\[
+                X\longrightarrow \Coh(T(p);X)
+\]
+is an equivalence. We call a region with this property \emph{solid} at
+the required height. This says that a coherent section over the region
+is determined, up to a contractible space of compatible choices, by one
+coefficient. It does not say that \(X\) itself is contractible.
+
+The fibre of an equivalence is contractible. Consequently, once the
+lower boundary has been fixed, the space of suitable extensions across
+a solid rectangle is contractible. Products of these extension spaces
+are still contractible. Repeating this argument constructs coherent
+extensions while retaining the prescribed boundaries.
+
+The two implementations organize this mechanism differently. Rocq uses
+a carrier correspondence, or \emph{collage}, and proves that its
+forgetful maps are equivalences. Cubical Agda packages compatible
+extension data and normalized evaluation maps. Both constructions
+ultimately read a target section as a source section and then use
+proved sphere charts to obtain the required sphere map
+\cite{ProjectCore2026}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=12mm and 11mm,font=\small]
+\node[box,text width=2.5cm] (alg) {Finite algebra\\norm and sign laws};
+\node[box,text width=2.7cm,right=of alg] (car) {Signed carriers\\boundary rectangles};
+\node[box,text width=3cm,right=of car] (sec) {Coherent extensions\\all matching paths};
+\node[box,text width=3cm,below=of sec] (mul) {Sphere operation\\unit-axis comparisons};
+\node[box,text width=2.7cm,left=of mul] (hs) {Division and\\coherent units};
+\node[box,text width=2.5cm,left=of hs] (hopf) {Hopf family\\standard total sphere};
+\draw[arrow] (alg) -- (car);
+\draw[arrow] (car) -- (sec);
+\draw[arrow] (sec) -- (mul);
+\draw[arrow] (mul) -- (hs);
+\draw[arrow] (hs) -- (hopf);
+\end{tikzpicture}
+\caption{The proof architecture. The final Hopf assembly is shared
+synthetic machinery. The middle part constructs and compares the entire
+coherent section data required to feed it.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{The unit laws require complete comparisons}
+
+When one input lies on the distinguished unit axis, arithmetic puts the
+corresponding carrier inside a common wall carrier. The comparison with
+the identity then has to identify whole sections. A local comparison
+includes both a path between coefficient values and the higher path
+saying that this comparison respects the two matching boundaries.
+
+This is a decisive step. An argument using only vertex tables would
+leave the higher-dimensional compatibility unproved. In Rocq a
+compatible relation is built at successive heights and decoded into
+section equality. In Agda the comparison is made inside a dependent
+record containing both the map and its action on constant sections.
+The project proves those complete comparisons rather than erasing
+their extra fields. Appendix~\ref{app:coherence} gives the successor
+formula and explains the role of the higher paths.
+
+\subsection{From the unit axes to division}
+
+The axis comparisons first show that the raw translations by the
+distinguished point are equivalences. The positive-dimensional spheres
+are connected. Since the assertion that a map is an equivalence is
+proposition-valued, connectedness extends this fact to every translation.
+The proof uses suitable coefficient probes to detect equivalences:
+the circle has a low-dimensional probe, while the higher cases use the
+synthetic Freudenthal theorem \cite{hottbook2013,freudenthal1938}.
+
+The real case requires a separate argument because \(\Sphere^0\) is
+disconnected. Evaluating the same finite construction at its four pairs
+of poles gives sign multiplication. Every left or right translation
+permutes the two poles. This provides division directly.
+
+The raw operation need not have the desired unit equations in its
+original coordinates. A general normalization of a multiplication with
+invertible unit translations gives them. The development also provides
+a path between the two unit homotopies at the unit. This last
+coherence is retained as mathematical data. No associator is used in
+this normalization.
+
+\section{How multiplication produces a fibration}\label{sec:assembly}
+
+Let \(A\) have a multiplication with invertible translations. Place a
+copy of \(A\) over each pole of \(\Sigma A\). Along a meridian indexed by
+\(a:A\), use a translation equivalence of \(A\). Univalence converts
+that equivalence into the gluing path needed to define a family.
+
+Both directions of division have a role. One supplies the
+fibre equivalences along meridians. The other identifies the total space
+with \(A*A\). For example, in the convention using right translations,
+the total family is described by the pushout of
+\[
+              A \xleftarrow{\ \mathsf{pr}_1\ } A\times A
+                    \xrightarrow{\ \mu\ } A.
+\]
+The map \((a,b)\mapsto(a,\mu(a,b))\) is an equivalence because every
+left translation is. It changes this span into the two projections
+from \(A\times A\), whose pushout is the join. Appendix~\ref{app:contracts}
+tracks the two implementation conventions.
+
+For \(A=\Sphere^d\), the standard join equivalence
+\(\Sphere^d*\Sphere^d\simeq\Sphere^{2d+1}\) supplies the total sphere.
+The resulting projection is defined by transporting the family
+projection across that equivalence. Its fibre comparison therefore
+comes with an actual commuting equation, rather than only an
+unrelated equivalence of total spaces.
+
+This argument explains the effectiveness of the finite method:
+constructing the operation and its division laws is sufficient.
+Associativity, alternativity and a full system of higher multiplication
+coherences are separate questions. They matter for subsequent
+comparisons and projective stages, but they are not hidden premises
+of the octonionic Hopf construction.

@@ -1,0 +1,38 @@
+{
+  "status": "Applied after successful source-only acceptance checks",
+  "modules": {
+    "Hopf.Spheres.Real.Real": "Hopf.Spheres.Real",
+    "Hopf.Spheres.Real.NormalizedHopf": "Hopf.Homotopy.NormalizedHopf",
+    "Hopf.Tests.Spheres.Real.Client": "Hopf.Tests.Spheres.RealClient"
+  },
+  "identifiers": {
+    "BaseNative": "BaseEvaluationData",
+    "nativeBase": "baseEvaluation",
+    "WithNative": "WithEvaluationData",
+    "transportNative": "transportEvaluationData",
+    "multiplicationReadback": "normalizedMultiplicationFormula"
+  },
+  "target": "/mnt/c/Users/user/Desktop/m/octo/work-20260919/uniform-hopf-editing/agda",
+  "changed_files": [
+    "src/Hopf/Homotopy/HSpaceNormalization.agda",
+    "src/Hopf/Homotopy/SphericalHopfFromTranslations.agda",
+    "src/Hopf/Spheres/Assembly.agda",
+    "src/Hopf/Spheres/CarrierCoordinateEvaluation9.agda",
+    "src/Hopf/Spheres/CarrierShapeEvaluation9.agda",
+    "src/Hopf/Spheres/HopfSpheres.agda",
+    "src/Hopf/Spheres/HopfSpheresFromEvaluation.agda",
+    "src/Hopf/Spheres/Meridian.agda",
+    "src/Hopf/Spheres/Octonionic.agda",
+    "src/Hopf/Spheres/OctonionicFromEvaluation.agda",
+    "src/Hopf/Spheres/PairGridSwapCarrierEvaluation9.agda",
+    "src/Hopf/Spheres/PositiveHopf.agda",
+    "src/Hopf/Homotopy/NormalizedHopf.agda",
+    "src/Hopf/Spheres/Real.agda",
+    "src/Hopf/Spheres/UnitSections2.agda",
+    "src/Hopf/Spheres/UnitSections4.agda",
+    "src/Hopf/Spheres/UnitSections8.agda",
+    "src/Hopf/Spheres/UnitSectionsThroughRefinement8.agda",
+    "client/Hopf/Tests/Spheres/HopfSpheresClient.agda",
+    "client/Hopf/Tests/Spheres/RealClient.agda"
+  ]
+}

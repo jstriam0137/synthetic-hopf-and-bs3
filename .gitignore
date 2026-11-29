@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.vo
+*.vos
+*.vok
+*.vio
+*.glob
+.*.aux
+*.agdai
+_build/

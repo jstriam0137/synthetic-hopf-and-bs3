@@ -1,0 +1,31 @@
+Checking BuildBatch053 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/private-build-modules/BuildBatch053.agda).
+ Checking Hopf.Carriers.Evaluation.CarrierRefinementEvaluation2 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Evaluation/CarrierRefinementEvaluation2.agda).
+  Checking Hopf.Foundations.NormalizedPathAdjustment (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Foundations/NormalizedPathAdjustment.agda).
+  Checking Hopf.Cochains.CochainPathComposition2 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Cochains/CochainPathComposition2.agda).
+  Checking Hopf.Carriers.Evaluation.CarrierRefinementLocalEvaluation2 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Evaluation/CarrierRefinementLocalEvaluation2.agda).
+   Checking Hopf.Carriers.Evaluation.CarrierRefinementEvaluation1 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Evaluation/CarrierRefinementEvaluation1.agda).
+    Checking Hopf.Foundations.NormalizedOperatorPrecomposition (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Foundations/NormalizedOperatorPrecomposition.agda).
+  19,107,116,720 bytes allocated in the heap
+   1,989,159,432 bytes copied during GC
+     240,423,392 bytes maximum residency (12 sample(s))
+         458,272 bytes maximum slop
+             552 MiB total memory in use (0 MiB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0       553 colls,     0 par    1.903s   1.904s     0.0034s    0.0191s
+  Gen  1        12 colls,     0 par    0.623s   0.623s     0.0519s    0.2408s
+
+  TASKS: 4 (1 bound, 3 peak workers (3 total), using -N1)
+
+  SPARKS: 0 (0 converted, 0 overflowed, 0 dud, 0 GC'd, 0 fizzled)
+
+  INIT    time    0.001s  (  0.001s elapsed)
+  MUT     time    7.650s  (  7.621s elapsed)
+  GC      time    2.526s  (  2.527s elapsed)
+  EXIT    time    0.001s  (  0.001s elapsed)
+  Total   time   10.178s  ( 10.149s elapsed)
+
+  Alloc rate    2,497,503,292 bytes per MUT second
+
+  Productivity  75.2% of total user, 75.1% of total elapsed
+

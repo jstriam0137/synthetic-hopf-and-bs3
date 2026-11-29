@@ -1,0 +1,46 @@
+{
+  "status": "passed",
+  "start_utc": "2026-11-21T12:41:44.790813+00:00",
+  "source_run": "/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb",
+  "source_package": "/home/user/hopf-optimization-20261121/agda/memory-universal-six-regular-heap",
+  "source_manifest_sha256": "4a1d935b17547784fb77a399e979fcd845564ba116418162dc58291e7342c98f",
+  "cpu_concurrency": 7,
+  "heap_per_worker_mib": 8192,
+  "heap_note": "Maximum per-worker heap. Batch-specific heap caps appear in compiler argv.",
+  "memory_reservation_budget_mib": 15072,
+  "alloc_area_per_worker_mib": 32,
+  "command": [
+    "/usr/bin/python3",
+    "-u",
+    "/home/user/hopf-optimization-20261121/agda/memory-universal-six-regular-heap/build.py"
+  ],
+  "staged_source_interfaces": 0,
+  "disk_before_bytes": 945077903360,
+  "preflight_meminfo": "MemTotal:       28737340 kB\nMemFree:        26439576 kB\nMemAvailable:   27502868 kB\nBuffers:            4008 kB\nCached:           264720 kB\nSwapCached:            0 kB\nActive:           176936 kB\nInactive:         263996 kB\nActive(anon):       2184 kB\nInactive(anon):   173180 kB\nActive(file):     174752 kB\nInactive(file):    90816 kB\nUnevictable:           0 kB\nMlocked:               0 kB\nSwapTotal:       7340032 kB\nSwapFree:        7340032 kB\nDirty:               308 kB\nWriteback:             0 kB\nAnonPages:        172504 kB\nMapped:           139212 kB\nShmem:              3160 kB\nKReclaimable:    1226440 kB\nSlab:            1428256 kB\nSReclaimable:    1226440 kB\nSUnreclaim:       201816 kB\nKernelStack:        7168 kB\nPageTables:         4168 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    21708700 kB\nCommitted_AS:     849348 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       31348 kB\nVmallocChunk:          0 kB\nPercpu:            14976 kB\nAnonHugePages:     40960 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      367616 kB\nDirectMap2M:    25845760 kB\nDirectMap1G:    12582912 kB\n",
+  "driver_pid": 146492,
+  "scope": "single continuous fresh laptop run through endpoints, clients and full validation",
+  "compiler_supervisor_pid": 146493,
+  "exit_code": 0,
+  "inclusive_seconds": 2007.8834701449377,
+  "finished_utc": "2026-11-21T13:15:12.679401+00:00",
+  "validation": {
+    "graph_edges_match": true,
+    "sources_rehashed_after_validation": true,
+    "source_modules_checked_in_logs": 782,
+    "peak_sampled_aggregate_rss_kib": 12009564,
+    "peak_sampled_process_swap_kib": 0,
+    "seconds": 2007.6813029710902,
+    "system_seconds": 105.815362,
+    "user_seconds": 7707.177382,
+    "swap_before": {
+      "pswpin": 0,
+      "pswpout": 0
+    },
+    "swap_after": {
+      "pswpin": 0,
+      "pswpout": 0
+    },
+    "exit_code": 0
+  },
+  "receipt_sha256": "c5a7ce6ed373dde3f19dbc991e4f9c1216e1f9789015fa132964b0e90b762c23"
+}

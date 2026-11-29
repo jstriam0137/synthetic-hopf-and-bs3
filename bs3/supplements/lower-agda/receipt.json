@@ -1,0 +1,51 @@
+{
+  "compiler": "bc92eacf772bb0a937aff5650c5ce0d12bd1c603716fb129be157e4f0e9c1b49",
+  "source_manifest": "dd83511a5baff91e3aa2539d9c036446fb13196e2eb6fae5ceb4d975284071ac",
+  "driver_sha256": "def336d288a9ef21dc9bddcf3653af76c812575b3c5ac3967395d22c2c2d5b6c",
+  "audit_sha256": "d78888711d6ade928ee51a82196c3e99787356aecb4cd6d1119730b41b8a02e9",
+  "version": "Agda version 2.9.0\nBuilt with flags (cabal -f)\n - optimise-heavily: extra optimisations\n - use-xdg-data-home: install and locate data files under $XDG_DATA_HOME/agda/$AGDA_VERSION by default instead of the location defined by Cabal\n",
+  "workspace": "/tmp/closed-bs3-qzbv0416",
+  "installed_toolchain_seconds_included": 0,
+  "initial_interfaces": 0,
+  "concurrency": 1,
+  "measurement": "sampled sum of supervisor and all descendants at 150 ms intervals",
+  "aggregate_rss_kib": 1115272,
+  "process_swap_kib": 0,
+  "wsl_swap_kib": 37348,
+  "commands": [
+    {
+      "module": "LoopProductClient",
+      "cmd": [
+        "/home/user/octo-c151-20261120/agda/runtime/agda",
+        "--safe",
+        "--cubical",
+        "--guardedness",
+        "--no-default-libraries",
+        "--profile=modules",
+        "-i",
+        "/tmp/closed-bs3-qzbv0416/project",
+        "-i",
+        "/tmp/closed-bs3-qzbv0416/cubical",
+        "-i",
+        "/tmp/closed-bs3-qzbv0416/client",
+        "--dependency-graph=/mnt/c/Users/user/Desktop/m/octo/work-20260919/bs3-optimization/flag-stars/../lower-projective/real-tower/final-replay/20261128T170929042904Z/LoopProductClient.dot",
+        "/tmp/closed-bs3-qzbv0416/client/LoopProductClient.agda",
+        "+RTS",
+        "-N1",
+        "-M5120M",
+        "-A16M",
+        "-s",
+        "-RTS"
+      ],
+      "seconds": 113.48304196400568,
+      "exit": 0,
+      "aggregate_rss_kib": 1115272,
+      "log_sha256": "59b3b087b5680e7a69365e7361b8cbcb16572818308ee34527b74c2dab8efc6f"
+    }
+  ],
+  "passed": true,
+  "elapsed": 113.99122585199075,
+  "user_cpu": 112.47265,
+  "system_cpu": 1.112797,
+  "interface_bytes": 32820793
+}

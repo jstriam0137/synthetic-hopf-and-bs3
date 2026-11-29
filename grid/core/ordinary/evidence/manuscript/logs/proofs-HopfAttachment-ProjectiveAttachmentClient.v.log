@@ -1,0 +1,249 @@
+Chars 0 - 192 [From~HoTT~Require~Import~Basic...] 0.072 secs (0.059u,0.013s)
+Chars 193 - 235 [Require~Import~SyntheticHopf.S...] 0.045 secs (0.033u,0.011s)
+Chars 236 - 387 [Require~Import~HopfAttachment....] 0. secs (0.u,0.s)
+Chars 388 - 411 [Unset~Allow~StrictProp.] 0. secs (0.u,0.s)
+Chars 412 - 450 [#[local]~Set~Universe~Minimiza...] 0. secs (0.u,0.s)
+Chars 451 - 468 [Section~Readback.] 0. secs (0.u,0.s)
+Chars 471 - 493 [Context~`{Univalence}.] 0. secs (0.u,0.s)
+Chars 496 - 582 [Definition~attaching_map~:~Sph...] 0. secs (0.u,0.s)
+Chars 585 - 656 [Definition~plane~:=~Pushout~(c...] 0. secs (0.u,0.s)
+Chars 659 - 714 [Definition~bottom~:~Sphere@{Se...] 0. secs (0.u,0.s)
+Chars 717 - 830 [Definition~attaches_along~(x~:...] 0.007 secs (0.007u,0.s)
+Chars 833 - 953 [Definition~quotient_by_bottom~...] 0.001 secs (0.001u,0.s)
+Chars 956 - 1032 [Definition~inclusion_connectiv...] 0. secs (0.u,0.s)
+Chars 1035 - 1201 [Definition~whole_integral_clas...] 0.001 secs (0.001u,0.s)
+Chars 1204 - 1302 [Definition~group8~:~~~GroupIso...] 0. secs (0.u,0.s)
+Chars 1305 - 1403 [Definition~group0~:~~~GroupIso...] 0. secs (0.u,0.s)
+Chars 1406 - 1507 [Definition~group16~:~~~GroupIs...] 0.001 secs (0.001u,0.s)
+Chars 1510 - 1569 [Definition~class8~:~integral_g...] 0. secs (0.u,0.s)
+Chars 1572 - 1633 [Definition~class16~:~integral_...] 0.001 secs (0.001u,0.s)
+Chars 1636 - 1721 [Definition~all_multiples8~:~Is...] 0.001 secs (0.001u,0.s)
+Chars 1724 - 1811 [Definition~all_multiples16~:~I...] 0.002 secs (0.002u,0.s)
+Chars 1814 - 2006 [Definition~reduced_vanishes~(n...] 0.016 secs (0.016u,0.s)
+Chars 2009 - 2190 [Definition~vanishes~(k~:~nat)~...] 0.033 secs (0.033u,0.s)
+Chars 2191 - 2204 [End~Readback.] 0.001 secs (0.001u,0.s)
+@attaches_along
+     : forall (H : Univalence) (x : Sphere 15),
+       cone_vertex = bottom (attaching_map x)
+Chars 2205 - 2227 [Check~@attaches_along.] 0. secs (0.u,0.s)
+@quotient_by_bottom
+     : forall H : Univalence,
+       Pushout bottom (const_tt (Sphere 8)) <~> Sphere 16
+Chars 2228 - 2254 [Check~@quotient_by_bottom.] 0. secs (0.u,0.s)
+@whole_integral_classes
+     : forall (H : Univalence) (n : nat),
+       integral_group n based_attachment <~> Tr 0 (plane -> K( abgroup_Z, n))
+Chars 2255 - 2285 [Check~@whole_integral_classes.] 0. secs (0.u,0.s)
+@group8
+     : forall H : Univalence,
+       GroupIsomorphism (integral_group 8 based_attachment) abgroup_Z
+Chars 2286 - 2300 [Check~@group8.] 0. secs (0.u,0.s)
+@group0
+     : forall H : Univalence,
+       GroupIsomorphism (integral_group 0 based_attachment) abgroup_Z
+Chars 2301 - 2315 [Check~@group0.] 0. secs (0.u,0.s)
+@group16
+     : forall H : Univalence,
+       GroupIsomorphism (integral_group 16 based_attachment) abgroup_Z
+Chars 2316 - 2331 [Check~@group16.] 0. secs (0.u,0.s)
+@all_multiples8
+     : forall H : Univalence, IsEquiv (fun z : Int => grp_pow class8 z)
+Chars 2332 - 2354 [Check~@all_multiples8.] 0. secs (0.u,0.s)
+@all_multiples16
+     : forall H : Univalence, IsEquiv (fun z : Int => grp_pow class16 z)
+Chars 2355 - 2378 [Check~@all_multiples16.] 0. secs (0.u,0.s)
+@vanishes
+     : forall (H : Univalence) (k : nat),
+       (8%nat = k.+1%nat -> Empty) ->
+       (16%nat = k.+1%nat -> Empty) ->
+       Contr (integral_group k.+1 based_attachment)
+Chars 2379 - 2395 [Check~@vanishes.] 0.004 secs (0.004u,0.s)
+@reduced_vanishes
+     : forall (H : Univalence) (n : nat),
+       (8%nat = n -> Empty) ->
+       (16%nat = n -> Empty) ->
+       Contr (reduced_integral_group n based_attachment)
+Chars 2396 - 2420 [Check~@reduced_vanishes.] 0.019 secs (0.019u,0.s)
+Axioms:
+istrunc_truncation :
+  forall (n : trunc_index) (A : Type), IsTrunc n (Trunc n A)
+ClassifyingSpace.ClassifyingSpace.istrunc_ClassifyingSpace :
+  forall G : Group,
+  IsTrunc 1 (ClassifyingSpace.ClassifyingSpace.ClassifyingSpace G)
+isequiv_equiv_path :
+  Univalence -> forall A B : Type, IsEquiv (equiv_path A B)
+isequiv_apD10 :
+  Funext ->
+  forall (A : Type) (P : A -> Type) (f g : forall x : A, P x), IsEquiv apD10
+GraphQuotient.GraphQuotient.gqglue :
+  forall (A : Type) (R : A -> A -> Type) (a b : A),
+  R a b ->
+  GraphQuotient.GraphQuotient.gq a = GraphQuotient.GraphQuotient.gq b
+ClassifyingSpace.ClassifyingSpace.bloop_pp :
+  forall (G : Group) (x y : G),
+  ClassifyingSpace.ClassifyingSpace.bloop (x * y) =
+  ClassifyingSpace.ClassifyingSpace.bloop x @
+  ClassifyingSpace.ClassifyingSpace.bloop y
+ClassifyingSpace.ClassifyingSpace.bloop :
+  forall G : Group,
+  G ->
+  ClassifyingSpace.ClassifyingSpace.bbase =
+  ClassifyingSpace.ClassifyingSpace.bbase
+Univalence_implies_Funext : Univalence -> Funext
+Univalence : Type0
+GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue :
+  forall (A : Type) (R : A -> A -> Type)
+  (P : GraphQuotient.GraphQuotient.GraphQuotient R -> Type)
+  (gq' : forall a : A, P (GraphQuotient.GraphQuotient.gq a))
+  (gqglue' : forall (a b : A) (s : R a b),
+             transport P (GraphQuotient.GraphQuotient.gqglue s) (gq' a) =
+             gq' b)
+  (a b : A) (s : R a b),
+  apD (GraphQuotient.GraphQuotient.GraphQuotient_ind P gq' gqglue')
+    (GraphQuotient.GraphQuotient.gqglue s) =
+  gqglue' a b s
+Funext : Type0
+ClassifyingSpace.ClassifyingSpace.ClassifyingSpace_ind_beta_bloop :
+  forall (G : Group)
+  (P : ClassifyingSpace.ClassifyingSpace.ClassifyingSpace G -> Type)
+  (H : forall b : ClassifyingSpace.ClassifyingSpace.ClassifyingSpace G,
+       IsTrunc 1 (P b))
+  (bbase' : P ClassifyingSpace.ClassifyingSpace.bbase)
+  (bloop' : forall x : G,
+            DPath.DPath P (ClassifyingSpace.ClassifyingSpace.bloop x) bbase'
+              bbase')
+  (bloop_pp' : forall x y : G,
+               DPathSquare.DPathSquare P
+                 (PathSquare.equiv_sq_G1
+                    (ClassifyingSpace.ClassifyingSpace.bloop_pp x y))
+                 (bloop' (sg_op x y)) (DPath.dp_concat (bloop' x) (bloop' y))
+                 DPath.dp_id DPath.dp_id)
+  (x : G),
+  apD
+    (ClassifyingSpace.ClassifyingSpace.ClassifyingSpace_ind P bbase' bloop'
+       bloop_pp')
+    (ClassifyingSpace.ClassifyingSpace.bloop x) =
+  bloop' x
+Chars 2421 - 2454 [Print~Assumptions~all_multiples8.] 0.205 secs (0.177u,0.028s)
+Axioms:
+istrunc_truncation :
+  forall (n : trunc_index) (A : Type), IsTrunc n (Trunc n A)
+ClassifyingSpace.ClassifyingSpace.istrunc_ClassifyingSpace :
+  forall G : Group,
+  IsTrunc 1 (ClassifyingSpace.ClassifyingSpace.ClassifyingSpace G)
+isequiv_equiv_path :
+  Univalence -> forall A B : Type, IsEquiv (equiv_path A B)
+isequiv_apD10 :
+  Funext ->
+  forall (A : Type) (P : A -> Type) (f g : forall x : A, P x), IsEquiv apD10
+GraphQuotient.GraphQuotient.gqglue :
+  forall (A : Type) (R : A -> A -> Type) (a b : A),
+  R a b ->
+  GraphQuotient.GraphQuotient.gq a = GraphQuotient.GraphQuotient.gq b
+ClassifyingSpace.ClassifyingSpace.bloop_pp :
+  forall (G : Group) (x y : G),
+  ClassifyingSpace.ClassifyingSpace.bloop (x * y) =
+  ClassifyingSpace.ClassifyingSpace.bloop x @
+  ClassifyingSpace.ClassifyingSpace.bloop y
+ClassifyingSpace.ClassifyingSpace.bloop :
+  forall G : Group,
+  G ->
+  ClassifyingSpace.ClassifyingSpace.bbase =
+  ClassifyingSpace.ClassifyingSpace.bbase
+Univalence_implies_Funext : Univalence -> Funext
+Univalence : Type0
+GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue :
+  forall (A : Type) (R : A -> A -> Type)
+  (P : GraphQuotient.GraphQuotient.GraphQuotient R -> Type)
+  (gq' : forall a : A, P (GraphQuotient.GraphQuotient.gq a))
+  (gqglue' : forall (a b : A) (s : R a b),
+             transport P (GraphQuotient.GraphQuotient.gqglue s) (gq' a) =
+             gq' b)
+  (a b : A) (s : R a b),
+  apD (GraphQuotient.GraphQuotient.GraphQuotient_ind P gq' gqglue')
+    (GraphQuotient.GraphQuotient.gqglue s) =
+  gqglue' a b s
+Funext : Type0
+ClassifyingSpace.ClassifyingSpace.ClassifyingSpace_ind_beta_bloop :
+  forall (G : Group)
+  (P : ClassifyingSpace.ClassifyingSpace.ClassifyingSpace G -> Type)
+  (H : forall b : ClassifyingSpace.ClassifyingSpace.ClassifyingSpace G,
+       IsTrunc 1 (P b))
+  (bbase' : P ClassifyingSpace.ClassifyingSpace.bbase)
+  (bloop' : forall x : G,
+            DPath.DPath P (ClassifyingSpace.ClassifyingSpace.bloop x) bbase'
+              bbase')
+  (bloop_pp' : forall x y : G,
+               DPathSquare.DPathSquare P
+                 (PathSquare.equiv_sq_G1
+                    (ClassifyingSpace.ClassifyingSpace.bloop_pp x y))
+                 (bloop' (sg_op x y)) (DPath.dp_concat (bloop' x) (bloop' y))
+                 DPath.dp_id DPath.dp_id)
+  (x : G),
+  apD
+    (ClassifyingSpace.ClassifyingSpace.ClassifyingSpace_ind P bbase' bloop'
+       bloop_pp')
+    (ClassifyingSpace.ClassifyingSpace.bloop x) =
+  bloop' x
+Chars 2455 - 2489 [Print~Assumptions~all_multiple...] 0.167 secs (0.167u,0.s)
+Axioms:
+istrunc_truncation :
+  forall (n : trunc_index) (A : Type), IsTrunc n (Trunc n A)
+ClassifyingSpace.ClassifyingSpace.istrunc_ClassifyingSpace :
+  forall G : Group,
+  IsTrunc 1 (ClassifyingSpace.ClassifyingSpace.ClassifyingSpace G)
+isequiv_equiv_path :
+  Univalence -> forall A B : Type, IsEquiv (equiv_path A B)
+isequiv_apD10 :
+  Funext ->
+  forall (A : Type) (P : A -> Type) (f g : forall x : A, P x), IsEquiv apD10
+GraphQuotient.GraphQuotient.gqglue :
+  forall (A : Type) (R : A -> A -> Type) (a b : A),
+  R a b ->
+  GraphQuotient.GraphQuotient.gq a = GraphQuotient.GraphQuotient.gq b
+ClassifyingSpace.ClassifyingSpace.bloop_pp :
+  forall (G : Group) (x y : G),
+  ClassifyingSpace.ClassifyingSpace.bloop (x * y) =
+  ClassifyingSpace.ClassifyingSpace.bloop x @
+  ClassifyingSpace.ClassifyingSpace.bloop y
+ClassifyingSpace.ClassifyingSpace.bloop :
+  forall G : Group,
+  G ->
+  ClassifyingSpace.ClassifyingSpace.bbase =
+  ClassifyingSpace.ClassifyingSpace.bbase
+Univalence_implies_Funext : Univalence -> Funext
+Univalence : Type0
+GraphQuotient.GraphQuotient.GraphQuotient_ind_beta_gqglue :
+  forall (A : Type) (R : A -> A -> Type)
+  (P : GraphQuotient.GraphQuotient.GraphQuotient R -> Type)
+  (gq' : forall a : A, P (GraphQuotient.GraphQuotient.gq a))
+  (gqglue' : forall (a b : A) (s : R a b),
+             transport P (GraphQuotient.GraphQuotient.gqglue s) (gq' a) =
+             gq' b)
+  (a b : A) (s : R a b),
+  apD (GraphQuotient.GraphQuotient.GraphQuotient_ind P gq' gqglue')
+    (GraphQuotient.GraphQuotient.gqglue s) =
+  gqglue' a b s
+Funext : Type0
+ClassifyingSpace.ClassifyingSpace.ClassifyingSpace_ind_beta_bloop :
+  forall (G : Group)
+  (P : ClassifyingSpace.ClassifyingSpace.ClassifyingSpace G -> Type)
+  (H : forall b : ClassifyingSpace.ClassifyingSpace.ClassifyingSpace G,
+       IsTrunc 1 (P b))
+  (bbase' : P ClassifyingSpace.ClassifyingSpace.bbase)
+  (bloop' : forall x : G,
+            DPath.DPath P (ClassifyingSpace.ClassifyingSpace.bloop x) bbase'
+              bbase')
+  (bloop_pp' : forall x y : G,
+               DPathSquare.DPathSquare P
+                 (PathSquare.equiv_sq_G1
+                    (ClassifyingSpace.ClassifyingSpace.bloop_pp x y))
+                 (bloop' (sg_op x y)) (DPath.dp_concat (bloop' x) (bloop' y))
+                 DPath.dp_id DPath.dp_id)
+  (x : G),
+  apD
+    (ClassifyingSpace.ClassifyingSpace.ClassifyingSpace_ind P bbase' bloop'
+       bloop_pp')
+    (ClassifyingSpace.ClassifyingSpace.bloop x) =
+  bloop' x
+Chars 2490 - 2517 [Print~Assumptions~vanishes.] 0.2 secs (0.2u,0.s)

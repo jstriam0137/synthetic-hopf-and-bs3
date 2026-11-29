@@ -1,0 +1,6 @@
+Chars 218 - 271 [From~HoTT~Require~Import~Basic...] 0.106 secs (0.071u,0.034s)
+Chars 272 - 410 [From~SyntheticHopf~Require~Imp...] 0.034 secs (0.017u,0.017s)
+Chars 411 - 434 [Unset~Allow~StrictProp.] 0. secs (0.u,0.s)
+Chars 436 - 837 [Definition~spherical_hopf_from...] 0.004 secs (0.002u,0.001s)
+Chars 1061 - 1219 [Definition~normalized_real_hop...] 0.003 secs (0.001u,0.001s)
+Chars 1221 - 1343 [Definition~normalized_real_pro...] 0.002 secs (0.002u,0.s)

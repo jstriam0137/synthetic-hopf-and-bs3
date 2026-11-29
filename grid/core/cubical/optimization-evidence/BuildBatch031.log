@@ -1,0 +1,30 @@
+Checking BuildBatch031 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/private-build-modules/BuildBatch031.agda).
+ Checking Hopf.Carriers.Canonical.Tower.CanonicalEvaluation6 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Canonical/Tower/CanonicalEvaluation6.agda).
+  Checking Hopf.Carriers.Canonical.Tower.PrincipalValue6 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Canonical/Tower/PrincipalValue6.agda).
+   Checking Hopf.Carriers.Canonical.Tower.Value6 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Canonical/Tower/Value6.agda).
+    Checking Hopf.Carriers.Canonical.Tower.Action6 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Canonical/Tower/Action6.agda).
+     Checking Hopf.Carriers.Canonical.Tower.Datum6 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Canonical/Tower/Datum6.agda).
+ 155,790,156,424 bytes allocated in the heap
+  56,032,699,160 bytes copied during GC
+   3,645,068,552 bytes maximum residency (33 sample(s))
+      64,649,976 bytes maximum slop
+            7226 MiB total memory in use (0 MiB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0      4452 colls,     0 par   27.509s  27.517s     0.0062s    0.0403s
+  Gen  1        33 colls,     0 par   16.516s  16.516s     0.5005s    3.2234s
+
+  TASKS: 4 (1 bound, 3 peak workers (3 total), using -N1)
+
+  SPARKS: 0 (0 converted, 0 overflowed, 0 dud, 0 GC'd, 0 fizzled)
+
+  INIT    time    0.001s  (  0.001s elapsed)
+  MUT     time   44.481s  ( 44.322s elapsed)
+  GC      time   44.025s  ( 44.032s elapsed)
+  EXIT    time    0.001s  (  0.001s elapsed)
+  Total   time   88.508s  ( 88.356s elapsed)
+
+  Alloc rate    3,502,375,608 bytes per MUT second
+
+  Productivity  50.3% of total user, 50.2% of total elapsed
+

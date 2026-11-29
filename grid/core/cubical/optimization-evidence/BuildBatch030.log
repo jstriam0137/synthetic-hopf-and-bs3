@@ -1,0 +1,37 @@
+Checking BuildBatch030 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/private-build-modules/BuildBatch030.agda).
+ Checking Hopf.Carriers.Canonical.Boundary.CanonicalEvaluation5 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Canonical/Boundary/CanonicalEvaluation5.agda).
+  Checking Hopf.Carriers.Canonical.Boundary.CanonicalExtensionData5 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Canonical/Boundary/CanonicalExtensionData5.agda).
+   Checking Hopf.Carriers.Canonical.Boundary.CanonicalEvaluation4 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Canonical/Boundary/CanonicalEvaluation4.agda).
+    Checking Hopf.Carriers.Canonical.Explicit.CanonicalEvaluation4 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Canonical/Explicit/CanonicalEvaluation4.agda).
+     Checking Hopf.Carriers.Canonical.Values.MapValue4 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Canonical/Values/MapValue4.agda).
+    Checking Hopf.Carriers.Canonical.ConeExtensions.MapValue4 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Canonical/ConeExtensions/MapValue4.agda).
+     Checking Hopf.Carriers.Canonical.Cones.CanonicalEvaluation4 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Canonical/Cones/CanonicalEvaluation4.agda).
+  Checking Hopf.Carriers.Canonical.Boundary.CanonicalEvaluationIdentity4 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Canonical/Boundary/CanonicalEvaluationIdentity4.agda).
+   Checking Hopf.Carriers.Canonical.Boundary.CanonicalEvaluationNaturality4 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Canonical/Boundary/CanonicalEvaluationNaturality4.agda).
+    Checking Hopf.Carriers.Canonical.Boundary.Ambient4 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Canonical/Boundary/Ambient4.agda).
+    Checking Hopf.Carriers.Canonical.Boundary.Source4 (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Carriers/Canonical/Boundary/Source4.agda).
+  Checking Hopf.Foundations.NormalizedOperatorPrecomposedSquare (/home/user/hopf-optimization-20261121/agda/measurements/memory-20261121T124144Z/octo-source-agda-bk5qq_pb/src/Hopf/Foundations/NormalizedOperatorPrecomposedSquare.agda).
+ 898,856,702,152 bytes allocated in the heap
+  65,786,789,360 bytes copied during GC
+     339,377,656 bytes maximum residency (96 sample(s))
+       4,558,504 bytes maximum slop
+             782 MiB total memory in use (0 MiB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0     25992 colls,     0 par   43.147s  43.184s     0.0017s    0.0260s
+  Gen  1        96 colls,     0 par    4.966s   4.966s     0.0517s    0.1566s
+
+  TASKS: 4 (1 bound, 3 peak workers (3 total), using -N1)
+
+  SPARKS: 0 (0 converted, 0 overflowed, 0 dud, 0 GC'd, 0 fizzled)
+
+  INIT    time    0.001s  (  0.001s elapsed)
+  MUT     time  273.708s  (272.978s elapsed)
+  GC      time   48.113s  ( 48.150s elapsed)
+  EXIT    time    0.000s  (  0.000s elapsed)
+  Total   time  321.822s  (321.129s elapsed)
+
+  Alloc rate    3,284,001,872 bytes per MUT second
+
+  Productivity  85.0% of total user, 85.0% of total elapsed
+

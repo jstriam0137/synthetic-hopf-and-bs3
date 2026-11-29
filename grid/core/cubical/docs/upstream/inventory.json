@@ -1,0 +1,25 @@
+{
+  "cubical-CONTRIBUTING.md": {
+    "url": "https://raw.githubusercontent.com/agda/cubical/c37782bb4e382dc41035e0970409a0c17b55e6ce/CONTRIBUTING.md",
+    "status": "retrieved",
+    "sha256": "49170515a4eb530d3838dac72e649093e3b8b14e70a4586af922eebe09b32960"
+  },
+  "cubical-NAMING.md": {
+    "url": "https://raw.githubusercontent.com/agda/cubical/c37782bb4e382dc41035e0970409a0c17b55e6ce/NAMING.md",
+    "status": "retrieved",
+    "sha256": "0021f5ec2e70a8dc7cc716d48628aef5647fdb0456d63118f3a6b293d34cc6e9"
+  },
+  "cubical-AGENTS.md": {
+    "url": "https://raw.githubusercontent.com/agda/cubical/c37782bb4e382dc41035e0970409a0c17b55e6ce/AGENTS.md",
+    "status": "http 404"
+  },
+  "hott-STYLE.md": {
+    "url": "https://raw.githubusercontent.com/HoTT/Coq-HoTT/a030184c0bfc9d61f3bcd33c67660b800e106427/STYLE.md",
+    "status": "retrieved",
+    "sha256": "6109679cc4962ced2223f4cb593f303509a7343e0b961158be6aff9eb6c2963e"
+  },
+  "hott-pinned-AGENTS.md": {
+    "url": "https://raw.githubusercontent.com/HoTT/Coq-HoTT/a030184c0bfc9d61f3bcd33c67660b800e106427/AGENTS.md",
+    "status": "http 404"
+  }
+}

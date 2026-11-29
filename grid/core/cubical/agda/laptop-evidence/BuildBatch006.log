@@ -1,0 +1,26 @@
+Checking BuildBatch006 (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/private-build-modules/BuildBatch006.agda).
+ Checking C150.BoundedVertex (/home/user/octo-c151-20261120/agda/four-source-laptop-uyc__kkh/octo-source-agda-fg5m0teg/src/C150/BoundedVertex.agda).
+ 354,702,738,512 bytes allocated in the heap
+  50,407,900,328 bytes copied during GC
+     115,881,216 bytes maximum residency (115 sample(s))
+         243,376 bytes maximum slop
+             288 MiB total memory in use (0 MiB lost due to fragmentation)
+
+                                     Tot time (elapsed)  Avg pause  Max pause
+  Gen  0     82468 colls,     0 par   20.792s  20.815s     0.0003s    0.0037s
+  Gen  1       115 colls,     0 par    3.845s   3.845s     0.0334s    0.0417s
+
+  TASKS: 4 (1 bound, 3 peak workers (3 total), using -N1)
+
+  SPARKS: 0 (0 converted, 0 overflowed, 0 dud, 0 GC'd, 0 fizzled)
+
+  INIT    time    0.000s  (  0.000s elapsed)
+  MUT     time   63.425s  ( 63.332s elapsed)
+  GC      time   24.636s  ( 24.660s elapsed)
+  EXIT    time    0.001s  (  0.001s elapsed)
+  Total   time   88.062s  ( 87.993s elapsed)
+
+  Alloc rate    5,592,492,897 bytes per MUT second
+
+  Productivity  72.0% of total user, 72.0% of total elapsed
+

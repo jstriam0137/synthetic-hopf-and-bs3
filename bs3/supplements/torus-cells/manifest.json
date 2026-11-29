@@ -1,0 +1,24 @@
+{
+  "core": "1da1dc45ced03fe385a9d8379fe19a519bffbe56ddb29197d726763fae814a53",
+  "manuscript_sha256": "12042489113f0ff7a657cbd49faa6c46b0de0f01154377a72972f7dcbc79ed21",
+  "manuscript_paths": {
+    "original/QuaternionicCellQuotient.v": "test2_ast62/QuaternionicCellQuotient.v",
+    "original/TorusSource.v": "test2_ast62/comparisons/TorusSource.v",
+    "original/MaximalTorusFiberInclusion.v": "test2_ast62/comparisons/MaximalTorusFiberInclusion.v",
+    "original/MaximalTorusOfBS3.v": "test2_ast62/comparisons/MaximalTorusOfBS3.v"
+  },
+  "sources": {
+    "clients/TorusAndCells.v": "43cbc727dbffa9eed86a10ad407441e91b3fc736e0550327a2402d207f0a1d5e",
+    "original/MaximalTorusFiberInclusion.v": "593de1c947e0837ded5cb0f0b009e41235d1c056b1b89413477be0e55d917087",
+    "original/MaximalTorusOfBS3.v": "cf19a79f6f375c1a44c4f3d0d6703339eda19ec59c71f0448fdfa729fc8ce571",
+    "original/QuaternionicCellQuotient.v": "3871622aaabacf82dafea0dfd46e4432553bf4791dca798fdfcfd37e56c73380",
+    "original/TorusSource.v": "165cdff3676bfddf70070eb2e1329f5147da41745f0717dbfb7fdd043ff07131"
+  },
+  "mounts": {
+    "original": "",
+    "clients": "TorusCellSupplement"
+  },
+  "roots": {
+    "clients/TorusAndCells.v": "TorusCellSupplement.TorusAndCells"
+  }
+}
