@@ -1,0 +1,112 @@
+"""Replay selected continuation roots from a new source-only Agda project."""
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import shutil
+import subprocess
+import tempfile
+import time
+import zipfile
+
+
+HERE = Path(__file__).resolve().parent
+ARCHIVE_HASH = "6032ee38149c70f7b478ce2e2f2aa4e92ead4f0c4ddd1ca64aa9625ae2109a37"
+AGDA_HASH = "bc92eacf772bb0a937aff5650c5ce0d12bd1c603716fb129be157e4f0e9c1b49"
+
+
+def digest(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("modules", nargs="+", help="fully qualified Agda module names, in build order")
+    parser.add_argument("--archive", type=Path, default=HERE.parent / "hopf-035k-source-review.zip")
+    parser.add_argument("--agda", type=Path, required=True, help="pinned native binary; set XDG_DATA_HOME to its runtime data")
+    parser.add_argument("--runs", type=Path, default=Path(tempfile.gettempdir()))
+    parser.add_argument("--heap", default="8G", help="GHC maximum heap for the one active compiler")
+    args = parser.parse_args()
+    if digest(args.archive) != ARCHIVE_HASH or digest(args.agda) != AGDA_HASH:
+        parser.error("checkpoint or compiler hash mismatch")
+    if any(not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+", m) for m in args.modules):
+        parser.error("invalid module name")
+
+    args.runs.mkdir(parents=True, exist_ok=True)
+    work = Path(tempfile.mkdtemp(prefix="hio035k-replay-", dir=args.runs)).resolve()
+    print(work, flush=True)
+    project = work / "project"
+    cubical = work / "cubical"
+    with zipfile.ZipFile(args.archive) as archive:
+        manifest = {line[66:]: line[:64] for line in archive.read("SOURCE_REVIEW_SHA256SUMS").decode().splitlines()}
+        for prefix, root in (("stage/input/project/", project), ("stage/input/cubical/", cubical), ("oct/project/Hopf/", project / "Hopf")):
+            for name in archive.namelist():
+                if not name.startswith(prefix) or not name.endswith((".agda", ".lagda.md", ".agda-lib")):
+                    continue
+                relative = PurePosixPath(name[len(prefix):])
+                if relative.is_absolute() or ".." in relative.parts:
+                    raise ValueError(name)
+                data = archive.read(name)
+                if hashlib.sha256(data).hexdigest() != manifest[name]:
+                    raise ValueError(f"source hash mismatch for {name}")
+                dst = root / relative
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                dst.write_bytes(data)
+    for path in (HERE / "src").rglob("*.agda"):
+        dest = project / path.relative_to(HERE / "src")
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(path, dest)
+    assert not list(work.rglob("*.agdai"))
+    sources = {p.relative_to(work).as_posix(): digest(p) for p in work.rglob("*") if p.is_file()}
+    (work / "sources.json").write_text(json.dumps(sources, indent=2, sort_keys=True))
+
+    env = dict(os.environ, AGDA_DIR=str(work / "agda-config"))
+    receipt = {"archive_sha256": ARCHIVE_HASH, "agda_sha256": AGDA_HASH, "sources_sha256": digest(work / "sources.json"),
+               "scope": "source-only project and Cubical dependency, installed compiler builtins", "runs": []}
+    started = time.monotonic()
+    for module in args.modules:
+        graph = work / (module + ".dot")
+        log = work / (module + ".log")
+        source = project.joinpath(*module.split(".")).with_suffix(".agda")
+        if not source.is_file():
+            raise FileNotFoundError(source)
+        cmd = [str(args.agda.resolve()), "--safe", "--cubical", "--guardedness", "--no-default-libraries",
+               "-i", str(project), "-i", str(cubical), "--dependency-graph=" + str(graph), str(source),
+               "+RTS", "-N1", "-M" + args.heap, "-F1.25", "-A8M", "-c", "-RTS"]
+        before = time.monotonic()
+        with log.open("wb") as stream:
+            checked = subprocess.run(cmd, stdout=stream, stderr=subprocess.STDOUT, env=env, cwd=work)
+        row = dict(module=module, command=cmd, exit_code=checked.returncode, seconds=time.monotonic()-before,
+                   source_sha256=digest(source), log_sha256=digest(log))
+        if checked.returncode == 0:
+            vertices = re.findall(r'\[label="([^"]+)"\]', graph.read_text())
+            if module not in vertices:
+                raise ValueError(f"checked root missing from dependency graph for {module}")
+            closure = {}
+            for vertex in vertices:
+                if vertex.startswith("Agda."):
+                    closure[vertex] = "compiler builtin"
+                    continue
+                path = vertex.replace(".", "/")
+                matches = [f"{layer}/{path}{extension}" for layer in ("project", "cubical")
+                           for extension in (".agda", ".lagda.md") if f"{layer}/{path}{extension}" in sources]
+                if len(matches) != 1:
+                    raise ValueError(f"cannot identify source for {vertex}")
+                closure[vertex] = sources[matches[0]]
+            closure_path = work / (module + ".closure.json")
+            closure_path.write_text(json.dumps(closure, indent=2, sort_keys=True))
+            row.update(graph_vertices=len(closure), graph_sha256=digest(graph), closure_sha256=digest(closure_path))
+        receipt["runs"].append(row)
+        receipt["elapsed_seconds"] = time.monotonic()-started
+        (work / "receipt.json").write_text(json.dumps(receipt, indent=2))
+        print(module, checked.returncode, flush=True)
+        if checked.returncode:
+            raise SystemExit(checked.returncode)
+
+
+if __name__ == "__main__":
+    main()

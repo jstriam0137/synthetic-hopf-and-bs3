@@ -1,0 +1,564 @@
+Checking HopfInvariantOne.Continuation.SmashStaircaseCohomology ($RUN/project/HopfInvariantOne/Continuation/SmashStaircaseCohomology.agda).
+ Checking HopfInvariantOne.Geometry.SphereSmashProjectionNull ($RUN/project/HopfInvariantOne/Geometry/SphereSmashProjectionNull.agda).
+  Checking HopfInvariantOne.Geometry.SmashSphereFirstRestriction ($RUN/project/HopfInvariantOne/Geometry/SmashSphereFirstRestriction.agda).
+
+$RUN/project/HopfInvariantOne/SteenrodSource/Cubical/Cohomology/EilenbergMacLane/Rings/RPinf.agda:2071.3-70: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor suc, which
+        is not yet supported
+
+when checking the definition of ℤ₂[X]→H*[RP∞,ℤ₂]-main
+
+$RUN/project/HopfInvariantOne/SteenrodSource/Cubical/Cohomology/EilenbergMacLane/Rings/RPinf.agda:2071.3-70: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor zero,
+        which is not yet supported
+
+when checking the definition of ℤ₂[X]→H*[RP∞,ℤ₂]-main
+
+$RUN/project/HopfInvariantOne/SteenrodSource/Cubical/Cohomology/EilenbergMacLane/Rings/RPinf.agda:2075.3-2079.60: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor suc, which
+        is not yet supported
+
+when checking the definition of ℤ₂[X]→H*[RP∞,ℤ₂]-main-coh₁
+
+$RUN/project/HopfInvariantOne/SteenrodSource/Cubical/Cohomology/EilenbergMacLane/Rings/RPinf.agda:2075.3-2079.60: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor zero,
+        which is not yet supported
+
+when checking the definition of ℤ₂[X]→H*[RP∞,ℤ₂]-main-coh₁
+
+$RUN/project/HopfInvariantOne/SteenrodSource/Cubical/Cohomology/EilenbergMacLane/Rings/RPinf.agda:2091.7-2094.69: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor suc, which
+        is not yet supported
+
+when checking the definition of .extendedlambda1
+
+$RUN/project/HopfInvariantOne/SteenrodSource/Cubical/Cohomology/EilenbergMacLane/Rings/RPinf.agda:2091.7-2094.69: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor zero,
+        which is not yet supported
+
+when checking the definition of .extendedlambda1
+
+$RUN/project/HopfInvariantOne/SteenrodSource/Cubical/Cohomology/EilenbergMacLane/Rings/RPinf.agda:2127.5-2134.43: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor suc, which
+        is not yet supported
+
+when checking the definition of main
+
+$RUN/project/HopfInvariantOne/SteenrodSource/Cubical/Cohomology/EilenbergMacLane/Rings/RPinf.agda:2127.5-2134.43: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor zero,
+        which is not yet supported
+
+when checking the definition of main
+
+$RUN/project/HopfInvariantOne/SteenrodSource/Cubical/Cohomology/EilenbergMacLane/Rings/RPinf.agda:2159.6-72: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor suc, which
+        is not yet supported
+
+when checking the definition of .extendedlambda2
+
+$RUN/project/HopfInvariantOne/SteenrodSource/Cubical/Cohomology/EilenbergMacLane/Rings/RPinf.agda:2159.6-72: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor zero,
+        which is not yet supported
+
+when checking the definition of .extendedlambda2
+ Checking HopfInvariantOne.Geometry.SmashStaircaseProjections ($RUN/project/HopfInvariantOne/Geometry/SmashStaircaseProjections.agda).
+  Checking HopfInvariantOne.Geometry.SmashStaircaseLayers ($RUN/project/HopfInvariantOne/Geometry/SmashStaircaseLayers.agda).
+   Checking HopfInvariantOne.Geometry.SmashStaircase ($RUN/project/HopfInvariantOne/Geometry/SmashStaircase.agda).
+    Checking HopfInvariantOne.Geometry.Staircase ($RUN/project/HopfInvariantOne/Geometry/Staircase.agda).
+     Checking HopfInvariantOne.Geometry.PointedPushoutNaturality ($RUN/project/HopfInvariantOne/Geometry/PointedPushoutNaturality.agda).
+     Checking HopfInvariantOne.Geometry.PointedPushoutMap ($RUN/project/HopfInvariantOne/Geometry/PointedPushoutMap.agda).
+   Checking HopfInvariantOne.Geometry.VerticalStaircase ($RUN/project/HopfInvariantOne/Geometry/VerticalStaircase.agda).
+    Checking HopfInvariantOne.Geometry.PointedCofiberPushoutSplit ($RUN/project/HopfInvariantOne/Geometry/PointedCofiberPushoutSplit.agda).
+     Checking HopfInvariantOne.Geometry.PointedPushoutMapCofiber ($RUN/project/HopfInvariantOne/Geometry/PointedPushoutMapCofiber.agda).
+      Checking HopfInvariantOne.Geometry.TransportConeFace ($RUN/project/HopfInvariantOne/Geometry/TransportConeFace.agda).
+     Checking HopfInvariantOne.Geometry.CofiberFactorNull ($RUN/project/HopfInvariantOne/Geometry/CofiberFactorNull.agda).
+     Checking HopfInvariantOne.Geometry.PushoutNullArm ($RUN/project/HopfInvariantOne/Geometry/PushoutNullArm.agda).
+   Checking HopfInvariantOne.Geometry.VerticalStaircaseLayers ($RUN/project/HopfInvariantOne/Geometry/VerticalStaircaseLayers.agda).
+    Checking HopfInvariantOne.Geometry.StaircaseLocalLayer ($RUN/project/HopfInvariantOne/Geometry/StaircaseLocalLayer.agda).
+     Checking HopfInvariantOne.Geometry.TotalCofiberBoundary ($RUN/project/HopfInvariantOne/Geometry/TotalCofiberBoundary.agda).
+      Checking HopfInvariantOne.Geometry.CommonSourceCofiber ($RUN/project/HopfInvariantOne/Geometry/CommonSourceCofiber.agda).
+      Checking HopfInvariantOne.Geometry.TotalCofiberArrow ($RUN/project/HopfInvariantOne/Geometry/TotalCofiberArrow.agda).
+      Checking HopfInvariantOne.Geometry.InverseConeFace ($RUN/project/HopfInvariantOne/Geometry/InverseConeFace.agda).
+    Checking HopfInvariantOne.Geometry.WedgeEquivalence ($RUN/project/HopfInvariantOne/Geometry/WedgeEquivalence.agda).
+   Checking HopfInvariantOne.Geometry.WedgeCongruence ($RUN/project/HopfInvariantOne/Geometry/WedgeCongruence.agda).
+   Checking HopfInvariantOne.Geometry.SmashPushoutProduct ($RUN/project/HopfInvariantOne/Geometry/SmashPushoutProduct.agda).
+    Checking HopfInvariantOne.Geometry.SmashCofiberFactorNaturality ($RUN/project/HopfInvariantOne/Geometry/SmashCofiberFactorNaturality.agda).
+     Checking HopfInvariantOne.Geometry.SmashFactorNaturality ($RUN/project/HopfInvariantOne/Geometry/SmashFactorNaturality.agda).
+    Checking HopfInvariantOne.Geometry.IteratedCofiberInterchange ($RUN/project/HopfInvariantOne/Geometry/IteratedCofiberInterchange.agda).
+  Checking HopfInvariantOne.Geometry.StaircaseProjectionVertices ($RUN/project/HopfInvariantOne/Geometry/StaircaseProjectionVertices.agda).
+   Checking HopfInvariantOne.Geometry.StaircaseLayerProjections ($RUN/project/HopfInvariantOne/Geometry/StaircaseLayerProjections.agda).
+    Checking HopfInvariantOne.Geometry.WedgeProjectionNaturality ($RUN/project/HopfInvariantOne/Geometry/WedgeProjectionNaturality.agda).
+    Checking HopfInvariantOne.Geometry.PointedCofiberPushoutProjections ($RUN/project/HopfInvariantOne/Geometry/PointedCofiberPushoutProjections.agda).
+ Checking HopfInvariantOne.Continuation.CofiberArmCriterion ($RUN/project/HopfInvariantOne/Continuation/CofiberArmCriterion.agda).
+ Checking HopfInvariantOne.Continuation.PushoutResidualRestriction ($RUN/project/HopfInvariantOne/Continuation/PushoutResidualRestriction.agda).
+  Checking Cubical.Cohomology.EilenbergMacLane.MayerVietoris ($RUN/cubical/Cubical/Cohomology/EilenbergMacLane/MayerVietoris.agda).
+  Checking HopfInvariantOne.Continuation.BoundedSmashRestriction ($RUN/project/HopfInvariantOne/Continuation/BoundedSmashRestriction.agda).
+
+$RUN/project/HopfInvariantOne/Geometry/FiniteExternalCupPowers.agda:55.3-59.75: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor suc, which
+        is not yet supported
+
+when checking the definition of power-step
+
+$RUN/project/HopfInvariantOne/Geometry/FiniteExternalCupPowers.agda:59.37-75: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor suc, which
+        is not yet supported
+
+when checking the definition of .extendedlambda0
+
+$RUN/project/HopfInvariantOne/Geometry/ColoredJoinFacetIncidence.agda:18.1-22.58: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor suc, which
+        is not yet supported
+
+when checking the definition of facet
+
+$RUN/project/HopfInvariantOne/Geometry/ColoredJoinFacetIncidence.agda:31.1-35.34: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor suc, which
+        is not yet supported
+
+when checking the definition of delete
+
+$RUN/project/HopfInvariantOne/Geometry/ColoredJoinFacetIncidence.agda:48.1-57.44: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor suc, which
+        is not yet supported
+
+when checking the definition of incidence
+
+$RUN/project/HopfInvariantOne/Geometry/FiniteTruncProduct.agda:13.3-14.30: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor suc, which
+        is not yet supported
+
+when checking the definition of split
+
+$RUN/project/HopfInvariantOne/Geometry/FiniteTruncProduct.agda:28.77-115: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor suc, which
+        is not yet supported
+
+when checking the definition of .extendedlambda0
+
+$RUN/project/HopfInvariantOne/Geometry/FiniteTruncProduct.agda:36.3-38.56: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor suc, which
+        is not yet supported
+
+when checking the definition of reads
+
+$RUN/project/HopfInvariantOne/Geometry/FiniteExternalCupComparison.agda:7.41-61: warning: -W[no]ModuleDoesntExport
+The module Cubical.Foundations.HLevels doesn't export the
+following:
+  isProp→isSet (did you mean 'isPropIsSet'?)
+when scope checking the declaration
+  open import Cubical.Foundations.HLevels using (isProp→isSet)
+
+$RUN/project/HopfInvariantOne/Geometry/FiniteExternalCupComparison.agda:29.1-32.60: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor suc, which
+        is not yet supported
+
+when checking the definition of put
+
+$RUN/project/HopfInvariantOne/Geometry/FiniteExternalCupComparison.agda:35.1-38.68: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor suc, which
+        is not yet supported
+
+when checking the definition of put-point
+
+$RUN/project/HopfInvariantOne/Geometry/FiniteExternalCupComparison.agda:63.3-65.66: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor suc, which
+        is not yet supported
+
+when checking the definition of unroll
+
+$RUN/project/HopfInvariantOne/Geometry/FiniteExternalCupSurvivors.agda:9.41-63: warning: -W[no]ModuleDoesntExport
+The module Cubical.Foundations.HLevels doesn't export the
+following:
+  isContr→isProp
+when scope checking the declaration
+  open import Cubical.Foundations.HLevels using (isContr→isProp)
+
+$RUN/project/HopfInvariantOne/Geometry/FiniteExternalCupHomotopy.agda:8.41-69: warning: -W[no]ModuleDoesntExport
+The module Cubical.Foundations.HLevels doesn't export the
+following:
+  isProp→isSet (did you mean 'isPropIsSet'?)
+when scope checking the declaration
+  open import Cubical.Foundations.HLevels using (isSetΠ;
+                                                 isProp→isSet)
+
+$RUN/project/HopfInvariantOne/Geometry/FiniteExternalCupLoopSum.agda:46.3-48.86: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor suc, which
+        is not yet supported
+
+when checking the definition of sparse
+
+$RUN/project/HopfInvariantOne/Geometry/FiniteLoopProductCoordinates.agda:56.3-59.97: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor suc, which
+        is not yet supported
+
+when checking the definition of other
+
+$RUN/project/HopfInvariantOne/Geometry/ExternalCupMappingChart.agda:13.62-77: warning: -W[no]ModuleDoesntExport
+The module Cubical.Homotopy.EilenbergMacLane.GroupStructure doesn't
+export the following:
+  _+[_]ₖ_
+when scope checking the declaration
+  open import Cubical.Homotopy.EilenbergMacLane.GroupStructure using (_+[_]ₖ_)
+   Checking HopfInvariantOne.Continuation.BoundedSmashGhost ($RUN/project/HopfInvariantOne/Continuation/BoundedSmashGhost.agda).
+    Checking HopfInvariantOne.Geometry.SmashKunnethFromBoundedBasis ($RUN/project/HopfInvariantOne/Geometry/SmashKunnethFromBoundedBasis.agda).
+     Checking HopfInvariantOne.Geometry.ExternalCupRowShift ($RUN/project/HopfInvariantOne/Geometry/ExternalCupRowShift.agda).
+     Checking HopfInvariantOne.Geometry.SmashPartialCupCoordinates ($RUN/project/HopfInvariantOne/Geometry/SmashPartialCupCoordinates.agda).
+      Checking HopfInvariantOne.Geometry.ConnectedCoverMapping ($RUN/project/HopfInvariantOne/Geometry/ConnectedCoverMapping.agda).
+      Checking HopfInvariantOne.Geometry.ConnectedExternalCupWindow ($RUN/project/HopfInvariantOne/Geometry/ConnectedExternalCupWindow.agda).
+       Checking HopfInvariantOne.Geometry.HighHomotopyCupComparison ($RUN/project/HopfInvariantOne/Geometry/HighHomotopyCupComparison.agda).
+        Checking HopfInvariantOne.Geometry.PositiveCupWhitehead ($RUN/project/HopfInvariantOne/Geometry/PositiveCupWhitehead.agda).
+       Checking HopfInvariantOne.Geometry.ConnectedDomainPostcomposition ($RUN/project/HopfInvariantOne/Geometry/ConnectedDomainPostcomposition.agda).
+
+———— All done; warnings encountered ————————————————————————
+
+$RUN/project/HopfInvariantOne/Geometry/FiniteExternalCupSurvivors.agda:9.41-63: warning: -W[no]ModuleDoesntExport
+The module Cubical.Foundations.HLevels doesn't export the
+following:
+  isContr→isProp
+when scope checking the declaration
+  open import Cubical.Foundations.HLevels using (isContr→isProp)
+
+$RUN/project/HopfInvariantOne/Geometry/FiniteExternalCupLoopSum.agda:46.3-48.86: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor suc, which
+        is not yet supported
+
+when checking the definition of sparse
+
+$RUN/project/HopfInvariantOne/Geometry/ExternalCupMappingChart.agda:13.62-77: warning: -W[no]ModuleDoesntExport
+The module Cubical.Homotopy.EilenbergMacLane.GroupStructure doesn't
+export the following:
+  _+[_]ₖ_
+when scope checking the declaration
+  open import Cubical.Homotopy.EilenbergMacLane.GroupStructure using (_+[_]ₖ_)
+
+$RUN/project/HopfInvariantOne/Geometry/FiniteExternalCupComparison.agda:7.41-61: warning: -W[no]ModuleDoesntExport
+The module Cubical.Foundations.HLevels doesn't export the
+following:
+  isProp→isSet (did you mean 'isPropIsSet'?)
+when scope checking the declaration
+  open import Cubical.Foundations.HLevels using (isProp→isSet)
+
+$RUN/project/HopfInvariantOne/Geometry/FiniteExternalCupComparison.agda:29.1-32.60: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor suc, which
+        is not yet supported
+
+when checking the definition of put
+
+$RUN/project/HopfInvariantOne/Geometry/FiniteExternalCupComparison.agda:35.1-38.68: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor suc, which
+        is not yet supported
+
+when checking the definition of put-point
+
+$RUN/project/HopfInvariantOne/Geometry/FiniteExternalCupComparison.agda:63.3-65.66: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor suc, which
+        is not yet supported
+
+when checking the definition of unroll
+
+$RUN/project/HopfInvariantOne/SteenrodSource/Cubical/Cohomology/EilenbergMacLane/Rings/RPinf.agda:2071.3-70: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor suc, which
+        is not yet supported
+
+when checking the definition of ℤ₂[X]→H*[RP∞,ℤ₂]-main
+
+$RUN/project/HopfInvariantOne/SteenrodSource/Cubical/Cohomology/EilenbergMacLane/Rings/RPinf.agda:2071.3-70: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor zero,
+        which is not yet supported
+
+when checking the definition of ℤ₂[X]→H*[RP∞,ℤ₂]-main
+
+$RUN/project/HopfInvariantOne/SteenrodSource/Cubical/Cohomology/EilenbergMacLane/Rings/RPinf.agda:2075.3-2079.60: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor suc, which
+        is not yet supported
+
+when checking the definition of ℤ₂[X]→H*[RP∞,ℤ₂]-main-coh₁
+
+$RUN/project/HopfInvariantOne/SteenrodSource/Cubical/Cohomology/EilenbergMacLane/Rings/RPinf.agda:2075.3-2079.60: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor zero,
+        which is not yet supported
+
+when checking the definition of ℤ₂[X]→H*[RP∞,ℤ₂]-main-coh₁
+
+$RUN/project/HopfInvariantOne/SteenrodSource/Cubical/Cohomology/EilenbergMacLane/Rings/RPinf.agda:2091.7-2094.69: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor suc, which
+        is not yet supported
+
+when checking the definition of .extendedlambda1
+
+$RUN/project/HopfInvariantOne/SteenrodSource/Cubical/Cohomology/EilenbergMacLane/Rings/RPinf.agda:2091.7-2094.69: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor zero,
+        which is not yet supported
+
+when checking the definition of .extendedlambda1
+
+$RUN/project/HopfInvariantOne/SteenrodSource/Cubical/Cohomology/EilenbergMacLane/Rings/RPinf.agda:2127.5-2134.43: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor suc, which
+        is not yet supported
+
+when checking the definition of main
+
+$RUN/project/HopfInvariantOne/SteenrodSource/Cubical/Cohomology/EilenbergMacLane/Rings/RPinf.agda:2127.5-2134.43: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor zero,
+        which is not yet supported
+
+when checking the definition of main
+
+$RUN/project/HopfInvariantOne/SteenrodSource/Cubical/Cohomology/EilenbergMacLane/Rings/RPinf.agda:2159.6-72: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor suc, which
+        is not yet supported
+
+when checking the definition of .extendedlambda2
+
+$RUN/project/HopfInvariantOne/SteenrodSource/Cubical/Cohomology/EilenbergMacLane/Rings/RPinf.agda:2159.6-72: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor zero,
+        which is not yet supported
+
+when checking the definition of .extendedlambda2
+
+$RUN/project/HopfInvariantOne/Geometry/ColoredJoinFacetIncidence.agda:18.1-22.58: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor suc, which
+        is not yet supported
+
+when checking the definition of facet
+
+$RUN/project/HopfInvariantOne/Geometry/ColoredJoinFacetIncidence.agda:31.1-35.34: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor suc, which
+        is not yet supported
+
+when checking the definition of delete
+
+$RUN/project/HopfInvariantOne/Geometry/ColoredJoinFacetIncidence.agda:48.1-57.44: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor suc, which
+        is not yet supported
+
+when checking the definition of incidence
+
+$RUN/project/HopfInvariantOne/Geometry/FiniteExternalCupPowers.agda:55.3-59.75: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor suc, which
+        is not yet supported
+
+when checking the definition of power-step
+
+$RUN/project/HopfInvariantOne/Geometry/FiniteExternalCupPowers.agda:59.37-75: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor suc, which
+        is not yet supported
+
+when checking the definition of .extendedlambda0
+
+$RUN/project/HopfInvariantOne/Geometry/FiniteLoopProductCoordinates.agda:56.3-59.97: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor suc, which
+        is not yet supported
+
+when checking the definition of other
+
+$RUN/project/HopfInvariantOne/Geometry/FiniteTruncProduct.agda:13.3-14.30: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor suc, which
+        is not yet supported
+
+when checking the definition of split
+
+$RUN/project/HopfInvariantOne/Geometry/FiniteTruncProduct.agda:28.77-115: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor suc, which
+        is not yet supported
+
+when checking the definition of .extendedlambda0
+
+$RUN/project/HopfInvariantOne/Geometry/FiniteTruncProduct.agda:36.3-38.56: warning: -W[no]UnsupportedIndexedMatch
+This clause uses pattern-matching features that are not yet
+supported by Cubical Agda, the function to which it belongs will
+not compute when applied to transports.
+
+Reason: It relies on injectivity of the data constructor suc, which
+        is not yet supported
+
+when checking the definition of reads
+
+$RUN/project/HopfInvariantOne/Geometry/FiniteExternalCupHomotopy.agda:8.41-69: warning: -W[no]ModuleDoesntExport
+The module Cubical.Foundations.HLevels doesn't export the
+following:
+  isProp→isSet (did you mean 'isPropIsSet'?)
+when scope checking the declaration
+  open import Cubical.Foundations.HLevels using (isSetΠ;
+                                                 isProp→isSet)

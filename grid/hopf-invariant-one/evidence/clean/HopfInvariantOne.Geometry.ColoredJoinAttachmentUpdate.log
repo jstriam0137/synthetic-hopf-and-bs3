@@ -1,0 +1,172 @@
+Checking HopfInvariantOne.Geometry.ColoredJoinAttachmentUpdate ($RUN/project/HopfInvariantOne/Geometry/ColoredJoinAttachmentUpdate.agda).
+ Checking Cubical.Foundations.Prelude ($RUN/cubical/Cubical/Foundations/Prelude.agda).
+  Checking Cubical.Core.Primitives ($RUN/cubical/Cubical/Core/Primitives.agda).
+   Checking Agda.Builtin.Cubical.Path ($RUN/compiler-data/agda/2.9.0/lib/prim/Agda/Builtin/Cubical/Path.agda).
+   Checking Agda.Builtin.Cubical.Sub ($RUN/compiler-data/agda/2.9.0/lib/prim/Agda/Builtin/Cubical/Sub.agda).
+   Checking Agda.Builtin.Cubical.Glue ($RUN/compiler-data/agda/2.9.0/lib/prim/Agda/Builtin/Cubical/Glue.agda).
+    Checking Agda.Builtin.Cubical.Equiv ($RUN/compiler-data/agda/2.9.0/lib/prim/Agda/Builtin/Cubical/Equiv.agda).
+     Checking Agda.Builtin.Sigma ($RUN/compiler-data/agda/2.9.0/lib/prim/Agda/Builtin/Sigma.agda).
+     Checking Agda.Builtin.Cubical.HCompU ($RUN/compiler-data/agda/2.9.0/lib/prim/Agda/Builtin/Cubical/HCompU.agda).
+ Checking Cubical.Foundations.Equiv ($RUN/cubical/Cubical/Foundations/Equiv.agda).
+  Checking Cubical.Foundations.Function ($RUN/cubical/Cubical/Foundations/Function.agda).
+  Checking Cubical.Foundations.Isomorphism ($RUN/cubical/Cubical/Foundations/Isomorphism.agda).
+   Checking Cubical.Core.Glue ($RUN/cubical/Cubical/Core/Glue.agda).
+   Checking Cubical.Foundations.GroupoidLaws ($RUN/cubical/Cubical/Foundations/GroupoidLaws.agda).
+   Checking Cubical.Foundations.Equiv.Base ($RUN/cubical/Cubical/Foundations/Equiv/Base.agda).
+  Checking Cubical.Data.Sigma.Base ($RUN/cubical/Cubical/Data/Sigma/Base.agda).
+   Checking Cubical.HITs.PropositionalTruncation.Base ($RUN/cubical/Cubical/HITs/PropositionalTruncation/Base.agda).
+ Checking Cubical.Data.Sigma ($RUN/cubical/Cubical/Data/Sigma.agda).
+  Checking Cubical.Data.Sigma.Properties ($RUN/cubical/Cubical/Data/Sigma/Properties.agda).
+   Checking Cubical.Foundations.Equiv.HalfAdjoint ($RUN/cubical/Cubical/Foundations/Equiv/HalfAdjoint.agda).
+   Checking Cubical.Foundations.Path ($RUN/cubical/Cubical/Foundations/Path.agda).
+    Checking Cubical.Foundations.Transport ($RUN/cubical/Cubical/Foundations/Transport.agda).
+     Checking Cubical.Foundations.Univalence ($RUN/cubical/Cubical/Foundations/Univalence.agda).
+      Checking Cubical.Reflection.StrictEquiv ($RUN/cubical/Cubical/Reflection/StrictEquiv.agda).
+       Checking Cubical.Data.List.Base ($RUN/cubical/Cubical/Data/List/Base.agda).
+        Checking Agda.Builtin.List ($RUN/compiler-data/agda/2.9.0/lib/prim/Agda/Builtin/List.agda).
+        Checking Cubical.Data.Maybe.Base ($RUN/cubical/Cubical/Data/Maybe/Base.agda).
+        Checking Cubical.Data.Nat.Base ($RUN/cubical/Cubical/Data/Nat/Base.agda).
+         Checking Agda.Builtin.Nat ($RUN/compiler-data/agda/2.9.0/lib/prim/Agda/Builtin/Nat.agda).
+          Checking Agda.Builtin.Bool ($RUN/compiler-data/agda/2.9.0/lib/prim/Agda/Builtin/Bool.agda).
+         Checking Cubical.Data.Nat.Literals ($RUN/cubical/Cubical/Data/Nat/Literals.agda).
+          Checking Agda.Builtin.FromNat ($RUN/compiler-data/agda/2.9.0/lib/prim/Agda/Builtin/FromNat.agda).
+          Checking Agda.Builtin.FromNeg ($RUN/compiler-data/agda/2.9.0/lib/prim/Agda/Builtin/FromNeg.agda).
+          Checking Cubical.Data.Unit.Base ($RUN/cubical/Cubical/Data/Unit/Base.agda).
+           Checking Agda.Builtin.Unit ($RUN/compiler-data/agda/2.9.0/lib/prim/Agda/Builtin/Unit.agda).
+         Checking Cubical.Data.Bool.Base ($RUN/cubical/Cubical/Data/Bool/Base.agda).
+          Checking Cubical.Data.Empty ($RUN/cubical/Cubical/Data/Empty.agda).
+           Checking Cubical.Data.Empty.Base ($RUN/cubical/Cubical/Data/Empty/Base.agda).
+           Checking Cubical.Data.Empty.Properties ($RUN/cubical/Cubical/Data/Empty/Properties.agda).
+          Checking Cubical.Data.Sum.Base ($RUN/cubical/Cubical/Data/Sum/Base.agda).
+           Checking Cubical.Relation.Nullary.Base ($RUN/cubical/Cubical/Relation/Nullary/Base.agda).
+            Checking Cubical.Functions.Fixpoint ($RUN/cubical/Cubical/Functions/Fixpoint.agda).
+       Checking Agda.Builtin.Reflection ($RUN/compiler-data/agda/2.9.0/lib/prim/Agda/Builtin/Reflection.agda).
+        Checking Agda.Builtin.Word ($RUN/compiler-data/agda/2.9.0/lib/prim/Agda/Builtin/Word.agda).
+        Checking Agda.Builtin.String ($RUN/compiler-data/agda/2.9.0/lib/prim/Agda/Builtin/String.agda).
+         Checking Agda.Builtin.Char ($RUN/compiler-data/agda/2.9.0/lib/prim/Agda/Builtin/Char.agda).
+         Checking Agda.Builtin.Maybe ($RUN/compiler-data/agda/2.9.0/lib/prim/Agda/Builtin/Maybe.agda).
+        Checking Agda.Builtin.Float ($RUN/compiler-data/agda/2.9.0/lib/prim/Agda/Builtin/Float.agda).
+         Checking Agda.Builtin.Int ($RUN/compiler-data/agda/2.9.0/lib/prim/Agda/Builtin/Int.agda).
+       Checking Cubical.Reflection.Base ($RUN/cubical/Cubical/Reflection/Base.agda).
+   Checking Cubical.Relation.Nullary ($RUN/cubical/Cubical/Relation/Nullary.agda).
+    Checking Cubical.Relation.Nullary.Properties ($RUN/cubical/Cubical/Relation/Nullary/Properties.agda).
+ Checking Cubical.Data.Unit ($RUN/cubical/Cubical/Data/Unit.agda).
+  Checking Cubical.Data.Unit.Properties ($RUN/cubical/Cubical/Data/Unit/Properties.agda).
+   Checking Cubical.Foundations.HLevels ($RUN/cubical/Cubical/Foundations/HLevels.agda).
+    Checking Cubical.Foundations.Structure ($RUN/cubical/Cubical/Foundations/Structure.agda).
+    Checking Cubical.Functions.FunExtEquiv ($RUN/cubical/Cubical/Functions/FunExtEquiv.agda).
+     Checking Cubical.Foundations.CartesianKanOps ($RUN/cubical/Cubical/Foundations/CartesianKanOps.agda).
+      Checking Cubical.Foundations.Interpolate ($RUN/cubical/Cubical/Foundations/Interpolate.agda).
+     Checking Cubical.Data.Vec.Base ($RUN/cubical/Cubical/Data/Vec/Base.agda).
+      Checking Cubical.Data.Nat ($RUN/cubical/Cubical/Data/Nat.agda).
+       Checking Cubical.Data.Nat.Properties ($RUN/cubical/Cubical/Data/Nat/Properties.agda).
+      Checking Cubical.Data.FinData.Base ($RUN/cubical/Cubical/Data/FinData/Base.agda).
+     Checking Cubical.Data.Vec.NAry ($RUN/cubical/Cubical/Data/Vec/NAry.agda).
+    Checking Cubical.Foundations.Pointed.Base ($RUN/cubical/Cubical/Foundations/Pointed/Base.agda).
+   Checking Cubical.Data.Prod.Base ($RUN/cubical/Cubical/Data/Prod/Base.agda).
+ Checking Cubical.HITs.Pushout.Base ($RUN/cubical/Cubical/HITs/Pushout/Base.agda).
+  Checking Cubical.Foundations.Pointed ($RUN/cubical/Cubical/Foundations/Pointed.agda).
+   Checking Cubical.Foundations.Pointed.Properties ($RUN/cubical/Cubical/Foundations/Pointed/Properties.agda).
+   Checking Cubical.Foundations.Pointed.FunExt ($RUN/cubical/Cubical/Foundations/Pointed/FunExt.agda).
+    Checking Cubical.Foundations.Pointed.Homotopy ($RUN/cubical/Cubical/Foundations/Pointed/Homotopy.agda).
+     Checking Cubical.Foundations.Equiv.Fiberwise ($RUN/cubical/Cubical/Foundations/Equiv/Fiberwise.agda).
+      Checking Cubical.Foundations.Equiv.Properties ($RUN/cubical/Cubical/Foundations/Equiv/Properties.agda).
+     Checking Cubical.Homotopy.Base ($RUN/cubical/Cubical/Homotopy/Base.agda).
+   Checking Cubical.Foundations.Pointed.Homogeneous ($RUN/cubical/Cubical/Foundations/Pointed/Homogeneous.agda).
+    Checking Cubical.Structures.Pointed ($RUN/cubical/Cubical/Structures/Pointed.agda).
+     Checking Cubical.Foundations.SIP ($RUN/cubical/Cubical/Foundations/SIP.agda).
+  Checking Cubical.HITs.Susp.Base ($RUN/cubical/Cubical/HITs/Susp/Base.agda).
+   Checking Cubical.Data.Bool ($RUN/cubical/Cubical/Data/Bool.agda).
+    Checking Cubical.Data.Bool.Properties ($RUN/cubical/Cubical/Data/Bool/Properties.agda).
+     Checking Cubical.Functions.Involution ($RUN/cubical/Cubical/Functions/Involution.agda).
+     Checking Cubical.Data.Sum ($RUN/cubical/Cubical/Data/Sum.agda).
+      Checking Cubical.Data.Sum.Properties ($RUN/cubical/Cubical/Data/Sum/Properties.agda).
+       Checking Cubical.Functions.Embedding ($RUN/cubical/Cubical/Functions/Embedding.agda).
+        Checking Cubical.Foundations.Powerset ($RUN/cubical/Cubical/Foundations/Powerset.agda).
+        Checking Cubical.Functions.Fibration ($RUN/cubical/Cubical/Functions/Fibration.agda).
+        Checking Cubical.Structures.Axioms ($RUN/cubical/Cubical/Structures/Axioms.agda).
+   Checking Cubical.HITs.S1 ($RUN/cubical/Cubical/HITs/S1.agda).
+    Checking Cubical.HITs.S1.Base ($RUN/cubical/Cubical/HITs/S1/Base.agda).
+     Checking Cubical.Data.Int ($RUN/cubical/Cubical/Data/Int.agda).
+      Checking Cubical.Data.Int.Base ($RUN/cubical/Cubical/Data/Int/Base.agda).
+       Checking Cubical.Data.Fin.Base ($RUN/cubical/Cubical/Data/Fin/Base.agda).
+        Checking Cubical.Data.Nat.Order ($RUN/cubical/Cubical/Data/Nat/Order.agda).
+         Checking Cubical.Induction.WellFounded ($RUN/cubical/Cubical/Induction/WellFounded.agda).
+        Checking Cubical.Data.Nat.Order.Inductive ($RUN/cubical/Cubical/Data/Nat/Order/Inductive.agda).
+      Checking Cubical.Data.Int.Properties ($RUN/cubical/Cubical/Data/Int/Properties.agda).
+       Checking Cubical.Data.Fin.Properties ($RUN/cubical/Cubical/Data/Fin/Properties.agda).
+        Checking Cubical.Functions.Surjection ($RUN/cubical/Cubical/Functions/Surjection.agda).
+         Checking Cubical.HITs.PropositionalTruncation ($RUN/cubical/Cubical/HITs/PropositionalTruncation.agda).
+          Checking Cubical.HITs.PropositionalTruncation.Properties ($RUN/cubical/Cubical/HITs/PropositionalTruncation/Properties.agda).
+           Checking Cubical.Data.FinData ($RUN/cubical/Cubical/Data/FinData.agda).
+            Checking Cubical.Data.FinData.Properties ($RUN/cubical/Cubical/Data/FinData/Properties.agda).
+             Checking Cubical.Data.Maybe ($RUN/cubical/Cubical/Data/Maybe.agda).
+              Checking Cubical.Data.Maybe.Properties ($RUN/cubical/Cubical/Data/Maybe/Properties.agda).
+          Checking Cubical.HITs.PropositionalTruncation.MagicTrick ($RUN/cubical/Cubical/HITs/PropositionalTruncation/MagicTrick.agda).
+        Checking Cubical.Algebra.AbGroup.Base ($RUN/cubical/Cubical/Algebra/AbGroup/Base.agda).
+         Checking Cubical.Algebra.Monoid ($RUN/cubical/Cubical/Algebra/Monoid.agda).
+          Checking Cubical.Algebra.Monoid.Base ($RUN/cubical/Cubical/Algebra/Monoid/Base.agda).
+           Checking Cubical.Algebra.Semigroup ($RUN/cubical/Cubical/Algebra/Semigroup.agda).
+            Checking Cubical.Algebra.Semigroup.Base ($RUN/cubical/Cubical/Algebra/Semigroup/Base.agda).
+             Checking Cubical.Reflection.RecordEquiv ($RUN/cubical/Cubical/Reflection/RecordEquiv.agda).
+              Checking Cubical.Data.List ($RUN/cubical/Cubical/Data/List.agda).
+               Checking Cubical.Data.List.Properties ($RUN/cubical/Cubical/Data/List/Properties.agda).
+                Checking Cubical.HITs.SetTruncation ($RUN/cubical/Cubical/HITs/SetTruncation.agda).
+                 Checking Cubical.HITs.SetTruncation.Base ($RUN/cubical/Cubical/HITs/SetTruncation/Base.agda).
+                 Checking Cubical.HITs.SetTruncation.Properties ($RUN/cubical/Cubical/HITs/SetTruncation/Properties.agda).
+             Checking Cubical.Displayed.Base ($RUN/cubical/Cubical/Displayed/Base.agda).
+              Checking Cubical.Relation.Binary ($RUN/cubical/Cubical/Relation/Binary.agda).
+               Checking Cubical.Relation.Binary.Base ($RUN/cubical/Cubical/Relation/Binary/Base.agda).
+                Checking Cubical.Functions.Logic ($RUN/cubical/Cubical/Functions/Logic.agda).
+                Checking Cubical.HITs.SetQuotients.Base ($RUN/cubical/Cubical/HITs/SetQuotients/Base.agda).
+               Checking Cubical.Relation.Binary.Properties ($RUN/cubical/Cubical/Relation/Binary/Properties.agda).
+             Checking Cubical.Displayed.Auto ($RUN/cubical/Cubical/Displayed/Auto.agda).
+              Checking Cubical.Displayed.Subst ($RUN/cubical/Cubical/Displayed/Subst.agda).
+              Checking Cubical.Displayed.Morphism ($RUN/cubical/Cubical/Displayed/Morphism.agda).
+              Checking Cubical.Displayed.Constant ($RUN/cubical/Cubical/Displayed/Constant.agda).
+              Checking Cubical.Displayed.Function ($RUN/cubical/Cubical/Displayed/Function.agda).
+               Checking Cubical.Functions.Implicit ($RUN/cubical/Cubical/Functions/Implicit.agda).
+               Checking Cubical.Displayed.Sigma ($RUN/cubical/Cubical/Displayed/Sigma.agda).
+              Checking Cubical.Displayed.Generic ($RUN/cubical/Cubical/Displayed/Generic.agda).
+              Checking Cubical.Displayed.Unit ($RUN/cubical/Cubical/Displayed/Unit.agda).
+              Checking Cubical.Displayed.Universe ($RUN/cubical/Cubical/Displayed/Universe.agda).
+             Checking Cubical.Displayed.Record ($RUN/cubical/Cubical/Displayed/Record.agda).
+              Checking Cubical.Displayed.Properties ($RUN/cubical/Cubical/Displayed/Properties.agda).
+              Checking Cubical.Displayed.Prop ($RUN/cubical/Cubical/Displayed/Prop.agda).
+         Checking Cubical.Algebra.CommMonoid ($RUN/cubical/Cubical/Algebra/CommMonoid.agda).
+          Checking Cubical.Algebra.CommMonoid.Base ($RUN/cubical/Cubical/Algebra/CommMonoid/Base.agda).
+          Checking Cubical.Algebra.CommMonoid.Properties ($RUN/cubical/Cubical/Algebra/CommMonoid/Properties.agda).
+         Checking Cubical.Algebra.Group ($RUN/cubical/Cubical/Algebra/Group.agda).
+          Checking Cubical.Algebra.Group.Base ($RUN/cubical/Cubical/Algebra/Group/Base.agda).
+          Checking Cubical.Algebra.Group.Properties ($RUN/cubical/Cubical/Algebra/Group/Properties.agda).
+         Checking Cubical.Algebra.Group.Morphisms ($RUN/cubical/Cubical/Algebra/Group/Morphisms.agda).
+          Checking Cubical.Algebra.Group.DirProd ($RUN/cubical/Cubical/Algebra/Group/DirProd.agda).
+         Checking Cubical.Algebra.Group.MorphismProperties ($RUN/cubical/Cubical/Algebra/Group/MorphismProperties.agda).
+    Checking Cubical.HITs.S1.Properties ($RUN/cubical/Cubical/HITs/S1/Properties.agda).
+   Checking Cubical.HITs.S2.Base ($RUN/cubical/Cubical/HITs/S2/Base.agda).
+   Checking Cubical.HITs.S3 ($RUN/cubical/Cubical/HITs/S3.agda).
+    Checking Cubical.HITs.S3.Base ($RUN/cubical/Cubical/HITs/S3/Base.agda).
+ Checking HopfInvariantOne.Geometry.ColoredJoinAttachmentPresentation ($RUN/project/HopfInvariantOne/Geometry/ColoredJoinAttachmentPresentation.agda).
+ Checking HopfInvariantOne.Geometry.ColoredJoinAttachmentRealization ($RUN/project/HopfInvariantOne/Geometry/ColoredJoinAttachmentRealization.agda).
+  Checking HopfInvariantOne.Geometry.ColoredJoinAttachmentPushout ($RUN/project/HopfInvariantOne/Geometry/ColoredJoinAttachmentPushout.agda).
+   Checking HopfInvariantOne.Geometry.ColoredJoinAttachmentFaces ($RUN/project/HopfInvariantOne/Geometry/ColoredJoinAttachmentFaces.agda).
+    Checking HopfInvariantOne.Geometry.ColoredJoinAttachment ($RUN/project/HopfInvariantOne/Geometry/ColoredJoinAttachment.agda).
+   Checking HopfInvariantOne.Geometry.ColoredJoinAttachmentConeExtension ($RUN/project/HopfInvariantOne/Geometry/ColoredJoinAttachmentConeExtension.agda).
+
+$RUN/project/HopfInvariantOne/Geometry/ColoredJoinAttachmentConeExtension.agda:10.41-79: warning: -W[no]ModuleDoesntExport
+The module Cubical.Foundations.HLevels doesn't export the
+following:
+  isContr→isProp
+when scope checking the declaration
+  open import Cubical.Foundations.HLevels using (isContrRetract;
+                                                 isContr→isProp)
+
+———— All done; warnings encountered ————————————————————————
+
+$RUN/project/HopfInvariantOne/Geometry/ColoredJoinAttachmentConeExtension.agda:10.41-79: warning: -W[no]ModuleDoesntExport
+The module Cubical.Foundations.HLevels doesn't export the
+following:
+  isContr→isProp
+when scope checking the declaration
+  open import Cubical.Foundations.HLevels using (isContrRetract;
+                                                 isContr→isProp)

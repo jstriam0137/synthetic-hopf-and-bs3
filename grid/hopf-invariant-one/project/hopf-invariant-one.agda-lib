@@ -1,0 +1,3 @@
+name: hopf-invariant-one
+include: .
+flags: --safe --cubical --guardedness

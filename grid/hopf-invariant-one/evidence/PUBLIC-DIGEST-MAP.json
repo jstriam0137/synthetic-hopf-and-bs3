@@ -1,0 +1,326 @@
+{
+  "Hopf.Carriers.Evaluation.CarrierExtensionDataEvaluation15.dot": {
+    "original_sha256": "e142bf2ca609f8ff2f9453c28eb601cbcad80d3306d2e1263ad012b360780b92",
+    "published_sha256": "e142bf2ca609f8ff2f9453c28eb601cbcad80d3306d2e1263ad012b360780b92"
+  },
+  "Hopf.Carriers.Evaluation.CarrierExtensionDataEvaluation15.log": {
+    "original_sha256": "132b6d254681ce28085a2db076f348b260810da11bc338e8ba9c1f5c6f9753d4",
+    "published_sha256": "9f9719d2a51f58e1a285ea1e6600ef0f5d67b2d7561d6b2c4921e250b239a82b"
+  },
+  "Hopf.Carriers.RankBounded.CanonicalEvaluation8.dot": {
+    "original_sha256": "71534079f0692ace5ebe475ed86b621befb3f382d7a096a8d5602c793b073edf",
+    "published_sha256": "71534079f0692ace5ebe475ed86b621befb3f382d7a096a8d5602c793b073edf"
+  },
+  "Hopf.Carriers.RankBounded.CanonicalEvaluation8.log": {
+    "original_sha256": "a108f3d43c60aa3d10bd0346287b04ee89a88eb20f8b5c445527f2a440819ff9",
+    "published_sha256": "16e0688c68dc986461b6045ccff0d10d3bb6ebb7c20a23e25217e07abaafe962"
+  },
+  "Hopf.Cochains.UniformGridMultiplication.dot": {
+    "original_sha256": "a072f385e20bf0a0eaf65135f9962de326168b1ef261eedd3ac751e3ab4b1e84",
+    "published_sha256": "a072f385e20bf0a0eaf65135f9962de326168b1ef261eedd3ac751e3ab4b1e84"
+  },
+  "Hopf.Cochains.UniformGridMultiplication.log": {
+    "original_sha256": "31d15e98c5ed4e2b9faa061c71b56e1efca8dcf800b460b90e0f2e95136c45ca",
+    "published_sha256": "bffb86b0f136d86f578a91197457c36ee5f3fc8f82236b0636d7064aabb58c14"
+  },
+  "Hopf.Spheres.Octonionic.dot": {
+    "original_sha256": "488d4a1c72e9a3e212439775d37837e157c478b52fa9b3e2acbefface163605c",
+    "published_sha256": "488d4a1c72e9a3e212439775d37837e157c478b52fa9b3e2acbefface163605c"
+  },
+  "Hopf.Spheres.Octonionic.log": {
+    "original_sha256": "4bb88b3254ffa4e962aeb9141f758be18cca729e0dd96fdc6c3eb2c96c4b0c40",
+    "published_sha256": "23b48aaf8b40c90271e3ed536d1d9b38535c96ca708f4e07dac52e48a3abdd2e"
+  },
+  "Hopf.Spheres.UnitSectionsThroughRefinement8.dot": {
+    "original_sha256": "11b28726209c4144da5add3ececdf4c4b3df1e3334904d7ea6a3431e26102f4c",
+    "published_sha256": "11b28726209c4144da5add3ececdf4c4b3df1e3334904d7ea6a3431e26102f4c"
+  },
+  "Hopf.Spheres.UnitSectionsThroughRefinement8.log": {
+    "original_sha256": "8a1e03e541166208c239aecbcfa6c3d7e17761985dd4ee19cebe48b58fc18fe5",
+    "published_sha256": "d5c92cb89dc2188d44feb6f0160ddbaa9946c9070ead0da6a0f94690a285d578"
+  },
+  "HopfInvariantOne.Continuation.AdjacentExtVanishing.dot": {
+    "original_sha256": "5eae5bb258ca561fc7ede711f33f8339b0b13e550a646d38cc36891a2c8f698f",
+    "published_sha256": "5eae5bb258ca561fc7ede711f33f8339b0b13e550a646d38cc36891a2c8f698f"
+  },
+  "HopfInvariantOne.Continuation.AdjacentExtVanishing.log": {
+    "original_sha256": "ee79d9a3f8e4c155e502457c0e7ac1057ceae7445578fceaba7d2bc0bd2817d3",
+    "published_sha256": "1b759981a9e7110a36b61847e781408fb1891d7f697e299ef33212edae924da3"
+  },
+  "HopfInvariantOne.Continuation.CanonicalDiagonalWindow.dot": {
+    "original_sha256": "60bce9348d8814979968a76b79a8d1d2ef4f89016d87f2db1322b2646d159356",
+    "published_sha256": "60bce9348d8814979968a76b79a8d1d2ef4f89016d87f2db1322b2646d159356"
+  },
+  "HopfInvariantOne.Continuation.CanonicalDiagonalWindow.log": {
+    "original_sha256": "4483b31d0ac30ab458e3bc2b2630039a1c4613933ac35676721c92b018dba5e7",
+    "published_sha256": "19b1ed8f2f90c93bdd27032bbe193b321836a956964a495106a7ecc1032d4749"
+  },
+  "HopfInvariantOne.Continuation.CanonicalRightAxisRead.dot": {
+    "original_sha256": "7544a559627b2c2f81d6974e69503d267f56a7998ecb38cebad4573e4f9f4774",
+    "published_sha256": "7544a559627b2c2f81d6974e69503d267f56a7998ecb38cebad4573e4f9f4774"
+  },
+  "HopfInvariantOne.Continuation.CanonicalRightAxisRead.log": {
+    "original_sha256": "d8d994095332a51f19f24a3a1a6454d7f6d967a606cb4b49d4d7bc08d173d171",
+    "published_sha256": "80f9c3366537b7860d66cd8d0b5d7cc6198634e3a025763fafcd0880378a4fa0"
+  },
+  "HopfInvariantOne.Continuation.CanonicalSuspendedBarPair.dot": {
+    "original_sha256": "aa93679dfa2bd179d70c7294ea12dcff43782f324c6c3def14d94ee56ca6ef69",
+    "published_sha256": "aa93679dfa2bd179d70c7294ea12dcff43782f324c6c3def14d94ee56ca6ef69"
+  },
+  "HopfInvariantOne.Continuation.CanonicalSuspendedBarPair.log": {
+    "original_sha256": "4b8991b738513eed5bf8e744474f61db61d1c2a5fc3ec34985ead11ad0c531ff",
+    "published_sha256": "dd0eb689d6e9e4322de1b25ea211103132b8b3b1675df0c076a2a26a4978e1ba"
+  },
+  "HopfInvariantOne.Continuation.ConvolutionBarHomotopyEvaluation.dot": {
+    "original_sha256": "200ae08220bcb1d8d27ca2c9fc74f574d2d6cd0586d8362776fde0e444b105f5",
+    "published_sha256": "200ae08220bcb1d8d27ca2c9fc74f574d2d6cd0586d8362776fde0e444b105f5"
+  },
+  "HopfInvariantOne.Continuation.ConvolutionBarHomotopyEvaluation.log": {
+    "original_sha256": "294cf2abf623135c30447fae4b1db252411354e7b5fa9d52c9f23fde9b5a3b31",
+    "published_sha256": "573ebac97e368a5331411cf199b61e3ee699e8d2ae2683515b7d2c01f5bd13bc"
+  },
+  "HopfInvariantOne.Continuation.DyadicSlantedCappedAugmentation.dot": {
+    "original_sha256": "e82572cdd4f9f7140055414829ac9c0fdcf57697ae306e8716404c4ea20ac5e4",
+    "published_sha256": "e82572cdd4f9f7140055414829ac9c0fdcf57697ae306e8716404c4ea20ac5e4"
+  },
+  "HopfInvariantOne.Continuation.DyadicSlantedCappedAugmentation.log": {
+    "original_sha256": "3f8d0ee4a02a5fb1df97602839bca32f57da13bcd40fc2a8e07a6f80ca331cfb",
+    "published_sha256": "3a311a31546337ddc8fa2cabecd39101236f4c87557947a9c6eb1181a5b1724f"
+  },
+  "HopfInvariantOne.Continuation.NativeCartesianLeftRead.dot": {
+    "original_sha256": "e4553280d002eb92446b11428f8112117d7a5758bcf7241d2c3735f15d024baa",
+    "published_sha256": "e4553280d002eb92446b11428f8112117d7a5758bcf7241d2c3735f15d024baa"
+  },
+  "HopfInvariantOne.Continuation.NativeCartesianLeftRead.log": {
+    "original_sha256": "29e54e83844c8a44bd6bc38f813b183a69283cfbed328775a77dd360ccbc8414",
+    "published_sha256": "25b35f79170379d2c4100ba17f5eb59e4d6e0a878ca501291f43e632cafd6467"
+  },
+  "HopfInvariantOne.Continuation.SmashStaircaseCohomology.dot": {
+    "original_sha256": "bc092d238f9938a4498606920f6f88c85fc14f0a50457572447b3a763b1fb647",
+    "published_sha256": "bc092d238f9938a4498606920f6f88c85fc14f0a50457572447b3a763b1fb647"
+  },
+  "HopfInvariantOne.Continuation.SmashStaircaseCohomology.log": {
+    "original_sha256": "47068302bb3e9f4ad51d4b027d4e9858e98169c7260cd93e98e884bcd65ccb5e",
+    "published_sha256": "c22c052c733ea27620a1c8eeb1d9d5c792cb859a26e468c630d9977ad6469421"
+  },
+  "HopfInvariantOne.Continuation.SphericalHopfInvariantOne.dot": {
+    "original_sha256": "eb684af19afe1155c524c03d1c53d1477d1ff7746e31bda9320061b09fd06d06",
+    "published_sha256": "eb684af19afe1155c524c03d1c53d1477d1ff7746e31bda9320061b09fd06d06"
+  },
+  "HopfInvariantOne.Continuation.SphericalHopfInvariantOne.log": {
+    "original_sha256": "4b2c5f782f23cb75134badc5a9e52cf576b2e39ec7b2850e2d9be4da32e138c3",
+    "published_sha256": "e59e021fd230a08b6213529b79b5bcfabba533fc9859585f1b8f95adf59961b3"
+  },
+  "HopfInvariantOne.Continuation.StaircaseCartesianRawHead.dot": {
+    "original_sha256": "ec49c71b4937fb6e9e41c7a24793690fe02a9976d674961b021afb7565819c3e",
+    "published_sha256": "ec49c71b4937fb6e9e41c7a24793690fe02a9976d674961b021afb7565819c3e"
+  },
+  "HopfInvariantOne.Continuation.StaircaseCartesianRawHead.log": {
+    "original_sha256": "f0362d67f966388ea3630fbeff723a04fe0d11346660647de80740ce1b58338d",
+    "published_sha256": "7ff610c06336b89fd6424ce6dbfd1535873b201b4b35f7f1d37e21e517728ab5"
+  },
+  "HopfInvariantOne.Continuation.StaircaseSphericalChainMap.dot": {
+    "original_sha256": "20e387dd9cc14092e4b0373bca454b6448324b2f9c92b3611d23e9aec51e0166",
+    "published_sha256": "20e387dd9cc14092e4b0373bca454b6448324b2f9c92b3611d23e9aec51e0166"
+  },
+  "HopfInvariantOne.Continuation.StaircaseSphericalChainMap.log": {
+    "original_sha256": "eed7b821e9b97f790058fc1fdd398467cf93036a7c9ef7399a7ea847ed6caecc",
+    "published_sha256": "a180edd6ee014df6d06e81200e93194546188d0ba32a90ea82f56867d7b6e70f"
+  },
+  "HopfInvariantOne.Continuation.WangAdjacentProductWindow.dot": {
+    "original_sha256": "efa454273aa6aa1f74987007cb18d9306b40f216474a0ac3c08dad13e6070af4",
+    "published_sha256": "efa454273aa6aa1f74987007cb18d9306b40f216474a0ac3c08dad13e6070af4"
+  },
+  "HopfInvariantOne.Continuation.WangAdjacentProductWindow.log": {
+    "original_sha256": "569217e4742fd38b5bbabbc967be3599e44dfb4f894321af879697c9a206190a",
+    "published_sha256": "921a4843eb1468c9c571e6c23025c7c6ea87ff1b2349cdc575edf111080e7956"
+  },
+  "HopfInvariantOne.Continuation.WangAdjacentSphericalStep.dot": {
+    "original_sha256": "0cfc404254b91d33648f8f4bfd66cf9eb2131c5341182fdaf9001e9a8ed07089",
+    "published_sha256": "0cfc404254b91d33648f8f4bfd66cf9eb2131c5341182fdaf9001e9a8ed07089"
+  },
+  "HopfInvariantOne.Continuation.WangAdjacentSphericalStep.log": {
+    "original_sha256": "313d05ee5d1a9e14f5a9f20015359512f3470155ddfd37edf5091722b2a77d66",
+    "published_sha256": "2c792122268dca9ba3944b1657227b69ec98d0b84feed134fea8e9e83f445c32"
+  },
+  "HopfInvariantOne.Continuation.WangCutoffBase.dot": {
+    "original_sha256": "69903163d2b120e7a2e280967528163147683c7e590160d434df1e7abd9cbb64",
+    "published_sha256": "69903163d2b120e7a2e280967528163147683c7e590160d434df1e7abd9cbb64"
+  },
+  "HopfInvariantOne.Continuation.WangCutoffBase.log": {
+    "original_sha256": "e9f624fbc0047410453f97aa382d6b6200c458ef6b269a6238aabec8f1101760",
+    "published_sha256": "7a2ce032c2bc538db861de151a1e9de9eab3b1cb0323d5d2b15592822ca7fb70"
+  },
+  "HopfInvariantOne.Continuation.WangNativeLeftVanishing.dot": {
+    "original_sha256": "9496d0e9ce3be7f0dd814a7a83da5347f2d410dc2cc3c8a8234389534a327a9b",
+    "published_sha256": "9496d0e9ce3be7f0dd814a7a83da5347f2d410dc2cc3c8a8234389534a327a9b"
+  },
+  "HopfInvariantOne.Continuation.WangNativeLeftVanishing.log": {
+    "original_sha256": "689834dd80d6a45be8c658f8de5cb1ff1f85ad03a08b41fe166400eb76196b00",
+    "published_sha256": "5571d22b01a5994cd5e466b05f0270dcce3facaa61deea1399cf557ce0a0b342"
+  },
+  "HopfInvariantOne.Continuation.WangQuarticBarCycle.dot": {
+    "original_sha256": "3c80b2d656445135a1664e8c9f806178cb9f5f067f20d3d0452a308f13065fd3",
+    "published_sha256": "3c80b2d656445135a1664e8c9f806178cb9f5f067f20d3d0452a308f13065fd3"
+  },
+  "HopfInvariantOne.Continuation.WangQuarticBarCycle.log": {
+    "original_sha256": "5f7185e99b57c66867b7e22f4d05c704144ca6ac13bf4933620974488f30e966",
+    "published_sha256": "b421bbff3cc64ea32620da381e6e48ad7b4b82baed0f7739f4fd1c46c906abb5"
+  },
+  "HopfInvariantOne.Geometry.CanonicalSixStageDetectedMilnorHit.dot": {
+    "original_sha256": "35e054d25a691a9bf8e320126b8e43ec731d64704daf99a31f248e1d85b1f10f",
+    "published_sha256": "35e054d25a691a9bf8e320126b8e43ec731d64704daf99a31f248e1d85b1f10f"
+  },
+  "HopfInvariantOne.Geometry.CanonicalSixStageDetectedMilnorHit.log": {
+    "original_sha256": "15b2b0b5f0837ec13b9813c56de69aff0a4dab6afa05f1d437efd96f307c1283",
+    "published_sha256": "3077e80d5dc06fc04302bb973f172e76321bab07d57709bf88d26c9d936cb117"
+  },
+  "HopfInvariantOne.Geometry.CanonicalSphereAdamsTower.dot": {
+    "original_sha256": "953eca44fc8f1ab49296937116a4448fb61f9d36aac401a78f6b4b7eb026a328",
+    "published_sha256": "953eca44fc8f1ab49296937116a4448fb61f9d36aac401a78f6b4b7eb026a328"
+  },
+  "HopfInvariantOne.Geometry.CanonicalSphereAdamsTower.log": {
+    "original_sha256": "ecff79b2ba0c5994e5c1239d6133a93a7496c2eb0f17568a4a93201418f40f99",
+    "published_sha256": "4621548b11a77bf8bc472821d475cdae3ee5561e6cabbf39db66497a71f872ae"
+  },
+  "HopfInvariantOne.Geometry.ChosenSecondContraction.dot": {
+    "original_sha256": "b2e94ec67515f551abd832de48026570d1457c24fa0b0c304c56a33455e1b6ea",
+    "published_sha256": "b2e94ec67515f551abd832de48026570d1457c24fa0b0c304c56a33455e1b6ea"
+  },
+  "HopfInvariantOne.Geometry.ChosenSecondContraction.log": {
+    "original_sha256": "e85b68a500767356bf82d54d7fd1ed9d7a2cb8f1b90c5d25f42a4cef7edb6b55",
+    "published_sha256": "c1b46a7af5f3cf7143b931fafb0605ff6d7d4b54b196108740c5ac9f093352cd"
+  },
+  "HopfInvariantOne.Geometry.ColoredJoinAttachmentUpdate.dot": {
+    "original_sha256": "306081c8e6d2606a397e40a521366af2f7531373a16b21b2831de259ed62ae02",
+    "published_sha256": "306081c8e6d2606a397e40a521366af2f7531373a16b21b2831de259ed62ae02"
+  },
+  "HopfInvariantOne.Geometry.ColoredJoinAttachmentUpdate.log": {
+    "original_sha256": "492a9058a66d9d680b409c93c1f3f01b53325bc16da81a2beda366b38a1bfa0e",
+    "published_sha256": "63f4250ddd9bcdcdfc537173b238bfe0cac4a7252ed5cd19c772536f8220fe0a"
+  },
+  "HopfInvariantOne.Geometry.ColoredJoinGeometricMatrixModel.dot": {
+    "original_sha256": "759db3c6f845c470f4fa253dbeda3d5ed8ffe44b037afb1321f2b0909f2fbbe7",
+    "published_sha256": "759db3c6f845c470f4fa253dbeda3d5ed8ffe44b037afb1321f2b0909f2fbbe7"
+  },
+  "HopfInvariantOne.Geometry.ColoredJoinGeometricMatrixModel.log": {
+    "original_sha256": "8484ea73e021f7402fd8279e65e2656d6f688c7777e84f5a8dffd263aaf503a7",
+    "published_sha256": "8c44bff18643d6ddf96b87159ad55c91d7b5c49702684e16ae9bec93a06455a3"
+  },
+  "HopfInvariantOne.Geometry.EMAdmissiblePrimitiveSlice.dot": {
+    "original_sha256": "23bc5444c418a75c7e238c20dcfbc9a48e684d2c6ff03cae049e871c5f1edcb2",
+    "published_sha256": "23bc5444c418a75c7e238c20dcfbc9a48e684d2c6ff03cae049e871c5f1edcb2"
+  },
+  "HopfInvariantOne.Geometry.EMAdmissiblePrimitiveSlice.log": {
+    "original_sha256": "90015c4d4b5f2154bfda930a98bebec36256e2cda46d1079bd554409dcff720b",
+    "published_sha256": "0d47112a403992d149b63be53a1f8b92644b48842cf2ef0215dc3194b56f533e"
+  },
+  "HopfInvariantOne.Geometry.EMAdmissibleRowEquation.dot": {
+    "original_sha256": "4f99b8b14817946d7c4a5f1a922545339c1b1010e049e2dfcef41c66f5b2777f",
+    "published_sha256": "4f99b8b14817946d7c4a5f1a922545339c1b1010e049e2dfcef41c66f5b2777f"
+  },
+  "HopfInvariantOne.Geometry.EMAdmissibleRowEquation.log": {
+    "original_sha256": "8c454ea1f985affe32d2fa525e693c0668669114f62b205c9e51869fba89c3ab",
+    "published_sha256": "2d58fbc10a6129124b4958e4d57f13c933090db20d07d72614dc12446a6bdd67"
+  },
+  "HopfInvariantOne.Geometry.FiniteJoinFifteenExclusion.dot": {
+    "original_sha256": "2af4098fec1e97cf68e4a14ab5612b54d84d55ad4b7ba4c4c319d5dc126ef65e",
+    "published_sha256": "2af4098fec1e97cf68e4a14ab5612b54d84d55ad4b7ba4c4c319d5dc126ef65e"
+  },
+  "HopfInvariantOne.Geometry.FiniteJoinFifteenExclusion.log": {
+    "original_sha256": "2dc16d3c40e86752df631171ae530d62dcf7191b987906d2e6e74ac734b3842c",
+    "published_sha256": "e7880079cb026062fc29e0e9c6fab53f3ad594e4802172737007c79d535685e7"
+  },
+  "HopfInvariantOne.Geometry.FiniteSecondMilnorReadInjection.dot": {
+    "original_sha256": "9d454e6dd3bcea41a60007a9f2795f555397e6f31e13095f933243539b4ff99e",
+    "published_sha256": "9d454e6dd3bcea41a60007a9f2795f555397e6f31e13095f933243539b4ff99e"
+  },
+  "HopfInvariantOne.Geometry.FiniteSecondMilnorReadInjection.log": {
+    "original_sha256": "819b4c9e2f4aae501cb58343ea0f1b520f2757e1a494fb6e5154502dc525e8a6",
+    "published_sha256": "5f3664aa0adf52ab96939cd1c380a84a7de7123a26e3ec7237c7d069f29b3597"
+  },
+  "HopfInvariantOne.Serre.AdmissibleFiberMaskWindow.dot": {
+    "original_sha256": "935a61c4d27b998deb4ad9f32e383390e557ed40beae49a70be3c71ab750cf98",
+    "published_sha256": "935a61c4d27b998deb4ad9f32e383390e557ed40beae49a70be3c71ab750cf98"
+  },
+  "HopfInvariantOne.Serre.AdmissibleFiberMaskWindow.log": {
+    "original_sha256": "09fa207b68a9feae4f0d238b4ef4ade0d4290ac23ccc0e65e1f59a119e09a169",
+    "published_sha256": "1f0b36d19f2383a5ec7e715c78b373787f3f4ce6a0f25f90ba08bc6b5abf1cce"
+  },
+  "HopfInvariantOne.SteenrodSource.CoefficientShifts.dot": {
+    "original_sha256": "53a55afb12ca83ca7bee7292187b31b6d75e99249bdd834072a3fedb5a90625a",
+    "published_sha256": "53a55afb12ca83ca7bee7292187b31b6d75e99249bdd834072a3fedb5a90625a"
+  },
+  "HopfInvariantOne.SteenrodSource.CoefficientShifts.log": {
+    "original_sha256": "da3c14aa4d120980b7eeff11c06674f73b5a8824f8056b0181fcafbc299e52b0",
+    "published_sha256": "7735aa2a22f383a051af68b0ff028f96ccd3739c294efa98d6cff496e6aa1073"
+  },
+  "SphericalDimensionClient.dot": {
+    "original_sha256": "3989be5fbb74e30dc389214f960f2e85a2997639917fe85a1a6d52a00124bff3",
+    "published_sha256": "3989be5fbb74e30dc389214f960f2e85a2997639917fe85a1a6d52a00124bff3"
+  },
+  "SphericalDimensionClient.log": {
+    "original_sha256": "772bbe199d5a7aa8a76e649b0a85d01876bdd529b446ab8770875ca032ee63e9",
+    "published_sha256": "2e45d682cff80927ab3294b658d86c89082052d4ab295df27f73b20cd1afc049"
+  },
+  "endpoint-closure.json": {
+    "original_sha256": "2e7172e9a92169cdc03f069906b7002b923ac4e92a3619c8ddeca3703587a08b",
+    "published_sha256": "072afa261c295f75591035f1592905405600581e97a277daa9306961076d9c76"
+  },
+  "host-after.json": {
+    "original_sha256": "1d678cbf997b98b7a7a19b70681c4a8c14518dea41263394605f00b4a2d1159b",
+    "published_sha256": "1d678cbf997b98b7a7a19b70681c4a8c14518dea41263394605f00b4a2d1159b"
+  },
+  "host-before.json": {
+    "original_sha256": "e98a3872af7374101d20fdda857fdedf4168d1d508b9e23d10f012aa91606f36",
+    "published_sha256": "e98a3872af7374101d20fdda857fdedf4168d1d508b9e23d10f012aa91606f36"
+  },
+  "modules.json": {
+    "original_sha256": "d1fd9898dbb8da20556a939d8cc26ed27b9c524108b8c73661d3dfa965f05cbc",
+    "published_sha256": "fa5ae6b9338284b172fa41955dac63b59356a586858143db961e179fc3f810ae"
+  },
+  "original-driver/replay.py.txt": {
+    "original_sha256": "bc92117e65c1b1b291bf8f5cbc43c4cf69a8a4f38aa084b95fa2f84f17931821",
+    "published_sha256": "bc92117e65c1b1b291bf8f5cbc43c4cf69a8a4f38aa084b95fa2f84f17931821"
+  },
+  "original-driver/replay_classification.py.txt": {
+    "original_sha256": "48a98fed98722a52e7b7b56c6245eb7948f0ac44d8005dcbe2f5f56858840e7a",
+    "published_sha256": "38c2445799451fd8ddf3f43ba4c615cecd96d5c18cd8da9a76bfc93f7988e412"
+  },
+  "pins.json": {
+    "original_sha256": "b1e7556512e08e97617ee53a546261ee945cb564cfabfc013d9ecc76410cc527",
+    "published_sha256": "4252e7c4bbccaee954e619b529e8905f21c7751e330afc1bae3255bbba877425"
+  },
+  "plan.json": {
+    "original_sha256": "b084183237138111c3fa87c9385055a3d391a9a4852f78c9503461eec5ee1262",
+    "published_sha256": "b084183237138111c3fa87c9385055a3d391a9a4852f78c9503461eec5ee1262"
+  },
+  "preflight-audit-summary.json": {
+    "original_sha256": "c8b955de7063ef05ca0781fe990ed9c33873a162c7b988aa4f094f705ae3967c",
+    "published_sha256": "c8b955de7063ef05ca0781fe990ed9c33873a162c7b988aa4f094f705ae3967c"
+  },
+  "preflight-foundations.json": {
+    "original_sha256": "ccd32ee0d2dd80b6b85039f835938a0b73a73bb775299f3630d756ebc33515fd",
+    "published_sha256": "98d1e858c412f14c8aa92d9b4ee663c303c27a3c8f46e19808f9bb6d64daa1e9"
+  },
+  "receipt.json": {
+    "original_sha256": "4922fb677ee6d210b8c25c331947ff1bd3f95ed3c111df9d925b5d4e56e11c83",
+    "published_sha256": "bf6ec98864663a46c0255d9a8b0c675b1745883442a11c0fb5bf8d9ad68e6e81"
+  },
+  "resources.csv": {
+    "original_sha256": "0eccd70e06ac33e5f65a5b91625c3f3d26ac1f9935cc2b3e55fffb8070e10888",
+    "published_sha256": "0eccd70e06ac33e5f65a5b91625c3f3d26ac1f9935cc2b3e55fffb8070e10888"
+  },
+  "sources.json": {
+    "original_sha256": "a1ed213b29a632e4a8023682456f4b31c0f67d17ce29127f9cba4e84f0061166",
+    "published_sha256": "a1ed213b29a632e4a8023682456f4b31c0f67d17ce29127f9cba4e84f0061166"
+  },
+  "verified-audit-summary.json": {
+    "original_sha256": "c8b955de7063ef05ca0781fe990ed9c33873a162c7b988aa4f094f705ae3967c",
+    "published_sha256": "c8b955de7063ef05ca0781fe990ed9c33873a162c7b988aa4f094f705ae3967c"
+  },
+  "verified-foundations.json": {
+    "original_sha256": "ccd32ee0d2dd80b6b85039f835938a0b73a73bb775299f3630d756ebc33515fd",
+    "published_sha256": "98d1e858c412f14c8aa92d9b4ee663c303c27a3c8f46e19808f9bb6d64daa1e9"
+  }
+}

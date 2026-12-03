@@ -1,0 +1,134 @@
+[
+  {
+    "module": "HopfInvariantOne.Geometry.ColoredJoinAttachmentUpdate",
+    "new_static_modules": 156
+  },
+  {
+    "module": "HopfInvariantOne.SteenrodSource.CoefficientShifts",
+    "new_static_modules": 165
+  },
+  {
+    "module": "HopfInvariantOne.Geometry.ColoredJoinGeometricMatrixModel",
+    "new_static_modules": 164
+  },
+  {
+    "module": "HopfInvariantOne.Serre.AdmissibleFiberMaskWindow",
+    "new_static_modules": 165
+  },
+  {
+    "module": "HopfInvariantOne.Geometry.EMAdmissiblePrimitiveSlice",
+    "new_static_modules": 158
+  },
+  {
+    "module": "HopfInvariantOne.Geometry.EMAdmissibleRowEquation",
+    "new_static_modules": 138
+  },
+  {
+    "module": "HopfInvariantOne.Geometry.CanonicalSphereAdamsTower",
+    "new_static_modules": 134
+  },
+  {
+    "module": "HopfInvariantOne.Continuation.AdjacentExtVanishing",
+    "new_static_modules": 126
+  },
+  {
+    "module": "HopfInvariantOne.Continuation.SmashStaircaseCohomology",
+    "new_static_modules": 44
+  },
+  {
+    "module": "HopfInvariantOne.Continuation.CanonicalDiagonalWindow",
+    "new_static_modules": 132
+  },
+  {
+    "module": "HopfInvariantOne.Continuation.WangQuarticBarCycle",
+    "new_static_modules": 138
+  },
+  {
+    "module": "HopfInvariantOne.Continuation.ConvolutionBarHomotopyEvaluation",
+    "new_static_modules": 64
+  },
+  {
+    "module": "HopfInvariantOne.Continuation.CanonicalSuspendedBarPair",
+    "new_static_modules": 54
+  },
+  {
+    "module": "HopfInvariantOne.Continuation.CanonicalRightAxisRead",
+    "new_static_modules": 42
+  },
+  {
+    "module": "HopfInvariantOne.Continuation.NativeCartesianLeftRead",
+    "new_static_modules": 156
+  },
+  {
+    "module": "HopfInvariantOne.Geometry.ChosenSecondContraction",
+    "new_static_modules": 61
+  },
+  {
+    "module": "HopfInvariantOne.Geometry.FiniteSecondMilnorReadInjection",
+    "new_static_modules": 22
+  },
+  {
+    "module": "HopfInvariantOne.Continuation.WangNativeLeftVanishing",
+    "new_static_modules": 58
+  },
+  {
+    "module": "HopfInvariantOne.Continuation.StaircaseCartesianRawHead",
+    "new_static_modules": 37
+  },
+  {
+    "module": "HopfInvariantOne.Continuation.StaircaseSphericalChainMap",
+    "new_static_modules": 29
+  },
+  {
+    "module": "HopfInvariantOne.Continuation.DyadicSlantedCappedAugmentation",
+    "new_static_modules": 77
+  },
+  {
+    "module": "HopfInvariantOne.Continuation.WangAdjacentProductWindow",
+    "new_static_modules": 96
+  },
+  {
+    "module": "HopfInvariantOne.Continuation.WangAdjacentSphericalStep",
+    "new_static_modules": 62
+  },
+  {
+    "module": "Hopf.Carriers.Evaluation.CarrierExtensionDataEvaluation15",
+    "new_static_modules": 177
+  },
+  {
+    "module": "Hopf.Cochains.UniformGridMultiplication",
+    "new_static_modules": 76
+  },
+  {
+    "module": "Hopf.Carriers.RankBounded.CanonicalEvaluation8",
+    "new_static_modules": 87
+  },
+  {
+    "module": "Hopf.Spheres.UnitSectionsThroughRefinement8",
+    "new_static_modules": 109
+  },
+  {
+    "module": "Hopf.Spheres.Octonionic",
+    "new_static_modules": 43
+  },
+  {
+    "module": "HopfInvariantOne.Geometry.FiniteJoinFifteenExclusion",
+    "new_static_modules": 181
+  },
+  {
+    "module": "HopfInvariantOne.Geometry.CanonicalSixStageDetectedMilnorHit",
+    "new_static_modules": 44
+  },
+  {
+    "module": "HopfInvariantOne.Continuation.WangCutoffBase",
+    "new_static_modules": 112
+  },
+  {
+    "module": "HopfInvariantOne.Continuation.SphericalHopfInvariantOne",
+    "new_static_modules": 12
+  },
+  {
+    "module": "SphericalDimensionClient",
+    "new_static_modules": 2
+  }
+]

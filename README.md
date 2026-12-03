@@ -30,6 +30,7 @@ In the uniform construction the family has specified polar fibre equivalences an
 - [BS³, the projective towers and octonionic Hopf projection](bs3/README.md) links directly to the public Rocq and Cubical clients and the build commands.
 - [Maximal torus and quaternionic cells](bs3/supplements/torus-cells/README.md) gives the Rocq map from K(ℤ,2) to BS³, its marked S² fibre, and the sphere quotients of successive stages of the quaternionic projective tower.
 - [Thom squares and suspension kernels in Rocq](bs3/supplements/rocq-thom/README.md) and [Cubical Agda](bs3/supplements/agda-thom/README.md) explain the results for the actual projections. Their cup-squares use the generators specified by the Thom construction. The stable orders 24 and 240 of the chosen classes remain open in this development.
+- [Hopf-invariant-one supplement in safe Cubical Agda](grid/hopf-invariant-one/README.md) classifies the dimensions of H-space spheres and includes its source-only laptop replay (13,285.241 s).
 
 ## Verification and reuse
 

@@ -11,6 +11,10 @@ One finite multiplication and normalization construction, followed by a common H
 
 The [expositional manuscript](core/cubical/docs/MANUSCRIPT.md) explains the construction. The producer traces identify the closed inputs for the sphere operations, unit homotopies, translation equivalences and total-space equivalences. [Rocq producer trace](core/ordinary/rocq/PRODUCERS.md) · [Cubical producer trace](core/cubical/agda/AGDA-PRODUCERS.md) · [Foundations and primitives](core/ordinary/docs/FOUNDATIONS.md)
 
+## Which spheres admit an H-space structure?
+
+The [Hopf-invariant-one supplement](hopf-invariant-one/README.md) proves that a coherent H-space on a pointed sphere has dimension 0, 1, 3 or 7. It uses the grid multiplication on the seven-sphere. [Mathematical guide](hopf-invariant-one/MATHEMATICS.md) · [Clean replay](hopf-invariant-one/evidence/README.md)
+
 ## Reproduce the four-row result
 
 The `core/` directory contains every member of the verified release asset `uniform-synthetic-hopf-optimized.zip`, with the same relative paths and bytes. Use Linux or WSL and the pinned tools. From `grid/core/`, run the command for the desired scope. [Rocq pins](core/ordinary/rocq/toolchain-pins.json) · [Agda compiler and builtin hashes](core/cubical/agda/manifest.json)

@@ -1,0 +1,103 @@
+Checking Hopf.Carriers.RankBounded.CanonicalEvaluation8 ($RUN/project/Hopf/Carriers/RankBounded/CanonicalEvaluation8.agda).
+ Checking Hopf.Foundations.NormalizedPostcomposition ($RUN/project/Hopf/Foundations/NormalizedPostcomposition.agda).
+ Checking Hopf.Carriers.Canonical.Tower.CanonicalEvaluation8 ($RUN/project/Hopf/Carriers/Canonical/Tower/CanonicalEvaluation8.agda).
+  Checking Hopf.Carriers.Boundary.Pairs.PairEvaluation8 ($RUN/project/Hopf/Carriers/Boundary/Pairs/PairEvaluation8.agda).
+   Checking Hopf.Carriers.Boundary.Extension.Seed8 ($RUN/project/Hopf/Carriers/Boundary/Extension/Seed8.agda).
+    Checking Hopf.Carriers.Canonical.Tower.CanonicalExtensionData8 ($RUN/project/Hopf/Carriers/Canonical/Tower/CanonicalExtensionData8.agda).
+     Checking Hopf.Foundations.NormalizedOperatorBoundaryPath ($RUN/project/Hopf/Foundations/NormalizedOperatorBoundaryPath.agda).
+     Checking Hopf.Carriers.Canonical.Tower.CanonicalEvaluation7 ($RUN/project/Hopf/Carriers/Canonical/Tower/CanonicalEvaluation7.agda).
+      Checking Hopf.Carriers.Canonical.Tower.Principal7 ($RUN/project/Hopf/Carriers/Canonical/Tower/Principal7.agda).
+       Checking Hopf.Carriers.Canonical.Tower.Raw7 ($RUN/project/Hopf/Carriers/Canonical/Tower/Raw7.agda).
+        Checking Hopf.Foundations.NormalizedHomotopyCorner ($RUN/project/Hopf/Foundations/NormalizedHomotopyCorner.agda).
+        Checking Hopf.Foundations.NormalizedOperatorSquare ($RUN/project/Hopf/Foundations/NormalizedOperatorSquare.agda).
+        Checking Hopf.Carriers.Canonical.Tower.CanonicalExtensionData7 ($RUN/project/Hopf/Carriers/Canonical/Tower/CanonicalExtensionData7.agda).
+         Checking Hopf.Carriers.Canonical.Tower.CanonicalEvaluation6 ($RUN/project/Hopf/Carriers/Canonical/Tower/CanonicalEvaluation6.agda).
+          Checking Hopf.Carriers.Canonical.Tower.Principal6 ($RUN/project/Hopf/Carriers/Canonical/Tower/Principal6.agda).
+           Checking Hopf.Carriers.Canonical.Tower.Raw6 ($RUN/project/Hopf/Carriers/Canonical/Tower/Raw6.agda).
+            Checking Hopf.Carriers.Canonical.Tower.CanonicalExtensionData6 ($RUN/project/Hopf/Carriers/Canonical/Tower/CanonicalExtensionData6.agda).
+             Checking Hopf.Carriers.Canonical.Tower.CanonicalEvaluation5 ($RUN/project/Hopf/Carriers/Canonical/Tower/CanonicalEvaluation5.agda).
+              Checking Hopf.Carriers.Canonical.Tower.Principal5 ($RUN/project/Hopf/Carriers/Canonical/Tower/Principal5.agda).
+               Checking Hopf.Carriers.Canonical.Boundary.CanonicalEvaluation5 ($RUN/project/Hopf/Carriers/Canonical/Boundary/CanonicalEvaluation5.agda).
+                Checking Hopf.Carriers.Canonical.Boundary.CanonicalExtensionData5 ($RUN/project/Hopf/Carriers/Canonical/Boundary/CanonicalExtensionData5.agda).
+                 Checking Hopf.Carriers.Canonical.Boundary.CanonicalEvaluation4 ($RUN/project/Hopf/Carriers/Canonical/Boundary/CanonicalEvaluation4.agda).
+                  Checking Hopf.Carriers.Canonical.Explicit.CanonicalEvaluation4 ($RUN/project/Hopf/Carriers/Canonical/Explicit/CanonicalEvaluation4.agda).
+                   Checking Hopf.Cochains.CanonicalExtensionData4 ($RUN/project/Hopf/Cochains/CanonicalExtensionData4.agda).
+                    Checking Hopf.Cochains.CanonicalEvaluation3 ($RUN/project/Hopf/Cochains/CanonicalEvaluation3.agda).
+                     Checking Hopf.Cochains.CanonicalExtensionData3 ($RUN/project/Hopf/Cochains/CanonicalExtensionData3.agda).
+                      Checking Hopf.Cochains.CanonicalEvaluation2 ($RUN/project/Hopf/Cochains/CanonicalEvaluation2.agda).
+                       Checking Hopf.Cochains.CanonicalExtensionData2 ($RUN/project/Hopf/Cochains/CanonicalExtensionData2.agda).
+                        Checking Hopf.Cochains.CanonicalEvaluation1 ($RUN/project/Hopf/Cochains/CanonicalEvaluation1.agda).
+                   Checking Hopf.Cochains.CanonicalEvaluationIdentity3 ($RUN/project/Hopf/Cochains/CanonicalEvaluationIdentity3.agda).
+                   Checking Hopf.Foundations.InductivePathEndpointCast ($RUN/project/Hopf/Foundations/InductivePathEndpointCast.agda).
+                   Checking Hopf.Cochains.CanonicalEvaluation4 ($RUN/project/Hopf/Cochains/CanonicalEvaluation4.agda).
+                   Checking Hopf.Carriers.Canonical.Values.MapValue4 ($RUN/project/Hopf/Carriers/Canonical/Values/MapValue4.agda).
+                  Checking Hopf.Carriers.Canonical.ConeExtensions.MapValue4 ($RUN/project/Hopf/Carriers/Canonical/ConeExtensions/MapValue4.agda).
+                   Checking Hopf.Carriers.Canonical.Cones.CanonicalEvaluation4 ($RUN/project/Hopf/Carriers/Canonical/Cones/CanonicalEvaluation4.agda).
+                Checking Hopf.Carriers.Canonical.Boundary.CanonicalEvaluationIdentity4 ($RUN/project/Hopf/Carriers/Canonical/Boundary/CanonicalEvaluationIdentity4.agda).
+                 Checking Hopf.Carriers.Canonical.Boundary.CanonicalEvaluationNaturality4 ($RUN/project/Hopf/Carriers/Canonical/Boundary/CanonicalEvaluationNaturality4.agda).
+                  Checking Hopf.Carriers.Canonical.Boundary.Ambient4 ($RUN/project/Hopf/Carriers/Canonical/Boundary/Ambient4.agda).
+                  Checking Hopf.Carriers.Canonical.Boundary.Source4 ($RUN/project/Hopf/Carriers/Canonical/Boundary/Source4.agda).
+                Checking Hopf.Foundations.NormalizedOperatorPrecomposedSquare ($RUN/project/Hopf/Foundations/NormalizedOperatorPrecomposedSquare.agda).
+              Checking Hopf.Carriers.Canonical.Tower.PrincipalValue5 ($RUN/project/Hopf/Carriers/Canonical/Tower/PrincipalValue5.agda).
+               Checking Hopf.Carriers.Boundary.Evaluation.CornerData ($RUN/project/Hopf/Carriers/Boundary/Evaluation/CornerData.agda).
+                Checking Hopf.Carriers.Boundary.Evaluation.CanonicalPoint ($RUN/project/Hopf/Carriers/Boundary/Evaluation/CanonicalPoint.agda).
+               Checking Hopf.Carriers.Boundary.Evaluation.Value5 ($RUN/project/Hopf/Carriers/Boundary/Evaluation/Value5.agda).
+                Checking Hopf.Carriers.Boundary.Evaluation.Action5 ($RUN/project/Hopf/Carriers/Boundary/Evaluation/Action5.agda).
+                 Checking Hopf.Carriers.Boundary.Evaluation.Datum5 ($RUN/project/Hopf/Carriers/Boundary/Evaluation/Datum5.agda).
+            Checking Hopf.Carriers.Canonical.Tower.CanonicalEvaluationIdentity5 ($RUN/project/Hopf/Carriers/Canonical/Tower/CanonicalEvaluationIdentity5.agda).
+             Checking Hopf.Carriers.Canonical.Tower.CanonicalEvaluationNaturality5 ($RUN/project/Hopf/Carriers/Canonical/Tower/CanonicalEvaluationNaturality5.agda).
+              Checking Hopf.Carriers.Canonical.Tower.Ambient5 ($RUN/project/Hopf/Carriers/Canonical/Tower/Ambient5.agda).
+              Checking Hopf.Carriers.Canonical.Tower.Source5 ($RUN/project/Hopf/Carriers/Canonical/Tower/Source5.agda).
+          Checking Hopf.Carriers.Canonical.Tower.PrincipalValue6 ($RUN/project/Hopf/Carriers/Canonical/Tower/PrincipalValue6.agda).
+           Checking Hopf.Carriers.Canonical.Tower.Value6 ($RUN/project/Hopf/Carriers/Canonical/Tower/Value6.agda).
+            Checking Hopf.Carriers.Canonical.Tower.Action6 ($RUN/project/Hopf/Carriers/Canonical/Tower/Action6.agda).
+             Checking Hopf.Carriers.Canonical.Tower.Datum6 ($RUN/project/Hopf/Carriers/Canonical/Tower/Datum6.agda).
+        Checking Hopf.Carriers.Principal.Source.CanonicalEvaluationIdentity6 ($RUN/project/Hopf/Carriers/Principal/Source/CanonicalEvaluationIdentity6.agda).
+         Checking Hopf.Carriers.Principal.Source.CanonicalEvaluationNaturality6 ($RUN/project/Hopf/Carriers/Principal/Source/CanonicalEvaluationNaturality6.agda).
+          Checking Hopf.Carriers.Canonical.Tower.Ambient6 ($RUN/project/Hopf/Carriers/Canonical/Tower/Ambient6.agda).
+          Checking Hopf.Carriers.Principal.Source.Source6 ($RUN/project/Hopf/Carriers/Principal/Source/Source6.agda).
+           Checking Hopf.Carriers.Principal.Source.PreviousSource6 ($RUN/project/Hopf/Carriers/Principal/Source/PreviousSource6.agda).
+            Checking Hopf.Carriers.Principal.Source.PrincipalLaw6 ($RUN/project/Hopf/Carriers/Principal/Source/PrincipalLaw6.agda).
+        Checking Hopf.Carriers.Boundary.Evaluation.PureUnit7 ($RUN/project/Hopf/Carriers/Boundary/Evaluation/PureUnit7.agda).
+        Checking Hopf.Carriers.Boundary.Evaluation.NamedOperatorSquare ($RUN/project/Hopf/Carriers/Boundary/Evaluation/NamedOperatorSquare.agda).
+      Checking Hopf.Carriers.Canonical.Tower.PrincipalValue7 ($RUN/project/Hopf/Carriers/Canonical/Tower/PrincipalValue7.agda).
+       Checking Hopf.Carriers.Boundary.Data.Value7 ($RUN/project/Hopf/Carriers/Boundary/Data/Value7.agda).
+        Checking Hopf.Carriers.Boundary.Data.Structural7 ($RUN/project/Hopf/Carriers/Boundary/Data/Structural7.agda).
+         Checking Hopf.Carriers.Canonical.Tower.Datum7 ($RUN/project/Hopf/Carriers/Canonical/Tower/Datum7.agda).
+
+$RUN/project/Hopf/Carriers/Boundary/Extension/Seed8.agda:6.41-61: warning: -W[no]ModuleDoesntExport
+The module Cubical.Foundations.HLevels doesn't export the
+following:
+  isProp→PathP
+when scope checking the declaration
+  open import Cubical.Foundations.HLevels using (isProp→PathP)
+   Checking Hopf.Carriers.Boundary.Restriction.Raw8 ($RUN/project/Hopf/Carriers/Boundary/Restriction/Raw8.agda).
+    Checking Hopf.Carriers.Boundary.Restriction.Cell8 ($RUN/project/Hopf/Carriers/Boundary/Restriction/Cell8.agda).
+     Checking Hopf.Carriers.Boundary.Restriction.Local8 ($RUN/project/Hopf/Carriers/Boundary/Restriction/Local8.agda).
+      Checking Hopf.Carriers.Boundary.Restriction.Precompose8 ($RUN/project/Hopf/Carriers/Boundary/Restriction/Precompose8.agda).
+       Checking Hopf.Carriers.Boundary.Evaluation.PureUnit8 ($RUN/project/Hopf/Carriers/Boundary/Evaluation/PureUnit8.agda).
+     Checking Hopf.Carriers.Boundary.Restriction.Source8 ($RUN/project/Hopf/Carriers/Boundary/Restriction/Source8.agda).
+      Checking Hopf.Carriers.Principal.Cells.CanonicalEvaluationIdentity7 ($RUN/project/Hopf/Carriers/Principal/Cells/CanonicalEvaluationIdentity7.agda).
+       Checking Hopf.Carriers.Principal.Cells.CanonicalEvaluationNaturality7 ($RUN/project/Hopf/Carriers/Principal/Cells/CanonicalEvaluationNaturality7.agda).
+        Checking Hopf.Carriers.Canonical.Tower.Ambient7 ($RUN/project/Hopf/Carriers/Canonical/Tower/Ambient7.agda).
+        Checking Hopf.Carriers.Principal.Cells.Source7 ($RUN/project/Hopf/Carriers/Principal/Cells/Source7.agda).
+         Checking Hopf.Carriers.Principal.Cells.Components7 ($RUN/project/Hopf/Carriers/Principal/Cells/Components7.agda).
+          Checking Hopf.Carriers.Principal.Cells.Packet7 ($RUN/project/Hopf/Carriers/Principal/Cells/Packet7.agda).
+          Checking Hopf.Carriers.Principal.Cells.ValueBoundary7 ($RUN/project/Hopf/Carriers/Principal/Cells/ValueBoundary7.agda).
+           Checking Hopf.Carriers.Principal.Cells.Unit7 ($RUN/project/Hopf/Carriers/Principal/Cells/Unit7.agda).
+     Checking Hopf.Carriers.Boundary.Restriction.Map8 ($RUN/project/Hopf/Carriers/Boundary/Restriction/Map8.agda).
+    Checking Hopf.Carriers.Boundary.Extension.Finish8 ($RUN/project/Hopf/Carriers/Boundary/Extension/Finish8.agda).
+     Checking Hopf.Carriers.Boundary.Extension.LayerPath8 ($RUN/project/Hopf/Carriers/Boundary/Extension/LayerPath8.agda).
+   Checking Hopf.Carriers.Boundary.Pairs.PairComposition ($RUN/project/Hopf/Carriers/Boundary/Pairs/PairComposition.agda).
+    Checking Hopf.Carriers.Boundary.Evaluation.CanonicalComparison ($RUN/project/Hopf/Carriers/Boundary/Evaluation/CanonicalComparison.agda).
+ Checking Hopf.Carriers.RankBounded.EvaluationPrefix8 ($RUN/project/Hopf/Carriers/RankBounded/EvaluationPrefix8.agda).
+  Checking Hopf.Carriers.RankBounded.Projection8 ($RUN/project/Hopf/Carriers/RankBounded/Projection8.agda).
+
+———— All done; warnings encountered ————————————————————————
+
+$RUN/project/Hopf/Carriers/Boundary/Extension/Seed8.agda:6.41-61: warning: -W[no]ModuleDoesntExport
+The module Cubical.Foundations.HLevels doesn't export the
+following:
+  isProp→PathP
+when scope checking the declaration
+  open import Cubical.Foundations.HLevels using (isProp→PathP)

@@ -1,0 +1,59 @@
+{
+  "compiler_builtins": [
+    "Agda.Builtin.Bool",
+    "Agda.Builtin.Char",
+    "Agda.Builtin.Cubical.Equiv",
+    "Agda.Builtin.Cubical.Glue",
+    "Agda.Builtin.Cubical.HCompU",
+    "Agda.Builtin.Cubical.Path",
+    "Agda.Builtin.Cubical.Sub",
+    "Agda.Builtin.Float",
+    "Agda.Builtin.FromNat",
+    "Agda.Builtin.FromNeg",
+    "Agda.Builtin.Int",
+    "Agda.Builtin.List",
+    "Agda.Builtin.Maybe",
+    "Agda.Builtin.Nat",
+    "Agda.Builtin.Reflection",
+    "Agda.Builtin.Sigma",
+    "Agda.Builtin.String",
+    "Agda.Builtin.Unit",
+    "Agda.Builtin.Word",
+    "Agda.Primitive",
+    "Agda.Primitive.Cubical"
+  ],
+  "layers": {
+    "client": 1,
+    "compiler": 21,
+    "cubical": 387,
+    "project": 2712
+  },
+  "libraries": {
+    "cubical/cubical.agda-lib": {
+      "contents": "name: cubical-0.9\ninclude: .\ndepend:\nflags: --safe --cubical --no-import-sorts -WnoUnsupportedIndexedMatch --guardedness\n",
+      "sha256": "cc95fd3ef5ec98226f84883b5a8a9e527b21c7bd03901967aa4cb9495f2fdbd1"
+    },
+    "project/hopf-invariant-one.agda-lib": {
+      "contents": "name: hopf-invariant-one\ninclude: .\nflags: --safe --cubical --guardedness\n",
+      "sha256": "71d465ea17fa1066d6224ce372ff7bf09a23593a8911acd4a564177216bf00c3"
+    }
+  },
+  "modules": 3121,
+  "options": {
+    "--cubical": 2714,
+    "--cubical-compatible": 15,
+    "--cubical=no-glue": 5,
+    "--guardedness": 1062,
+    "--level-universe": 15,
+    "--lossy-unification": 2045,
+    "--no-exact-split": 21,
+    "--no-guardedness": 21,
+    "--no-import-sorts": 1,
+    "--no-irrelevance": 21,
+    "--no-sized-types": 21,
+    "--no-universe-polymorphism": 5,
+    "--safe": 2734,
+    "--syntactic-equality=1": 9
+  },
+  "source_review_required": {}
+}
