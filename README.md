@@ -4,9 +4,11 @@ This is a LLM-generated formalization resulting from a personal experiment with 
 
 Note that an associator extracted from the delooping suffices to construct the H-space on S⁷ by the Cayley-Dickson procedure following a variation of the synthetic Cayley-Dickson construction in [Buchholtz & Rijke, 2018](https://doi.org/10.21136/HS.2018.02), so one obtains two different ways to arrive at the octonionic Hopf fibration. An additional comparison with the quaternionic construction developed in that article with the one induced from BS³ is included as one of the supplements, which allows for a uniform construction of all four Hopf fibrations by repeated Cayley-Dickson doubling. In both cases a single prompt in "/goal" mode has been sufficient to obtain a complete formalized construction and check it.
 
-A human-written account of both constructions is in preparation. Asking directly for the stable stems, for the relevant K-theory fragment, or for the delooping of U(∞) has given no useful results thus far.
+A human-written account of all constructions is in preparation. Asking directly for the stable stems, for the relevant K-theory fragment, or for the delooping of U(∞) has given no useful results thus far.
 
 I have now learned that there is a classical precedent of the second approach in [Dwyer et al., 1987](https://doi.org/10.1007/BFb0083002), although the current LLM-generated manuscripts do not cite it, and that there is an earlier construction of a synthetic delooping of S³ due to [J. Yang, 2026](https://github.com/wxkj99/s3-delooping), formalized in Agda. Although it is not explicitly established in the linked repository, Yang's delooping can also be shown to lead to an H-space structure on S⁷ through the same generic doubling construction. The constructions seem structurally similar, so it could be interesting to construct a comparison between both deloopings, or try to combine both approaches into a further simplified construction.
+
+A further detour when trying to avoid K-theory ended up producing a synthetic proof of Hopf invariant one, for the moment only in Agda. The proof is unoptimized, as it took about 4 hours on my environment. The Steenrod square machinery that has been developed would permit computing the 2-primary part of the stable stems, but further work would be needed for a complete computation at every prime.
 
 -----
 
