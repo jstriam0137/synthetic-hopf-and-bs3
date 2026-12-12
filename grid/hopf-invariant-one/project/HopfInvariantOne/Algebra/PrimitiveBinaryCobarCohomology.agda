@@ -16,6 +16,11 @@ import HopfInvariantOne.Comparison.Homology as HC
 
 import HopfInvariantOne.Algebra.PrimitiveBinaryCobarComplex as Complex
 
+module CountData (n : ℕ) where
+  module V = Count.Construction.V n using (Index; count; representative)
+  module W = Count.Construction.W n using (Word)
+  module At (q : ℕ) = Count.Construction.At n q using (basis)
+
 module At (n : ℕ) where
   open Complex.At n public
   open F.Level using (coordinates; Vector)
@@ -32,7 +37,7 @@ module At (n : ℕ) where
     count-basis : AbGroupEquiv (H.At.BasisGroup q) V.Homology
     count-basis = compGroupEquiv (H.At.equivalence q) Transfer.equivalence
 
-    module Counts = Count.Construction n
+    module Counts = CountData n
     module Map = HC.Induced {source = H.complex q} {target = complex q} (chain q)
     atomicCycle : B.W.Word (suc q) → V.Cycles .fst
     atomicCycle w = Map.onCycles (B.At.basis (suc q) (B.W.factors (suc q) w) .fst true , B.atomic-closed (suc q) w)

@@ -34,9 +34,13 @@ import HopfInvariantOne.Geometry.BoundedSyntheticSteenrodCompleteness as Stable
 
 module One (s : Actual.Slot) where
   module A = Actual.Slot s
-  module B = Stable.InWindow A.k (suc A.d) A.window
-  module S = Single.At A.k (suc A.d) A.window
-  module U = Evaluate.Universal (suc A.k)
+  module B = Stable.InWindow A.k (suc A.d) A.window using (equivalence; on-word)
+  module S where
+    open Single.At A.k (suc A.d) A.window public using (native; on-word)
+    module Test (p : ℕ) = Single.At.Test A.k (suc A.d) A.window p using (blocks)
+  module U where
+    open Evaluate.Universal (suc A.k) public using (Space; generator; fundamental)
+    module C = Evaluate.Universal.C (suc A.k) using (Class; word-degree)
   Word = Σ[ w ∈ L.List ℕ ] W.degree w ≡ suc A.d
   family : ℕ → Type₀
   family = λ t → coHom t ℤ/2 U.Space
@@ -80,7 +84,14 @@ matching (s L.∷ ss) (w , ws) r = cong₂ _and_ (One.value s (r F.zero) w) (mat
   ∙ cong (Read.χ (s L.∷ ss) (w , ws) .fst) (Cat.More.split (L.length ss) (Terms.Slice.shape (s L.∷ ss) r))
 
 module At (ss : L.List Actual.Slot) where
-  module T = Terms.At ss
+  module T where
+    open Terms.At ss public using (comparison; evaluates)
+    module P where
+      open Terms.At.P ss public using (basis; monomial; representative)
+      module B where
+        module Selected = Terms.At.P.B.Selected ss using (Group; inclusion)
+        module P = Terms.At.P.B.P ss using (monomial-value)
+      module Free = Terms.At.P.Free ss using (basis; hom-agreement)
   on-basis : ∀ ws r →
     T.comparison .fst .fst (T.P.basis .fst .fst (T.P.Free.basis r .fst true)) .fst (Actual.pure ss (input ss ws))
       ≡ Read.χ ss ws .fst (T.P.B.P.monomial-value (T.P.monomial r))

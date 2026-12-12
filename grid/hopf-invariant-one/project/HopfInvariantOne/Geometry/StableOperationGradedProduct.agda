@@ -9,17 +9,19 @@ open import Cubical.Algebra.AbGroup.Base
 open import Cubical.Algebra.AbGroup.TensorProduct
 open import Cubical.Algebra.Group.MorphismProperties using (idGroupEquiv; GroupEquiv→GroupHom; compGroupHom)
 open import HopfInvariantOne.Algebra.AdemRewriting using (BasisWord)
-import HopfInvariantOne.Algebra.TensorF2Bases as T
-import HopfInvariantOne.Geometry.StableMilnorChangeOfBasis as C
+import HopfInvariantOne.Algebra.TensorF2Bases as Tensor
+import HopfInvariantOne.Geometry.StableMilnorChangeOfBasis as Change
 import HopfInvariantOne.Geometry.GradedOperationMultiplication as M
 import HopfInvariantOne.Geometry.RepresentedOperationCategory as Op
 
 Operations : ℕ → AbGroup ℓ-zero
-Operations = C.At.Free
+Operations = Change.At.Free
 
 module At (d e : ℕ) where
-  module G = M.At d e
-  module Tensors = T.Construction (BasisWord e) (BasisWord d) (Operations e) (Operations d) idGroupEquiv idGroupEquiv
+  module G where
+    open M.At d e public using (multiplication)
+    module Window (k : ℕ) (win : d + e < suc k) = M.At.Window d e k win using (small; next)
+  module Tensors = Tensor.Construction (BasisWord e) (BasisWord d) (Operations e) (Operations d) idGroupEquiv idGroupEquiv
   outer = Operations e
   inner = Operations d
   product : AbGroupHom (outer ⨂ inner) (Operations (d + e))
@@ -28,9 +30,22 @@ module At (d e : ℕ) where
   compose b a = product .fst (b ⊗ a)
 
   module Realization (k : ℕ) (win : d + e < suc k) where
-    module K = G.Realization k win
-    module D = K.K.D
-    module B = D.T.B
+    module K where
+      open M.At.Realization d e k win public using (correct)
+      module K where
+        open M.At.Window d e k win public using (small; next; agree-degree)
+        module E where
+          module R where
+            module B = M.At.Window.E.R.B d e k win using (equivalence)
+        module O where
+          module C = M.At.Window.O.C d e k win using (H)
+    module D where
+      module T where
+        module Chart = M.At.Window.D.T.Chart d e k win using (equivalence)
+    module B where
+      open M.At.Window.D.T.B d e k win public using (composition)
+      module O = M.At.Window.D.T.B.O d e k win using (equivalence)
+      module I = M.At.Window.D.T.B.I d e k win using (equivalence)
     outer-rep = B.O.equivalence .fst .fst
     inner-rep = B.I.equivalence .fst .fst
     output-rep = K.K.E.R.B.equivalence .fst .fst

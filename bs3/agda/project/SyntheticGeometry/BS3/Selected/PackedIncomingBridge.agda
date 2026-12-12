@@ -18,6 +18,9 @@ module Reading {ℓX ℓY} {X : Type ℓX} {Y : Type ℓY} (g : X → Y)
   raw s = C.bridge s (sym (lUnit last))
 
   opaque
+    transfer : {s t : Source} {i j : Calibration} → s ≡ t → i ≡ j → raw s i ≡ raw t j
+    transfer p q = cong₂ raw p q
+
     packed : Source → Calibration → cong g u ∙ ((cong g first ∙ refl) ∙ last) ≡ (cong g before ∙ refl) ∙ target
     packed = raw
     expansion : (s : Source) (k : Calibration) → packed s k ≡ raw s k

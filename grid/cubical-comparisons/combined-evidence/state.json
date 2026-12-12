@@ -3,7 +3,7 @@
   "core_manifest_sha256": "4a1d935b17547784fb77a399e979fcd845564ba116418162dc58291e7342c98f",
   "core_evidence": "/mnt/c/Users/user/Desktop/m/octo/work-20260919/uniform-hopf-optimization/agda/runs/memory-20261121T124144Z",
   "supplement_tar_sha256": "65537823ce19f826a26edd95c6072f49ffaf7c9893f557c2f1842f82c7dd7f5f",
-  "boot_id": "16fd4661-fae7-46a1-9b6f-faa8bda575cd",
+  "boot_id": null,
   "clock": "CLOCK_BOOTTIME continuously from the Linux process birth tick before compilation",
   "core_driver_pid": 146492,
   "core_driver_argv": [

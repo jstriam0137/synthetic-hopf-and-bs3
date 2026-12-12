@@ -13,10 +13,15 @@ import HopfInvariantOne.Geometry.RelativeOperationDual as Rel
 import HopfInvariantOne.Geometry.OperationDualDifferential as Op
 import HopfInvariantOne.Geometry.FiniteLayerEvaluationDuality as Finite
 import HopfInvariantOne.Geometry.FiniteEMRelativeComplex as Relative
-import HopfInvariantOne.Comparison.Homology as H
 
 module Pair {X : Pointed₀} {L M : EMCoordinates} (f : Observations X L) (g : Observations (Stage.next f) M) (n : ℕ) where
-  module F = Finite.TwoStages.Next f g using (module S₁; module A₀; module A₁; module D)
+  module F where
+    module S₁ = Stage g using (projection)
+    module A₀ = Finite.StageAgreement f using (evaluation-agrees)
+    module A₁ = Finite.StageAgreement g using (evaluation-agrees)
+    module D where
+      open Finite.TwoStages.Next.D f g public using (relative-first-differential; differential-evaluation-duality)
+      module H (d : ℕ) = Finite.TwoStages.Next.D.H f g d using (differential)
   module A = Rel.At f (suc n) using (π; evaluating)
   module B = Rel.At g n using (module D; evaluating)
   chain-square : (x : A.π .fst) → B.evaluating .fst (F.D.relative-first-differential n .fst x) ≡
@@ -25,6 +30,8 @@ module Pair {X : Pointed₀} {L M : EMCoordinates} (f : Observations X L) (g : O
     sym (F.A₁.evaluation-agrees n u (F.D.relative-first-differential n .fst x))
       ∙ sym (F.D.differential-evaluation-duality n u x)
       ∙ F.A₀.evaluation-agrees (suc n) (F.D.H.differential (3 + n) .fst u) x
+
+import HopfInvariantOne.Comparison.Homology as H
 
 module Three {X : Pointed₀} {L M N : EMCoordinates} (x : Observations X L) (y : Observations (Stage.next x) M)
   (z : Observations (Stage.next y) N) (n : ℕ) where

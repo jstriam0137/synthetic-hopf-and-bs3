@@ -1,0 +1,122 @@
+{
+  "stages": [
+    "MixedProjectiveMapCross",
+    "MixedSlantObstruction",
+    "MixedCharacteristicPower",
+    "StemThree.QuaternionicUpperBound",
+    "StemThree.QuaternionicFiniteBound",
+    "StemThree.LowFirstStage",
+    "StemThree.LowSecondStage",
+    "StemThree.LowSpan24",
+    "StemThree.LowTwelveNonzero",
+    "StemThree.HopfTwoPrimary",
+    "CayleyDicksonOrder",
+    "SyntheticGeometry.BS3.Octahedral.CohomologicalContraction",
+    "SyntheticGeometry.BS3.Octahedral.PolarAgreement",
+    "BS3TorusCharacteristicClass",
+    "SyntheticGeometry.BS3.Selected.SourceAlignedCoordinate",
+    "SyntheticGeometry.BS3.Selected.IncomingPointRight",
+    "SyntheticGeometry.BS3.Selected.IncomingPointLeft",
+    "SyntheticGeometry.BS3.Selected.PairReflectionPastedRadialFunctorPair",
+    "SyntheticGeometry.BS3.Selected.EulerCentralFrame",
+    "SyntheticGeometry.BS3.Selected.ProfileAssemblyFinite",
+    "SyntheticGeometry.BS3.Selected.CarrierProfile",
+    "CayleyDicksonPlaneExtension",
+    "MixedCharacteristicPlane",
+    "MixedSlantPlane",
+    "MixedEightNonzero",
+    "MixedCayleyDicksonGenerator",
+    "GeneratorClient",
+    "StemSeven.DoubleDetection",
+    "StemSeven.Main",
+    "StemSeven.BinaryPeriod",
+    "StemSeven.Milestones",
+    "StemSeven.BoundsFromThreeSphere",
+    "StemSeven.FivePrimaryDecomposition",
+    "StemSeven.FifthStem",
+    "StemSeven.SeventhStem"
+  ],
+  "clients": [
+    "CheckQuaternionic",
+    "CheckOctonionic",
+    "CheckResearch"
+  ],
+  "default_heap": 11000,
+  "gc_options": {
+    "SyntheticGeometry.BS3.Selected.ProfileAssemblyFinite": [
+      "-F2",
+      "-A48M"
+    ],
+    "BuildPoleShared": [
+      "-F2",
+      "-A48M"
+    ]
+  },
+  "pole_split": {
+    "drivers": {
+      "BuildPoleShared": [
+        "SyntheticGeometry.BS3.Selected.CapRouteCancellation",
+        "SyntheticGeometry.BS3.Selected.CarrierCommonSolvedBinding",
+        "SyntheticGeometry.BS3.Selected.CarrierHemisphereImage",
+        "SyntheticGeometry.BS3.Selected.CarrierNativeCapProjection",
+        "SyntheticGeometry.BS3.Selected.CarrierNorthScalarTargetBeta",
+        "SyntheticGeometry.BS3.Selected.CarrierPlaneOutgoingFaceBinding",
+        "SyntheticGeometry.BS3.Selected.CarrierPoleNormalizationUnit",
+        "SyntheticGeometry.BS3.Selected.CarrierProfileCriterion",
+        "SyntheticGeometry.BS3.Selected.NormalizePoleCapProjection",
+        "SyntheticGeometry.BS3.Selected.PairedPathTransport",
+        "SyntheticGeometry.BS3.Selected.PathImageDiagramCommon",
+        "SyntheticGeometry.BS3.Selected.PathRouteFactor",
+        "SyntheticGeometry.BS3.Selected.ProfileAssemblyImage",
+        "SyntheticGeometry.BS3.Selected.TwoPoleCapExtraction"
+      ],
+      "BuildPoleNorth": [
+        "SyntheticGeometry.BS3.Selected.CarrierNorthRoutes",
+        "SyntheticGeometry.BS3.Selected.CarrierNorthScalarTargetBeta",
+        "SyntheticGeometry.BS3.Selected.PoleCompatibilityFaceNorth",
+        "SyntheticGeometry.BS3.Selected.ProfileAssemblyNorth",
+        "SyntheticGeometry.BS3.Selected.ProfileAssemblyNorthOutgoing"
+      ],
+      "BuildPoleSouth": [
+        "SyntheticGeometry.BS3.Selected.CarrierSouthRoutes",
+        "SyntheticGeometry.BS3.Selected.PoleCompatibilityFaceSouth",
+        "SyntheticGeometry.BS3.Selected.ProfileAssemblySouth",
+        "SyntheticGeometry.BS3.Selected.ProfileAssemblySouthOutgoing"
+      ],
+      "CheckQuaternionic": [
+        "LowerStemClient",
+        "QuaternionicCellClient",
+        "LowRangeClient",
+        "SelfJoinClient",
+        "CayleyDicksonNuSquare"
+      ],
+      "CheckOctonionic": [
+        "IntegralStemClient",
+        "SeventhStemClient",
+        "VanishingClient",
+        "GeometryReplay",
+        "OctonionicTestClient"
+      ],
+      "CheckResearch": [
+        "SixthClient",
+        "MarkedSixth",
+        "OddOctonionClient",
+        "ProjectiveAttachingPath",
+        "OddGeometryClient",
+        "MarkedSeventh",
+        "StableStemsThroughSeven",
+        "UnstableClient",
+        "LineFive"
+      ]
+    },
+    "parallel": [
+      "BuildPoleNorth",
+      "BuildPoleSouth"
+    ]
+  },
+  "heaps": {
+    "BuildPoleShared": 4100,
+    "SyntheticGeometry.BS3.Selected.ProfileAssemblyFinite": 5000,
+    "CheckResearch": 12000
+  }
+}

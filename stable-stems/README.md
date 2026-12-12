@@ -1,0 +1,73 @@
+# Stable and unstable homotopy groups of spheres
+
+[Stable statements](client/StableStemsThroughSeven.agda) · [Unstable table](docs/unstable.md) · [Unstable statements](client/UnstableClient.agda) · [Source layout](docs/dependencies.md)
+
+This development in safe Cubical Agda computes πₙ₊ₛ(Sⁿ) for n ≥ 1 and 0 ≤ s ≤ 7. The stable range starts at n = s + 2. In the statements below k counts further suspensions. Cubical's `π'Gr j` uses maps from Sʲ⁺¹.
+
+| s | Stable group | Coordinate | Declarations |
+|---|---|---|---|
+| 0 | ℤ | Degree | `zeroth` |
+| 1 | ℤ/2 | η | `first`, `first-at-one` |
+| 2 | ℤ/2 | η² | `second-stem`, `second-stem-at-one` |
+| 3 | ℤ/24 | ν | `third-stem`, `third-stem-at-one` |
+| 4 | 0 | | `fourth-stem` |
+| 5 | 0 | | `fifth-stem` |
+| 6 | ℤ/2 | ν² | `sixth-stem`, `sixth-stem-at-one` |
+| 7 | ℤ/240 | σ | `seventh-stem`, `seventh-stem-at-one` |
+
+## The marked generators
+
+The third stem uses the [specified quaternionic projection](src/CayleyDicksonPointedProjection.agda). Its square is the generator in the [sixth stem](client/MarkedSixth.agda). The [detector](src/NuSquareDetection.agda) uses Sq⁴Sq⁴ and the Adem relation on a cofiber with cells in dimensions 8, 12 and 16.
+
+Write h for the [BS³-induced octonionic projection](src/BS3OctonionicProjection.agda) S¹⁵ → S⁸. The [seventh-stem chart](client/MarkedSeventh.agda) sends 1 to σ = stabilize h. The tests [at 3](src/BS3AtThree.agda) and [at 5](src/BS3AtFive.agda) establish 80σ ≠ 0 and 48σ ≠ 0. Together with the two-primary calculation these prove that σ has order 240. The marking begins at Eh in π₁₆(S⁹) and persists through suspension. The [cofiber criterion](src/ProjectionConsequences.agda) characterizes the exponents for which a power of the unit extends over the cofiber. The earlier chart sending 1 to 225σ + ρ + z is retained in [SeventhStemClient](client/SeventhStemClient.agda) and the unstable client. See the [notation guide](../NOTATION.md) for the distinction.
+
+The [unstable client](client/UnstableClient.agda) gives the low-dimensional exceptions, vanishing in positive degrees below the diagonal, and selected suspension maps. For example, each map ℤ/30 → ℤ/60 → ℤ/120 in π₁₂(S⁵) → π₁₃(S⁶) → π₁₄(S⁷) sends 1 to 2.
+
+## Reproduce the stem calculation
+
+Use Linux or WSL with the [pinned Agda runtime](../OPTIMIZATION.md) and a native Linux output directory. Set `AGDA_RUNTIME` to the directory containing `agda` and `data/`. From the repository root, choose unused output paths and run
+
+```sh
+python3 -B stable-stems/tools/pack.py "$HOME/stable-stems-source.zip"
+python3 -B stable-stems/tools/fast.py "$HOME/stable-stems-source.zip" \
+  --runtime "$AGDA_RUNTIME" --output "$HOME/stable-stems-build"
+```
+
+The first command verifies the selected files and recreates the source-only package. The second runs a cold build with up to seven concurrent Agda processes, each using one runtime capability. It checks every source and the actual dependency graph of the combined client. See [parallel settings and reproducibility](docs/dependencies.md) and [foundations](FOUNDATIONS.md). The build directory receives the log files, dependency graphs, audit and run status.
+
+The [recorded cold build](docs/cold-summary.json) checked all 3,074 modules from zero initial interfaces in 858.35 seconds. Peak sampled process-tree RSS was 13.20 GiB. The foundations audit passed. See the [shared proofs](../SHARED-PROOFS.md) and [marked low stems in Rocq](../bs3/supplements/rocq-stems/README.md).
+
+[Notices](NOTICE.md) · [License](LICENSE) · [Module provenance](provenance.json) · [Changes from the marked package](integration.json)
+
+## Check a local edit
+
+After a verified cold build, edit an existing proof in this repository. Run the following from the repository root with a fresh output directory on Linux or WSL.
+
+```sh
+python3 -B stable-stems/tools/recheck.py --base "$HOME/stable-stems-build" \
+  --runtime "$AGDA_RUNTIME" --output "$HOME/stems-edit-1"
+```
+
+By default the [incremental checker](tools/recheck.py) finds changed sources and the stem clients that depend on them. To check a narrower selection, append one or more module names such as `MarkedSeventh`. The output receipt lists any affected clients or edited modules outside that selection. See [the scope of incremental checks](docs/dependencies.md).
+
+## Checked entry points
+
+* [LowerStemClient](client/LowerStemClient.agda)
+* [QuaternionicCellClient](client/QuaternionicCellClient.agda)
+* [LowRangeClient](client/LowRangeClient.agda)
+* [SelfJoinClient](client/SelfJoinClient.agda)
+* [CayleyDicksonNuSquare](client/CayleyDicksonNuSquare.agda)
+* [IntegralStemClient](client/IntegralStemClient.agda)
+* [SeventhStemClient](client/SeventhStemClient.agda)
+* [VanishingClient](client/VanishingClient.agda)
+* [GeometryReplay](client/GeometryReplay.agda)
+* [OctonionicTestClient](client/OctonionicTestClient.agda)
+* [SixthClient](client/SixthClient.agda)
+* [MarkedSixth](client/MarkedSixth.agda)
+* [OddOctonionClient](client/OddOctonionClient.agda)
+* [ProjectiveAttachingPath](client/ProjectiveAttachingPath.agda)
+* [OddGeometryClient](client/OddGeometryClient.agda)
+* [MarkedSeventh](client/MarkedSeventh.agda)
+* [StableStemsThroughSeven](client/StableStemsThroughSeven.agda)
+* [UnstableClient](client/UnstableClient.agda)
+* [LineFive](client/LineFive.agda)

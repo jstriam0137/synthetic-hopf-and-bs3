@@ -10,13 +10,9 @@ open import Cubical.Foundations.GroupoidLaws
 open import Cubical.Data.Sigma
 open import Cubical.Data.Bool using (Bool; true; false; not)
 import Cubical.HITs.Join as J
-import Cubical.HITs.Susp as S
 import SyntheticGeometry.BS3.Selected.SignedCarrierMotion as Signed
 import SyntheticGeometry.BS3.Selected.CarrierCommonCaps as Common
 import SyntheticGeometry.BS3.Selected.CarrierNativeCaps as Native
-import SyntheticGeometry.BS3.Selected.CarrierInducedReading as Induced
-import SyntheticGeometry.BS3.Selected.CarrierAxisReading as Axis
-import SyntheticGeometry.BS3.Selected.OuterColumns as O
 import SyntheticGeometry.BS3.Selected.EulerUniformSquare as U
 import SyntheticGeometry.BS3.Selected.TwoPoleCaps as T
 import SyntheticGeometry.BS3.Selected.TwoPoleFixedActionSquare as Fixed
@@ -27,8 +23,6 @@ import SyntheticGeometry.BS3.Selected.SquareEdges as E
 module Reading (input : Signed.Info not) (A B : Type₀) (e : A ≃ B) (k : B) where
   module C = Common.Reading input A B e k
   module Src = C.Source
-  module I = Induced.Reading input A B e k
-  module Ax = Axis.Reading input A B e k
   module N = Native.Reading input A B e
 
   core-leg : Bool → Src.P.n ≡ Src.P.s
@@ -55,43 +49,55 @@ module Reading (input : Signed.Info not) (A B : Type₀) (e : A ≃ B) (k : B) w
 
   module NorthCore = Fixed.North Src.P.Draw.core C.f Src.C.leg core-leg C.Target.leg
     Src.Existing.leg-mark core-read Src.circle-caps
+    using (raw; sequential; adjust; corrected)
   module SouthCore = Fixed.South Src.P.Draw.core C.f Src.C.leg core-leg C.Target.leg
     Src.Existing.leg-mark core-read Src.circle-caps
+    using (raw; sequential; adjust; corrected)
   module NorthPlane = Fixed.North N.P.P.plane N.L.read2 Src.C.leg
     (λ b → U.arc (J.inl b)) C.Target.leg N.P.leg-mark N.edge Src.circle-caps
+    using (raw; sequential; adjust; corrected)
   module SouthPlane = Fixed.South N.P.P.plane N.L.read2 Src.C.leg
     (λ b → U.arc (J.inl b)) C.Target.leg N.P.leg-mark N.edge Src.circle-caps
+    using (raw; sequential; adjust; corrected)
 
   module NC = Marked.North.Composition Src.P.Draw.core C.f Src.core-mark C.marking
     Src.circle-caps C.marking-comparison
+    using (module Step; marking-square)
   module SC = Marked.South.Composition Src.P.Draw.core C.f Src.core-mark C.marking
     Src.circle-caps C.marking-comparison
+    using (module Step; marking-square)
   module NP = Marked.North.Composition N.P.P.plane N.L.read2 N.plane-mark N.reader-mark
     Src.circle-caps N.reader-composition
+    using (module Step; marking-square)
   module SP = Marked.South.Composition N.P.P.plane N.L.read2 N.plane-mark N.reader-mark
     Src.circle-caps N.reader-composition
+    using (module Step; marking-square)
 
   north-core : NC.Step.square ∙ NC.marking-square
     ≡ NorthCore.sequential
       ∙ (λ i → E.change (core-gauge true i) (core-gauge false i)
         (core-gauge true i) (core-gauge false i) NorthCore.raw)
-  north-core = cong (λ h → NC.Step.square ∙ cong NorthCore.adjust h) core-marking
-    ∙ NorthCore.corrected C.Target.reads core-gauge
+  north-core = Fixed.North.calibrated Src.P.Draw.core C.f Src.C.leg core-leg C.Target.leg
+    Src.Existing.leg-mark core-read Src.circle-caps C.Target.reads core-gauge
+    C.marking-comparison core-marking
   south-core : SC.Step.square ∙ SC.marking-square
     ≡ SouthCore.sequential
       ∙ (λ i → E.change (core-gauge true i) (core-gauge false i)
         (core-gauge false i) (core-gauge true i) SouthCore.raw)
-  south-core = cong (λ h → SC.Step.square ∙ cong SouthCore.adjust h) core-marking
-    ∙ SouthCore.corrected C.Target.reads core-gauge
+  south-core = Fixed.South.calibrated Src.P.Draw.core C.f Src.C.leg core-leg C.Target.leg
+    Src.Existing.leg-mark core-read Src.circle-caps C.Target.reads core-gauge
+    C.marking-comparison core-marking
   north-plane : NP.Step.square ∙ NP.marking-square
     ≡ NorthPlane.sequential
       ∙ (λ i → E.change (plane-gauge true i) (plane-gauge false i)
         (plane-gauge true i) (plane-gauge false i) NorthPlane.raw)
-  north-plane = cong (λ h → NP.Step.square ∙ cong NorthPlane.adjust h) plane-marking
-    ∙ NorthPlane.corrected C.Target.reads plane-gauge
+  north-plane = Fixed.North.calibrated N.P.P.plane N.L.read2 Src.C.leg (λ b → U.arc (J.inl b))
+    C.Target.leg N.P.leg-mark N.edge Src.circle-caps C.Target.reads plane-gauge
+    N.reader-composition plane-marking
   south-plane : SP.Step.square ∙ SP.marking-square
     ≡ SouthPlane.sequential
       ∙ (λ i → E.change (plane-gauge true i) (plane-gauge false i)
         (plane-gauge false i) (plane-gauge true i) SouthPlane.raw)
-  south-plane = cong (λ h → SP.Step.square ∙ cong SouthPlane.adjust h) plane-marking
-    ∙ SouthPlane.corrected C.Target.reads plane-gauge
+  south-plane = Fixed.South.calibrated N.P.P.plane N.L.read2 Src.C.leg (λ b → U.arc (J.inl b))
+    C.Target.leg N.P.leg-mark N.edge Src.circle-caps C.Target.reads plane-gauge
+    N.reader-composition plane-marking

@@ -7,11 +7,13 @@ The ordinary Coq-HoTT and safe Cubical Agda libraries each construct four H-spac
 | Real | S⁰ | S¹ → S¹ | [real_hspace and real_projection](ordinary/rocq/project/Spheres/Hopf.v#L60) | [Real](cubical/agda/src/Hopf/Spheres/Real.agda) |
 | Complex | S¹ | S³ → S² | [complex_hspace and complex_projection](ordinary/rocq/project/Spheres/Hopf.v#L63) | [Complex](cubical/agda/src/Hopf/Spheres/Complex.agda) |
 | Quaternionic | S³ | S⁷ → S⁴ | [quaternionic_hspace and quaternionic_projection](ordinary/rocq/project/Spheres/Hopf.v#L66) | [Quaternionic](cubical/agda/src/Hopf/Spheres/Quaternionic.agda) |
-| Octonionic | S⁷ | S¹⁵ → S⁸ | [octonionic_hspace and octonionic_projection](ordinary/rocq/project/Spheres/Hopf.v#L69) | [Octonionic](cubical/agda/src/Hopf/Spheres/Octonionic.agda) |
+| Octonionic | S⁷ | S¹⁵ → S⁸ | [octonionic_hspace and octonionic_projection](ordinary/rocq/project/Spheres/Hopf.v#L69) | [Octonionic](../shared/src/Hopf/Spheres/Octonionic.agda) |
 
 Each declared projection is the family projection in the specified sphere coordinates. Its homotopy fibre is equivalent to the family fibre at every point. The poles have chosen equivalences with the model sphere. Globally the equivalence with that sphere is propositionally truncated. The real case uses explicit division on both poles. [Rocq producer trace](ordinary/rocq/PRODUCERS.md) · [Cubical producer trace](cubical/agda/AGDA-PRODUCERS.md) · [Full Rocq types](ordinary/rocq/client/HopfSpheresClient.v) · [Full Cubical types and clients](cubical/agda/client/Hopf/Tests/Spheres/HopfSpheresClient.agda)
 
 ## Reproduction
+
+For Agda in this optimization checkout, use the [bounded checker](../../OPTIMIZATION.md), which includes the [shared Hopf package](../shared/README.md). The original Agda release commands below require the frozen archive and its source hashes.
 
 From this directory on Linux or WSL, run the command for the installed pinned toolchain.
 

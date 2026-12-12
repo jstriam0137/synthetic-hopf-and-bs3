@@ -1,0 +1,436 @@
+{
+  "status": "verified",
+  "audit_violations": [],
+  "compiler_sha256": "bc92eacf772bb0a937aff5650c5ce0d12bd1c603716fb129be157e4f0e9c1b49",
+  "package_sha256": "bf529a4e4fab34bac7a866ade5f4d3a4bd5fb97c9d14f7056598220e38a580e4",
+  "clients": [
+    "LowerStemClient",
+    "QuaternionicCellClient",
+    "LowRangeClient",
+    "SelfJoinClient",
+    "CayleyDicksonNuSquare",
+    "IntegralStemClient",
+    "SeventhStemClient",
+    "VanishingClient",
+    "GeometryReplay",
+    "OctonionicTestClient",
+    "SixthClient",
+    "MarkedSixth",
+    "OddOctonionClient",
+    "ProjectiveAttachingPath",
+    "OddGeometryClient",
+    "MarkedSeventh",
+    "StableStemsThroughSeven",
+    "UnstableClient",
+    "LineFive"
+  ],
+  "fresh": {
+    "fresh_modules": 3074,
+    "seconds": 3348.8720000000003,
+    "cpu_seconds": 3344.831931,
+    "allocated_bytes": 8233808095272,
+    "interface_bytes": 472429334,
+    "peak_rss_kib": 10057608
+  },
+  "warning_locations": 287,
+  "stem_seven_interface_bytes": 81425326,
+  "stages": {
+    "CheckBase": {
+      "seconds": 40.67,
+      "cpu_seconds": 40.399305999999996,
+      "allocated_bytes": 120941616504,
+      "fresh_modules": 252,
+      "peak_rss_kib": 790392,
+      "interface_bytes": 26935082
+    },
+    "CheckShared": {
+      "seconds": 20.363,
+      "cpu_seconds": 20.176276,
+      "allocated_bytes": 54134151104,
+      "fresh_modules": 49,
+      "peak_rss_kib": 1023564,
+      "interface_bytes": 9088608
+    },
+    "CheckMotion": {
+      "seconds": 10.528999999999996,
+      "cpu_seconds": 10.391314999999999,
+      "allocated_bytes": 31773409408,
+      "fresh_modules": 9,
+      "peak_rss_kib": 749924,
+      "interface_bytes": 894780
+    },
+    "CheckLinks": {
+      "seconds": 1.7549999999999955,
+      "cpu_seconds": 1.727562,
+      "allocated_bytes": 5277495576,
+      "fresh_modules": 9,
+      "peak_rss_kib": 245772,
+      "interface_bytes": 558005
+    },
+    "CheckIncoming": {
+      "seconds": 105.96400000000001,
+      "cpu_seconds": 105.907783,
+      "allocated_bytes": 283144463408,
+      "fresh_modules": 11,
+      "peak_rss_kib": 4707008,
+      "interface_bytes": 938117
+    },
+    "CheckReader": {
+      "seconds": 110.89399999999999,
+      "cpu_seconds": 111.073943,
+      "allocated_bytes": 242345118632,
+      "fresh_modules": 93,
+      "peak_rss_kib": 1669520,
+      "interface_bytes": 9597927
+    },
+    "CheckAction": {
+      "seconds": 112.65200000000002,
+      "cpu_seconds": 112.780093,
+      "allocated_bytes": 219895456488,
+      "fresh_modules": 5,
+      "peak_rss_kib": 1273060,
+      "interface_bytes": 629635
+    },
+    "CheckSlant": {
+      "seconds": 62.31,
+      "cpu_seconds": 62.25968,
+      "allocated_bytes": 128554397160,
+      "fresh_modules": 98,
+      "peak_rss_kib": 2005792,
+      "interface_bytes": 16172795
+    },
+    "CheckFoundations": {
+      "seconds": 40.489000000000004,
+      "cpu_seconds": 40.340584,
+      "allocated_bytes": 89761737520,
+      "fresh_modules": 77,
+      "peak_rss_kib": 1617332,
+      "interface_bytes": 11072883
+    },
+    "CheckAxis": {
+      "seconds": 109.847,
+      "cpu_seconds": 109.723429,
+      "allocated_bytes": 291687291400,
+      "fresh_modules": 165,
+      "peak_rss_kib": 2520332,
+      "interface_bytes": 21743679
+    },
+    "CheckDual": {
+      "seconds": 64.43800000000002,
+      "cpu_seconds": 64.346013,
+      "allocated_bytes": 159501487840,
+      "fresh_modules": 101,
+      "peak_rss_kib": 1234748,
+      "interface_bytes": 15994117
+    },
+    "CheckRadial": {
+      "seconds": 28.209000000000003,
+      "cpu_seconds": 28.222907,
+      "allocated_bytes": 45677024456,
+      "fresh_modules": 83,
+      "peak_rss_kib": 1588248,
+      "interface_bytes": 12236614
+    },
+    "CheckCups": {
+      "seconds": 60.893,
+      "cpu_seconds": 60.717006000000005,
+      "allocated_bytes": 145298060480,
+      "fresh_modules": 73,
+      "peak_rss_kib": 1840424,
+      "interface_bytes": 12724851
+    },
+    "CheckFrames": {
+      "seconds": 69.60399999999998,
+      "cpu_seconds": 69.58115099999999,
+      "allocated_bytes": 149870476784,
+      "fresh_modules": 22,
+      "peak_rss_kib": 1714508,
+      "interface_bytes": 3204608
+    },
+    "CheckTorus": {
+      "seconds": 44.989000000000004,
+      "cpu_seconds": 44.860121,
+      "allocated_bytes": 135855769976,
+      "fresh_modules": 8,
+      "peak_rss_kib": 1532396,
+      "interface_bytes": 889265
+    },
+    "CheckRank": {
+      "seconds": 81.906,
+      "cpu_seconds": 81.97618299999999,
+      "allocated_bytes": 124376041328,
+      "fresh_modules": 94,
+      "peak_rss_kib": 2206316,
+      "interface_bytes": 22513182
+    },
+    "CheckCohomology": {
+      "seconds": 139.56799999999998,
+      "cpu_seconds": 139.666808,
+      "allocated_bytes": 363650484880,
+      "fresh_modules": 227,
+      "peak_rss_kib": 2249640,
+      "interface_bytes": 34514048
+    },
+    "CheckPolar": {
+      "seconds": 216.149,
+      "cpu_seconds": 216.166743,
+      "allocated_bytes": 574938639552,
+      "fresh_modules": 226,
+      "peak_rss_kib": 2583700,
+      "interface_bytes": 28544408
+    },
+    "CheckLow": {
+      "seconds": 119.88199999999998,
+      "cpu_seconds": 119.84355199999999,
+      "allocated_bytes": 217142518048,
+      "fresh_modules": 214,
+      "peak_rss_kib": 3471100,
+      "interface_bytes": 30888605
+    },
+    "CheckLeftReaders": {
+      "seconds": 40.78899999999999,
+      "cpu_seconds": 40.617473999999994,
+      "allocated_bytes": 89190800960,
+      "fresh_modules": 4,
+      "peak_rss_kib": 1784340,
+      "interface_bytes": 766503
+    },
+    "CheckFixed": {
+      "seconds": 24.61099999999999,
+      "cpu_seconds": 24.636525,
+      "allocated_bytes": 51443964416,
+      "fresh_modules": 14,
+      "peak_rss_kib": 1742220,
+      "interface_bytes": 2187443
+    },
+    "CheckRightReaders": {
+      "seconds": 40.77600000000001,
+      "cpu_seconds": 40.520284999999994,
+      "allocated_bytes": 89246971704,
+      "fresh_modules": 4,
+      "peak_rss_kib": 1833864,
+      "interface_bytes": 770052
+    },
+    "CheckNorthCalibration": {
+      "seconds": 65.74099999999999,
+      "cpu_seconds": 65.64452,
+      "allocated_bytes": 194921670288,
+      "fresh_modules": 1,
+      "peak_rss_kib": 1962944,
+      "interface_bytes": 395716
+    },
+    "CheckSharedImages": {
+      "seconds": 17.224999999999966,
+      "cpu_seconds": 17.1564,
+      "allocated_bytes": 48045877872,
+      "fresh_modules": 14,
+      "peak_rss_kib": 1392048,
+      "interface_bytes": 2567707
+    },
+    "CheckPlane": {
+      "seconds": 151.447,
+      "cpu_seconds": 151.48710100000002,
+      "allocated_bytes": 443836626096,
+      "fresh_modules": 60,
+      "peak_rss_kib": 2674172,
+      "interface_bytes": 5311732
+    },
+    "CheckNorthFace": {
+      "seconds": 88.19299999999998,
+      "cpu_seconds": 88.186299,
+      "allocated_bytes": 251331612456,
+      "fresh_modules": 6,
+      "peak_rss_kib": 2140280,
+      "interface_bytes": 2611170
+    },
+    "CheckBinary": {
+      "seconds": 92.40400000000005,
+      "cpu_seconds": 92.20823999999999,
+      "allocated_bytes": 192436486792,
+      "fresh_modules": 161,
+      "peak_rss_kib": 4135240,
+      "interface_bytes": 25695327
+    },
+    "CheckAdem": {
+      "seconds": 80.09099999999995,
+      "cpu_seconds": 80.06768100000001,
+      "allocated_bytes": 172997559536,
+      "fresh_modules": 286,
+      "peak_rss_kib": 3320484,
+      "interface_bytes": 51500540
+    },
+    "CheckNorthCap": {
+      "seconds": 93.803,
+      "cpu_seconds": 93.604302,
+      "allocated_bytes": 221838604360,
+      "fresh_modules": 7,
+      "peak_rss_kib": 2253972,
+      "interface_bytes": 1779376
+    },
+    "CheckNorthBeta": {
+      "seconds": 72.02500000000003,
+      "cpu_seconds": 71.920511,
+      "allocated_bytes": 86453174200,
+      "fresh_modules": 7,
+      "peak_rss_kib": 2444360,
+      "interface_bytes": 1671942
+    },
+    "CheckSouthCalibration": {
+      "seconds": 63.936000000000035,
+      "cpu_seconds": 63.933624,
+      "allocated_bytes": 194692185936,
+      "fresh_modules": 1,
+      "peak_rss_kib": 1965468,
+      "interface_bytes": 403084
+    },
+    "CheckMarkers": {
+      "seconds": 6.675000000000011,
+      "cpu_seconds": 6.580875000000001,
+      "allocated_bytes": 14935142552,
+      "fresh_modules": 11,
+      "peak_rss_kib": 1797844,
+      "interface_bytes": 1412715
+    },
+    "CheckNine": {
+      "seconds": 117.66700000000003,
+      "cpu_seconds": 117.818967,
+      "allocated_bytes": 233408802704,
+      "fresh_modules": 118,
+      "peak_rss_kib": 5301744,
+      "interface_bytes": 26399150
+    },
+    "CheckSouthFace": {
+      "seconds": 86.05100000000004,
+      "cpu_seconds": 86.14326299999999,
+      "allocated_bytes": 252207996896,
+      "fresh_modules": 6,
+      "peak_rss_kib": 1908824,
+      "interface_bytes": 2596296
+    },
+    "CheckSouthCap": {
+      "seconds": 93.43700000000001,
+      "cpu_seconds": 93.313583,
+      "allocated_bytes": 222287802672,
+      "fresh_modules": 7,
+      "peak_rss_kib": 2231432,
+      "interface_bytes": 1794446
+    },
+    "CheckNorthTarget": {
+      "seconds": 24.229000000000042,
+      "cpu_seconds": 23.983421999999997,
+      "allocated_bytes": 36409874336,
+      "fresh_modules": 4,
+      "peak_rss_kib": 2303940,
+      "interface_bytes": 1406531
+    },
+    "CheckNorthRoutes": {
+      "seconds": 23.885999999999967,
+      "cpu_seconds": 23.732806,
+      "allocated_bytes": 60059706568,
+      "fresh_modules": 7,
+      "peak_rss_kib": 2044892,
+      "interface_bytes": 3619692
+    },
+    "CheckNorthIncoming": {
+      "seconds": 60.07600000000002,
+      "cpu_seconds": 59.864408000000005,
+      "allocated_bytes": 158572639536,
+      "fresh_modules": 9,
+      "peak_rss_kib": 1906136,
+      "interface_bytes": 1916183
+    },
+    "CheckSouthBeta": {
+      "seconds": 74.11699999999996,
+      "cpu_seconds": 73.94349,
+      "allocated_bytes": 85813972064,
+      "fresh_modules": 8,
+      "peak_rss_kib": 2696304,
+      "interface_bytes": 1704529
+    },
+    "CheckCharacteristic": {
+      "seconds": 34.77999999999997,
+      "cpu_seconds": 34.634938,
+      "allocated_bytes": 106222847592,
+      "fresh_modules": 47,
+      "peak_rss_kib": 2323716,
+      "interface_bytes": 5780594
+    },
+    "CheckPairings": {
+      "seconds": 75.51300000000003,
+      "cpu_seconds": 75.55462200000001,
+      "allocated_bytes": 250853559960,
+      "fresh_modules": 30,
+      "peak_rss_kib": 2413028,
+      "interface_bytes": 3509202
+    },
+    "CheckSouthTarget": {
+      "seconds": 27.390999999999963,
+      "cpu_seconds": 27.333849,
+      "allocated_bytes": 37668755504,
+      "fresh_modules": 4,
+      "peak_rss_kib": 2559852,
+      "interface_bytes": 1409729
+    },
+    "CheckCoordinates": {
+      "seconds": 40.03099999999995,
+      "cpu_seconds": 39.835874000000004,
+      "allocated_bytes": 121055627048,
+      "fresh_modules": 8,
+      "peak_rss_kib": 2332384,
+      "interface_bytes": 1254025
+    },
+    "CheckSouthIncoming": {
+      "seconds": 57.56600000000003,
+      "cpu_seconds": 57.458821,
+      "allocated_bytes": 159087141456,
+      "fresh_modules": 9,
+      "peak_rss_kib": 1947624,
+      "interface_bytes": 1924507
+    },
+    "CheckSouthRoutes": {
+      "seconds": 24.923000000000002,
+      "cpu_seconds": 24.624116,
+      "allocated_bytes": 62412732168,
+      "fresh_modules": 7,
+      "peak_rss_kib": 2075448,
+      "interface_bytes": 3655453
+    },
+    "CheckLater": {
+      "seconds": 111.90800000000002,
+      "cpu_seconds": 111.897135,
+      "allocated_bytes": 375574937576,
+      "fresh_modules": 156,
+      "peak_rss_kib": 6070304,
+      "interface_bytes": 25943399
+    },
+    "CheckFinite": {
+      "seconds": 59.99800000000005,
+      "cpu_seconds": 59.817428,
+      "allocated_bytes": 154996155176,
+      "fresh_modules": 15,
+      "peak_rss_kib": 3352000,
+      "interface_bytes": 2004487
+    },
+    "CheckCarrier": {
+      "seconds": 14.032000000000039,
+      "cpu_seconds": 13.739222,
+      "allocated_bytes": 18776220168,
+      "fresh_modules": 1,
+      "peak_rss_kib": 2578036,
+      "interface_bytes": 66570
+    },
+    "CheckComplete": {
+      "seconds": 144.44000000000005,
+      "cpu_seconds": 144.411695,
+      "allocated_bytes": 463203006136,
+      "fresh_modules": 246,
+      "peak_rss_kib": 10057608,
+      "interface_bytes": 31230025
+    }
+  },
+  "initial_interfaces": 0,
+  "elapsed_seconds": 858.349,
+  "jobs": 7,
+  "peak_tree_rss_kib": 13838128,
+  "peak_tree_swap_kib": 0
+}

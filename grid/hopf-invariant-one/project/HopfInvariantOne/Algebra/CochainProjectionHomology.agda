@@ -23,9 +23,9 @@ module At (C : HC.ShortComplex ℓ-zero) (p : HC.ChainMap C C)
   module Pr = HC.Induced {source = C} {target = sub} project
   module Act = HC.Induced {source = C} {target = C} p
   private
-    module InL = Class.Map sub C include
-    module PrL = Class.Map C sub project
-    module ActL = Class.Map C C p
+    module InL = Class.Map sub C include using (class-law)
+    module PrL = Class.Map C sub project using (class-law)
+    module ActL = Class.Map C C p using (class-law)
     on-full : ∀ h → In.onHomology (Pr.onHomology h) ≡ Act.onHomology h
     on-full = Class.At.agree C Full.Homology (λ h → In.onHomology (Pr.onHomology h)) Act.onHomology
       (λ v → cong In.onHomology (PrL.class-law v) ∙ InL.class-law (Pr.onCycles v)

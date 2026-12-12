@@ -19,8 +19,8 @@ import Cubical.HITs.SetTruncation as ST
 import HopfInvariantOne.Geometry.CofiberCounit as C
 import HopfInvariantOne.Geometry.CofiberCohomologyConnecting as Coh
 import HopfInvariantOne.Geometry.IteratedCofiberCounit as L
-open import HopfInvariantOne.Geometry.SuspensionNormalization using (standard-loop-equivalence)
-open import HopfInvariantOne.Geometry.SuspensionEvaluation using (inverse-loop)
+open import HopfInvariantOne.Geometry.EMLoopEquivalence
+  using (standard-loop-equivalence; inverse-loop)
 open import HopfInvariantOne.Geometry.LoopedCofiberComparisonMap using (desuspend)
 import HopfInvariantOne.Geometry.IteratedCounitCohomologyNaturality as Nat
 

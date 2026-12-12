@@ -72,8 +72,19 @@ module Differential {A B C : Pointed ℓ} (f : A →∙ B) (g : B →∙ C)
 
 module Consecutive {A B C D : Pointed ℓ}
   (f : A →∙ B) (g : B →∙ C) (h : C →∙ D) (G : AbGroup ℓ) (d : ℕ) where
-  module First = Differential f g G d
-  module Next = Differential g h G (suc d)
+  module First where
+    module F = PointedArrow f
+    module Q = PointedArrow g
+    module L where
+      open LES.Sequence g G d public using (connecting; quotient-connecting-zero)
+      module E = Basic.Exact g G d using (quotient-pullback)
+    module E = Basic.Exact f G d using (quotient-pullback)
+    open Differential f g G d public using (differential; onto-from-exact)
+  module Next where
+    module F = PointedArrow g
+    module Q = PointedArrow h
+    module L = LES.Sequence h G (suc d) using (connecting)
+    open Differential g h G (suc d) public using (differential)
 
   next-kills-connecting : (x : coHomRed d G B)
     → isInKer Next.differential (First.L.connecting .fst x)

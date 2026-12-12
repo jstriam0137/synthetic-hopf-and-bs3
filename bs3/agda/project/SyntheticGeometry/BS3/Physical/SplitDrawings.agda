@@ -24,6 +24,27 @@ import SyntheticGeometry.BS3.Physical.MarkedMaps as M
 open import SyntheticGeometry.BS3.Physical.ThreeRaySegments
 open import SyntheticGeometry.BS3.Physical.FlagRanks
 
+private
+  opaque
+    paste-radius : {ℓ : Level} {X Y : Type ℓ}
+      (f : X → Y) {x y z : X} {u v : Y}
+      (p : x ≡ y) (q : y ≡ z) (r : f z ≡ v) (s : f y ≡ u) (h : u ≡ v)
+      → sym (cong f q) ∙ (s ∙ h) ≡ r
+      → (cong f (p ∙ q) ∙ r) ∙ sym h ≡ cong f p ∙ s
+    paste-radius f p q r s h e = cong (_∙ sym h) outer
+      ∙ sym (assoc (cong f p ∙ s) h (sym h))
+      ∙ cong ((cong f p ∙ s) ∙_) (rCancel h)
+      ∙ sym (rUnit (cong f p ∙ s))
+      where
+      small : cong f q ∙ r ≡ s ∙ h
+      small = cong (cong f q ∙_) (sym e)
+        ∙ assoc (cong f q) (sym (cong f q)) (s ∙ h)
+        ∙ cong (_∙ (s ∙ h)) (rCancel (cong f q)) ∙ sym (lUnit (s ∙ h))
+      outer : cong f (p ∙ q) ∙ r ≡ (cong f p ∙ s) ∙ h
+      outer = cong (_∙ r) (cong-∙ f p q)
+        ∙ sym (assoc (cong f p) (cong f q) r)
+        ∙ cong (cong f p ∙_) small ∙ assoc (cong f p) s h
+
 module Flags {ℓ : Level} {S V E : Type ℓ}
   (l r : E → V) (X D : S → Type ℓ) (a b : (s : S) → D s → V ⊎ X s)
   (T : S → Type ℓ)
@@ -68,33 +89,13 @@ module Flags {ℓ : Level} {S V E : Type ℓ}
       between : (t : Whole.Triangle) → Color.center (pole (fst t)) ≡ center t
       between (s , t) = sym (cong Color.center (center-path s t))
 
-      private
-        uncancel : {Y : Type ℓ} {x y z : Y} (p : x ≡ y) (q : x ≡ z) (r : y ≡ z)
-          → sym p ∙ q ≡ r → p ∙ r ≡ q
-        uncancel p q r h = cong (p ∙_) (sym h)
-          ∙ assoc p (sym p) q ∙ cong (_∙ q) (rCancel p) ∙ sym (lUnit q)
-        small : (s : S) (t : T s) (z : Circle.S¹)
-          → cong Color.graph (Tables.Split.boundary-image s t z) ∙ Faces.Face.raw-radius s t z
-            ≡ Faces.Face.physical-radius s t z ∙ cong Color.center (center-path s t)
-        small s t z = uncancel (cong Color.graph (Tables.Split.boundary-image s t z))
-          (Faces.Face.physical-radius s t z ∙ cong Color.center (center-path s t))
-          (Faces.Face.raw-radius s t z) (Faces.Face.radial-comparison s t z)
-        outer : (s : S) (t : T s) (z : Circle.S¹)
-          → Native.radius (s , t) z ≡ boundary-radius (s , t) z ∙ cong Color.center (center-path s t)
-        outer s t z = cong (_∙ Faces.Face.raw-radius s t z)
-            (cong-∙ Color.graph (Tables.Split.WholeFlag.forget-boundary ((s , t) , z))
-              (Tables.Split.boundary-image s t z))
-          ∙ sym (assoc (cong Color.graph (Tables.Split.WholeFlag.forget-boundary ((s , t) , z)))
-              (cong Color.graph (Tables.Split.boundary-image s t z)) (Faces.Face.raw-radius s t z))
-          ∙ cong (cong Color.graph (Tables.Split.WholeFlag.forget-boundary ((s , t) , z)) ∙_) (small s t z)
-          ∙ assoc (cong Color.graph (Tables.Split.WholeFlag.forget-boundary ((s , t) , z)))
-              (Faces.Face.physical-radius s t z) (cong Color.center (center-path s t))
       shared : (t : Whole.Triangle) (z : Circle.S¹)
         → Native.radius t z ∙ between t ≡ boundary-radius t z
-      shared (s , t) z = cong (_∙ between (s , t)) (outer s t z)
-        ∙ sym (assoc (boundary-radius (s , t) z) (cong Color.center (center-path s t)) (between (s , t)))
-        ∙ cong (boundary-radius (s , t) z ∙_) (rCancel (cong Color.center (center-path s t)))
-        ∙ sym (rUnit (boundary-radius (s , t) z))
+      shared (s , t) z = paste-radius Color.graph
+        (Tables.Split.WholeFlag.forget-boundary ((s , t) , z))
+        (Tables.Split.boundary-image s t z)
+        (Faces.Face.raw-radius s t z) (Faces.Face.physical-radius s t z)
+        (cong Color.center (center-path s t)) (Faces.Face.radial-comparison s t z)
       module Compare = Glued.Comparison (Color.center ∘ pole ∘ fst) center
         Native.radius boundary-radius between shared using (homotopy)
       comparison : (x : P.Realization Tables.Split.total-presentation)

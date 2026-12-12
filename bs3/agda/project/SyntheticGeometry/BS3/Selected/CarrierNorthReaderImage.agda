@@ -13,6 +13,7 @@ import Cubical.HITs.Susp as S
 import SyntheticGeometry.BS3.Selected.SignedCarrierMotion as Signed
 import SyntheticGeometry.BS3.Selected.CarrierNorthImageRoute as Route
 import SyntheticGeometry.BS3.Selected.SquareRebaseInterchange as T
+open import SyntheticGeometry.BS3.Selected.ProfileAssemblyQuad using (edge-path)
 import SyntheticGeometry.BS3.Selected.SquareRebaseInterchangeImage as Image
 import SyntheticGeometry.BS3.Selected.SquareRebaseIdentityImage as Identity
 import SyntheticGeometry.BS3.Selected.RelativeSquareMap as R
@@ -42,10 +43,9 @@ module Reading (input : Signed.Info not) (A B : Type₀) (e : A ≃ B) (k : B) w
   target-fixed = T.quad (S.merid S.north) (S.merid S.south)
     (S.merid S.north) (S.merid S.south)
   target : (d : F.ImageData) → T.map M.f source-raw ≡ target-fixed
-  target d t T.top = At.north S.north t
-  target d t T.bottom = At.south S.north t
-  target d t T.outgoing = F.ImageData.outgoing d t
-  target d t T.incoming = F.ImageData.incoming d t
+  target d = edge-path
+    (At.north S.north) (At.south S.north)
+    (F.ImageData.outgoing d) (F.ImageData.incoming d)
   after : T.map M.f source-fixed ≡ target-fixed
   after t T.top = I.reads S.north t
   after t T.bottom = I.reads S.south t

@@ -18,11 +18,21 @@ open import HopfInvariantOne.Algebra.ColoredCobarWeight using (All)
 module At (A : Type₀) (weight : A → ℕ) (combine : A → A → List A)
   (preserves : ∀ a b → All (λ z → weight z ≡ weight a + weight b) (combine a b)) (V : AbGroup ℓ-zero)
   (twice : ∀ x → AbGroupStr._+_ (V .snd) x x ≡ AbGroupStr.0g (V .snd)) where
-  module N = Norm.At A weight combine preserves V twice
+  module N where
+    module Bar where
+      module E = Norm.At.Bar.E A weight combine preserves V twice using (PositiveAssociative)
   module Coalgebra (assoc : N.Bar.E.PositiveAssociative) (m : ℕ) (s w : Fixed.Select) where
-    module O = Op.At A weight combine preserves V twice m
-    module K = O.K
-    module C = N.Coalgebra assoc m
+    module O = Op.At A weight combine preserves V twice m using
+      (P; C; degreeN; weightN; dN; degreeC; weightC; dC; inc; module N)
+    module K where
+      module D = Op.At.K.D A weight combine preserves V twice m using (∂-select; δ-select; inclusion)
+      module W = Op.At.K.W A weight combine preserves V twice m using (∂-cut; δ-cut; include-cut)
+      module R where
+        module FromSquare = Op.At.K.R.FromSquare A weight combine preserves V twice m using (normalized-square)
+    module C where
+      open Norm.At.Coalgebra A weight combine preserves V twice assoc m public using
+        (coface-square; surjective; reflects)
+      module Q = Norm.At.Coalgebra.Q A weight combine preserves V twice assoc m using (finite-square)
     square = C.Q.finite-square C.coface-square
     module P = Fixed.Complex O.P O.degreeN (O.weightN w) O.dN K.D.∂-select (K.W.∂-cut w)
       (K.R.FromSquare.normalized-square square) s

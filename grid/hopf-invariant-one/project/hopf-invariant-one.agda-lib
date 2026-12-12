@@ -1,3 +1,4 @@
 name: hopf-invariant-one
 include: .
+depend: synthetic-hopf-shared
 flags: --safe --cubical --guardedness

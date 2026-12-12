@@ -25,15 +25,25 @@ private
 
 module At {ℓ : Level} (F G : ℕ → Pointed ℓ)
   (f : (i : ℕ) → F (suc i) →∙ F i) (g : (j : ℕ) → G (suc j) →∙ G j) where
-  module O = Arms.At F G f g
-  module C = Cells.At O.grid
-  module P = PointedCell.At O.grid
+  module O where
+    open Arms.At F G f g using (grid) public
+    module H where
+      module Face = Arms.At.H.Face F G f g using (form; fixed)
+    module S = Arms.At.S F G f g using (selected; layer-projection; expected; computes)
+    module Down = Arms.At.Down F G f g using (step)
+  module C where
+    open Cells.At O.grid using (attachment) public
+    module V = Cells.At.V O.grid using (inclusion)
+    module K = Cells.At.K O.grid using (join)
+  module P = PointedCell.At O.grid using (square)
 
   module Vertex (n i j : ℕ) (a : Slot n) (k : Slot (suc n)) where
     s = suc n
     e = Cells.edgeOfSlot n a
-    module L = Latching.Face O.grid s i j e
-    module Q (x : typ (L.A.Overlap s i j e)) = O.H.Face s i j k e x
+    module L where
+      open Latching.Face O.grid s i j e using (L; inclusion) public
+      module A = Latching.Face.A O.grid s i j e using (Overlap)
+    module Q (x : typ (L.A.Overlap s i j e)) = O.H.Face s i j k e x using (form; fixed)
     d = O.Down.step n i j
     q = Cof.PointedArrow.quotient (O.Down.step s i j)
     projection = O.S.layer-projection s i j k

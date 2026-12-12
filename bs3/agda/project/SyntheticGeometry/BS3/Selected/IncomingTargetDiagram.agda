@@ -2,11 +2,11 @@
 module SyntheticGeometry.BS3.Selected.IncomingTargetDiagram where
 
 open import Cubical.Foundations.Prelude
-open import Cubical.Foundations.Function
 open import Cubical.Foundations.GroupoidLaws
 import SyntheticGeometry.BS3.Selected.ScalarReaderBridge as Core
 import SyntheticGeometry.BS3.Selected.ScalarPastingGaugeTail as Tail
 import SyntheticGeometry.BS3.Selected.ScalarTargetReaderWord as Target
+import SyntheticGeometry.BS3.Selected.IncomingTargetReaderForm as Reader
 
 module Diagram {ℓ₀ ℓ₁ ℓ₂ : Level} {X : Type ℓ₀} {Y : Type ℓ₁} {Z : Type ℓ₂}
   (f : X → Y) (g : Y → Z) {x₀ x₁ x₂ x₃ : X} {y₀ y₁ : Y} {z : Z}
@@ -19,21 +19,17 @@ module Diagram {ℓ₀ ℓ₁ ℓ₂ : Level} {X : Type ℓ₀} {Y : Type ℓ₁
   (out-change : out ≡ cong f b ∙ bg) (inc-change : inc ≡ cong f c ∙ cg)
   (edge at-end : g y₁ ≡ z) (change : edge ≡ at-end) where
 
-  gf = g ∘ f
+  open Reader.Form f g d s reading bg cg dg second-square edge at-end change
+    public using (gf; out-cal; front; prefix; frame) renaming (word to calibration; literal-word to literal-calibration)
+
   core-source = cong (_∙ b) mark ∙ first-square ∙ cong (c ∙_) (sym reading)
-  out-cal = cong g bg ∙ (edge ∙ refl)
   in-cal = cong g (cg ∙ dg) ∙ at-end
 
   module CoreFace = Core.Reading gf u s c b out-cal out-cal in-cal
     (sym (lUnit b) ∙ rUnit b) core-source
 
-  front : cong gf s ∙ (out-cal ∙ refl) ≡ cong gf s ∙ cong g bg ∙ edge
-  front = cong (cong gf s ∙_) (cong (_∙ refl) (cong (cong g bg ∙_) (sym (rUnit edge)))
-    ∙ sym (rUnit (cong g bg ∙ edge)))
-  prefix = front ∙ assoc (cong gf s) (cong g bg) edge ∙ cong (_∙ edge) (sym (congFunct g (cong f s) bg))
-  frame = cong (_∙ bg) (cong (cong f) reading) ∙ second-square
-  calibration = prefix ∙ cong (λ h → cong g h ∙ edge) frame ∙ cong (cong g (cg ∙ dg) ∙_) change
-  core = CoreFace.bridge (sym (lUnit out-cal)) calibration
+  core-with = CoreFace.bridge (sym (lUnit out-cal))
+  core = core-with calibration
 
   paste-square = cong (cong f a ∙_) out-change
     ∙ assoc (cong f a) (cong f b) bg
@@ -60,6 +56,7 @@ module Diagram {ℓ₀ ℓ₁ ℓ₂ : Level} {X : Type ℓ₀} {Y : Type ℓ₁
     edge at-end change inc
 
   left = core ∙ InH.word inc-change
+  literal-left = core-with literal-calibration ∙ InH.word inc-change
   right = cong whisker (OutH.word out-change) ∙ plane
   Statement : Type _
   Statement = left ≡ right

@@ -28,15 +28,34 @@ import HopfInvariantOne.Algebra.DirectSumEquivalences as Reindex
 open import HopfInvariantOne.Algebra.BooleanReflection using (and-left; and-right)
 
 module Positive (d p q : ℕ) where
-  module X = Slices.Positive d p q
-  module A = X.A
-  module F = X.F
-  module N = NB.Positive p q
-  module P = N.P
-  module W = X.Q.F.W
-  module G = Internal.At q
-  module C = Intersect.Construction W.Variable N.selected (G.G.in-degree d)
-  module B = PB.Construction W.Variable C.both
+  module X where
+    open Slices.Positive d p q public using (Slice; slice-ext; stage-ext; forget)
+    module Result = Slices.Positive.Result d p q using
+      (quotientSection; quotientProject; section-project; project-section)
+    module Q where
+      module F = Slices.Positive.Q.F d p q using (monomial)
+  module A where
+    module Quotient = Slices.Positive.A.Quotient d p q using (class)
+    open Slices.Positive.A d p q public using (Gr; lowerInclusion; d)
+  module F = Slices.Positive.F d p q using (Filtered; d)
+  module N where
+    open NB.Positive p q public using
+      (selected; selected-complete; selected-normal; selected-weight;
+       basisToSlice; sliceToBasis; coefficient)
+    module Coefficient = NB.Positive.Coefficient p q using
+      (coefficient; coefficient-self; coefficient-other)
+  module P = NB.Positive.P p q using (Monomial; monomial-value)
+  module W = Slices.Positive.Q.F.W d p q using (Variable; weight)
+  module G where
+    module G = Internal.At.G q using
+      (degree; in-degree; in-degree-complete; in-degree-sound; monomial)
+  module C where
+    open Intersect.Construction W.Variable N.selected (G.G.in-degree d) public using
+      (both; to-left; to-right; intersect)
+    module Both = Intersect.Construction.Both W.Variable N.selected (G.G.in-degree d) using (Group; discard)
+  module B where
+    open PB.Construction W.Variable C.both public using (equivalence; on-basis)
+    module D = PB.Construction.D W.Variable C.both using (Index)
 
   Index = Σ[ m ∈ P.Monomial ] MN.Normalized q (P.monomial-value m)
     × (G.G.degree m ≡ d) × (W.weight m ≡ suc p)

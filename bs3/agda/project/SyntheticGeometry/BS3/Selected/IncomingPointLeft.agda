@@ -9,4 +9,4 @@ module Radial {ℓ₀ ℓ₁ ℓ₂ : Level} {X : Type ℓ₀} {Y : Type ℓ₁}
   (f : X → Y) (g : Y → Z) (x : X) where
   module D = Model.Model.D f g x
   radial : I → I → I → Z
-  radial r s t = saturatePointValue x (f x) (g (f x)) r (D.left s t)
+  radial r s t = saturatePointValue x (f x) (g (f x)) r (D.literal-left s t)

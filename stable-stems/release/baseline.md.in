@@ -1,0 +1,33 @@
+# Stable homotopy groups of spheres in Cubical Agda
+
+The main calculations concern the second, third, fourth, fifth and seventh stable stems. Write *n* for the dimension of the target sphere. In Cubical's `π'Gr j`, pointed maps have domain the sphere of dimension *j* + 1. Thus `π'Gr 15 (S₊∙ 9)` is π₁₆(S⁹).
+
+| Stem | Stable spheres | Group | Declarations |
+|---|---|---|---|
+| 0 and 1 | n ≥ 2 and n ≥ 3 respectively | ℤ by degree, and ℤ/2 with 1 represented by the suspended complex Hopf map | [ClassicalLow](source/StableStems/ClassicalLow.agda), [client](client/LowRangeClient.agda) |
+| 2 | n ≥ 4 | ℤ/2, with 1 represented by the suspended eta square | [SecondStem](source/SecondStem.agda), [client](client/LowerStemClient.agda) |
+| 3 | n ≥ 5 | ℤ/24, with 1 represented by the suspended Cayley–Dickson quaternionic Hopf projection | [StableStems.Third](source/StableStems/Third.agda), [client](client/LowerStemClient.agda) |
+| 4 and 5 | n ≥ 6 and n ≥ 7 respectively | Both groups have contractible carriers | [StableStems.Vanishing](source/StableStems/Vanishing.agda), [client](client/VanishingClient.agda) |
+| 7 | n ≥ 9, also the zeroth-space definition for the degree-seven section of the sphere spectrum | ℤ/240, with an explicit generator | [StableStems.SeventhRange](source/StableStems/SeventhRange.agda), [client](client/SeventhStemClient.agda) |
+
+The second and third calculations share the Cayley–Dickson quaternionic multiplication. If η² vanished, the James exponent argument would make six annihilate π₆(S³). Exactness would then kill twelve times the suspended quaternionic Hopf class, contradicting its two-primary detection. This proves the nonvanishing needed for the second stem using only the two-primary part of the third calculation. The chart for the third stem also uses a three-primary detector to mark the specified map. [Second-stem detection](source/EtaSquareDetection.agda) · [Quaternionic generator](source/MixedCayleyDicksonGenerator.agda)
+
+The map on representatives in every stable-range step is Cubical's suspension. The fourth and fifth calculations begin one suspension beyond their lowest stable sphere. Inverting the first suspension equivalence includes the bottom of both ranges. The degree and first-stem rows use Cubical's existing sphere-degree and π₄(S³) theorems. [Freudenthal transport](source/StableStems/Range.agda)
+
+For the seventh stem, the BS³-induced octonionic fibration supplies the pointed map and its actual pointed base-fibre equivalence. If σ denotes its stabilized projection, the chart sends 1 to 225σ + ρ + z, with corrections of orders 3 and 5. The named projection generates the full group precisely if its 80-fold and 48-fold multiples both survive. Equivalently, two specified loop powers on S⁸ must fail to extend over the cofiber of the projection. The adjoints used there have signed degrees +80 and +48. The two conditions can be tested as multiplication homotopies on S⁷ × S⁷. At every point the required agreement holds under truncation. Each of the four quaternionic faces admits a homotopy. Coherence over the entire product is open. [Projection and fibre](source/BS3OctonionicProjection.agda) · [Generator and extension criterion](source/BS3Seventh.agda) · [Clutching transport](source/BS3OctonionicClutching.agda) · [Global multiplication test](source/StableStems/OctonionicTest.agda)
+
+The unstable consequences include π₆(S³) ≅ ℤ/12, π₇(S⁴) ≅ ℤ × ℤ/12, π₁₁(S⁶) ≅ ℤ, π₁₄(S⁷) ≅ ℤ/120 and π₁₅(S⁸) ≅ ℤ × ℤ/120. In the two product charts the integral coordinate is the Hopf invariant. [Quaternionic clients](client/QuaternionicCellClient.agda) · [Seventh-stem client](client/SeventhStemClient.agda) · [Integral clients](client/IntegralStemClient.agda)
+
+There is a partial sixth-stem result. Swapping the factors of the self-join of a pointed map S⁸ → S⁵ shows that twice the join class vanishes in π₁₇(S¹¹). The marked client transports the self-join of the suspended quaternionic projection back to π₁₄(S⁸). The class equals the conventional composite (Σ³ν) ∘ (Σ⁶ν) of suspensions of the specified Cayley–Dickson class ν. Hence 2ν² = 0. Its nonvanishing and generation of the sixth stem remain open. [Composition and marked class](client/CayleyDicksonNuSquare.agda) [Self-join client](client/SelfJoinClient.agda)
+
+## Replay
+
+Use Linux or native WSL, Python 3.11 or later, and the pinned Agda binary with its installed runtime data. Unzip the package, enter the extracted directory, and substitute the absolute paths to the downloaded ZIP and the compiler directory containing `agda` and `data/`.
+
+```sh
+python3 tools/build.py /absolute/path/stable-stems.zip --runtime /absolute/path/runtime
+```
+
+The command prints the fresh output directory. Its `status.json` contains progress, timings and memory data. `logs/` contains the complete compiler logs and dependency graphs. `foundations.json` is written during the final audit. A successful replay ends with `status: verified`. Source preparation, compiler runs, external clients and the audit share a single monotonic stopwatch. Runtime installation is outside that measurement. Compare timings only for the same proof scope.
+
+The ZIP includes one copy of each required project or Cubical source. `sources.json` gives paths and SHA-256 digests. `provenance.json` records origins and dependency pins. `plan.json` gives compilation order and heap limits. See [Foundations](FOUNDATIONS.md) and [notices](NOTICE.md).

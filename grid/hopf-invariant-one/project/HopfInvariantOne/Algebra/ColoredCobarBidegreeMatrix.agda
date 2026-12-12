@@ -21,7 +21,10 @@ import HopfInvariantOne.Comparison.Homology as H
 module At (A : Type₀) (weight : A → ℕ) (combine : A → A → List A)
   (preserves : ∀ a b → All (λ z → weight z ≡ weight a + weight b) (combine a b)) (V : AbGroup ℓ-zero)
   (twice : ∀ x → AbGroupStr._+_ (V .snd) x x ≡ AbGroupStr.0g (V .snd)) where
-  module N = Cobar.At A weight combine preserves V twice using (module N; module Coalgebra)
+  module N where
+    module N where
+      module Bar where
+        module E = Cobar.At.N.Bar.E A weight combine preserves V twice using (PositiveAssociative)
   module Window (assoc : N.N.Bar.E.PositiveAssociative) (m s t : ℕ) where
     module C = Wt.At A weight V t using (Rows; extend)
     private module X = Faces.At A ℕ combine V twice using (module S; face)
@@ -29,7 +32,10 @@ module At (A : Type₀) (weight : A → ℕ) (combine : A → A → List A)
     matrix k f p w = X.S.sumFin (suc (suc k)) (λ i → X.face i (C.extend (f (Ord.drop-vertex p i))) (w .fst))
     test : ℕ → Bool
     test j = j ≡ᵇ suc (suc s)
-    module Nrm = N.Coalgebra assoc m test (_≡ᵇ t) using (module T; module HN; module HC; equivalence)
+    module Nrm where
+      open Cobar.At.Coalgebra A weight combine preserves V twice assoc m test (_≡ᵇ t) public using (equivalence)
+      module T = Cobar.At.Coalgebra.T A weight combine preserves V twice assoc m test (_≡ᵇ t) using (complex)
+      module HN = Cobar.At.Coalgebra.HN A weight combine preserves V twice assoc m test (_≡ᵇ t) using (Homology)
     module I = RowD.At A weight combine preserves V twice m s t (Bi.down test) (λ r → refl) using (row; formula)
     module M = RowD.At A weight combine preserves V twice m (suc s) t test (λ r → refl) using (row; formula)
     private module ReadM = Rows.At A weight combine preserves V twice m (suc s) t test (λ r → refl) using (on-word)

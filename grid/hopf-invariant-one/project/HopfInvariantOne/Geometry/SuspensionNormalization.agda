@@ -42,9 +42,8 @@ private
   variable
     ℓ ℓ' : Level
 
-standard-loop-equivalence : (n : ℕ)
-  → EM∙ ℤ/2 n ≃∙ Ω (EM∙ ℤ/2 (suc n))
-standard-loop-equivalence n = EM≃ΩEM+1 n , EM→ΩEM+1-0ₖ n
+open import HopfInvariantOne.Geometry.EMLoopEquivalence public
+  using (standard-loop-equivalence)
 
 cup-loop-standard : (n : ℕ) → cup-loop∙ n ≡ EM→ΩEM+1∙ n
 cup-loop-standard n = →∙Homogeneous≡ (isHomogeneousPath _ _)

@@ -25,7 +25,16 @@ module At (d e : ℕ) where
   Input = PairSum.Total
   Index = Exponents.InDegree.Exponents (d + e)
   module InDegree (k : ℕ) (small : d < suc k) (next : e < suc (k + d)) (total : d + e < suc k) where
-    module T = Stable.At k d e small next using (module Monomial; module B; module Chart; slot-evaluation)
+    module T where
+      open Stable.At k d e small next public using (slot-evaluation)
+      module B where
+        open Stable.At.B k d e small next public using (Result; composition; t)
+        module U = Stable.At.B.U k d e small next using (Space)
+        module O = Stable.At.B.O k d e small next using (equivalence)
+        module I = Stable.At.B.I k d e small next using (equivalence)
+      module Chart = Stable.At.Chart k d e small next using (Target; equivalence)
+      module Monomial (hs : V.Vec ℕ (suc k)) = Stable.At.Monomial k d e small next hs using
+        (projective; dual-coproduct; delta; actual)
     module K = Shift.At k k (d + e) total total using (key₁)
     from-words : Input .fst → T.Chart.Target .fst
     from-words z = z

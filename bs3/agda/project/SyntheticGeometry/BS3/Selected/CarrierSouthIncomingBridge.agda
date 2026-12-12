@@ -20,9 +20,8 @@ import SyntheticGeometry.BS3.Selected.CarrierReflectedBinding as Reflection
 import SyntheticGeometry.BS3.Selected.CarrierPoleNormalizerData as Opposite
 import SyntheticGeometry.BS3.Selected.CarrierNorthFrameImage as OutFrame
 import SyntheticGeometry.BS3.Selected.CarrierCommonCapData as Common
-import SyntheticGeometry.BS3.Selected.ScalarOutgoingGaugeSolver as Outgoing
-import SyntheticGeometry.BS3.Selected.ScalarPastingGaugeTail as Tail
 import SyntheticGeometry.BS3.Selected.SharedIncomingGaugeBridge as Shared
+import SyntheticGeometry.BS3.Selected.ScalarReaderBridge as Scalar
 import SyntheticGeometry.BS3.Selected.SquareRebaseInterchange
 open import SyntheticGeometry.BS3.Selected.Circle using (Real)
 
@@ -47,24 +46,26 @@ module Reading (input : Signed.Info not) (B : Type₀) (e : Real ≃ B) (k : B) 
   out-source t j = OutImage.face t j SyntheticGeometry.BS3.Selected.SquareRebaseInterchange.outgoing
   out-calibration : refl ∙ I.reads S.north ≡ O.ImageData.outgoing O.equatorial
   out-calibration = sym (lUnit (I.reads S.north)) ∙ cong O.ImageData.outgoing O.complete
-  module Out = Outgoing.Pasting (cong M.f) (Source.leg-mark true)
-    (I.reads S.north) (O.ImageData.outgoing O.equatorial) common
-    out-source out-calibration using (tail)
-
   source : cong (cong Source.core) (C.reflected-mark false) ∙ Source.leg-mark true
     ≡ Source.incoming ∙ P.reflected-mark S.south
   source t j = SrcImage.face t j SyntheticGeometry.BS3.Selected.SquareRebaseInterchange.incoming
   calibration = R.reflected S.south ∙ cong F.ImageData.incoming F.complete
-  reader = cong (cong (cong M.f) (P.reflected-mark S.south) ∙_) (rUnit (I.reads S.north))
-    ∙ calibration ∙ lUnit (F.ImageData.incoming F.equatorial)
-  module In = Tail.Diagram (cong M.f)
+  module Reader = Scalar.Reading (cong M.f)
     (cong (cong Source.core) (C.reflected-mark false)) (P.reflected-mark S.south)
     Source.incoming (Source.leg-mark true) (I.reads S.north)
-    (F.ImageData.incoming F.equatorial) source reader using (tail)
+    (O.ImageData.outgoing O.equatorial) (F.ImageData.incoming F.equatorial)
+    out-source source using (bridge; out-tail; in-tail; reader)
+
+  reader = Reader.reader calibration
+  module Out where
+    tail = Reader.out-tail out-calibration
+  module In where
+    tail = Reader.in-tail calibration
+
   module Bridge = Shared.Reading marked common using (whisker; phi; read; finish)
 
   bridge : Bridge.whisker (Out.tail i1) ≡ In.tail i1
-  bridge = sym (cong Bridge.whisker Out.tail) ∙ Bridge.phi raw ∙ In.tail
+  bridge = Reader.bridge out-calibration calibration
 
   module At (gauge : raw ≡ common) where
     module Read = Shared.Reading.Gauge marked common raw gauge Out.tail In.tail

@@ -15,14 +15,14 @@ import HopfInvariantOne.Geometry.StableCompositionAcrossDegrees as Pair
 
 module At (d e : ℕ) where
   sum = d + e
-  module P = Pair.At d e using (Input; module InDegree; module Compare)
+  module P = Pair.At d e using (Input)
   module C = Change.At sum using (Free; Index; Coordinates; canonical; realizes; module InWindow)
   module Window (k : ℕ) (w : sum < suc k) where
     small : d < suc k
     small = ≤<-trans ≤SumLeft w
     next : e < suc (k + d)
     next = <≤-trans (≤<-trans ≤SumRight w) ≤SumLeft
-    module D = P.InDegree k small next w using (realizes; module T; module Row)
+    module D = Pair.At.InDegree d e k small next w using (realizes; module T; module Row)
     module E = C.InWindow k w using (module R; coordinate-map)
     module O = F.At D.T.B.U.Space using (module C; cast)
     agree-degree : D.T.B.t ≡ suc k + (d + e)
@@ -44,7 +44,7 @@ module At (d e : ℕ) where
   multiplication = compGroupHom Base.coefficients (GroupEquiv→GroupHom (invGroupEquiv C.canonical))
   module Realization (k : ℕ) (w : sum < suc k) where
     module K = Window k w
-    module S = P.Compare sum k Base.small Base.next ≤-refl K.small K.next w
+    module S = Pair.At.Compare d e sum k Base.small Base.next ≤-refl K.small K.next w using (same-coefficient)
     same : ∀ z → Base.coefficients .fst z ≡ K.coefficients .fst z
     same z = funExt λ i → S.same-coefficient i z
     correct : ∀ z → K.E.R.B.equivalence .fst .fst (multiplication .fst z) ≡ K.realized z

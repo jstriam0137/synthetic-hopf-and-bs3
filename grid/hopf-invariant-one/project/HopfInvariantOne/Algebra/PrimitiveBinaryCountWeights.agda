@@ -44,12 +44,26 @@ private
     ∙ cong (_+ dot ks as) (+-comm (a · k) (Vec.lookup i ks))
     ∙ sym (+-assoc (Vec.lookup i ks) (a · k) (dot ks as))
 
+module FaceData (n : ℕ) where
+  open Faces.At n public using (twice; unpack; pack; unpack-pack)
+  module T = Faces.At.T n using (A; table; homogeneous)
+  module Q = Faces.At.Q n using (N)
+  module B where
+    module At (r : ℕ) = Faces.At.B.At n r using (basis)
+  module Level (r : ℕ) where
+    open Faces.At.Level n r public using (coordinates)
+    module K = Faces.At.Level.K n r using (basis-off-diagonal)
+
+module WordData (n : ℕ) where
+  open Counts.Construction n public using (count)
+  module W = Counts.Construction.W n using (Word; factors)
+
 module At (n : ℕ) (ks : Vec.Vec ℕ n) where
-  module F = Faces.At n
+  module F = FaceData n
   module T = F.T
   module B = F.B
-  module C = Counts.Construction n
-  module W = Weight.At T.A (λ a → Table.weight ks (a .fst)) T.table (T.homogeneous ks) AC.Scalars F.twice
+  module C = WordData n
+  module W = Weight.At T.A (λ a → Table.weight ks (a .fst)) T.table (T.homogeneous ks) AC.Scalars F.twice using (wt; gate; gate-zero)
 
   word-weight : ∀ r (w : C.W.Word r) → W.wt (F.unpack r (C.W.factors r w)) ≡ dot ks (C.count r w)
   word-weight zero tt = sym (dot-zero ks)

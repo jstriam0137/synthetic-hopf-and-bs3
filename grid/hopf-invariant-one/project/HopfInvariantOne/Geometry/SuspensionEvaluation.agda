@@ -47,8 +47,8 @@ mod2-equivalence-unique e f = GroupHom≡ (funExt λ x →
   rigid = EM-mod2-self-equivalence-identity 0
     (composite .fst , IsGroupHom.pres1 (composite .snd))
 
-inverse-loop : (d : ℕ) → Ω (EM∙ ℤ/2 (suc d)) ≃∙ EM∙ ℤ/2 d
-inverse-loop d = invEquiv∙ (standard-loop-equivalence d)
+open import HopfInvariantOne.Geometry.EMLoopEquivalence public
+  using (inverse-loop)
 
 loop-coefficient-normalization : (n : ℕ)
   → compGroupHom (GroupEquiv→GroupHom (homotopy-loop-shift-one n (EM∙ ℤ/2 (3 + n))))

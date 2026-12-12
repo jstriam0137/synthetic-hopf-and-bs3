@@ -54,8 +54,8 @@ module Map (R : Ring ℓ-zero) (K M : LeftModule R ℓ-zero)
     module C = RC.AugmentedComplex C
     module D = RC.AugmentedComplex D
     module f = RC.ChainMap f
-    module Source = Construction R K M D
-    module Target = Construction R K M C
+    module Source = Construction R K M D using (complex; Cohomology)
+    module Target = Construction R K M C using (complex; Cohomology)
 
   chainMap : (n : ℕ) → HC.ChainMap (Source.complex n) (Target.complex n)
   chainMap n .HC.ChainMap.onIncoming = LH.precompose R (C.object n) (D.object n) M (f.map n)
@@ -76,7 +76,7 @@ module Functor (R : Ring ℓ-zero) (K M : LeftModule R ℓ-zero) where
     → Map.onCohomology R K M (RH.identity C) n .fst x ≡ x
   identity-action C n = SQ.elimProp (λ _ → H.Hg.is-set _ _)
     (λ x → cong H.class (H.cycle≡ (LH.Construction.hom-path R (RC.AugmentedComplex.object C (suc n)) M refl)))
-    where module H = Construction.Homology R K M C n
+    where module H = Construction.Homology R K M C n using (module Hg; class; cycle≡)
 
   composition-action : {C D E : RC.AugmentedComplex R K} (f : RC.ChainMap C D) (g : RC.ChainMap D E)
     (n : ℕ) (x : Construction.Cohomology R K M E n .fst)
@@ -84,7 +84,7 @@ module Functor (R : Ring ℓ-zero) (K M : LeftModule R ℓ-zero) where
       ≡ Map.onCohomology R K M f n .fst (Map.onCohomology R K M g n .fst x)
   composition-action {C} f g n = SQ.elimProp (λ _ → H.Hg.is-set _ _)
     (λ x → cong H.class (H.cycle≡ (LH.Construction.hom-path R (RC.AugmentedComplex.object C (suc n)) M refl)))
-    where module H = Construction.Homology R K M C n
+    where module H = Construction.Homology R K M C n using (module Hg; class; cycle≡)
 
 module HomotopyInvariance (R : Ring ℓ-zero) (K M : LeftModule R ℓ-zero)
   {C D : RC.AugmentedComplex R K} (f g : RC.ChainMap C D) (h : RH.Homotopy f g)
@@ -107,10 +107,10 @@ module HomotopyInvariance (R : Ring ℓ-zero) (K M : LeftModule R ℓ-zero)
 
   module At (n : ℕ) where
     private
-      module Source = Construction.Homology R K M D n
-      module Target = Construction.Homology R K M C n
-      module F = Map.Induced R K M f n
-      module G = Map.Induced R K M g n
+      module Source = Construction.Homology R K M D n using (Cycles)
+      module Target = Construction.Homology R K M C n using (boundaryHom; module Zg; cycle≡; module Hg)
+      module F = Map.Induced R K M f n using (onCycles)
+      module G = Map.Induced R K M g n using (onCycles)
 
       preimage : Source.Cycles .fst → LH.Hom R (C.object n) M .fst
       preimage x = compLeftModuleHom (h.homotopy n) (x .fst)
@@ -150,8 +150,8 @@ module Comparison (R : Ring ℓ-zero) (K M : LeftModule R ℓ-zero) (I J : ℕ �
     ≡ RingStr.0r (R .snd)) where
   private
     module Maps = RH.Comparison R K I J S T splitS splitT two-zero
-    module Source = Construction R K M (RC.asComplex S)
-    module Target = Construction R K M (RC.asComplex T)
+    module Source = Construction R K M (RC.asComplex S) using (Cohomology)
+    module Target = Construction R K M (RC.asComplex T) using (Cohomology)
 
   forward : (n : ℕ) → AbGroupHom (Source.Cohomology n) (Target.Cohomology n)
   forward n = Map.onCohomology R K M Maps.backward n

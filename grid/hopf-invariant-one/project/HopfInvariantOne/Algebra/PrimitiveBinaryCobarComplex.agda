@@ -4,18 +4,24 @@ module HopfInvariantOne.Algebra.PrimitiveBinaryCobarComplex where
 open import Cubical.Foundations.Prelude
 open import Cubical.Foundations.Equiv
 open import Cubical.Data.Nat.Base using (ℕ; suc)
-open import Cubical.Data.Bool.Base using (true)
-open import Cubical.Functions.Surjection using (isEquiv→isSurjection)
 open import Cubical.Algebra.AbGroup.Base
 open import Cubical.Algebra.Group.Morphisms
 open import Cubical.Algebra.Group.MorphismProperties
 import HopfInvariantOne.Algebra.PrimitiveBinaryCobarBarFaces as Faces
-import HopfInvariantOne.Algebra.ExteriorBarBasis as Count
 import HopfInvariantOne.Algebra.ExteriorBarDualCohomology as Basis
 import HopfInvariantOne.Comparison.Homology as HC
 
+module FaceData (n : ℕ) where
+  open Faces.At n public using (differential)
+  module Q = Faces.At.Q n using (n-step)
+  module Level (r : ℕ) = Faces.At.Level n r using (coordinates; Vector)
+  module B where
+    open Faces.At.B n public using (d; d-squared; atomic-closed)
+    module At (r : ℕ) = Faces.At.B.At n r using (Group; basis)
+    module W = Faces.At.B.W n using (Word; factors)
+
 module At (n : ℕ) where
-  module F = Faces.At n
+  module F = FaceData n
   module B = F.B
   module H = Basis.Construction n
   open F.Level using (coordinates; Vector)

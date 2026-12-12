@@ -29,9 +29,11 @@ module Construction {ℓX ℓY ℓQ ℓZ ℓT}
   simple : C.input s G.data′ ≡ C.output G.data′
   simple = A.source-reading ∙ cong K frame ∙ N.simple
 
-  literal : A.image-with G.simple
-    ≡ A.source-reading ∙ cong K G.simple ∙ N.native
-  literal = refl
+  opaque
+    unfolding Binding.Reading.image-with
+    literal : A.image-with G.simple
+      ≡ A.source-reading ∙ cong K G.simple ∙ N.native
+    literal = refl
   normalize : A.image-with G.simple ≡ simple
   normalize = literal
     ∙ cong (λ p → A.source-reading ∙ cong K p ∙ N.native)

@@ -17,6 +17,7 @@ import SyntheticGeometry.BS3.Selected.SignedCarrierMotion as Signed
 import SyntheticGeometry.BS3.Selected.CarrierPanel as Panel
 import SyntheticGeometry.BS3.Selected.CarrierFixedRead as Fixed
 import SyntheticGeometry.BS3.Selected.CarrierPairReflection as Pair
+import SyntheticGeometry.BS3.Selected.ReflectedPoleGeometryCalculation as Calculation
 import SyntheticGeometry.BS3.Selected.OuterColumns as O
 import SyntheticGeometry.BS3.Selected.EulerUniformSquare as U
 open import SyntheticGeometry.BS3.Selected.BRLongitudeHemisphere using (Interval; mirror)
@@ -58,27 +59,8 @@ module Motion (input : Signed.Info not) (B : Type₀) (k : B) where
         ≡ F.At.outgoing v ∙ arc-delta
       index-naturality = Square→compPath (λ t u → F.At.outgoing (delta i t) u)
 
-      undo-last : P.At.mapped q ∙ F.At.outgoing v ≡ end ∙ sym (P.At.last q)
-      undo-last = sym (compPathr-cancel (sym (P.At.last q))
-          (P.At.mapped q ∙ F.At.outgoing v))
-        ∙ cong (_∙ sym (P.At.last q))
-          (sym (assoc (P.At.mapped q) (F.At.outgoing v) (P.At.last q)))
-        ∙ cong (_∙ sym (P.At.last q)) (P.At.image q)
-
-    image : mapped ∙ F.At.outgoing w ≡ end ∙ cong U.arc eta
-    image = cong (λ p → cong (cong F.E.chart) p ∙ F.At.outgoing w) source
-      ∙ cong (_∙ F.At.outgoing w)
-        (congFunct (cong F.E.chart) (P.At.source q) (cong leg (delta i)))
-      ∙ sym (assoc (P.At.mapped q) mapped-delta (F.At.outgoing w))
-      ∙ cong (P.At.mapped q ∙_) index-naturality
-      ∙ assoc (P.At.mapped q) (F.At.outgoing v) arc-delta
-      ∙ cong (_∙ arc-delta) undo-last
-      ∙ sym (assoc end (sym (P.At.last q)) arc-delta)
-      ∙ cong (end ∙_) (sym (congFunct U.arc (sym (F.H.mirror-index q)) change-index))
-
-    -- Expose the two chosen higher inputs without changing `image`.
-    -- This lets the pole proof vary complete source and pair faces by
-    -- congruence while retaining every existing transport witness.
+    -- Retain the chosen source and Pair faces as explicit inputs to the
+    -- shared path calculation.
     SourceComparison = Source.reflected-mark i ≡ P.At.source q ∙ cong leg (delta i)
     PairComparison = P.At.mapped q ∙ F.At.outgoing v ∙ P.At.last q ≡ end
 
@@ -92,16 +74,14 @@ module Motion (input : Signed.Info not) (B : Type₀) (k : B) where
 
     image-with : SourceComparison → PairComparison
       → mapped ∙ F.At.outgoing w ≡ end ∙ cong U.arc eta
-    image-with source′ pair =
-      cong (λ p → cong (cong F.E.chart) p ∙ F.At.outgoing w) source′
-      ∙ cong (_∙ F.At.outgoing w)
-        (congFunct (cong F.E.chart) (P.At.source q) (cong leg (delta i)))
-      ∙ sym (assoc (P.At.mapped q) mapped-delta (F.At.outgoing w))
-      ∙ cong (P.At.mapped q ∙_) index-naturality
-      ∙ assoc (P.At.mapped q) (F.At.outgoing v) arc-delta
-      ∙ cong (_∙ arc-delta) (undo-last-with pair)
-      ∙ sym (assoc end (sym (P.At.last q)) arc-delta)
-      ∙ cong (end ∙_) (sym (congFunct U.arc (sym (F.H.mirror-index q)) change-index))
+    image-with source′ pair = Calculation.composition (cong F.E.chart)
+      (P.At.source q) (cong leg (delta i)) (Source.reflected-mark i) source′
+      (F.At.outgoing v) (F.At.outgoing w) end (P.At.last q) arc-delta (cong U.arc eta)
+      index-naturality (undo-last-with pair)
+      (sym (congFunct U.arc (sym (F.H.mirror-index q)) change-index))
+
+    image : mapped ∙ F.At.outgoing w ≡ end ∙ cong U.arc eta
+    image = image-with source (P.At.image q)
 
     image-exact : image-with source (P.At.image q) ≡ image
     image-exact = refl

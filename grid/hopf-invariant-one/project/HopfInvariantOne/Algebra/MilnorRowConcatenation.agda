@@ -16,6 +16,7 @@ import HopfInvariantOne.Algebra.PolynomialMonomials as Poly
 module At (n : ℕ) where
   module P = Present.At n
   module Mv = Poly.Construction P.W.Variable
+    using (Monomial; monomial-value; encode; decode; decode-encode; decode-additive)
   module R = CommRingStr (Full.C n .snd)
   polynomial : P.DigitsBySlot → Full.C n .fst
   polynomial r = Mv.monomial-value (P.encode r)

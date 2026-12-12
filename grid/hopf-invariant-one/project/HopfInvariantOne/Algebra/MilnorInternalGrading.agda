@@ -152,12 +152,9 @@ double-zero d n x = kerGroup≡ (At.G.Level.discard n d) (Full.double-zero n (x 
 
 module Differential (degree : ℕ) = CD.Differential (Homogeneous degree) (cofaces degree) (double-zero degree)
 
-d : (degree n : ℕ) → AbGroupHom (Homogeneous degree n) (Homogeneous degree (suc n))
-d degree = Differential.d degree
-
-d-squared : (degree n : ℕ) (x : Homogeneous degree n .fst)
-  → d degree (suc n) .fst (d degree n .fst x) ≡ AbGroupStr.0g (Homogeneous degree (suc (suc n)) .snd)
-d-squared degree = Differential.d-squared degree
+-- Export the differential and its square-zero proof together. This keeps
+-- the latter typed directly over the specialized differential.
+open Differential public using (d; d-squared)
 
 d-underlying : (degree n : ℕ) (x : Homogeneous degree n .fst)
   → d degree n .fst x .fst ≡ Full.d n .fst (x .fst)

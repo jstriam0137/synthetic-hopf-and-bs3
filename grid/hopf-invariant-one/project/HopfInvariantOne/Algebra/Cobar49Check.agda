@@ -6,7 +6,6 @@ open import Cubical.Data.Nat.Base using (ℕ; zero; suc; _+_; _∸_; _·_; _<ᵇ
 open import Cubical.Data.Bool.Base
 open import Cubical.Data.Bool.Properties using (false≢true)
 open import Cubical.Data.Empty.Base using (⊥; rec)
-open import Cubical.Data.List.Base using (List)
 open import HopfInvariantOne.Algebra.BooleanReflection
 open import HopfInvariantOne.Algebra.Cobar49Support
 
@@ -103,41 +102,3 @@ mixedColumns-annihilated pos ai bi ci valid = gate-sound _ _ valid
       (allIndex-sound 49
         (λ bi → allIndex 49 (λ ai → allIndex 49 (mixedEntry pos ai bi)))
         (mixedCheck-passed pos) bi) ai) ci)
-
--- The exact domain checked above. This is a reduced finite matrix, not
--- yet an identification with all columns of the Milnor cobar complex.
-data CheckedColumn : Type₀ where
-  pureColumn : (ai bi : Index 49) → pureValid ai bi ≡ true → CheckedColumn
-  mixedColumn : (pos : Position) (ai bi ci : Index 49)
-    → mixedValid ai bi ci ≡ true → CheckedColumn
-
-columnValue : CheckedColumn → Bool
-columnValue (pureColumn ai bi valid) = pureColumnValue ai bi
-columnValue (mixedColumn pos ai bi ci valid) = mixedColumnValue pos ai bi ci
-
-columnValue-zero : (column : CheckedColumn) → columnValue column ≡ false
-columnValue-zero (pureColumn ai bi valid) = pureColumns-annihilated ai bi valid
-columnValue-zero (mixedColumn pos ai bi ci valid) =
-  mixedColumns-annihilated pos ai bi ci valid
-
-finite-certificate-obstruction : (columns : List CheckedColumn)
-  → parityList columnValue columns ≡ support 1 16 16 16 → ⊥
-finite-certificate-obstruction columns equation =
-  functional-obstruction columnValue columnValue-zero columns (equation ∙ target-value)
-
-bitCount : Bool → ℕ
-bitCount false = 0
-bitCount true = 1
-
-pureColumnCount : ℕ
-pureColumnCount = sumIndex 49 (λ ai → sumIndex 49 (λ bi → bitCount (pureValid ai bi)))
-
-pureColumnCount-correct : pureColumnCount ≡ 1128
-pureColumnCount-correct = refl
-
-mixedColumnCount : ℕ
-mixedColumnCount = 3 · sumIndex 49 (λ bi → sumIndex 49 (λ ai →
-  sumIndex 49 (λ ci → bitCount (mixedValid ai bi ci))))
-
-mixedColumnCount-correct : mixedColumnCount ≡ 17280
-mixedColumnCount-correct = refl

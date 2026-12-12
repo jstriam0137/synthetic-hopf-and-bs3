@@ -27,10 +27,10 @@ import HopfInvariantOne.Algebra.MayNormalizedFiltration as Filtered
 module Renaming (n m : ℕ) (ren : Fin.Fin n → Fin.Fin m) where
   module Source = Filtration.Construction n
   module Target = Filtration.Construction m
-  module SE = Map.Evaluation n
-  module TE = Map.Evaluation m
+  module SE = Map.Evaluation n using (monomial-frobenius)
+  module TE = Map.Evaluation m using (monomial-frobenius)
   hom = M.renameSlots ren
-  module Mapping = Map.Construction n m hom
+  module Mapping = Map.Construction n m hom using (BinaryBound)
 
   binary-image : (v : Source.W.Variable) (k : ℕ)
     → hom .fst (Source.P.monomial-value (Source.W.M.power FCM.⟦ v ⟧ (CF.twoPower k)))
@@ -43,15 +43,14 @@ module Renaming (n m : ℕ) (ren : Fin.Fin n → Fin.Fin m) where
   binary-bound v k = cong (Target.Level.discard (Source.W.cost v) .fst) (binary-image v k)
     ∙ Target.binary-generator (ren (v .fst) , v .snd) k .snd
 
-  module Restricted = Mapping.FromBinary binary-bound
-  open Restricted public using (restrict; underlying)
+  open Map.Construction.FromBinary n m hom binary-bound public using (restrict; underlying)
 
 module FullProduct (n m p q : ℕ) where
-  module A = Filtration.Construction n
-  module B = Filtration.Construction m
-  module T = Filtration.Construction (n + m)
-  module Left = Renaming n (n + m) (Concat.left n m)
-  module Right = Renaming m (n + m) (Concat.right n m)
+  module A = Filtration.Construction n using (Filtered)
+  module B = Filtration.Construction m using (Filtered)
+  module T = Filtration.Construction (n + m) using (Filtered; product; leftLinear; rightLinear)
+  module Left = Renaming n (n + m) (Concat.left n m) using (restrict)
+  module Right = Renaming m (n + m) (Concat.right n m) using (restrict)
 
   product : A.Filtered p .fst → B.Filtered q .fst → T.Filtered (p + q) .fst
   product a b = T.product p q (Left.restrict p .fst a) (Right.restrict q .fst b)
@@ -67,11 +66,11 @@ module FullProduct (n m p q : ℕ) where
   rightLinear a = compGroupHom (Right.restrict q) (T.rightLinear p q (Left.restrict p .fst a))
 
 module FullRightSuc (n m p q : ℕ) where
-  module A = Filtration.Construction n
-  module B = Filtration.Construction (suc m)
-  module T = Filtration.Construction (suc (n + m))
-  module Left = Renaming n (suc (n + m)) (Concat.left₊ n m)
-  module Right = Renaming (suc m) (suc (n + m)) (Concat.right₊ n m)
+  module A = Filtration.Construction n using (Filtered)
+  module B = Filtration.Construction (suc m) using (Filtered)
+  module T = Filtration.Construction (suc (n + m)) using (Filtered; product)
+  module Left = Renaming n (suc (n + m)) (Concat.left₊ n m) using (restrict)
+  module Right = Renaming (suc m) (suc (n + m)) (Concat.right₊ n m) using (restrict)
 
   product : A.Filtered p .fst → B.Filtered q .fst → T.Filtered (p + q) .fst
   product a b = T.product p q (Left.restrict p .fst a) (Right.restrict q .fst b)

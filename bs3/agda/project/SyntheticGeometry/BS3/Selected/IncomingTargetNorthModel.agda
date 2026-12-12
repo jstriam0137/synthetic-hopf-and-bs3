@@ -58,39 +58,15 @@ module Reading (input : Signed.Info not) (B : Type₀) (e : Real ≃ B) (k : B) 
 
   private
     module Start = Sealed.Reading (cong S.M.f) S.u S.v S.before S.first
-      S.E.last₁ S.E.target S.outgoing using (packed; expansion; vary)
-    module End = Sealed.Reading (λ t → g (f t)) S.u S.v S.before S.first
-      (cong g P.bg ∙ (I.v ∙ refl)) (cong g (P.cg ∙ P.dg) ∙ I.w) (sym (lUnit S.first) ∙ rUnit S.first)
-      using (packed; expansion)
+      S.E.last₁ S.E.target S.outgoing using (transfer)
     module MC = MappedReader.Reading.At input B e k true S.v M.Q.source
     source-square : S.Faces.incoming ≡ D.core-source
     source-square = refl
-    prefix-face : MC.C.F.prefix ≡ D.prefix
-    prefix-face = refl
-    frame-face : MC.C.F.frame ≡ D.frame
-    frame-face = refl
-    change-face : MC.C.B.A.prescribed ≡ I.change
-    change-face = refl
-    mapped : M.normalized ≡ MC.C.F.word
-    mapped = MC.compare
-    middle : cong (λ r → cong g r ∙ I.v) MC.C.F.frame ≡ cong (λ r → cong g r ∙ I.v) D.frame
-    middle = cong (cong (λ r → cong g r ∙ I.v)) frame-face
-    last : cong (cong g (P.cg ∙ P.dg) ∙_) MC.C.B.A.prescribed
-      ≡ cong (cong g (P.cg ∙ P.dg) ∙_) I.change
-    last = cong (cong (cong g (P.cg ∙ P.dg) ∙_)) change-face
-    model : MC.C.F.word ≡ D.calibration
-    model t = prefix-face t ∙ middle t ∙ last t
     reader : M.normalized ≡ D.calibration
-    reader = mapped ∙ model
-
-    start : S.normalized ≡ Start.packed S.Faces.incoming (M.comparison i0)
-    start = sym (Start.expansion S.Faces.incoming (M.comparison i0))
-    vary : Start.packed S.Faces.incoming (M.comparison i0) ≡ End.packed D.core-source D.calibration
-    vary = Start.vary source-square (M.comparison ∙ reader)
-    end : End.packed D.core-source D.calibration ≡ D.core
-    end = End.expansion D.core-source D.calibration
+    reader = MC.compare
 
   core : S.normalized ≡ D.core
-  core = start ∙ vary ∙ end
+  core = Start.transfer source-square (M.comparison ∙ reader)
   plane : PB.bridge ≡ D.plane
-  plane = Pole.Reading.At.plane input B e k true S.v V.North.source-reading I.w I.change
+  plane = Pole.Reading.At.plane input B e k true P.d refl
+    (Pole.Reading.edge input B e k true) refl

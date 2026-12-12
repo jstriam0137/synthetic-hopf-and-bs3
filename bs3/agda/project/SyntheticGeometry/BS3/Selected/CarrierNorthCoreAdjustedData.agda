@@ -15,6 +15,7 @@ import SyntheticGeometry.BS3.Selected.CarrierNorthCoreDiagram as Diagram
 import SyntheticGeometry.BS3.Selected.CarrierCircleFixedSteps as Steps
 import SyntheticGeometry.BS3.Selected.CarrierCommonCaps as Caps
 import SyntheticGeometry.BS3.Selected.SquareRebaseInterchange as T
+open import SyntheticGeometry.BS3.Selected.ProfileAssemblyQuad using (edge-path)
 import SyntheticGeometry.BS3.Selected.SquareRebaseImageComposition as Compose
 
 module Reading (input : Signed.Info not) (A B : Type₀) (e : A ≃ B) (k : B) where
@@ -33,10 +34,7 @@ module Reading (input : Signed.Info not) (A B : Type₀) (e : A ≃ B) (k : B) w
   after : T.map (M.f ∘ Source.core) (I.source i1) ≡ Base.target-fixed
   after = T.chain Source.core M.f I.after R.after
   common : T.map (M.f ∘ Source.core) (I.source i1) ≡ Base.target-fixed
-  common t T.top = C.reads true t
-  common t T.bottom = C.reads false t
-  common t T.outgoing = C.reads true t
-  common t T.incoming = C.reads false t
+  common = edge-path (C.reads true) (C.reads false) (C.reads true) (C.reads false)
   gauge : after ≡ common
   gauge t j T.top = Steps.Reading.core-gauge input A B e k true t j
   gauge t j T.bottom = Steps.Reading.core-gauge input A B e k false t j

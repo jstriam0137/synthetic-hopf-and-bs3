@@ -30,31 +30,7 @@ module At (k n j : ℕ) (above : 2 + k ≤ 5 + n) (bound : suc j ≤ 2 + k)
   F = P.Y
   d = O.D.d
 
-  module Chosen (data₁ : O.Result) where
-    w : P.LiftData
-    w = data₁ .fst
-    c : O.Coordinate
-    c = data₁ .snd .fst
-    Z = fiber∙ c
-
-    module AfterCoordinate {V W U : Pointed₀} (p₃ : V →∙ Z) (p₄ : W →∙ V) (p₅ : U →∙ W) where
-      module T = P.Tower (projection c) p₃ p₄ p₅
-      module L = T.Lifted w
-      nonzero : ¬ (L.class ≡ T.E.S.Hg.0g)
-      nonzero = L.nonzero (data₁ .snd .snd .snd)
-      open L public using (class; survives-d₂)
-
-    module AfterResolutionStep {B V W U : Pointed₀} (v : B →∙ F) (p₃ : V →∙ B) (p₄ : W →∙ V) (p₅ : U →∙ W)
-      (restriction-zero : (x : coHom d ℤ/2 (typ F)) → coHomFun d (v .fst) x ≡ 0ₕ d) where
-      module T = P.Tower v p₃ p₄ p₅
-      module L = T.Lifted w
-      nonzero : ¬ (L.class ≡ T.E.S.Hg.0g)
-      nonzero = L.nonzero (O.no-second-lift v restriction-zero PT.∣ data₁ ∣₁)
-      open L public using (class; survives-d₂)
-
-  -- A closed, merely existing class-and-coordinate package. The module
-  -- above upgrades each member without any additional assumption in
-  -- the actual fiber of the constructed coordinate.
+  -- A closed, merely existing class-and-coordinate package.
   choose : Witness (cofib∙ (f .fst)) (2 + k) (suc j) bound → PT.∥ O.Result ∥₁
   choose = O.detects
 

@@ -30,7 +30,7 @@ module At (n : ℕ) (ks : Vec.Vec ℕ n) (w : ℕ → Bool) (m q : ℕ) where
   wt : T.A → ℕ
   wt a = Table.weight ks (a .fst)
   module C = Coal.At n ks AC.Scalars F.twice using (coassociative)
-  module N = Hom.At T.A wt T.table (T.homogeneous ks) AC.Scalars F.twice using (module Coalgebra)
   test : ℕ → Bool
   test j = j ≡ᵇ suc (suc q)
-  module B = N.Coalgebra C.coassociative m test w using (module P; module HN)
+  module B = Hom.At.Coalgebra T.A wt T.table (T.homogeneous ks) AC.Scalars F.twice
+    C.coassociative m test w using (module P; module HN)

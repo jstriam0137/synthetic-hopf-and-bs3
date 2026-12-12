@@ -18,6 +18,28 @@ import SyntheticGeometry.BS3.Selected.SubstCompositeReindexing as Reindex
 
 private variable ℓX ℓY ℓZ : Level
 
+-- Reindexing compares the direct transport with the change of marking
+-- followed by the composite transport. Reverse both and paste on the left.
+private
+  reverse-reindex : ∀ {ℓ} {A : Type ℓ} {x y z w : A}
+    (first : x ≡ y) (composite : z ≡ y) (correction : w ≡ z)
+    {direct : w ≡ y} → direct ≡ correction ∙ composite
+    → (first ∙ sym composite) ∙ sym correction ≡ first ∙ sym direct
+  reverse-reindex first composite correction witness =
+    sym (assoc first (sym composite) (sym correction))
+      ∙ cong (first ∙_) (sym (symDistr correction composite) ∙ cong sym (sym witness))
+
+  -- Once a square commutes for one choice of marking, a further change
+  -- of marking acts only on its last edge.
+  extend : ∀ {ℓ ℓ′} {A : Type ℓ} {B : Type ℓ′} (f : A → B)
+    {a b c : A} {x : B} (start : x ≡ f a) (mark : a ≡ b) (tail : b ≡ c)
+    {route : x ≡ f b} → start ∙ cong f mark ≡ route
+    → start ∙ cong f (mark ∙ tail) ≡ route ∙ cong f tail
+  extend f start mark tail first =
+    cong (start ∙_) (congFunct f mark tail)
+      ∙ assoc start (cong f mark) (cong f tail)
+      ∙ cong (_∙ cong f tail) first
+
 module North {X : Type ℓX} {Y : Type ℓY} {Z : Type ℓZ}
   (f : X → Y) (g : Y → Z) {n s : X}
   (r : Bool → n ≡ s) (t : Bool → f n ≡ f s)
@@ -50,15 +72,10 @@ module North {X : Type ℓX} {Y : Type ℓY} {Z : Type ℓZ}
     composite = substComposite P.Cell (cong (T.post g) (T.fixed-path p))
       (T.fixed-path q) raw
     correction = cong adjust (congFunct T.fixed (funExt mapped) (funExt q))
-    exact-composite : sym composite ∙ sym correction
-      ≡ E.compose-change (mapped true) (mapped false) (mapped true) (mapped false)
-        (q true) (q false) (q true) (q false) raw
-    exact-composite = sym (symDistr correction composite)
-      ∙ cong sym (sym (Reindex.reindex T.fixed P.Cell (funExt mapped) (funExt q) raw))
 
   fixed : C.Step.square ∙ cong adjust (T.fixed-compose mapped q) ≡ sequential
-  fixed = sym (assoc first (sym composite) (sym correction))
-    ∙ cong (first ∙_) exact-composite
+  fixed = reverse-reindex first composite correction
+    (Reindex.reindex T.fixed P.Cell (funExt mapped) (funExt q) raw)
 
   corrected : (v : (b : Bool) → cong (g ∘ f) (r b) ≡ u b)
     (h : (b : Bool) → mapped b ∙ q b ≡ v b)
@@ -66,11 +83,18 @@ module North {X : Type ℓX} {Y : Type ℓY} {Z : Type ℓZ}
       (T.fixed-compose mapped q ∙ cong T.fixed-path (funExt h))
     ≡ sequential
       ∙ (λ i → E.change (h true i) (h false i) (h true i) (h false i) raw)
-  corrected v h = cong (C.Step.square ∙_)
-      (congFunct adjust (T.fixed-compose mapped q) (cong T.fixed-path (funExt h)))
-    ∙ assoc C.Step.square (cong adjust (T.fixed-compose mapped q))
-      (cong adjust (cong T.fixed-path (funExt h)))
-    ∙ cong (_∙ cong adjust (cong T.fixed-path (funExt h))) fixed
+  corrected v h = extend adjust C.Step.square (T.fixed-compose mapped q)
+    (cong T.fixed-path (funExt h)) fixed
+
+  -- Apply the comparison to any actual marking with this calibration.
+  calibrated : (v : (b : Bool) → cong (g ∘ f) (r b) ≡ u b)
+    (h : (b : Bool) → mapped b ∙ q b ≡ v b)
+    (mark : cong (T.post g) (T.fixed-path p) ∙ T.fixed-path q ≡ T.fixed-path v)
+    → mark ≡ T.fixed-compose mapped q ∙ cong T.fixed-path (funExt h)
+    → C.Step.square ∙ cong adjust mark ≡ sequential
+      ∙ (λ i → E.change (h true i) (h false i) (h true i) (h false i) raw)
+  calibrated v h mark proof =
+    cong (λ z → C.Step.square ∙ cong adjust z) proof ∙ corrected v h
 
 module South {X : Type ℓX} {Y : Type ℓY} {Z : Type ℓZ}
   (f : X → Y) (g : Y → Z) {n s : X}
@@ -104,15 +128,10 @@ module South {X : Type ℓX} {Y : Type ℓY} {Z : Type ℓZ}
     composite = substComposite P.Cell (cong (T.post g) (T.fixed-path p))
       (T.fixed-path q) raw
     correction = cong adjust (congFunct T.fixed (funExt mapped) (funExt q))
-    exact-composite : sym composite ∙ sym correction
-      ≡ E.compose-change (mapped true) (mapped false) (mapped false) (mapped true)
-        (q true) (q false) (q false) (q true) raw
-    exact-composite = sym (symDistr correction composite)
-      ∙ cong sym (sym (Reindex.reindex T.fixed P.Cell (funExt mapped) (funExt q) raw))
 
   fixed : C.Step.square ∙ cong adjust (T.fixed-compose mapped q) ≡ sequential
-  fixed = sym (assoc first (sym composite) (sym correction))
-    ∙ cong (first ∙_) exact-composite
+  fixed = reverse-reindex first composite correction
+    (Reindex.reindex T.fixed P.Cell (funExt mapped) (funExt q) raw)
 
   corrected : (v : (b : Bool) → cong (g ∘ f) (r b) ≡ u b)
     (h : (b : Bool) → mapped b ∙ q b ≡ v b)
@@ -120,8 +139,15 @@ module South {X : Type ℓX} {Y : Type ℓY} {Z : Type ℓZ}
       (T.fixed-compose mapped q ∙ cong T.fixed-path (funExt h))
     ≡ sequential
       ∙ (λ i → E.change (h true i) (h false i) (h false i) (h true i) raw)
-  corrected v h = cong (C.Step.square ∙_)
-      (congFunct adjust (T.fixed-compose mapped q) (cong T.fixed-path (funExt h)))
-    ∙ assoc C.Step.square (cong adjust (T.fixed-compose mapped q))
-      (cong adjust (cong T.fixed-path (funExt h)))
-    ∙ cong (_∙ cong adjust (cong T.fixed-path (funExt h))) fixed
+  corrected v h = extend adjust C.Step.square (T.fixed-compose mapped q)
+    (cong T.fixed-path (funExt h)) fixed
+
+  -- Apply the comparison to any actual marking with this calibration.
+  calibrated : (v : (b : Bool) → cong (g ∘ f) (r b) ≡ u b)
+    (h : (b : Bool) → mapped b ∙ q b ≡ v b)
+    (mark : cong (T.post g) (T.fixed-path p) ∙ T.fixed-path q ≡ T.fixed-path v)
+    → mark ≡ T.fixed-compose mapped q ∙ cong T.fixed-path (funExt h)
+    → C.Step.square ∙ cong adjust mark ≡ sequential
+      ∙ (λ i → E.change (h true i) (h false i) (h false i) (h true i) raw)
+  calibrated v h mark proof =
+    cong (λ z → C.Step.square ∙ cong adjust z) proof ∙ corrected v h

@@ -1,0 +1,1032 @@
+{
+  "Base": {
+    "imports": [
+      "Cubical.Data.Equality.Conversion",
+      "Cubical.Homotopy.WedgeConnectivity",
+      "SyntheticGeometry.BS3.Polar.Directions",
+      "SyntheticGeometry.BS3.Selected.HopfProjection",
+      "SyntheticGeometry.BS3.Selected.JoinAssociatorNaturality"
+    ],
+    "needs": [],
+    "count": 252,
+    "reserve": 1800,
+    "heap": 5450,
+    "priority": 2
+  },
+  "Shared": {
+    "imports": [
+      "ConnectedCohomologyPullback",
+      "Cubical.Data.FinSet.Quotients",
+      "SyntheticGeometry.Cellular.HomotopyDimension",
+      "SyntheticGeometry.PathProjective",
+      "TorusEulerSquare"
+    ],
+    "needs": [
+      "Base"
+    ],
+    "count": 49,
+    "reserve": 1300,
+    "heap": 5450,
+    "priority": 2
+  },
+  "Motion": {
+    "imports": [
+      "SyntheticGeometry.BS3.Selected.SubstCommSliceComposite",
+      "SyntheticGeometry.BS3.Selected.SubstCommSliceComposition",
+      "SyntheticGeometry.BS3.Selected.SubstCompositeReindexing",
+      "SyntheticGeometry.BS3.Selected.TwoPoleCapSquares"
+    ],
+    "needs": [
+      "Base"
+    ],
+    "count": 9,
+    "reserve": 1200,
+    "heap": 5450,
+    "priority": 2
+  },
+  "Links": {
+    "imports": [
+      "SyntheticGeometry.BS3.Selected.PairReflectionCoherence",
+      "SyntheticGeometry.BS3.Selected.ScalarCommonPasting",
+      "SyntheticGeometry.BS3.Selected.ScalarOutgoingGaugeSolver",
+      "SyntheticGeometry.BS3.Selected.ScalarTargetReaderWord"
+    ],
+    "needs": [
+      "Base"
+    ],
+    "count": 9,
+    "reserve": 1200,
+    "heap": 5450,
+    "priority": 1
+  },
+  "Incoming": {
+    "imports": [
+      "SyntheticGeometry.BS3.Selected.IncomingPointLeft",
+      "SyntheticGeometry.BS3.Selected.IncomingPointRight"
+    ],
+    "needs": [
+      "Base",
+      "Links"
+    ],
+    "count": 11,
+    "reserve": 3300,
+    "heap": 5450,
+    "priority": 1
+  },
+  "Reader": {
+    "imports": [
+      "SyntheticGeometry.BS3.Selected.CarrierNorthTargetComparison"
+    ],
+    "needs": [
+      "Base",
+      "Links",
+      "Motion"
+    ],
+    "count": 93,
+    "reserve": 2850,
+    "heap": 5450,
+    "priority": 2
+  },
+  "Action": {
+    "imports": [
+      "SyntheticGeometry.BS3.Selected.TwoPoleFixedActionSquare",
+      "SyntheticGeometry.BS3.Selected.TwoPoleMarkedActionProjection"
+    ],
+    "needs": [
+      "Base",
+      "Motion"
+    ],
+    "count": 5,
+    "reserve": 2850,
+    "heap": 5450,
+    "priority": 2
+  },
+  "Frames": {
+    "imports": [
+      "SyntheticGeometry.BS3.Selected.CarrierCommonCaps"
+    ],
+    "needs": [
+      "Base",
+      "Links",
+      "Motion",
+      "Reader"
+    ],
+    "count": 22,
+    "reserve": 2850,
+    "heap": 5450,
+    "priority": 2
+  },
+  "Torus": {
+    "imports": [
+      "SyntheticGeometry.BS3.Selected.CapRouteCancellation",
+      "SyntheticGeometry.BS3.Selected.CarrierNativeCapProjection",
+      "SyntheticGeometry.BS3.Selected.CarrierPoleNormalizationUnit",
+      "SyntheticGeometry.BS3.Selected.PackedScalarReaderWord",
+      "SyntheticGeometry.BS3.Selected.TwoPoleCapExtraction"
+    ],
+    "needs": [
+      "Base",
+      "Links",
+      "Motion",
+      "Reader"
+    ],
+    "count": 8,
+    "reserve": 2850,
+    "heap": 5450,
+    "priority": 1
+  },
+  "Fixed": {
+    "imports": [
+      "SyntheticGeometry.BS3.Selected.CarrierHemisphereImage",
+      "SyntheticGeometry.BS3.Selected.PathRouteFactor"
+    ],
+    "needs": [
+      "Action",
+      "Base",
+      "Frames",
+      "Links",
+      "Motion",
+      "Reader"
+    ],
+    "count": 14,
+    "reserve": 2850,
+    "heap": 5450,
+    "priority": 2
+  },
+  "SharedImages": {
+    "imports": [
+      "SyntheticGeometry.BS3.Selected.CarrierProfileCriterion",
+      "SyntheticGeometry.BS3.Selected.NormalizePoleCapProjection",
+      "SyntheticGeometry.BS3.Selected.PairedPathTransport",
+      "SyntheticGeometry.BS3.Selected.PathImageDiagramCommon",
+      "SyntheticGeometry.BS3.Selected.ProfileAssemblyImage"
+    ],
+    "needs": [
+      "Action",
+      "Base",
+      "Fixed",
+      "Frames",
+      "Links",
+      "Motion",
+      "Reader"
+    ],
+    "count": 14,
+    "reserve": 2850,
+    "heap": 5450,
+    "priority": 1
+  },
+  "LeftReaders": {
+    "imports": [
+      "SyntheticGeometry.BS3.Selected.CarrierNorthScalarTargetBeta"
+    ],
+    "needs": [
+      "Base",
+      "Links",
+      "Motion",
+      "Reader",
+      "Torus"
+    ],
+    "count": 4,
+    "reserve": 2850,
+    "heap": 5450,
+    "priority": 1
+  },
+  "RightReaders": {
+    "imports": [
+      "SyntheticGeometry.BS3.Selected.CarrierSouthScalarTargetBeta"
+    ],
+    "needs": [
+      "Base",
+      "Frames",
+      "Links",
+      "Motion",
+      "Reader",
+      "Torus"
+    ],
+    "count": 4,
+    "reserve": 2850,
+    "heap": 5450,
+    "priority": 1
+  },
+  "Plane": {
+    "imports": [
+      "SyntheticGeometry.BS3.Selected.CarrierNorthSourceFaces",
+      "SyntheticGeometry.BS3.Selected.CarrierReflectedLabels",
+      "SyntheticGeometry.BS3.Selected.CarrierReflectedPoleBindingData",
+      "SyntheticGeometry.BS3.Selected.CarrierReflectedPoleCanonical",
+      "SyntheticGeometry.BS3.Selected.IncomingTargetMappedReader",
+      "SyntheticGeometry.BS3.Selected.IncomingTargetPoint",
+      "SyntheticGeometry.BS3.Selected.PackedIncomingBridge",
+      "SyntheticGeometry.BS3.Selected.PolePlaneModel",
+      "SyntheticGeometry.BS3.Selected.ScalarMovingIncomingBridge"
+    ],
+    "needs": [
+      "Base",
+      "Fixed",
+      "Frames",
+      "Incoming",
+      "Links",
+      "Motion",
+      "Reader",
+      "Torus"
+    ],
+    "count": 60,
+    "reserve": 2850,
+    "heap": 5450,
+    "priority": 1
+  },
+  "NorthCalibration": {
+    "imports": [
+      "SyntheticGeometry.BS3.Selected.CarrierNorthCalibration"
+    ],
+    "needs": [
+      "Base",
+      "Frames",
+      "Links",
+      "Motion",
+      "Reader",
+      "Torus"
+    ],
+    "count": 1,
+    "reserve": 3400,
+    "heap": 5450,
+    "priority": 1
+  },
+  "NorthFace": {
+    "imports": [
+      "SyntheticGeometry.BS3.Selected.CarrierNorthCoreAdjustedData"
+    ],
+    "needs": [
+      "Action",
+      "Base",
+      "Fixed",
+      "Frames",
+      "Links",
+      "Motion",
+      "Reader",
+      "Torus"
+    ],
+    "count": 6,
+    "reserve": 3400,
+    "heap": 5450,
+    "priority": 1
+  },
+  "NorthCap": {
+    "imports": [
+      "SyntheticGeometry.BS3.Selected.CarrierNorthCapRoute",
+      "SyntheticGeometry.BS3.Selected.CarrierNorthPlaneAdjustedImage"
+    ],
+    "needs": [
+      "Action",
+      "Base",
+      "Fixed",
+      "Frames",
+      "Links",
+      "Motion",
+      "NorthCalibration",
+      "Reader",
+      "SharedImages",
+      "Torus"
+    ],
+    "count": 7,
+    "reserve": 3400,
+    "heap": 5450,
+    "priority": 1
+  },
+  "NorthTarget": {
+    "imports": [
+      "SyntheticGeometry.BS3.Selected.ProfileAssemblyNorthTarget"
+    ],
+    "needs": [
+      "Action",
+      "Base",
+      "Fixed",
+      "Frames",
+      "Links",
+      "Motion",
+      "NorthCap",
+      "NorthFace",
+      "Reader",
+      "SharedImages",
+      "Torus"
+    ],
+    "count": 4,
+    "reserve": 3400,
+    "heap": 5450,
+    "priority": 1
+  },
+  "NorthBeta": {
+    "imports": [
+      "SyntheticGeometry.BS3.Selected.CarrierNorthCoreAdjustedImage"
+    ],
+    "needs": [
+      "Action",
+      "Base",
+      "Fixed",
+      "Frames",
+      "Links",
+      "Motion",
+      "NorthCalibration",
+      "NorthFace",
+      "Reader",
+      "SharedImages",
+      "Torus"
+    ],
+    "count": 7,
+    "reserve": 3400,
+    "heap": 5450,
+    "priority": 1
+  },
+  "NorthRoutes": {
+    "imports": [
+      "SyntheticGeometry.BS3.Selected.CarrierNorthRoutes",
+      "SyntheticGeometry.BS3.Selected.ProfileAssemblyNorth"
+    ],
+    "needs": [
+      "Action",
+      "Base",
+      "Fixed",
+      "Frames",
+      "Links",
+      "Motion",
+      "NorthBeta",
+      "NorthCalibration",
+      "NorthCap",
+      "NorthFace",
+      "NorthTarget",
+      "Reader",
+      "SharedImages",
+      "Torus"
+    ],
+    "count": 7,
+    "reserve": 3400,
+    "heap": 5450,
+    "priority": 1
+  },
+  "NorthIncoming": {
+    "imports": [
+      "SyntheticGeometry.BS3.Selected.IncomingTargetNorthBinding"
+    ],
+    "needs": [
+      "Action",
+      "Base",
+      "Fixed",
+      "Frames",
+      "Incoming",
+      "LeftReaders",
+      "Links",
+      "Motion",
+      "NorthCap",
+      "NorthFace",
+      "NorthTarget",
+      "Plane",
+      "Reader",
+      "RightReaders",
+      "SharedImages",
+      "Torus"
+    ],
+    "count": 9,
+    "reserve": 3400,
+    "heap": 5450,
+    "priority": 1
+  },
+  "SouthCalibration": {
+    "imports": [
+      "SyntheticGeometry.BS3.Selected.CarrierSouthSource"
+    ],
+    "needs": [
+      "Base",
+      "Frames",
+      "Links",
+      "Motion",
+      "Reader",
+      "Torus"
+    ],
+    "count": 1,
+    "reserve": 3400,
+    "heap": 5450,
+    "priority": 1
+  },
+  "SouthFace": {
+    "imports": [
+      "SyntheticGeometry.BS3.Selected.CarrierSouthCoreAdjustedData"
+    ],
+    "needs": [
+      "Action",
+      "Base",
+      "Fixed",
+      "Frames",
+      "Links",
+      "Motion",
+      "Reader",
+      "Torus"
+    ],
+    "count": 6,
+    "reserve": 3400,
+    "heap": 5450,
+    "priority": 1
+  },
+  "SouthCap": {
+    "imports": [
+      "SyntheticGeometry.BS3.Selected.CarrierSouthCapRoute",
+      "SyntheticGeometry.BS3.Selected.ProfileAssemblySouthPlaneAdjustedImage"
+    ],
+    "needs": [
+      "Action",
+      "Base",
+      "Fixed",
+      "Frames",
+      "Links",
+      "Motion",
+      "Reader",
+      "SharedImages",
+      "SouthCalibration",
+      "Torus"
+    ],
+    "count": 7,
+    "reserve": 3400,
+    "heap": 5450,
+    "priority": 1
+  },
+  "SouthTarget": {
+    "imports": [
+      "SyntheticGeometry.BS3.Selected.ProfileAssemblySouthTarget"
+    ],
+    "needs": [
+      "Action",
+      "Base",
+      "Fixed",
+      "Frames",
+      "Links",
+      "Motion",
+      "Reader",
+      "SharedImages",
+      "SouthCap",
+      "SouthFace",
+      "Torus"
+    ],
+    "count": 4,
+    "reserve": 3400,
+    "heap": 5450,
+    "priority": 1
+  },
+  "SouthBeta": {
+    "imports": [
+      "SyntheticGeometry.BS3.Selected.ProfileAssemblySouthCoreAdjustedImage"
+    ],
+    "needs": [
+      "Action",
+      "Base",
+      "Fixed",
+      "Frames",
+      "Links",
+      "Motion",
+      "Reader",
+      "SharedImages",
+      "SouthCalibration",
+      "SouthFace",
+      "Torus"
+    ],
+    "count": 8,
+    "reserve": 3400,
+    "heap": 5450,
+    "priority": 1
+  },
+  "SouthRoutes": {
+    "imports": [
+      "SyntheticGeometry.BS3.Selected.CarrierSouthRoutes",
+      "SyntheticGeometry.BS3.Selected.ProfileAssemblySouth"
+    ],
+    "needs": [
+      "Action",
+      "Base",
+      "Fixed",
+      "Frames",
+      "Links",
+      "Motion",
+      "Reader",
+      "SharedImages",
+      "SouthBeta",
+      "SouthCalibration",
+      "SouthCap",
+      "SouthFace",
+      "SouthTarget",
+      "Torus"
+    ],
+    "count": 7,
+    "reserve": 3400,
+    "heap": 5450,
+    "priority": 1
+  },
+  "SouthIncoming": {
+    "imports": [
+      "SyntheticGeometry.BS3.Selected.IncomingTargetSouthBinding"
+    ],
+    "needs": [
+      "Action",
+      "Base",
+      "Fixed",
+      "Frames",
+      "Incoming",
+      "LeftReaders",
+      "Links",
+      "Motion",
+      "Plane",
+      "Reader",
+      "RightReaders",
+      "SharedImages",
+      "SouthCap",
+      "SouthFace",
+      "SouthTarget",
+      "Torus"
+    ],
+    "count": 9,
+    "reserve": 3400,
+    "heap": 5450,
+    "priority": 1
+  },
+  "Finite": {
+    "imports": [
+      "SyntheticGeometry.BS3.Selected.ProfileAssemblyFinite"
+    ],
+    "needs": [
+      "Action",
+      "Base",
+      "Fixed",
+      "Frames",
+      "LeftReaders",
+      "Links",
+      "Motion",
+      "NorthBeta",
+      "NorthCalibration",
+      "NorthCap",
+      "NorthFace",
+      "NorthRoutes",
+      "NorthTarget",
+      "Plane",
+      "Reader",
+      "RightReaders",
+      "SharedImages",
+      "SouthBeta",
+      "SouthCalibration",
+      "SouthCap",
+      "SouthFace",
+      "SouthRoutes",
+      "SouthTarget",
+      "Torus"
+    ],
+    "count": 15,
+    "reserve": 4500,
+    "heap": 6000,
+    "priority": 1
+  },
+  "Carrier": {
+    "imports": [
+      "SyntheticGeometry.BS3.Selected.CarrierProfile"
+    ],
+    "needs": [
+      "Action",
+      "Base",
+      "Finite",
+      "Fixed",
+      "Frames",
+      "Incoming",
+      "LeftReaders",
+      "Links",
+      "Motion",
+      "NorthBeta",
+      "NorthCalibration",
+      "NorthCap",
+      "NorthFace",
+      "NorthIncoming",
+      "NorthRoutes",
+      "NorthTarget",
+      "Plane",
+      "Reader",
+      "RightReaders",
+      "SharedImages",
+      "SouthBeta",
+      "SouthCalibration",
+      "SouthCap",
+      "SouthFace",
+      "SouthIncoming",
+      "SouthRoutes",
+      "SouthTarget",
+      "Torus"
+    ],
+    "count": 1,
+    "reserve": 3700,
+    "heap": 5450,
+    "priority": 1
+  },
+  "Axis": {
+    "imports": [
+      "SyntheticGeometry.BS3.LowerGeometry.AxialSignMap",
+      "SyntheticGeometry.BS3.Octahedral.FlagNormalEndpoints",
+      "SyntheticGeometry.BS3.Octahedral.RotationDegreeCoordinates"
+    ],
+    "needs": [
+      "Base",
+      "Shared"
+    ],
+    "count": 165,
+    "reserve": 2850,
+    "heap": 5450,
+    "priority": 1
+  },
+  "Cohomology": {
+    "imports": [
+      "SyntheticGeometry.BS3.Octahedral.CohomologicalContraction"
+    ],
+    "needs": [
+      "Axis",
+      "Base",
+      "Shared"
+    ],
+    "count": 227,
+    "reserve": 2850,
+    "heap": 5450,
+    "priority": 1
+  },
+  "Polar": {
+    "imports": [
+      "SyntheticGeometry.BS3.Octahedral.PolarAgreement"
+    ],
+    "needs": [
+      "Axis",
+      "Base",
+      "Shared"
+    ],
+    "count": 226,
+    "reserve": 2850,
+    "heap": 5450,
+    "priority": 1
+  },
+  "Characteristic": {
+    "imports": [
+      "BS3TorusCharacteristicClass",
+      "SyntheticGeometry.BS3.Selected.SourceAlignedCoordinate"
+    ],
+    "needs": [
+      "Axis",
+      "Base",
+      "Cohomology",
+      "Polar",
+      "Shared"
+    ],
+    "count": 47,
+    "reserve": 3900,
+    "heap": 5450,
+    "priority": 1
+  },
+  "Slant": {
+    "imports": [
+      "MixedCharacteristicPower",
+      "MixedProjectiveMapCross",
+      "MixedSlantObstruction"
+    ],
+    "needs": [
+      "Base",
+      "Shared"
+    ],
+    "count": 98,
+    "reserve": 2850,
+    "heap": 5450,
+    "priority": 2
+  },
+  "Foundations": {
+    "imports": [
+      "Cubical.Algebra.DirectSum.DirectSumHIT.UniversalProperty",
+      "Cubical.Cohomology.EilenbergMacLane.Groups.Sn",
+      "Cubical.Tactics.CommRingSolver",
+      "HopfInvariantOne.Comparison.Homology",
+      "HopfInvariantOne.Geometry.CofiberCohomologyConnecting",
+      "HopfInvariantOne.Geometry.ColoredJoinSphereShift",
+      "HopfInvariantOne.Geometry.EMModTwoRigidity"
+    ],
+    "needs": [
+      "Base",
+      "Shared"
+    ],
+    "count": 77,
+    "reserve": 2850,
+    "heap": 5450,
+    "priority": 2
+  },
+  "Dual": {
+    "imports": [
+      "HopfInvariantOne.Algebra.PrimitiveBinaryCobarCardinality"
+    ],
+    "needs": [
+      "Base",
+      "Foundations",
+      "Shared"
+    ],
+    "count": 101,
+    "reserve": 2850,
+    "heap": 5450,
+    "priority": 2
+  },
+  "Radial": {
+    "imports": [
+      "HopfInvariantOne.Geometry.ColoredJoinPageSizes",
+      "HopfInvariantOne.Geometry.ColoredJoinRadialColumn"
+    ],
+    "needs": [
+      "Base",
+      "Foundations",
+      "Shared",
+      "Slant"
+    ],
+    "count": 83,
+    "reserve": 2850,
+    "heap": 5450,
+    "priority": 2
+  },
+  "Cups": {
+    "imports": [
+      "HopfInvariantOne.Serre.MappingCupDelooping",
+      "HopfInvariantOne.SteenrodSource.PowerPolynomial"
+    ],
+    "needs": [
+      "Base",
+      "Foundations",
+      "Shared",
+      "Slant"
+    ],
+    "count": 73,
+    "reserve": 2850,
+    "heap": 5450,
+    "priority": 2
+  },
+  "Rank": {
+    "imports": [
+      "HopfInvariantOne.Geometry.ColoredJoinBinaryRowRank"
+    ],
+    "needs": [
+      "Base",
+      "Dual",
+      "Foundations",
+      "Radial",
+      "Shared",
+      "Slant"
+    ],
+    "count": 94,
+    "reserve": 3900,
+    "heap": 5450,
+    "priority": 2
+  },
+  "Low": {
+    "imports": [
+      "StemThree.LowTwelveNonzero",
+      "StemThree.QuaternionicFiniteBound"
+    ],
+    "needs": [
+      "Base",
+      "Cups",
+      "Foundations",
+      "Radial",
+      "Shared",
+      "Slant"
+    ],
+    "count": 214,
+    "reserve": 4100,
+    "heap": 5600,
+    "priority": 2
+  },
+  "Binary": {
+    "imports": [
+      "StemSeven.BinaryPeriod"
+    ],
+    "needs": [
+      "Base",
+      "Cups",
+      "Foundations",
+      "Low",
+      "Radial",
+      "Shared",
+      "Slant"
+    ],
+    "count": 161,
+    "reserve": 4500,
+    "heap": 6000,
+    "priority": 2
+  },
+  "Adem": {
+    "imports": [
+      "StemThree.LowSpan24"
+    ],
+    "needs": [
+      "Base",
+      "Cups",
+      "Dual",
+      "Foundations",
+      "Low",
+      "Radial",
+      "Rank",
+      "Shared",
+      "Slant"
+    ],
+    "count": 286,
+    "reserve": 6100,
+    "heap": 7600,
+    "priority": 2
+  },
+  "Markers": {
+    "imports": [
+      "StemSeven.BoundaryConverse",
+      "StemSeven.Client",
+      "StemSeven.SpanSpectrum",
+      "StemSeven.StableSplit"
+    ],
+    "needs": [
+      "Base",
+      "Binary",
+      "Cups",
+      "Foundations",
+      "Low",
+      "Radial",
+      "Shared",
+      "Slant"
+    ],
+    "count": 11,
+    "reserve": 6100,
+    "heap": 7600,
+    "priority": 2
+  },
+  "Nine": {
+    "imports": [
+      "StemSeven.FivePrimaryDecomposition"
+    ],
+    "needs": [
+      "Adem",
+      "Base",
+      "Binary",
+      "Cups",
+      "Dual",
+      "Foundations",
+      "Low",
+      "Markers",
+      "Radial",
+      "Rank",
+      "Shared",
+      "Slant"
+    ],
+    "count": 118,
+    "reserve": 7200,
+    "heap": 8700,
+    "priority": 2
+  },
+  "Pairings": {
+    "imports": [
+      "StemSeven.CartanHigher",
+      "StemSeven.CubePairing",
+      "StemSeven.EulerSection",
+      "StemSeven.FiveKernel",
+      "StemSeven.OddCoordinate",
+      "StemSeven.RimRunJames",
+      "StemSeven.SlantReduction",
+      "StemSeven.SlantSix"
+    ],
+    "needs": [
+      "Adem",
+      "Base",
+      "Binary",
+      "Cups",
+      "Low",
+      "Markers",
+      "Nine",
+      "Shared",
+      "Slant"
+    ],
+    "count": 30,
+    "reserve": 2850,
+    "heap": 5450,
+    "priority": 1
+  },
+  "Coordinates": {
+    "imports": [
+      "StemSeven.DoubleHalves",
+      "StemSeven.PrimaryMarkers",
+      "StemSeven.QuotientThree"
+    ],
+    "needs": [
+      "Base",
+      "Binary",
+      "Cups",
+      "Foundations",
+      "Low",
+      "Markers",
+      "Radial",
+      "Shared",
+      "Slant"
+    ],
+    "count": 8,
+    "reserve": 4000,
+    "heap": 5500,
+    "priority": 1
+  },
+  "Later": {
+    "imports": [
+      "StemSeven.SeventhStem"
+    ],
+    "needs": [
+      "Adem",
+      "Base",
+      "Binary",
+      "Coordinates",
+      "Cups",
+      "Dual",
+      "Foundations",
+      "Low",
+      "Markers",
+      "Nine",
+      "Pairings",
+      "Radial",
+      "Rank",
+      "Shared",
+      "Slant"
+    ],
+    "count": 156,
+    "reserve": 8900,
+    "heap": 10400,
+    "priority": 2
+  },
+  "Complete": {
+    "imports": [
+      "LowerStemClient",
+      "QuaternionicCellClient",
+      "LowRangeClient",
+      "SelfJoinClient",
+      "CayleyDicksonNuSquare",
+      "IntegralStemClient",
+      "SeventhStemClient",
+      "VanishingClient",
+      "GeometryReplay",
+      "OctonionicTestClient",
+      "SixthClient",
+      "MarkedSixth",
+      "OddOctonionClient",
+      "ProjectiveAttachingPath",
+      "OddGeometryClient",
+      "MarkedSeventh",
+      "StableStemsThroughSeven",
+      "UnstableClient",
+      "LineFive"
+    ],
+    "needs": [
+      "Action",
+      "Adem",
+      "Axis",
+      "Base",
+      "Binary",
+      "Carrier",
+      "Characteristic",
+      "Cohomology",
+      "Coordinates",
+      "Cups",
+      "Dual",
+      "Finite",
+      "Fixed",
+      "Foundations",
+      "Frames",
+      "Incoming",
+      "Later",
+      "LeftReaders",
+      "Links",
+      "Low",
+      "Markers",
+      "Motion",
+      "Nine",
+      "NorthBeta",
+      "NorthCalibration",
+      "NorthCap",
+      "NorthFace",
+      "NorthIncoming",
+      "NorthRoutes",
+      "NorthTarget",
+      "Pairings",
+      "Plane",
+      "Polar",
+      "Radial",
+      "Rank",
+      "Reader",
+      "RightReaders",
+      "Shared",
+      "SharedImages",
+      "Slant",
+      "SouthBeta",
+      "SouthCalibration",
+      "SouthCap",
+      "SouthFace",
+      "SouthIncoming",
+      "SouthRoutes",
+      "SouthTarget",
+      "Torus"
+    ],
+    "count": 246,
+    "reserve": 14900,
+    "heap": 16400,
+    "priority": 1
+  }
+}

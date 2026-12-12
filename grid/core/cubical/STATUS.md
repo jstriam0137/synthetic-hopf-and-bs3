@@ -1,8 +1,8 @@
 # Library migration status
 
 Updated 20 November 2026. The reorganized library passed its own fresh acceptance
-checks. The mathematical construction is unchanged. The completed checks appear
-at <http://localhost:8768/>.
+checks. The mathematical construction is unchanged. For the current build commands see
+the [optimization guide](../../../OPTIMIZATION.md).
 
 | Component | Status | Evidence |
 |---|---|---|

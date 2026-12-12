@@ -42,18 +42,15 @@ module Reading (input : Signed.Info not) (B : Type₀) (e : Real ≃ B) (k : B) 
     ≡ cong (λ q → input-path ∙ (q ∙ refl)) motion ∙ R.normalized
   incoming = R.reading ∙ cong (_∙ R.normalized) outgoing
 
-  module Calc = Scalar.Reading (cong M.f)
-    (cong (cong Source.core) (C.reflected-mark false)) (P.reflected-mark S.south)
-    Source.incoming (Source.leg-mark true) last₀ last₁ target
-    Old.out-source Old.source using (bridge)
+  module Calc = Original.Reading.Reader input B e k using (bridge)
   module Move = Moving.Reading (cong M.f)
     (cong (cong Source.core) (C.reflected-mark false)) (P.reflected-mark S.south)
     Source.incoming (Source.leg-mark true) last₀ last₁ target
-    Old.out-source Old.source motion R.normalized using (comparison; module B₀; module B₁)
+    Old.out-source Old.source motion R.normalized using (recalibrate; module B₁)
 
   original : Old.bridge ≡ Calc.bridge Old.out-calibration Old.calibration
   original = refl
   normalized = Move.B₁.bridge
   comparison : Old.bridge ≡ normalized
-  comparison = original ∙ cong₂ Calc.bridge refl incoming ∙ Move.comparison
+  comparison = original ∙ Move.recalibrate Old.out-calibration Old.calibration refl incoming
 

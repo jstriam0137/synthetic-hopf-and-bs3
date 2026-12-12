@@ -1,0 +1,142 @@
+{
+  "configs": {
+    "dependencies/cubical/cubical.agda-lib": "cc95fd3ef5ec98226f84883b5a8a9e527b21c7bd03901967aa4cb9495f2fdbd1",
+    "shared/synthetic-hopf-shared.agda-lib": "4a6e95670f3fe5ce320280714ac0b7ffb90a443e165a91147b5c5f84123f73db",
+    "synthetic-hopf.agda-lib": "44932ba82e403cc10ca161ed93f614a237a6bcacdab6ab9013c8feb5fca5dc29"
+  },
+  "cubical_commit": "c37782bb4e382dc41035e0970409a0c17b55e6ce",
+  "files": {
+    "Cubical/Data/Nat/IsEven.agda": {
+      "bytes": 2962,
+      "sha256": "eee595ad9c9326316c0fa0477a58437aa46323441ea806ac555af2cd30203292"
+    },
+    "Cubical/HITs/Interval.agda": {
+      "bytes": 138,
+      "sha256": "46ee8df90c6ee37317ae0bd558756650ab87109e5bf777311a91ebbbcc8880a5"
+    },
+    "Cubical/HITs/Interval/Base.agda": {
+      "bytes": 1134,
+      "sha256": "00b414a38b1d507bdab5371309a94dc422456219c1ed77807e601746169ddec8"
+    },
+    "Cubical/Homotopy/BlakersMassey.agda": {
+      "bytes": 41087,
+      "sha256": "5c16c9d5ff6f375ea6ffe2b16f6f2aaa528ee855b0a65d1dbd00b638f2f15e8d"
+    },
+    "Cubical/Homotopy/Group/Base.agda": {
+      "bytes": 53978,
+      "sha256": "7a846dafb8fcd131e2ca05939e2a0a5324387f5b0df08617274597afca45fd29"
+    },
+    "Cubical/Homotopy/Group/Join.agda": {
+      "bytes": 14060,
+      "sha256": "56ef9a6ff5122aa222f6ba6b0305b01befea8cfff638aa6e29483a4c75d096ce"
+    },
+    "Cubical/Homotopy/Group/LES.agda": {
+      "bytes": 33377,
+      "sha256": "be051a849a92a37407944704144bd947c3eb82006e6b8bd6e0d28a4275646466"
+    },
+    "Cubical/Homotopy/Group/Pi3S2.agda": {
+      "bytes": 6931,
+      "sha256": "dea8ecf244bc3f0236a6fb39480e87d7ef2ce2d6d709fcc029a66dedaf649df7"
+    },
+    "Cubical/Homotopy/Group/Pi4S3/BrunerieExperiments.agda": {
+      "bytes": 10988,
+      "sha256": "6898d89dbb403154ca8e4dcc2c8706a4f4434b16415ad9375eadc1dd54fc448b"
+    },
+    "Cubical/Homotopy/Group/Pi4S3/BrunerieNumber.agda": {
+      "bytes": 18003,
+      "sha256": "f0f32082d29121dde20beac70559ddc570e12d80b2b97b15ae969613e1d4d2d1"
+    },
+    "Cubical/Homotopy/Group/Pi4S3/DirectProof.agda": {
+      "bytes": 41218,
+      "sha256": "16173566a56f6d94f44a0a06d5faca18e0c2d2b20145b04cc53273fc7e0be796"
+    },
+    "Cubical/Homotopy/Group/Pi4S3/S3PushoutIso.agda": {
+      "bytes": 34960,
+      "sha256": "7ebab3ff008fbc67f878a4f8da531b48e7bd5190a22d2a6156e866f0ed2c183f"
+    },
+    "Cubical/Homotopy/Group/Pi4S3/S3PushoutIso2.agda": {
+      "bytes": 2503,
+      "sha256": "41d8961c18c00d6bb70009ec08e114607348c5b6f0fed6cd9f5b29d4261f1434"
+    },
+    "Cubical/Homotopy/Group/PinSn.agda": {
+      "bytes": 25938,
+      "sha256": "3f617ff675526d79aad7e6e0deeffc8c6a56eb844faa17a4d42fea420ab0163b"
+    },
+    "Cubical/Homotopy/Group/SuspensionMap.agda": {
+      "bytes": 27923,
+      "sha256": "0bae36c1852762d17875d44a9f6422ca0a20987daef9dfdc472868da52f8d64b"
+    },
+    "Cubical/Homotopy/Hopf.agda": {
+      "bytes": 31332,
+      "sha256": "00bb2f63e96fd2a743e52948d53e82ebd8b5fed57a02cc409b68fbb69f525346"
+    },
+    "Cubical/Homotopy/HopfInvariant/Base.agda": {
+      "bytes": 13737,
+      "sha256": "be0161a8018f85c7a5ee39521beb6b72b86d046ebbf5a1f1e254d2c44255dfad"
+    },
+    "Cubical/Homotopy/HopfInvariant/Homomorphism.agda": {
+      "bytes": 42485,
+      "sha256": "a79475a7f8398b65ed11f305e589523a316daa034c43b1a0c36e3f103af53372"
+    },
+    "Cubical/Homotopy/HopfInvariant/HopfMap.agda": {
+      "bytes": 24740,
+      "sha256": "5009ea2601808c730faeca58bedf851882c3d45cc02b18cef713c2bdfa6fa5fc"
+    },
+    "Cubical/Homotopy/Whitehead.agda": {
+      "bytes": 23922,
+      "sha256": "44a69c1e52fdd3d96c8fae4167d83a9264028258f598a491c0147b763d1d1e22"
+    },
+    "Cubical/ZCohomology/Base.agda": {
+      "bytes": 1276,
+      "sha256": "ec630968c0de198e0706aa072fd8c9703043baaa27c1582c86af4edfbc867b59"
+    },
+    "Cubical/ZCohomology/GroupStructure.agda": {
+      "bytes": 47726,
+      "sha256": "9e9f4d6ae9a35c4c096bbe3cae05c15b5e77e4c74d175902669e874b4271ca92"
+    },
+    "Cubical/ZCohomology/Groups/Connected.agda": {
+      "bytes": 2086,
+      "sha256": "58d11b55576686841c6ca039bd18b28df0ece5c59e7ceb49556fb58558056e7e"
+    },
+    "Cubical/ZCohomology/Groups/Prelims.agda": {
+      "bytes": 16714,
+      "sha256": "96f41c464a6d98733bb178b87bb4c70d07dcaa2a8f52bc771095618a653b9725"
+    },
+    "Cubical/ZCohomology/Groups/Sn.agda": {
+      "bytes": 22863,
+      "sha256": "8a6a976b66cc7c0f2f4c8a5d141a888812f24c2220988a7bcdeb2cc020cbe291"
+    },
+    "Cubical/ZCohomology/Groups/Unit.agda": {
+      "bytes": 4289,
+      "sha256": "8c4a8948e4cb591e5cde1692e53edc0757160e45db9b943af5c8398118432fed"
+    },
+    "Cubical/ZCohomology/Groups/Wedge.agda": {
+      "bytes": 12923,
+      "sha256": "d6f8c04a0ec9694f80539e7950a26e7ac5eff584cef4864e8f77342900922566"
+    },
+    "Cubical/ZCohomology/Gysin.agda": {
+      "bytes": 50949,
+      "sha256": "92b98428eb4d24de1406656705f4e20ca3c6bd179ace28bb9346dbd7e9636be8"
+    },
+    "Cubical/ZCohomology/MayerVietorisUnreduced.agda": {
+      "bytes": 14565,
+      "sha256": "6709d9916d1fd66400a7d77323d76239971bdd6814789c5318c2536b3fcbe9a9"
+    },
+    "Cubical/ZCohomology/Properties.agda": {
+      "bytes": 35469,
+      "sha256": "60e211355b9a5870205bbb13f9ceb7dc186a5c50c3a2aa7d409684d588ce965c"
+    },
+    "Cubical/ZCohomology/RingStructure/CupProduct.agda": {
+      "bytes": 3387,
+      "sha256": "ccf57dc2742b3f62d83183bebfa89e6d96cc6f37097698c02b3647ee3b87e4c8"
+    },
+    "Cubical/ZCohomology/RingStructure/GradedCommutativity.agda": {
+      "bytes": 71350,
+      "sha256": "239344f66c0c7432ebd9eac5aa0ae3b4333ffe2fd865dc02e2755ad266049c12"
+    },
+    "Cubical/ZCohomology/RingStructure/RingLaws.agda": {
+      "bytes": 34055,
+      "sha256": "2a45697b47779aa8e7a0850cbdebd5dbab8cebbefa4e5ff0475070719d90e2bd"
+    }
+  }
+}

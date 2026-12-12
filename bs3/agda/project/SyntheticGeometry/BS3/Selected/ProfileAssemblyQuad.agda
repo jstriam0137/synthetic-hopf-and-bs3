@@ -51,3 +51,24 @@ module Paste {ℓ : Level} {A : Type ℓ} {x y : Edges A}
 
   assemble-edges : ((e : T.Edge) → AtEdge e) → a ∙ h ≡ b
   assemble-edges f = assemble (f T.top) (f T.bottom) (f T.outgoing) (f T.incoming)
+
+-- A frame is a function on the edges. Evaluation of a pasted face first
+-- distributes over path composition; the edge-wise equality then applies.
+module Pointwise {ℓE ℓA : Level} {E : Type ℓE} {A : Type ℓA} {x y : E → A}
+  {p q r : x ≡ y} (a : p ≡ q) (h : q ≡ r) (b : p ≡ r) where
+
+  AtEdge : E → Type ℓA
+  AtEdge e = cong (cong (λ frame → frame e)) a ∙ cong (cong (λ frame → frame e)) h
+    ≡ cong (cong (λ frame → frame e)) b
+
+  assemble-edges : ((e : E) → AtEdge e) → a ∙ h ≡ b
+  assemble-edges parts t i j e = (congFunct (cong (λ frame → frame e)) a h ∙ parts e) t i j
+
+-- Specify a path of edge-indexed functions with its literal boundaries.
+edge-path : ∀ {ℓ} {A : Type ℓ} {f g : T.Edge → A}
+  → f T.top ≡ g T.top → f T.bottom ≡ g T.bottom
+  → f T.outgoing ≡ g T.outgoing → f T.incoming ≡ g T.incoming → f ≡ g
+edge-path t b o v i T.top = t i
+edge-path t b o v i T.bottom = b i
+edge-path t b o v i T.outgoing = o i
+edge-path t b o v i T.incoming = v i

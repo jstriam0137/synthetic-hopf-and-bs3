@@ -18,19 +18,11 @@ import SyntheticGeometry.BS3.Selected.CarrierPanel as Panel
 import SyntheticGeometry.BS3.Selected.CarrierPanelImage as Image
 import SyntheticGeometry.BS3.Selected.CarrierInducedReading as Induced
 import SyntheticGeometry.BS3.Selected.CarrierReflectedGeometry as Geometry
+import SyntheticGeometry.BS3.Selected.ReflectedPoleBindingCalculation as Calculation
 import SyntheticGeometry.BS3.Selected.EulerUniformSquare as U
 import SyntheticGeometry.BS3.Selected.CanonicalPanel as Canonical
 open import SyntheticGeometry.BS3.Selected.BRLongitudeHemisphere
   using (Interval; mirror; interval-contr)
-
-private
-  variable ℓ : Level
-  join-tail : {X : Type ℓ} {a b c d e f : X}
-    (p : a ≡ b) (q : b ≡ c) (r : c ≡ d) (s : d ≡ e) (t : e ≡ f)
-    → p ∙ ((q ∙ r ∙ s) ∙ t) ≡ (p ∙ q) ∙ r ∙ (s ∙ t)
-  join-tail p q r s t = cong (p ∙_) (sym (assoc q (r ∙ s) t))
-    ∙ cong (λ u → p ∙ q ∙ u) (sym (assoc r s t))
-    ∙ assoc p q (r ∙ s ∙ t)
 
 module Reading (input : Signed.Info not) (A B : Type₀) (e : A ≃ B) (k : B) where
   module Source = Panel.Motion input
@@ -81,57 +73,19 @@ module Reading (input : Signed.Info not) (A B : Type₀) (e : A ≃ B) (k : B) w
     tail = cong S.merid (cal ∙ reflection)
 
     private
-      edge-natural : g move ∙ L.edge other
-        ≡ L.edge (L.Native.mirror value) ∙ cong S.merid (cong L.read eta)
-      edge-natural = Square→compPath (λ t u → L.edge (eta t) u)
+      module R = Calculation.Reading (cong L.read2) U.arc L.read S.merid L.edge
+        (L.Native.mirror value) other eta mapped outgoing ending cal reflection
+        (L.reflected value ∙ cong S.invSusp (Original.value-read i))
 
-      source-reading : cong (cong M.f) (Source.reflected-mark i) ∙ M.final-read i
-        ≡ g (mapped ∙ outgoing) ∙ L.edge other ∙ tail
-      source-reading = join-tail (g mapped) (g outgoing) (L.edge other)
-          (cong S.merid cal) (cong S.merid reflection)
-        ∙ cong (λ p → p ∙ L.edge other ∙ (cong S.merid cal ∙ cong S.merid reflection))
-          (sym (congFunct (cong L.read2) mapped outgoing))
-        ∙ cong (λ p → g (mapped ∙ outgoing) ∙ L.edge other ∙ p)
-          (sym (congFunct S.merid cal reflection))
-
-      native-reading : g (ending ∙ move) ∙ L.edge other ∙ tail ≡ M.At.incoming i
-      native-reading = cong (λ p → p ∙ L.edge other ∙ tail)
-          (congFunct (cong L.read2) ending move)
-        ∙ sym (assoc (g ending) (g move) (L.edge other ∙ tail))
-        ∙ cong (g ending ∙_) (assoc (g move) (L.edge other) tail)
-        ∙ cong (λ p → g ending ∙ p ∙ tail) edge-natural
-        ∙ cong (g ending ∙_) (sym (assoc (L.edge (L.Native.mirror value))
-          (cong S.merid (cong L.read eta)) tail))
-        ∙ cong (λ p → g ending ∙ L.edge (L.Native.mirror value) ∙ p)
-          (sym (congFunct S.merid (cong L.read eta) (cal ∙ reflection)))
-        ∙ cong (λ p → g ending ∙ L.edge (L.Native.mirror value) ∙ cong S.merid p) (labels i)
-
-    image : cong (cong M.f) (Source.reflected-mark i) ∙ M.final-read i
-      ≡ M.At.incoming i
-    image = source-reading
-      ∙ cong (λ p → g p ∙ L.edge other ∙ tail) (G.At.image i)
-      ∙ native-reading
-
-    -- The original witness above is unchanged.  Its two complete higher
-    -- inputs are exposed here for exact pole substitutions.
     native-reading-with : Labels i
       → g (ending ∙ move) ∙ L.edge other ∙ tail ≡ M.At.incoming i
-    native-reading-with label = cong (λ p → p ∙ L.edge other ∙ tail)
-        (congFunct (cong L.read2) ending move)
-      ∙ sym (assoc (g ending) (g move) (L.edge other ∙ tail))
-      ∙ cong (g ending ∙_) (assoc (g move) (L.edge other) tail)
-      ∙ cong (λ p → g ending ∙ p ∙ tail) edge-natural
-      ∙ cong (g ending ∙_) (sym (assoc (L.edge (L.Native.mirror value))
-        (cong S.merid (cong L.read eta)) tail))
-      ∙ cong (λ p → g ending ∙ L.edge (L.Native.mirror value) ∙ p)
-        (sym (congFunct S.merid (cong L.read eta) (cal ∙ reflection)))
-      ∙ cong (λ p → g ending ∙ L.edge (L.Native.mirror value) ∙ cong S.merid p) label
-
+    native-reading-with = R.native-reading
     image-with : mapped ∙ outgoing ≡ ending ∙ move → Labels i
       → cong (cong M.f) (Source.reflected-mark i) ∙ M.final-read i ≡ M.At.incoming i
-    image-with geometry label = source-reading
-      ∙ cong (λ p → g p ∙ L.edge other ∙ tail) geometry
-      ∙ native-reading-with label
+    image-with = R.image-with
+    image : cong (cong M.f) (Source.reflected-mark i) ∙ M.final-read i
+      ≡ M.At.incoming i
+    image = image-with (G.At.image i) (labels i)
 
     image-exact : image-with (G.At.image i) (labels i) ≡ image
     image-exact = refl

@@ -21,9 +21,14 @@ module At {X : Type ℓX} {Y : Type ℓY} (f : X → Y) {n s : X}
   target = cong (I.map f) u ∙ j
   raw : I.Fill (I.map f x)
   raw = R.map-square f cell
+  before : I.map f x ≡ I.map f x
+  before = refl
+  face : target ≡ before ∙ target
+  face = refl ∙ lUnit target
+  reading : I.read f before cell ≡ raw
+  reading = transportRefl raw
   image : I.read f j (I.change u cell) ≡ I.change target raw
-  image = Image.image f u target refl j (refl ∙ lUnit target)
-    cell raw (transportRefl raw)
+  image = Image.image f u target before j face cell raw reading
   sequential : I.read f j (I.change u cell) ≡ I.change target raw
   sequential = cong (I.change j) (I.map-change f u cell)
     ∙ I.compose-change (cong (I.map f) u) j raw

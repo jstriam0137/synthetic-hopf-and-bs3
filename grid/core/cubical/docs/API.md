@@ -7,7 +7,7 @@ obligation is an argument to either combined four-case endpoint.
 ## Rocq
 
 Import `SyntheticHopf.Spheres.Hopf`, with the vendored `HoTT` root configured.
-The [public module](../rocq/project/Spheres/Hopf.v) is indexed by `HopfAlgebra`,
+The [public module](../../ordinary/rocq/project/Spheres/Hopf.v) is indexed by `HopfAlgebra`,
 whose constructors are `RealAlgebra`, `ComplexAlgebra`, `QuaternionAlgebra` and
 `OctonionAlgebra`. Their sphere dimensions are 0, 1, 3 and 7.
 
@@ -31,13 +31,13 @@ whose constructors are `RealAlgebra`, `ComplexAlgebra`, `QuaternionAlgebra` and
 
 The specialized `real_*`, `complex_*`, `quaternionic_*` and `octonionic_*`
 declarations expose the four familiar types. Their exact universe instances and
-univalence context are checked in [HopfSpheresClient.v](../rocq/client/HopfSpheresClient.v).
+univalence context are checked in [HopfSpheresClient.v](../../ordinary/rocq/client/HopfSpheresClient.v).
 Raw translation predicates use the upstream `isequiv_` naming convention.
 
 ## Cubical Agda
 
 Import [Hopf.Spheres.HopfSpheres](../agda/src/Hopf/Spheres/HopfSpheres.agda).
-The tags in [Hopf.Spheres.Index](../agda/src/Hopf/Spheres/Index.agda) are
+The tags in [Hopf.Spheres.Index](../../../shared/src/Hopf/Spheres/Index.agda) are
 `real`, `complex`, `quaternionic`, `octonionic`. The public module supplies `raw`,
 `unit`, `divideLeft`, `divideRight` and `At a`.
 

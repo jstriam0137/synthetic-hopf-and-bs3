@@ -1,0 +1,117 @@
+{
+  "HopfInvariantOne.Algebra.CochainProjectionHomology": {
+    "prior": "91b6c34df316632113bbb6fdfa0a2596ff06684fd98614a8e7dab86bda196a52",
+    "origin": "checkpoint 39/grid/hopf-invariant-one/project/HopfInvariantOne/Algebra/CochainProjectionHomology.agda",
+    "sha256": "9f9fd99d66d1360081bf8dff2609b8c22e8bf0fcc11845c1353fa784654c9d9d"
+  },
+  "HopfInvariantOne.Algebra.ColoredCobarBidegreeMatrix": {
+    "prior": "674883e9d213a9b9cb4ff18e02398ee3a45e5dc5e0f74900a96caa2724275ad0",
+    "origin": "checkpoint 39/grid/hopf-invariant-one/project/HopfInvariantOne/Algebra/ColoredCobarBidegreeMatrix.agda",
+    "sha256": "31a088780accf473fced54b6957a8ea2f64cc2d1e9a25e98ff668941eaeb56fb"
+  },
+  "HopfInvariantOne.Algebra.ColoredCobarHomology": {
+    "prior": "d5217646cff0657b7b155e2a32bcb622f338537ae4eb3da848293d7e04450c5d",
+    "origin": "checkpoint 39/grid/hopf-invariant-one/project/HopfInvariantOne/Algebra/ColoredCobarHomology.agda",
+    "sha256": "f69652c6a1a73aa1dc6da09fd21ba8d9ba7f7fa0d0f49b18a943871ff0a4cb7e"
+  },
+  "HopfInvariantOne.Algebra.ExteriorBarBasis": {
+    "prior": "37a4be0d6d8fe873c9dcdd7a0193b5d3ecf1377836a69275748c80e7b8db2d6d",
+    "origin": "checkpoint 39/grid/hopf-invariant-one/project/HopfInvariantOne/Algebra/ExteriorBarBasis.agda",
+    "sha256": "56a984507a16386b4a5720ff9c2603e58b3f6246ee8985f75e54594ffa1e5805"
+  },
+  "HopfInvariantOne.Algebra.PrimitiveBinaryCobarCohomology": {
+    "prior": "677ba96ddceea417ffd630bb221a81684d1a2615407bd21601337261866df51d",
+    "origin": "checkpoint 39/grid/hopf-invariant-one/project/HopfInvariantOne/Algebra/PrimitiveBinaryCobarCohomology.agda",
+    "sha256": "92ec8dfad360fa6aa8b7f64af9ce353dac38727559f6d1499cde0735d3b3090d"
+  },
+  "HopfInvariantOne.Algebra.PrimitiveBinaryCobarComplex": {
+    "prior": "cac7ea6b35980dd91408f256451cc0d33ee039652518cb76d32a6d605edec642",
+    "origin": "checkpoint 39/grid/hopf-invariant-one/project/HopfInvariantOne/Algebra/PrimitiveBinaryCobarComplex.agda",
+    "sha256": "78e09de5b2b8ef80e2e77afa1febd4464bef77a52837a1eb599f311ce4476dda"
+  },
+  "HopfInvariantOne.Algebra.PrimitiveBinaryCountWeights": {
+    "prior": "0842a765f6c5955e1e0f1030a5ec067823c41914c86642499535fd10029948da",
+    "origin": "checkpoint 39/grid/hopf-invariant-one/project/HopfInvariantOne/Algebra/PrimitiveBinaryCountWeights.agda",
+    "sha256": "62e9052274fd6e1469ccae4ec958301bfcd6c4ba688c139d57b1b50988498934"
+  },
+  "HopfInvariantOne.Algebra.PrimitiveBinaryWeightedCobarBasis": {
+    "prior": "f819d07cadb03a37270d633fe99cd52af05f090a607844274f68de6a98e638aa",
+    "origin": "checkpoint 39/grid/hopf-invariant-one/project/HopfInvariantOne/Algebra/PrimitiveBinaryWeightedCobarBasis.agda",
+    "sha256": "a5146ffdc0926c0548d0427f0ae805d2b577115d407450dad621330453aeaf52"
+  },
+  "HopfInvariantOne.Algebra.PrimitiveBinaryWindowComplexes": {
+    "prior": "40207aa1173a517a54abdb0b5affe2dacabdd6381ed7ca3813c88c4034a2d264",
+    "origin": "checkpoint 39/grid/hopf-invariant-one/project/HopfInvariantOne/Algebra/PrimitiveBinaryWindowComplexes.agda",
+    "sha256": "6423b5b660c85078f3291a35a785c034224c88789fbf9b0a1e10db116e06116f"
+  },
+  "HopfInvariantOne.Algebra.ResolutionDualCohomology": {
+    "prior": "559c395bce5fc08fa10d29eab8d19021bb3a0c77fde3a2f837b1b5d4c1863fa2",
+    "origin": "checkpoint 39/grid/hopf-invariant-one/project/HopfInvariantOne/Algebra/ResolutionDualCohomology.agda",
+    "sha256": "a199e5190a173e0522d7d9714bbd792e972459c274b4f22e5d1d16d2517485ad"
+  },
+  "HopfInvariantOne.Geometry.CohomologyLayerComplex": {
+    "prior": "dc1ea45e6737a1c37eab089c92fb88acd6a8d7689de128531c2fd980e152b710",
+    "origin": "checkpoint 39/grid/hopf-invariant-one/project/HopfInvariantOne/Geometry/CohomologyLayerComplex.agda",
+    "sha256": "0f9c2b4c18e6c3ce65ab3c7d6ce534a74c681e1605b5f926878d8b558667a296"
+  },
+  "HopfInvariantOne.Geometry.EMAdmissibleTensorFace": {
+    "prior": "30cc134cb48a27e5f530d3c0ada7eb32b33eb6be90722a2b11c5a2fbc008a018",
+    "origin": "checkpoint 39/grid/hopf-invariant-one/project/HopfInvariantOne/Geometry/EMAdmissibleTensorFace.agda",
+    "sha256": "3bec4fab67a34b3e2566e5715e9f055f57d53bcb7ba1433f0b068732e48282dc"
+  },
+  "HopfInvariantOne.Geometry.RepresentedCohomologyOperations": {
+    "prior": "82d6fb36fff243f646a55268205f1d796c88042ef2d42df073aa8a1cc2e225d0",
+    "origin": "checkpoint 39/grid/hopf-invariant-one/project/HopfInvariantOne/Geometry/RepresentedCohomologyOperations.agda",
+    "sha256": "5174461d38320647c60d26f21c9da8c6f90d795c9cdbcdee54c1a7950125fee9"
+  },
+  "HopfInvariantOne.Geometry.SuspensionNormalization": {
+    "prior": "6ebaddcdaf48205a1bfa54ce6d326e74d7746a975667950252c79ffd082bc0a4",
+    "origin": "checkpoint 39/grid/hopf-invariant-one/project/HopfInvariantOne/Geometry/SuspensionNormalization.agda",
+    "sha256": "0be2dad724898595189a0a3cf7d380f7eb20d6300c6924751211a8b18b552895"
+  },
+  "HopfInvariantOne.Geometry.EMLoopEquivalence": {
+    "prior": null,
+    "origin": "checkpoint 39/grid/hopf-invariant-one/project/HopfInvariantOne/Geometry/EMLoopEquivalence.agda",
+    "sha256": "9d74b6548c8a18653155d5502243d9cd2f9d1e99e4673842a02e6f47a4ed6926"
+  },
+  "SyntheticGeometry.BS3.Octahedral.StarCharts": {
+    "prior": "5abde3c3ff79a5e9e3bf7bb20d8ffcea989276c66378fc6daf2cfe5a1e4931e5",
+    "origin": "charts/source/SyntheticGeometry/BS3/Octahedral/StarCharts.agda",
+    "sha256": "085853df9e4ef84a5efae48597df52054b6d0d962ca9a97480347cda25f0aee2"
+  },
+  "SyntheticGeometry.BS3.Selected.ProfileAssemblyFinite": {
+    "prior": "9b98da5002b67d7a59a535f46cd8448377f95d2bce96b322bb324a43b2268487",
+    "origin": "optimization/overlay/source/SyntheticGeometry/BS3/Selected/ProfileAssemblyFinite.agda",
+    "sha256": "94343ce0ba2226b94b84de4dd4b27d01225bd418a6aa2f4296ce9b1ed2c34598"
+  },
+  "SyntheticGeometry.BS3.Selected.ProfileAssemblyImage": {
+    "prior": "eeb5f00a575b66cd833ebe4e2121ff5e15133f5e707b32cada9318c18b433c4b",
+    "origin": "optimization/images2/overlay/source/SyntheticGeometry/BS3/Selected/ProfileAssemblyImage.agda",
+    "sha256": "0514231c13522e79141719e26a7bfd0136ed78cc17134548cfb7e04417915393"
+  },
+  "SyntheticGeometry.BS3.Selected.ProfileAssemblyNorthTarget": {
+    "prior": "e43a26ba3b957c2c6c9f5920e7939c8da0ed106a778450946af7cdaf4e45ba6b",
+    "origin": "optimization/images2/overlay/source/SyntheticGeometry/BS3/Selected/ProfileAssemblyNorthTarget.agda",
+    "sha256": "c2d5f3be7f5ad0c2208068dd78f14988112d137271395a9195cfdbae609a964e"
+  },
+  "SyntheticGeometry.BS3.Selected.ProfileAssemblySouthTarget": {
+    "prior": "a8f270e7fa1e00acee9a2b0eebc02f593597f091e13b520e3a707a1e65ab057c",
+    "origin": "optimization/images2/overlay/source/SyntheticGeometry/BS3/Selected/ProfileAssemblySouthTarget.agda",
+    "sha256": "0675161ca0d974a907eb43de05ff4747a492bd770542d082de51ebf04147b03a"
+  },
+  "HopfInvariantOne.Algebra.MilnorInternalGrading": {
+    "prior": "9140efcc044c59630c1798bb3ad62ca4f26e727943d54790b1893c49c56135d5",
+    "origin": "optimization/lowspan/source/HopfInvariantOne/Algebra/MilnorInternalGrading.agda",
+    "sha256": "4e27a114dd65768761503cf9e04e0cb01af4675e6fe1518dd24a134942692715"
+  },
+  "HopfInvariantOne.Geometry.ColoredJoinPageSizes": {
+    "prior": "c07570406bde737f1fd83303a5e8d53f51465083cdc46e9b3066004b091fdc63",
+    "origin": "optimization/lowspan/source/HopfInvariantOne/Geometry/ColoredJoinPageSizes.agda",
+    "sha256": "ac4669a8f5f50bb434749f9416aa840115464deb93321fdbafa7b8a0b1febcb7"
+  },
+  "HopfInvariantOne.Geometry.ColoredJoinTotalBoundary": {
+    "prior": "3bf4ee74a8cf434b1e3736f697b1e6f8f38c5cb1a2c9387f1236766a1b2bd3e8",
+    "origin": "optimization/lowspan/minimized/source/HopfInvariantOne/Geometry/ColoredJoinTotalBoundary.agda",
+    "sha256": "ca8d95c43e3a1338dbf23ce5f648c17e51711d68123e25e5c0d3ba3c570ed778"
+  }
+}

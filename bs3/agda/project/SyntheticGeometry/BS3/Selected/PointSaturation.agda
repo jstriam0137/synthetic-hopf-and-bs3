@@ -22,6 +22,9 @@ pathAt : ∀ {ℓ} {A : I → Type ℓ} {x : A i0} {y : A i1}
   → PathP A x y → (i : I) → A i
 pathAt p i = p i
 
+constantPath : ∀ {ℓ} {A : Type ℓ} (x : A) → x ≡ x
+constantPath x = refl
+
 private
   eqNat : ℕ → ℕ → Bool
   eqNat zero zero = true
@@ -617,16 +620,6 @@ private
   rebuildTop (R.con f as) = rebuildSpine 128 (R.con f []) as
   rebuildTop t = R.returnTC t
 
-  normalizeTemporary : R.Term → R.TC R.Term
-  normalizeTemporary term = selectPartial 128 (repair term) >>= λ t →
-    rejectUnknowns (repair t) >>
-    R.runSpeculative
-      (R.catchTC (R.withReconstructed false (R.noConstraints (R.reduce (repair t))))
-        (R.debugPrint "point-saturation" 0 (append (R.strErr "Rebuilding named spine: " ∷ []) (headInfo (repair t))) >>
-         rebuildTop (repair t) >>= λ v → rejectUnknowns v >>
-         R.debugPrint "point-saturation" 0 (R.strErr "Reducing rebuilt spine" ∷ []) >>
-         R.withReconstructed false (R.withExpandLast false (R.noConstraints (R.reduce v))))
-       >>= λ u → R.returnTC (u , false))
 
   contextShape : R.Telescope → List R.ErrorPart
   contextShape [] = []
@@ -671,82 +664,6 @@ private
     findHfillArgs [] = R.typeError (R.strErr "No named hfill system in arguments" ∷ [])
     findHfillArgs (R.arg i t ∷ ts) = R.catchTC (findHfill t) (findHfillArgs ts)
 
-  mutual
-    saturateValue : ℕ → R.Term → Centers → R.Term → R.TC R.Term
-    saturateValue zero r cs term = R.typeError
-      (append (R.strErr "Point saturation exhausted its structural expansion bound at " ∷ []) (shape 1 term))
-    saturateValue (suc fuel) r cs term =
-      normalizeTemporary term >>= saturateValue′ fuel r cs
-
-    saturateValue′ : ℕ → R.Term → Centers → R.Term → R.TC R.Term
-    saturateValue′ fuel r cs (R.var n as) = saturateValueArgs fuel r cs as >>= λ bs → R.returnTC (R.var n bs)
-    saturateValue′ fuel r cs (R.def f as) with R.primQNameEquality f (quote Prim.primHComp)
-    ... | true = hcompValue fuel r cs as
-    ... | false with R.primQNameEquality f (quote Prim.primTransp)
-    ... | true = transpValue fuel r cs as
-    ... | false with R.primQNameEquality f (quote Prim.primPOr)
-    ... | true = partialValue fuel r cs as
-    ... | false = R.typeError (R.strErr "Opaque point-valued operation during saturation: " ∷ R.nameErr f ∷ [])
-    saturateValue′ fuel r cs term = R.typeError (R.strErr "Unexpected point-value syntax during saturation" ∷ [])
-
-    saturateValueArgs : ℕ → R.Term → Centers → List (R.Arg R.Term) → R.TC (List (R.Arg R.Term))
-    saturateValueArgs fuel r cs [] = R.returnTC []
-    saturateValueArgs fuel r cs (R.arg i t ∷ ts) = saturateValue fuel r cs t >>= λ u →
-      saturateValueArgs fuel r cs ts >>= λ us → R.returnTC (R.arg i u ∷ us)
-
-    saturateSystem : ℕ → R.Term → Centers → R.Term → R.Term → R.Term → R.Term → R.TC R.Term
-    saturateSystem fuel r cs lev a phi u = R.extendContext "k" intervalArg
-      (freshApplication u >>= λ uk →
-        saturatePartial fuel (shift r) (shiftCenters 1 cs) (shift lev) (shift a) (shift phi) uk)
-      >>= λ body → R.returnTC (vlam "k" body)
-
-    saturatePartial : ℕ → R.Term → Centers → R.Term → R.Term → R.Term → R.Term → R.TC R.Term
-    saturatePartial fuel r cs lev a phi u = faces true phi >>= saturateFaces fuel r cs lev a u
-
-    saturateFace : ℕ → R.Term → Centers → R.Term → R.Term → Face → R.TC R.Term
-    saturateFace fuel r cs a u face with inconsistent face
-    ... | true = center a cs >>= λ point → R.returnTC (vlam "o" (shift point))
-    ... | false = R.extendContext "o" (faceArg (faceTerm face))
-      (freshProofApplication u >>= λ value →
-        saturateValue fuel (shift r) (shiftCenters 1 cs)
-          (specialize (shiftFace face) (replaceProof zero value)))
-      >>= λ body → R.returnTC (vlam "o" body)
-
-    saturateFaces : ℕ → R.Term → Centers → R.Term → R.Term → R.Term → Faces → R.TC R.Term
-    saturateFaces fuel r cs lev a u [] = center a cs >>= λ point → R.returnTC (vlam "o" (shift point))
-    saturateFaces fuel r cs lev a u (face ∷ []) = saturateFace fuel r cs a u face
-    saturateFaces fuel r cs lev a u (face ∷ rest@(_ ∷ _)) =
-      saturateFace fuel r cs a u face >>= λ first → saturateFaces fuel r cs lev a u rest >>= λ last →
-      R.returnTC (R.def (quote Prim.primPOr)
-        (hiddenArg lev ∷ varg (faceTerm face) ∷ varg (facesTerm rest)
-        ∷ hiddenArg (vlam "o" (shift a)) ∷ varg first ∷ varg last ∷ []))
-
-    hcompValue : ℕ → R.Term → Centers → List (R.Arg R.Term) → R.TC R.Term
-    hcompValue fuel r cs (R.arg li lev ∷ R.arg ai a ∷ R.arg fi phi ∷ R.arg ui u ∷ R.arg bi b ∷ []) =
-      R.reduce a >>= λ a′ → pointCenter a′ cs >>= λ point → saturateSystem fuel r cs lev a′ phi u >>= λ u′ →
-      saturateValue fuel r cs b >>= λ b′ → systemApplication (shift u′) >>= λ uk →
-      shareGenerated a (R.def (quote Prim.primHComp)
-        (R.arg li lev ∷ R.arg ai a ∷ R.arg fi (join phi (neg r))
-        ∷ R.arg ui (vlam "k" (R.def (quote Prim.primPOr)
-          (hiddenArg (shift lev) ∷ varg (shift phi) ∷ varg (neg (shift r))
-          ∷ hiddenArg (vlam "o" (shiftN 2 a)) ∷ varg uk
-          ∷ varg (vlam "o" (shiftN 2 point)) ∷ []))) ∷ R.arg bi b′ ∷ []))
-    hcompValue fuel r cs as = R.typeError (R.strErr "Unexpected point hcomp signature" ∷ [])
-
-    transpValue : ℕ → R.Term → Centers → List (R.Arg R.Term) → R.TC R.Term
-    transpValue fuel r cs (R.arg li lev ∷ R.arg ai a ∷ R.arg fi phi ∷ R.arg bi b ∷ []) =
-      saturateValue fuel r cs b >>= λ b′ →
-      let result = R.def (quote Prim.primTransp)
-            (R.arg li lev ∷ R.arg ai a ∷ R.arg fi (join phi (neg r)) ∷ R.arg bi b′ ∷ [])
-      in R.inferType result >>= λ ty → shareGenerated ty result
-    transpValue fuel r cs as = R.typeError (R.strErr "Unexpected point transp signature" ∷ [])
-
-    partialValue : ℕ → R.Term → Centers → List (R.Arg R.Term) → R.TC R.Term
-    partialValue fuel r cs (R.arg li lev ∷ R.arg pi phi ∷ R.arg qi psi ∷ R.arg ai a
-      ∷ R.arg ui u ∷ R.arg vi v ∷ R.arg oi o ∷ []) =
-      R.typeError (R.strErr "A point partial-or remained opaque after face specialization" ∷ [])
-    partialValue fuel r cs as = R.typeError (R.strErr "Unexpected point partial-or signature" ∷ [])
-
 macro
   sharePoint : R.Term → R.Term → R.TC Unit.⊤
   sharePoint term hole = R.inferType term >>= λ ty →
@@ -771,11 +688,154 @@ macro
         R.getContext >>= λ ctx → scope (length ctx) [] u >> R.unify hole u >>
         R.debugPrint "point-saturation" 0 (R.strErr "Point saturation: checked filler" ∷ [])))
 
-  saturatePointValue : R.Term → R.Term → R.Term → R.Term → R.Term → R.Term → R.TC Unit.⊤
-  saturatePointValue x y z r term hole = R.inferType x >>= R.normalise >>= λ ax →
-    R.inferType y >>= R.normalise >>= λ ay → R.inferType z >>= R.normalise >>= λ az →
-    R.withReconstructed true
-      (saturateValue 96 r ((ax , x) ∷ (ay , y) ∷ (az , z) ∷ []) term >>= λ u →
-        R.debugPrint "point-saturation" 0 (R.strErr "Point saturation: generated eta-expanded filler" ∷ []) >>
-        R.unify hole u >>
-        R.debugPrint "point-saturation" 0 (R.strErr "Point saturation: checked eta-expanded filler" ∷ []))
+-- A rule keeps a named cubical operation intact during normalization and
+-- supplies its checked radial filler for the all-point case.
+RadialRule : Type₀
+RadialRule = R.Name × (R.Term → Centers → List (R.Arg R.Term) → R.TC R.Term)
+
+composition-rule : (operation radial : R.Name) → RadialRule
+composition-rule operation radial = operation , expand
+  where
+  expand : R.Term → Centers → List (R.Arg R.Term) → R.TC R.Term
+  expand r cs (lx ∷ ly ∷ lz ∷ a ∷ b ∷ c ∷ f ∷ g ∷ x ∷ y ∷ z ∷ p ∷ q ∷ h ∷ i ∷ j ∷ []) =
+    R.debugPrint "point-saturation" 0 (R.strErr "Recognized functor atom type arguments: " ∷ R.termErr (argValue a) ∷ R.termErr (argValue b) ∷ R.termErr (argValue c) ∷ []) >>
+    R.reduce (argValue a) >>= λ ax → center ax cs >>= λ x₀ →
+    R.noConstraints (R.unify (argValue p)
+      (R.def (quote constantPath) (lx ∷ a ∷ varg x₀ ∷ []))) >>
+    R.noConstraints (R.unify (argValue q)
+      (R.def (quote constantPath) (lx ∷ a ∷ varg x₀ ∷ []))) >>
+    R.debugPrint "point-saturation" 0 (R.strErr "Retained exact all-point functor-composition atom" ∷ []) >>
+    R.returnTC (R.def radial
+      (lx ∷ ly ∷ lz ∷ a ∷ b ∷ c ∷ f ∷ g ∷ varg x₀ ∷ varg r ∷ h ∷ i ∷ j ∷ []))
+  expand r cs as = R.typeError
+    (R.strErr "Unexpected functor-composition atom arity: " ∷ R.termErr (R.lit (R.nat (length as))) ∷ [])
+
+pair-rule : (operation radial : R.Name) → RadialRule
+pair-rule operation radial = operation , expand
+  where
+  expand : R.Term → Centers → List (R.Arg R.Term) → R.TC R.Term
+  expand r cs (lx ∷ ly ∷ a ∷ b ∷ f ∷ x ∷ i ∷ j ∷ k ∷ []) =
+    R.reduce (argValue a) >>= λ ax → center ax cs >>= λ x₀ →
+    R.noConstraints (R.unify (argValue x) x₀) >>
+    R.debugPrint "point-saturation" 0 (R.strErr "Retained exact Pair.unit radial atom" ∷ []) >>
+    R.returnTC (R.def radial
+      (lx ∷ ly ∷ ly ∷ a ∷ b ∷ b ∷ f ∷ varg (vlam "v" (R.var zero []))
+        ∷ varg x₀ ∷ varg r ∷ i ∷ j ∷ k ∷ []))
+  expand r cs as = R.typeError
+    (R.strErr "Unexpected Pair.unit atom arity: " ∷ R.termErr (R.lit (R.nat (length as))) ∷ [])
+
+module WithRules (rules : List RadialRule) where
+  private
+    dispatch : R.Name → List RadialRule → R.Term → Centers → List (R.Arg R.Term)
+      → R.TC R.Term → R.TC R.Term
+    dispatch f [] r cs as fallback = fallback
+    dispatch f ((name , expand) ∷ rest) r cs as fallback with R.primQNameEquality f name
+    ... | true = expand r cs as
+    ... | false = dispatch f rest r cs as fallback
+
+    protect : List RadialRule → R.TC R.Term → R.TC R.Term
+    protect [] m = m
+    protect rs@(_ ∷ _) m = R.withReduceDefs (false , mapList fst rs) m
+
+    normalizeTemporary : R.Term → R.TC R.Term
+    normalizeTemporary term = protect rules
+      (selectPartial 128 (repair term) >>= λ t →
+      rejectUnknowns (repair t) >>
+      R.runSpeculative
+        (R.catchTC (R.withReconstructed false (R.noConstraints (R.reduce (repair t))))
+          (R.debugPrint "point-saturation" 0 (append (R.strErr "Rebuilding named spine: " ∷ []) (headInfo (repair t))) >>
+           rebuildTop (repair t) >>= λ v → rejectUnknowns v >>
+           R.debugPrint "point-saturation" 0 (R.strErr "Reducing rebuilt spine" ∷ []) >>
+           R.withReconstructed false (R.withExpandLast false (R.noConstraints (R.reduce v))))
+         >>= λ u → R.returnTC (u , false)))
+
+    mutual
+      saturateValue : ℕ → R.Term → Centers → R.Term → R.TC R.Term
+      saturateValue zero r cs term = R.typeError
+        (append (R.strErr "Point saturation exhausted its structural expansion bound at " ∷ []) (shape 1 term))
+      saturateValue (suc fuel) r cs (R.def f as) = dispatch f rules r cs as
+        (normalizeTemporary (R.def f as) >>= saturateValue′ fuel r cs)
+      saturateValue (suc fuel) r cs term =
+        normalizeTemporary term >>= saturateValue′ fuel r cs
+
+      saturateValue′ : ℕ → R.Term → Centers → R.Term → R.TC R.Term
+      saturateValue′ fuel r cs (R.var n as) = saturateValueArgs fuel r cs as >>= λ bs → R.returnTC (R.var n bs)
+      saturateValue′ fuel r cs (R.def f as) with R.primQNameEquality f (quote Prim.primHComp)
+      ... | true = hcompValue fuel r cs as
+      ... | false with R.primQNameEquality f (quote Prim.primTransp)
+      ... | true = transpValue fuel r cs as
+      ... | false with R.primQNameEquality f (quote Prim.primPOr)
+      ... | true = partialValue fuel r cs as
+      ... | false = dispatch f rules r cs as
+        (R.typeError (R.strErr "Opaque point-valued operation during saturation: " ∷ R.nameErr f ∷ []))
+      saturateValue′ fuel r cs term = R.typeError (R.strErr "Unexpected point-value syntax during saturation" ∷ [])
+
+      saturateValueArgs : ℕ → R.Term → Centers → List (R.Arg R.Term) → R.TC (List (R.Arg R.Term))
+      saturateValueArgs fuel r cs [] = R.returnTC []
+      saturateValueArgs fuel r cs (R.arg i t ∷ ts) = saturateValue fuel r cs t >>= λ u →
+        saturateValueArgs fuel r cs ts >>= λ us → R.returnTC (R.arg i u ∷ us)
+
+      saturateSystem : ℕ → R.Term → Centers → R.Term → R.Term → R.Term → R.Term → R.TC R.Term
+      saturateSystem fuel r cs lev a phi u = R.extendContext "k" intervalArg
+        (freshApplication u >>= λ uk →
+          saturatePartial fuel (shift r) (shiftCenters 1 cs) (shift lev) (shift a) (shift phi) uk)
+        >>= λ body → R.returnTC (vlam "k" body)
+
+      saturatePartial : ℕ → R.Term → Centers → R.Term → R.Term → R.Term → R.Term → R.TC R.Term
+      saturatePartial fuel r cs lev a phi u = faces true phi >>= saturateFaces fuel r cs lev a u
+
+      saturateFace : ℕ → R.Term → Centers → R.Term → R.Term → Face → R.TC R.Term
+      saturateFace fuel r cs a u face with inconsistent face
+      ... | true = center a cs >>= λ point → R.returnTC (vlam "o" (shift point))
+      ... | false = R.extendContext "o" (faceArg (faceTerm face))
+        (freshProofApplication u >>= λ value →
+          saturateValue fuel (shift r) (shiftCenters 1 cs)
+            (specialize (shiftFace face) (replaceProof zero value)))
+        >>= λ body → R.returnTC (vlam "o" body)
+
+      saturateFaces : ℕ → R.Term → Centers → R.Term → R.Term → R.Term → Faces → R.TC R.Term
+      saturateFaces fuel r cs lev a u [] = center a cs >>= λ point → R.returnTC (vlam "o" (shift point))
+      saturateFaces fuel r cs lev a u (face ∷ []) = saturateFace fuel r cs a u face
+      saturateFaces fuel r cs lev a u (face ∷ rest@(_ ∷ _)) =
+        saturateFace fuel r cs a u face >>= λ first → saturateFaces fuel r cs lev a u rest >>= λ last →
+        R.returnTC (R.def (quote Prim.primPOr)
+          (hiddenArg lev ∷ varg (faceTerm face) ∷ varg (facesTerm rest)
+          ∷ hiddenArg (vlam "o" (shift a)) ∷ varg first ∷ varg last ∷ []))
+
+      hcompValue : ℕ → R.Term → Centers → List (R.Arg R.Term) → R.TC R.Term
+      hcompValue fuel r cs (R.arg li lev ∷ R.arg ai a ∷ R.arg fi phi ∷ R.arg ui u ∷ R.arg bi b ∷ []) =
+        R.reduce a >>= λ a′ → pointCenter a′ cs >>= λ point → saturateSystem fuel r cs lev a′ phi u >>= λ u′ →
+        saturateValue fuel r cs b >>= λ b′ → systemApplication (shift u′) >>= λ uk →
+        shareGenerated a (R.def (quote Prim.primHComp)
+          (R.arg li lev ∷ R.arg ai a ∷ R.arg fi (join phi (neg r))
+          ∷ R.arg ui (vlam "k" (R.def (quote Prim.primPOr)
+            (hiddenArg (shift lev) ∷ varg (shift phi) ∷ varg (neg (shift r))
+            ∷ hiddenArg (vlam "o" (shiftN 2 a)) ∷ varg uk
+            ∷ varg (vlam "o" (shiftN 2 point)) ∷ []))) ∷ R.arg bi b′ ∷ []))
+      hcompValue fuel r cs as = R.typeError (R.strErr "Unexpected point hcomp signature" ∷ [])
+
+      transpValue : ℕ → R.Term → Centers → List (R.Arg R.Term) → R.TC R.Term
+      transpValue fuel r cs (R.arg li lev ∷ R.arg ai a ∷ R.arg fi phi ∷ R.arg bi b ∷ []) =
+        saturateValue fuel r cs b >>= λ b′ →
+        let result = R.def (quote Prim.primTransp)
+              (R.arg li lev ∷ R.arg ai a ∷ R.arg fi (join phi (neg r)) ∷ R.arg bi b′ ∷ [])
+        in R.inferType result >>= λ ty → shareGenerated ty result
+      transpValue fuel r cs as = R.typeError (R.strErr "Unexpected point transp signature" ∷ [])
+
+      partialValue : ℕ → R.Term → Centers → List (R.Arg R.Term) → R.TC R.Term
+      partialValue fuel r cs (R.arg li lev ∷ R.arg pi phi ∷ R.arg qi psi ∷ R.arg ai a
+        ∷ R.arg ui u ∷ R.arg vi v ∷ R.arg oi o ∷ []) =
+        R.typeError (R.strErr "A point partial-or remained opaque after face specialization" ∷ [])
+      partialValue fuel r cs as = R.typeError (R.strErr "Unexpected point partial-or signature" ∷ [])
+
+  macro
+    saturatePointValue : R.Term → R.Term → R.Term → R.Term → R.Term → R.Term → R.TC Unit.⊤
+    saturatePointValue x y z r term hole = R.inferType x >>= R.normalise >>= λ ax →
+      R.inferType y >>= R.normalise >>= λ ay → R.inferType z >>= R.normalise >>= λ az →
+      R.withReconstructed true
+        (saturateValue 96 r ((ax , x) ∷ (ay , y) ∷ (az , z) ∷ []) term >>= λ u →
+          R.debugPrint "point-saturation" 0 (R.strErr "Point saturation: generated eta-expanded filler" ∷ []) >>
+          R.unify hole u >>
+          R.debugPrint "point-saturation" 0 (R.strErr "Point saturation: checked eta-expanded filler" ∷ []))
+
+open WithRules [] public

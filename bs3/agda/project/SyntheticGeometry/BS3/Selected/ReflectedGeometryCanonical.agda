@@ -30,8 +30,10 @@ module Construction {ℓX ℓY ℓQ} {X : Type ℓX} {Y : Type ℓY} {Q : Type �
   data′ .C.Data.incoming = incoming
   data′ .C.Data.pair = cong (cong f c ∙_) (sym (rUnit outgoing)) ∙ face
 
-  literal : C.image s source data′ ≡ P.first ∙ P.second ∙ W.rest
-  literal = refl
+  opaque
+    unfolding Geometry.composition
+    literal : C.image s source data′ ≡ P.first ∙ P.second ∙ W.rest
+    literal = refl
 
   arc-unit : rUnit refl ∙ sym k ≡ u
   arc-unit = cong (_∙ sym k) (sym (Unit.right-unit arc (refl {x = v})))

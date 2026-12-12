@@ -1,0 +1,48 @@
+{
+  "base_sha256": "a0b1d2eb08542139febc9c01f21230eb403ec056053b476ade7fc9963c0867db",
+  "new_paths": {
+    "source/HopfKernel/WhiteheadSquare.agda": "stable-stems/src/HopfKernel/WhiteheadSquare.agda"
+  },
+  "moved_to": {
+    "FourSphereWhiteheadInvariant": "HopfKernel.WhiteheadSquare.Four",
+    "StemSeven.WhiteheadSix": "HopfKernel.WhiteheadSquare.Six",
+    "StemSeven.Whitehead": "HopfKernel.WhiteheadSquare.Eight"
+  },
+  "edited_imports": [
+    "OrdinaryDoubleSuspension",
+    "StableHopfMultiple",
+    "StemSeven.CheckpointThree",
+    "StemSeven.DoubleThree",
+    "StemSeven.EightRunCube",
+    "StemSeven.FourthStem",
+    "StemSeven.JamesCorrection",
+    "StemSeven.JamesEtaOnto",
+    "StemSeven.JamesFourth",
+    "StemSeven.JamesReversal",
+    "StemSeven.Reduction",
+    "StemSeven.SixRimInjection",
+    "StemSeven.SixSplit",
+    "StemSeven.TripledStem",
+    "StemThree.QuaternionicFiniteBound"
+  ],
+  "changed_sha256": {
+    "OrdinaryDoubleSuspension": "c2634990d730c1516d7bd54cd386dd3e85ec6b790b970bab01e3dc4d70c0b82b",
+    "StableHopfMultiple": "09e10461641248f12e6f16cecfe14c6a2743402c8ae7988b1c570a2ed7b6631c",
+    "StemSeven.CheckpointThree": "ea2504a6e8676179060c9dccf907dd14203ee2477c026c9caa37751520455749",
+    "StemSeven.DoubleThree": "602f1f345599f8399c807f9fa48a7b16d5d7f8ac6ce2dbbcbe5b48e6252238c5",
+    "StemSeven.EightRunCube": "a37f8943fd10bb67f09a4b02ae47e99b24d2d3ba7c98174162c358c6b59b01a9",
+    "StemSeven.FourthStem": "96baa4038927c7ce21453f2bfbd2d5c01f72324627d25cb56ee952f314cad924",
+    "StemSeven.JamesCorrection": "8a6ba523e94995b88cc87bd7488ed8db42889c6a10742276a3a0d5633844700e",
+    "StemSeven.JamesEtaOnto": "2abf002b8a65b59e0369dedbf4e3e9999c0324db89f4efc24afe0477f37ba96d",
+    "StemSeven.JamesFourth": "30ffc103771e9b460b235c1347d0bdaa4aaa6d18921b2fd7046d76f94f9efa8f",
+    "StemSeven.JamesReversal": "35fb9d0c350a4276f11dca883385dadec55044f763990544d874896db8331577",
+    "StemSeven.Reduction": "994b1eedd5d72e3827eba0b8d883d603f7dcd8676e17d7e7abdc795ee20b8acc",
+    "StemSeven.SixRimInjection": "3c14485012a0ec8427fcad492a6c902415f3f8a714ea03d16ba4c8c9143fd1de",
+    "StemSeven.SixSplit": "f74335defb1ee99daf8bd5d392ef738db2b886c2fc28fc4b78c9934b97602bc9",
+    "StemSeven.TripledStem": "e53845ca3d5049d33792f50acc8325388f1fb6aebdcc91f68cf3aad7929844a7",
+    "StemThree.QuaternionicFiniteBound": "dea2ca1be1302151956db311b663b7957c1d424d51496ff6aa50d7ddc45df685",
+    "SyntheticGeometry.BS3.Selected.CarrierCircleFixedSteps": "d8ec617f1dfd42a62d42e19c4e578a2a6cdbd8ee06957c5cbbb156bb662df441",
+    "SyntheticGeometry.BS3.Selected.TwoPoleFixedActionSquare": "90501fa183ae1022815b4ca5cb3fb4ab0c53f4ba931449318bfa3ea627c43bf3",
+    "HopfKernel.WhiteheadSquare": "81df7327f41d7c2cfb670eb60289b4e7359332c0bc63121f9d3f82ced8cc3779"
+  }
+}

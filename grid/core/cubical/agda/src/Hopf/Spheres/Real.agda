@@ -17,9 +17,13 @@ import Hopf.Spheres.Real.CarrierFaceEvaluation as Faces
 import Hopf.Spheres.Real.ChartEvaluation as Charts
 import Hopf.Homotopy.NormalizedHopf as Normalize
 
-module Raw = Factory.Concrete real
-module R = Faces.Construction real (Finite.At.concrete real) Bool
-module G = Geometry.Construction real (Finite.At.concrete real)
+module Raw = Factory.Concrete real using (multiply; product; carriedReadback; identitySection)
+module R where
+  module C = Faces.Construction.C real (Finite.At.concrete real) Bool
+    using (Certificate; mapCertificate)
+  module Face = Faces.Construction.Face real (Finite.At.concrete real) Bool
+    using (valid; intoAxis; module AtVertex)
+module G = Geometry.Construction real (Finite.At.concrete real) using (T; carrierRegion; module W)
 open Cells using (corner)
 
 module Corner (x y : Bool) where

@@ -13,6 +13,7 @@ open import Cubical.Data.Sigma
 open import Cubical.Data.Bool using (Bool; true; false; false≢true)
 open import Cubical.Data.Sum using (_⊎_; inl; inr)
 import Cubical.Data.Sum as Sum
+open import Cubical.Data.Nat using (ℕ; suc; _+_; _·_)
 open import Cubical.Data.Unit using (Unit; tt; tt*)
 import Cubical.Data.Empty as Empty
 open import Cubical.Relation.Nullary using (Dec; Discrete; yes; no)
@@ -27,91 +28,43 @@ import SyntheticGeometry.VertexLinks as K
 import SyntheticGeometry.Octahedral.FlagCoordinates as Coords
 import SyntheticGeometry.Octahedral.SignedFlags as Signed
 
+private
+  axis-index : Signed.Axis → ℕ
+  axis-index Signed.x₀ = 0
+  axis-index Signed.x₁ = 1
+  axis-index Signed.x₂ = 2
+
+  bit : Bool → ℕ
+  bit false = 0
+  bit true = 1
+
+  infixr 5 _∷ᶠ_
+  _∷ᶠ_ : {n : ℕ} → N.Vertex → (FC.Fin n → N.Vertex) → FC.Fin (suc n) → N.Vertex
+  (v ∷ᶠ vs) FC.fzero = v
+  (v ∷ᶠ vs) (FC.fsuc i) = vs i
+
+-- Six corners, twelve edge midpoints and eight face centres. The least
+-- significant face coordinate is the first sign in the original chart.
 number : N.Vertex → FC.Fin 26
-number N.V-v00 = FC.fzero
-number N.V-v01 = (FC.fsuc FC.fzero)
-number N.V-v10 = (FC.fsuc (FC.fsuc FC.fzero))
-number N.V-v11 = (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero)))
-number N.V-v20 = (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero))))
-number N.V-v21 = (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero)))))
-number N.V-e000 = (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero))))))
-number N.V-e001 = (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero)))))))
-number N.V-e010 = (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero))))))))
-number N.V-e011 = (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero)))))))))
-number N.V-e100 = (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero))))))))))
-number N.V-e101 = (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero)))))))))))
-number N.V-e110 = (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero))))))))))))
-number N.V-e111 = (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero)))))))))))))
-number N.V-e200 = (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero))))))))))))))
-number N.V-e201 = (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero)))))))))))))))
-number N.V-e210 = (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero))))))))))))))))
-number N.V-e211 = (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero)))))))))))))))))
-number N.V-f000 = (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero))))))))))))))))))
-number N.V-f100 = (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero)))))))))))))))))))
-number N.V-f010 = (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero))))))))))))))))))))
-number N.V-f110 = (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero)))))))))))))))))))))
-number N.V-f001 = (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero))))))))))))))))))))))
-number N.V-f101 = (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero)))))))))))))))))))))))
-number N.V-f011 = (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero))))))))))))))))))))))))
-number N.V-f111 = (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero)))))))))))))))))))))))))
+number (Coords.corner a b) = FC.literal 25 (2 · axis-index a + bit b)
+number (Coords.midpoint a b c) = FC.literal 25 (6 + 4 · axis-index a + 2 · bit b + bit c)
+number (Coords.facepoint (a , b , c)) = FC.literal 25 (18 + bit a + 2 · bit b + 4 · bit c)
 
 unumber : FC.Fin 26 → N.Vertex
-unumber FC.fzero = N.V-v00
-unumber (FC.fsuc FC.fzero) = N.V-v01
-unumber (FC.fsuc (FC.fsuc FC.fzero)) = N.V-v10
-unumber (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero))) = N.V-v11
-unumber (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero)))) = N.V-v20
-unumber (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero))))) = N.V-v21
-unumber (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero)))))) = N.V-e000
-unumber (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero))))))) = N.V-e001
-unumber (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero)))))))) = N.V-e010
-unumber (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero))))))))) = N.V-e011
-unumber (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero)))))))))) = N.V-e100
-unumber (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero))))))))))) = N.V-e101
-unumber (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero)))))))))))) = N.V-e110
-unumber (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero))))))))))))) = N.V-e111
-unumber (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero)))))))))))))) = N.V-e200
-unumber (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero))))))))))))))) = N.V-e201
-unumber (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero)))))))))))))))) = N.V-e210
-unumber (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero))))))))))))))))) = N.V-e211
-unumber (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero)))))))))))))))))) = N.V-f000
-unumber (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero))))))))))))))))))) = N.V-f100
-unumber (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero)))))))))))))))))))) = N.V-f010
-unumber (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero))))))))))))))))))))) = N.V-f110
-unumber (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero)))))))))))))))))))))) = N.V-f001
-unumber (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero))))))))))))))))))))))) = N.V-f101
-unumber (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero)))))))))))))))))))))))) = N.V-f011
-unumber (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero))))))))))))))))))))))))) = N.V-f111
-unumber (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc ()))))))))))))))))))))))))))
+unumber =
+  N.V-v00 ∷ᶠ N.V-v01 ∷ᶠ N.V-v10 ∷ᶠ N.V-v11 ∷ᶠ N.V-v20 ∷ᶠ N.V-v21 ∷ᶠ
+  N.V-e000 ∷ᶠ N.V-e001 ∷ᶠ N.V-e010 ∷ᶠ N.V-e011 ∷ᶠ
+  N.V-e100 ∷ᶠ N.V-e101 ∷ᶠ N.V-e110 ∷ᶠ N.V-e111 ∷ᶠ
+  N.V-e200 ∷ᶠ N.V-e201 ∷ᶠ N.V-e210 ∷ᶠ N.V-e211 ∷ᶠ
+  N.V-f000 ∷ᶠ N.V-f100 ∷ᶠ N.V-f010 ∷ᶠ N.V-f110 ∷ᶠ
+  N.V-f001 ∷ᶠ N.V-f101 ∷ᶠ N.V-f011 ∷ᶠ N.V-f111 ∷ᶠ
+  λ ()
 
 number-section : (i : FC.Fin 26) → number (unumber i) ≡ i
-number-section FC.fzero = refl
-number-section (FC.fsuc FC.fzero) = refl
-number-section (FC.fsuc (FC.fsuc FC.fzero)) = refl
-number-section (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero))) = refl
-number-section (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero)))) = refl
-number-section (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero))))) = refl
-number-section (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero)))))) = refl
-number-section (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero))))))) = refl
-number-section (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero)))))))) = refl
-number-section (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero))))))))) = refl
-number-section (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero)))))))))) = refl
-number-section (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero))))))))))) = refl
-number-section (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero)))))))))))) = refl
-number-section (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero))))))))))))) = refl
-number-section (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero)))))))))))))) = refl
-number-section (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero))))))))))))))) = refl
-number-section (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero)))))))))))))))) = refl
-number-section (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero))))))))))))))))) = refl
-number-section (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero)))))))))))))))))) = refl
-number-section (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero))))))))))))))))))) = refl
-number-section (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero)))))))))))))))))))) = refl
-number-section (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero))))))))))))))))))))) = refl
-number-section (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero)))))))))))))))))))))) = refl
-number-section (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero))))))))))))))))))))))) = refl
-number-section (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero)))))))))))))))))))))))) = refl
-number-section (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc FC.fzero))))))))))))))))))))))))) = refl
-number-section (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc (FC.fsuc ()))))))))))))))))))))))))))
+number-section i = FC.eq-fin-sound 26 _ _ (FC.all-fin-sound 26 inverse refl i)
+  where
+  inverse : FC.Fin 26 → Bool
+  inverse j = FC.eq-fin 26 (number (unumber j)) j
 
 number-retraction : (v : N.Vertex) → unumber (number v) ≡ v
 number-retraction N.V-v00 = refl

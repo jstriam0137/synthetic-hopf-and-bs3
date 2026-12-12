@@ -7,7 +7,7 @@ open import Cubical.Foundations.Prelude
 open import Cubical.Foundations.Equiv
 open import Cubical.Data.Nat using (ℕ)
 open import Hopf.Carriers.NormalizedCarrierComparison
-import Hopf.Carriers.Evaluation.CarrierRefinementEvaluation4 as Reading
+import Hopf.Carriers.Refinement.Local.CarrierRefinementEvaluation4 as Reading
 import Hopf.Carriers.Induction.CarrierRefinementCanonicalRetained4 as Canonical
 
 module Construction {ℓ : Level}

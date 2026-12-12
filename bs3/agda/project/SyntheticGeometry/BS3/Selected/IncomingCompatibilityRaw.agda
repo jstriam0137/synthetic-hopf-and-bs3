@@ -18,6 +18,16 @@ import SyntheticGeometry.BS3.Selected.PairReflectionCoherence as Pair
 import SyntheticGeometry.BS3.Selected.SignedCarrierMotion as Signed
 import SyntheticGeometry.BS3.Selected.SquareRebaseInterchange as T
 
+private
+  cancel-frame : ∀ {ℓ} {A : Type ℓ} {x y z w : A}
+    (raw : x ≡ y) (frame : y ≡ z) (p : x ≡ w) (q : w ≡ z) (row : x ≡ z)
+    → raw ≡ (p ∙ q) ∙ sym frame → p ≡ row ∙ sym q
+    → raw ∙ frame ≡ row
+  cancel-frame raw frame p q row outer inner =
+    cong (_∙ frame) (outer
+      ∙ cong (_∙ sym frame) (cong (_∙ q) inner ∙ compPathr-cancel q row))
+    ∙ compPathr-cancel frame row
+
 module Reading (input : Signed.Info not) (B : Type₀) (k : B) where
   module At (b : Bool) where
     private
@@ -30,11 +40,8 @@ module Reading (input : Signed.Info not) (B : Type₀) (k : B) where
     raw-out = cong (cong (λ frame → frame T.outgoing)) R.Raw.actual-projection
     frame-out = congFunct (λ frame → frame T.outgoing) (cong (T.map R.E.chart) R.Read.i) R.Read.j
     out : raw-out ∙ frame-out ≡ Q.outgoing
-    out = cong (_∙ frame-out) (V.outgoing
-        ∙ cong (_∙ sym frame-out)
-            (cong (_∙ congFunct fst F.first F.second) F.outgoing
-              ∙ compPathr-cancel (congFunct fst F.first F.second) _))
-      ∙ compPathr-cancel frame-out _
+    out = cancel-frame raw-out frame-out (cong (cong fst) F.complete)
+      (congFunct fst F.first F.second) Q.outgoing V.outgoing F.outgoing
 
     module P = Pasting.Diagram R.D.core R.E.chart (J.push true (not b)) (J.push false (not b))
     raw-in = cong (cong (λ frame → frame T.incoming)) R.Raw.actual-projection

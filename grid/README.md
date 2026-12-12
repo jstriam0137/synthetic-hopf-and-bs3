@@ -7,7 +7,7 @@ One finite multiplication and normalization construction, followed by a common H
 | Real | S⁰ | S¹ → S¹ | [Real](core/cubical/agda/src/Hopf/Spheres/Real.agda) |
 | Complex | S¹ | S³ → S² | [Complex](core/cubical/agda/src/Hopf/Spheres/Complex.agda) |
 | Quaternionic | S³ | S⁷ → S⁴ | [Quaternionic](core/cubical/agda/src/Hopf/Spheres/Quaternionic.agda) |
-| Octonionic | S⁷ | S¹⁵ → S⁸ | [Octonionic](core/cubical/agda/src/Hopf/Spheres/Octonionic.agda) |
+| Octonionic | S⁷ | S¹⁵ → S⁸ | [Octonionic](shared/src/Hopf/Spheres/Octonionic.agda) |
 
 The [expositional manuscript](core/cubical/docs/MANUSCRIPT.md) explains the construction. The producer traces identify the closed inputs for the sphere operations, unit homotopies, translation equivalences and total-space equivalences. [Rocq producer trace](core/ordinary/rocq/PRODUCERS.md) · [Cubical producer trace](core/cubical/agda/AGDA-PRODUCERS.md) · [Foundations and primitives](core/ordinary/docs/FOUNDATIONS.md)
 
@@ -17,7 +17,9 @@ The [Hopf-invariant-one supplement](hopf-invariant-one/README.md) proves that a 
 
 ## Reproduce the four-row result
 
-The `core/` directory contains every member of the verified release asset `uniform-synthetic-hopf-optimized.zip`, with the same relative paths and bytes. Use Linux or WSL and the pinned tools. From `grid/core/`, run the command for the desired scope. [Rocq pins](core/ordinary/rocq/toolchain-pins.json) · [Agda compiler and builtin hashes](core/cubical/agda/manifest.json)
+For the current optimization checkout, use the [bounded Agda checker](../OPTIMIZATION.md), which includes the [shared Hopf package](shared/README.md). The commands and timings below describe the frozen releases.
+
+The published `uniform-synthetic-hopf-optimized.zip` preserves the original core source layout and bytes. Use Linux or WSL and the pinned tools. From `grid/core/`, run the command for the desired scope. [Rocq pins](core/ordinary/rocq/toolchain-pins.json) · [Agda compiler and builtin hashes](core/cubical/agda/manifest.json)
 
 ```sh
 ROCQ=/path/to/pinned/rocq python3 BUILD.py rocq

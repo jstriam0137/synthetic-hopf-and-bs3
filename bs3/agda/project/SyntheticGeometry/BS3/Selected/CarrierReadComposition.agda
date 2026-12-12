@@ -1,4 +1,4 @@
-{-# OPTIONS --safe --cubical --guardedness #-}
+{-# OPTIONS --safe --cubical --guardedness --syntactic-equality=1 #-}
 module SyntheticGeometry.BS3.Selected.CarrierReadComposition where
 
 -- Composition of the complete raw column-reading naturality frame.

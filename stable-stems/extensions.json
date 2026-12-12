@@ -1,0 +1,674 @@
+{
+  "SixthClient": {
+    "path": "client/SixthClient.agda",
+    "sha256": "0009bb64cd705f07c8770d12e8722caabf79ef1e7560f6f8300268b7dfaec643"
+  },
+  "StableStems.LoopSquare": {
+    "path": "source/StableStems/LoopSquare.agda",
+    "sha256": "44e506f63b41ffa966de3654cdd7597d52b20a743446bc94a4738a6003842cd3"
+  },
+  "StableStems.Sixth": {
+    "path": "source/StableStems/Sixth.agda",
+    "sha256": "7a095ef2456fb912dc694048e00090eafdba5a57f2f46a46f0c678dfcc1e2bc6"
+  },
+  "StableStems.SixthCells": {
+    "path": "source/StableStems/SixthCells.agda",
+    "sha256": "3f72ade4f9e1517bbec1245c3ca7a2dc96f23211b34ff5e477e5a6f4018ce981"
+  },
+  "StableStems.SixthProducts": {
+    "path": "source/StableStems/SixthProducts.agda",
+    "sha256": "f00b46da4b19b34beaab1d3b8b4325897d2d40402ad80f39e8c1248d013ed187"
+  },
+  "StableStems.SixthRange": {
+    "path": "source/StableStems/SixthRange.agda",
+    "sha256": "88fb319a7cd7c20d7444e4b29a042037f0bce88212b9e2121a6d41f173386cfe"
+  },
+  "StableStems.SixthSuspension": {
+    "path": "source/StableStems/SixthSuspension.agda",
+    "sha256": "07509d433dd6798b9e1020ca7a5d2bfcf0568ae7478132e133ad44eeb6b97813"
+  },
+  "StableStems.TwoValues": {
+    "path": "source/StableStems/TwoValues.agda",
+    "sha256": "8069e5beab52f6f3f1b2ca7e6fa2b849c50e07d1a7fa16ae4f8aa638f23716db"
+  },
+  "MarkedSixth": {
+    "path": "client/MarkedSixth.agda",
+    "sha256": "e0a9dc3c2082c630634cc112595e6b6f009b2754108cf4cac09a06e6f0e3a3e6"
+  },
+  "NuSquareDetection": {
+    "path": "source/NuSquareDetection.agda",
+    "sha256": "a5fa87ee68063fc42e96ac790d5894d0353aeffa5c1ab32d3f1406f1c8e5e2b2"
+  },
+  "SquareAdem": {
+    "path": "source/SquareAdem.agda",
+    "sha256": "42baaff695ea903909dd5978d5b704d8f6262488c4dc6331db5700f498eb9561"
+  },
+  "ThreeCellSquare": {
+    "path": "source/ThreeCellSquare.agda",
+    "sha256": "e0f2ba2e9e3d55bcf431f17d6d4f8c24ccf5b4482e0ddc138e817517a2ace59c"
+  },
+  "MarkedTorsion": {
+    "path": "source/MarkedTorsion.agda",
+    "sha256": "7e99af43dcfe800433430a522e476a74b05db24521cdd185f1e1bf245ca80fa0"
+  },
+  "OctonionicSquares": {
+    "path": "source/OctonionicSquares.agda",
+    "sha256": "1b3d141b36c3df8dc1ab143176eac8d5fb5b1e5829c94af1dbfa51f17b912430"
+  },
+  "OddDesuspension": {
+    "path": "source/OddDesuspension.agda",
+    "sha256": "ce4716d4ba04732aea284a02aadeb53e2404bfe0d7cc4420e3e3a62c9da190cb"
+  },
+  "OddOctonionClient": {
+    "path": "client/OddOctonionClient.agda",
+    "sha256": "8fedf0aa07df4c5b21dbb77dfa33cc84e01ec5fd2c75a393b8a4aa622d12ec74"
+  },
+  "OddTargets": {
+    "path": "source/OddTargets.agda",
+    "sha256": "9ed98758f631d89105f8e616ad1033cf60b4a390f3601dcd83e5f97f0bed2c21"
+  },
+  "SuspensionSquare": {
+    "path": "source/SuspensionSquare.agda",
+    "sha256": "054909e59d77f6b266df9194010d9c1cba8379b1af2a33b787599b9a23f2978c"
+  },
+  "ProjectiveAttachingPath": {
+    "path": "client/ProjectiveAttachingPath.agda",
+    "sha256": "bda38e2adb451d6fc7fb64f29f1ce6a6d9e311ae98107dec8ca7ec636643b3b0"
+  },
+  "BS3LoopClass": {
+    "path": "source/BS3LoopClass.agda",
+    "sha256": "24fe84236779a46ac1f6c118289176f5beb38bbeeb3651dd0de3023774617060"
+  },
+  "BS3MarkedProjection": {
+    "path": "source/BS3MarkedProjection.agda",
+    "sha256": "bff17ff52fdc6c34114eb9cd7a1e1cd36acf604c72cf0f0f7594b3906d7bdee4"
+  },
+  "BS3MeridianAgreement": {
+    "path": "source/BS3MeridianAgreement.agda",
+    "sha256": "7937a20cb66ba8915d97050ab69255b63473dc02b5076183c431df55d9dc54c6"
+  },
+  "ClutchBeta": {
+    "path": "source/ClutchBeta.agda",
+    "sha256": "f5e704068b9f4f0170ba332a1f71bb74554f83bf8128d11cf8a0b8dac3d824bf"
+  },
+  "FreeMeridian": {
+    "path": "source/FreeMeridian.agda",
+    "sha256": "ef292534ab55595e453ba2c062a5b8c9d23e82be0a2658d1a54f2bac1cdf79d7"
+  },
+  "LoopComparison": {
+    "path": "source/LoopComparison.agda",
+    "sha256": "6466747ca178760472275b87a2b803ce35124a8695dddbe6aed8a80070515af8"
+  },
+  "LoopFrame": {
+    "path": "source/LoopFrame.agda",
+    "sha256": "6f7656c284d342eefbd012b6d9d8cbd93f8c1eaf2a144dbf910d2304e7cce4a4"
+  },
+  "LoopTransfer": {
+    "path": "source/LoopTransfer.agda",
+    "sha256": "2c90c04fda2893c6f5a260974caa5d50cbd3c4c1472da203d8be768ab8743117"
+  },
+  "LoopTriangles": {
+    "path": "source/LoopTriangles.agda",
+    "sha256": "2d205966fe89ff28f0553ff653fdde59a10aeebf3a6493ab47171f442b227a81"
+  },
+  "MarkedDouble": {
+    "path": "source/MarkedDouble.agda",
+    "sha256": "be278dc09687643b1e5af932feeaf85130eee5ebe3f536f84aba9035bed8ed50"
+  },
+  "MarkedPlane": {
+    "path": "source/MarkedPlane.agda",
+    "sha256": "625113576d2f9c5510a7e34d16c45eaafb91744e31603732a858b2193d1e0661"
+  },
+  "MeridianAgreement": {
+    "path": "source/MeridianAgreement.agda",
+    "sha256": "3e73ac0a36d17c2b3556e71408bcb92fa6395a569eb1eb3d1e1d148995d0c0e2"
+  },
+  "MeridianNaturality": {
+    "path": "source/MeridianNaturality.agda",
+    "sha256": "27093c946b79dbad65c216310bc592fe0110684a662cb581c4668579ed4e214c"
+  },
+  "MeridianPasting": {
+    "path": "source/MeridianPasting.agda",
+    "sha256": "00ef129877fb7194aff283483e12d8e0237e9c5cb7cbd6ce819ceda6431d38c7"
+  },
+  "NormalizedAction": {
+    "path": "source/NormalizedAction.agda",
+    "sha256": "351aac40fcb51c253a1b30fc22ca8238be8c72562d8880d4c3843dd8b8251c4c"
+  },
+  "CommutatorDiamond": {
+    "path": "source/CommutatorDiamond.agda",
+    "sha256": "2a284e89250bb848af716fc9f0200f6de3f3a6d574fd66f7f7c30ade0cd0dd66"
+  },
+  "JoinRotation": {
+    "path": "source/JoinRotation.agda",
+    "sha256": "493f9ca2f2ea5d5f3dd98b78dcf9d9629229f3e593e8199ff0215dc1660d8712"
+  },
+  "MixedJoin": {
+    "path": "source/MixedJoin.agda",
+    "sha256": "4a7162076c3a11549952a6f3bea60e9b7a37a6c3d3b08e24e4ce740195516249"
+  },
+  "OctonionicDiamonds": {
+    "path": "source/OctonionicDiamonds.agda",
+    "sha256": "d898e746b56ab2daae0eb4de8a16b66cd22e77eea87625452c6e74deb8ce3a5c"
+  },
+  "OctonionicMixed": {
+    "path": "source/OctonionicMixed.agda",
+    "sha256": "487b0509077614348102866bfcb30aedec4f1ed394377e97544ae4fae445e913"
+  },
+  "OctonionicRotation": {
+    "path": "source/OctonionicRotation.agda",
+    "sha256": "646a43d500a7f1a722b1dbaee7eacc8ae08a761e03b3103f4947e12f791344e8"
+  },
+  "OddTraceClient": {
+    "path": "source/OddTraceClient.agda",
+    "sha256": "15d99868a95fd758e56bbb45840f4b0512b442d503182d2f3441697b60e4920c"
+  },
+  "FiniteCell": {
+    "path": "source/FiniteCell.agda",
+    "sha256": "cf6690063236aa721b715bb6902100c923ba951a44abca41db69d6437611f516"
+  },
+  "FourSphereInputs": {
+    "path": "source/FourSphereInputs.agda",
+    "sha256": "f40901e1cbae28099274e8eb134a7c2f12e7b7214bf8d96abea6fd527b09740a"
+  },
+  "MixedCell": {
+    "path": "source/MixedCell.agda",
+    "sha256": "48f7458533935a38ad586c36fec9e984045605fac5a7fa4eed509141fd0a0252"
+  },
+  "MixedCellTest": {
+    "path": "source/MixedCellTest.agda",
+    "sha256": "35a1e4b7e85326862f378969c6cb1a042af1a5980274b1dea69d8df81a61c8cf"
+  },
+  "OctonionicCell": {
+    "path": "source/OctonionicCell.agda",
+    "sha256": "121875c8b33bb4b0fd5987313c6f3ddc45316716b62b5f59db3b8fb6d0b1cb52"
+  },
+  "HigherLoopCell": {
+    "path": "source/HigherLoopCell.agda",
+    "sha256": "c5cd098e754deb479269ae992cdcd39739ad74c618084dacc50a029fee27639a"
+  },
+  "HigherLoopComparison": {
+    "path": "source/HigherLoopComparison.agda",
+    "sha256": "dcedec8238623de3429a2925a6c0f6a88c120a6b5db09be9d692d619d122c001"
+  },
+  "HigherLoopFive": {
+    "path": "source/HigherLoopFive.agda",
+    "sha256": "d3f57af4bd23270f68ef40755036485137056dc4a079cd7ec9fdeef2c77145c1"
+  },
+  "HigherLoopObstruction": {
+    "path": "source/HigherLoopObstruction.agda",
+    "sha256": "802b34e53e924f761266981e9736f98cef23dc71ac0b788b86e5948740339d55"
+  },
+  "HigherLoopSuspension": {
+    "path": "source/HigherLoopSuspension.agda",
+    "sha256": "06ab257509efc8887c2befde9b59632f23db17cd2fb543c1e83e6f4f2e054fa5"
+  },
+  "HigherLoopTarget": {
+    "path": "source/HigherLoopTarget.agda",
+    "sha256": "8b54c70a2d735c5476ed4f448d1edfe4e9451ebaffa9ed208e20678822ff46f5"
+  },
+  "CancelFortyEight": {
+    "path": "source/CancelFortyEight.agda",
+    "sha256": "bd7f1d9c225c2041c5423c99d07617c1fee60b3caa0c2a01300a0430a082d11d"
+  },
+  "IteratedReading": {
+    "path": "source/IteratedReading.agda",
+    "sha256": "5e15e60ebae07fef86b159b8b11ac08f6ceb98d606625b3f558c3f696b185403"
+  },
+  "LineCalibration": {
+    "path": "source/LineCalibration.agda",
+    "sha256": "a69a5830bcfcb04ccbaf92c0a964160b087ea681fe92f0bc9e4226e675744d44"
+  },
+  "OddGeometryClient": {
+    "path": "client/OddGeometryClient.agda",
+    "sha256": "f24cee9f311e41028213fdb01b3ee00445b9f9898e71f5e756cd6084358c7f49"
+  },
+  "StableFiveLift": {
+    "path": "source/StableFiveLift.agda",
+    "sha256": "4550bd0167f771636dedd2d1012481114ff46007ad0e9566bc7bb397fd126809"
+  },
+  "BS3Diagonal": {
+    "path": "source/BS3Diagonal.agda",
+    "sha256": "1abe900607ecdd0c74d2d2a1ca2234fc45185e7c15048a89f896924889edb777"
+  },
+  "DiagonalDegree": {
+    "path": "source/DiagonalDegree.agda",
+    "sha256": "f968cdf63a07e7d0c69cb7de6aa669398e5e57726e7f2c00fc89d0a56c8df373"
+  },
+  "DiagonalTorus": {
+    "path": "source/DiagonalTorus.agda",
+    "sha256": "23d2b05f122e600086ce5b9f03f90236b608912e3022e15fb1304abe61765e4d"
+  },
+  "DiagonalWhitehead": {
+    "path": "source/DiagonalWhitehead.agda",
+    "sha256": "72d011537248e7e313adf5736ecc0056f5afcd16c389188d5135a0d3499d9701"
+  },
+  "TorusCross": {
+    "path": "source/TorusCross.agda",
+    "sha256": "a8f32d9d5ec31b5daa60366ed7e9ff7544985332285b1c1099fcca149f21dcb7"
+  },
+  "TorusTwoLines": {
+    "path": "source/TorusTwoLines.agda",
+    "sha256": "d7292615397cc1277a44af55ab50719dc0a1e955458a808f2ab02aa813f5f478"
+  },
+  "MooreBoundary": {
+    "path": "source/MooreBoundary.agda",
+    "sha256": "22765ff620672f4ea928b32b8a2e35b530d91e3f24db9f4da59bdf96a46681ff"
+  },
+  "MooreHit": {
+    "path": "source/MooreHit.agda",
+    "sha256": "1886bd0a286913130eb8889ea376a0deacc705ba0a9244658c65729d86be072d"
+  },
+  "ThirdBounds": {
+    "path": "source/ThirdBounds.agda",
+    "sha256": "4aa80b78f64756887ef940619dc16dc8592adb874b0f004278ff12d57e8551b6"
+  },
+  "ThirdDivision": {
+    "path": "source/ThirdDivision.agda",
+    "sha256": "da9ad1147144ae61a11e431671e339f1dec15e39b695528a35f61e40de4e2cb8"
+  },
+  "ThirdLift": {
+    "path": "source/ThirdLift.agda",
+    "sha256": "78579a4967252264ab2ace8ca8e271b2c22508641e726b1bdd1564fd32ae5f3c"
+  },
+  "ThirdLine": {
+    "path": "source/ThirdLine.agda",
+    "sha256": "960d032df8f889d3151e871ea38ccf28cd21ea54b5dfb0e33fcd7a51dc926052"
+  },
+  "ThirdNine": {
+    "path": "source/ThirdNine.agda",
+    "sha256": "b32b8825cd141c7b6a3c632e8475b3ab8a62bd6a70bd36964a4e1deb9665dbbf"
+  },
+  "ThirdPairing": {
+    "path": "source/ThirdPairing.agda",
+    "sha256": "2c2bd3ef1f20e2ae8f0e5f6cc77d40bdfac46a3c27507d9bf20cac712a6fddec"
+  },
+  "ThirdRestriction": {
+    "path": "source/ThirdRestriction.agda",
+    "sha256": "fb35eb66793f934ab99d443210662add3e5b2f5e84d25839d47e5f013d87b810"
+  },
+  "ThirdStabilization": {
+    "path": "source/ThirdStabilization.agda",
+    "sha256": "9b66192e6508a5eb4a8e74ebdd686995eb2fb8df885b2382f42593e8341e04e6"
+  },
+  "ThirdTargets": {
+    "path": "source/ThirdTargets.agda",
+    "sha256": "e114862f4afdfe92392b82d8eaa2e33f347c7e1e176d5092c2bc8c7e0d48799a"
+  },
+  "BS3AtFive": {
+    "path": "source/BS3AtFive.agda",
+    "sha256": "2e538a808ab0ced270e39e6485ed0600029fe1fd7234a96073ce5a6abef56b87"
+  },
+  "BS3Cross": {
+    "path": "source/BS3Cross.agda",
+    "sha256": "68523df86b96e216578e5a3de98ae2a320f9cb1bc33fa30453354a631cd2fa06"
+  },
+  "CrossAction": {
+    "path": "source/CrossAction.agda",
+    "sha256": "9d090fa9e753e23998760c17141bc9eb75bc47343a414c2fb4e262ec1f4bbe6e"
+  },
+  "CrossBase": {
+    "path": "source/CrossBase.agda",
+    "sha256": "d2b8d645601d946f348d4c88d3b1273573f840ef76b5acebfe130de6d4ffb6dd"
+  },
+  "CrossClutch": {
+    "path": "source/CrossClutch.agda",
+    "sha256": "8f3fe37a44bd5ce5d6bb98a9717584f03f900a3ce75d2a8f1e1d424b0b9629de"
+  },
+  "CrossDiagonal": {
+    "path": "source/CrossDiagonal.agda",
+    "sha256": "291a3c58882a8494c20f057ae9e78b1683beda0aa49c9fd0669389f52acba516"
+  },
+  "CrossFrames": {
+    "path": "source/CrossFrames.agda",
+    "sha256": "5349168e24513c8ec87dcd8871ea544581b9a117e2ea7173c1c10d9d1b20e9df"
+  },
+  "CrossLaws": {
+    "path": "source/CrossLaws.agda",
+    "sha256": "0e32534d7c3bdb5607b1b3810bd2409d86a289005e11efe3cafe69f0ed216439"
+  },
+  "CrossLow": {
+    "path": "source/CrossLow.agda",
+    "sha256": "60ac255ef58df1b948770a472cb3c342ab48cf8779dbe8595e0c91af8f7c805e"
+  },
+  "CrossMixed": {
+    "path": "source/CrossMixed.agda",
+    "sha256": "c2b00007a1ebb57c9e80d2e9d37c53906e454b7e074fcee08a483adf50baf605"
+  },
+  "CrossOver": {
+    "path": "source/CrossOver.agda",
+    "sha256": "46e6a0c66df3acf728518a1106c5caa87efaa173c78ea9afa1e359f16830001b"
+  },
+  "CrossPower": {
+    "path": "source/CrossPower.agda",
+    "sha256": "bcb122759cc343638adb4b82ef1d394f14bff858a47daae7e5370d786496ed88"
+  },
+  "CrossProjection": {
+    "path": "source/CrossProjection.agda",
+    "sha256": "8efedbda5a644a8858559abd7d915b576c53dacec9d820e77816f9c31b463fbd"
+  },
+  "CrossQuad": {
+    "path": "source/CrossQuad.agda",
+    "sha256": "df023707d0ac5808c569ef273a14865b23e87974d663e2cd96e6a5c0f3bbc241"
+  },
+  "LineAdjunction": {
+    "path": "source/LineAdjunction.agda",
+    "sha256": "a3d2de58f040634b0ff5e89ab0438a549a30ee39ee2421befd2819de9b7c1035"
+  },
+  "LineAxes": {
+    "path": "source/LineAxes.agda",
+    "sha256": "b529916d8c596bed7948b34364f685e20ffe1c703b2f857dad0da9d626973fed"
+  },
+  "LineBoundary": {
+    "path": "source/LineBoundary.agda",
+    "sha256": "1a459475133a0acd6dd63f1f8d0068c58bc92abb5eacbc58e7d8c220fc1a29f5"
+  },
+  "LineCP3": {
+    "path": "source/LineCP3.agda",
+    "sha256": "46b24ada928c4e451b785fce719d7dfb8d1e8f90445c95756f6bf77d5057ffc8"
+  },
+  "LineFiveProduct": {
+    "path": "source/LineFiveProduct.agda",
+    "sha256": "16e5df835dda143053e41b094a58f20c5ddff3f5823c54b8d82242eef71f48ca"
+  },
+  "LineInteger": {
+    "path": "source/LineInteger.agda",
+    "sha256": "28edc205fbee05ab6c0512b1438d23b0c2e9274d734bcd801c3542f729409d10"
+  },
+  "LineLiftRange": {
+    "path": "source/LineLiftRange.agda",
+    "sha256": "dcac485c11f95b7facadf8449024853bb436d6e1d0dbc3fb5945abcd00f7b3d5"
+  },
+  "LineRead": {
+    "path": "source/LineRead.agda",
+    "sha256": "64fbc28b75d2d3853901e47736d17d76ddbaa57950fce0d8f26f5946e2477b08"
+  },
+  "LineSuspensions": {
+    "path": "source/LineSuspensions.agda",
+    "sha256": "282ac48933973e366827b1ac4f39016d74150567156604e7765c24c9ebd827df"
+  },
+  "StableLine": {
+    "path": "source/StableLine.agda",
+    "sha256": "b4d6f1f84b2dc21a0e15a9ac3d331f10dabdf4a3fd49f257e1a20649fbb0f73d"
+  },
+  "FourDiagonal": {
+    "path": "source/FourDiagonal.agda",
+    "sha256": "bb7266846eb705efea841664bfee86fcc34fd05231eaa5bfd34261218c9abc53"
+  },
+  "JoinConvert": {
+    "path": "source/JoinConvert.agda",
+    "sha256": "5c371c7b219cba8eaea635d3e7727c1de0b440c2500bf742571e67c90f9600a1"
+  },
+  "JoinCross": {
+    "path": "source/JoinCross.agda",
+    "sha256": "67f5afffb2bf3f60adaa8a5b60a0c8f48ac6546026f21c5fd19e9d521743d9c1"
+  },
+  "JoinDegree": {
+    "path": "source/JoinDegree.agda",
+    "sha256": "f4921398f38a3ed58b8c85546eefca1a88fc6bf8a7422adc9585870cf40744bf"
+  },
+  "JoinExtension": {
+    "path": "source/JoinExtension.agda",
+    "sha256": "b4774ceeb807f0eddbcbfa684f639a29a28bd5c2f0956354987c830ed494a090"
+  },
+  "JoinFourDegree": {
+    "path": "source/JoinFourDegree.agda",
+    "sha256": "db869769a2f6561be009e87f20f507523f7fe422f64ec3f02610c60e127e4588"
+  },
+  "JoinPower": {
+    "path": "source/JoinPower.agda",
+    "sha256": "61977af5f78a00a1d381acb94882441dfaba4ebeb6a6d718aee8d6b48569ec2d"
+  },
+  "JoinSlots": {
+    "path": "source/JoinSlots.agda",
+    "sha256": "89770d3ee2d59f202df851e48c17b0f954574350f262486bbfddda6a234dec23"
+  },
+  "JoinSource": {
+    "path": "source/JoinSource.agda",
+    "sha256": "454333acab0d0b6654bda146bcb98856ba2da83efe3bc29bc87c4c11737c2f99"
+  },
+  "TensorCoordinates": {
+    "path": "source/TensorCoordinates.agda",
+    "sha256": "3abed20a711137827f9182428cc43d3f48fe6c6edd7ace0fa8e8f9c5f07489ed"
+  },
+  "TensorCube": {
+    "path": "source/TensorCube.agda",
+    "sha256": "92180dbe2e2e62674981ff37d7cc62102f8fe0487d017c3e6112eb8a6307a643"
+  },
+  "TensorGenerator": {
+    "path": "source/TensorGenerator.agda",
+    "sha256": "db93b3b5b0b0604b5c4cca443559b5d0707f2d14bd3a9d6290d341ec326f63e1"
+  },
+  "TensorLift": {
+    "path": "source/TensorLift.agda",
+    "sha256": "232fe49d706fbcc9debff4d8f5f3a234a53b6a4f9a46d0ab073fba886081aea8"
+  },
+  "TensorNine": {
+    "path": "source/TensorNine.agda",
+    "sha256": "4339ba1e0c236fb12ca1977524312d81dfca1cb070d0aed3057f4eb2fa127734"
+  },
+  "TensorSeven": {
+    "path": "source/TensorSeven.agda",
+    "sha256": "45db753483b6f161a275a79ba5407971bccb561b3da455d77c1b7387fe5ab35c"
+  },
+  "TensorSlant": {
+    "path": "source/TensorSlant.agda",
+    "sha256": "b7834ef3e7ed9b0d85a71b8a94829b75ddd7b3f0ff85a894b5ab7b999892874b"
+  },
+  "PowerAgreement": {
+    "path": "source/PowerAgreement.agda",
+    "sha256": "20f730e74a624fd6b93cff55e116295259ff85811ce73d4ffe4e2bba539d35a7"
+  },
+  "PowerBottom": {
+    "path": "source/PowerBottom.agda",
+    "sha256": "0805fc0378efe1150ac8e2a6fe8fcd4cd73a30ae613c8af0abf69edc4c2c2c86"
+  },
+  "PowerEven": {
+    "path": "source/PowerEven.agda",
+    "sha256": "45e3011ee14d5191e1ab70c6ef851d97ac5f90c22ebf691f25b2b240ecc846ca"
+  },
+  "PowerExtension": {
+    "path": "source/PowerExtension.agda",
+    "sha256": "563276651d400f2992cb7ff30df655dee66bc26aad85c8f770635f04fa792126"
+  },
+  "PowerFreeSquare": {
+    "path": "source/PowerFreeSquare.agda",
+    "sha256": "b7933e26aac780bf27cd3ef3468020d32bc560ad065e082b95636ceadc5413f6"
+  },
+  "PowerTarget": {
+    "path": "source/PowerTarget.agda",
+    "sha256": "7e71584360715385bc025b78a24274e12f756aa61f14fd9599e4cdfe4b9cb68f"
+  },
+  "PowerTargetHit": {
+    "path": "source/PowerTargetHit.agda",
+    "sha256": "c75d3bce9d15a4fdd29d2601241c61e476df07007b4f286fc05821d8b71ab433"
+  },
+  "PowerThirdPack": {
+    "path": "source/PowerThirdPack.agda",
+    "sha256": "dbdbd07227264c7bcf5e44c6f593f227d6ef583be74f86cb52bdf04e7ffd69ae"
+  },
+  "PowerThirdRead": {
+    "path": "source/PowerThirdRead.agda",
+    "sha256": "778fff9b093f0e8015f288f472e6af7dcc5a0f229a1c93819d89a768ce41a439"
+  },
+  "PowerThirdScalar": {
+    "path": "source/PowerThirdScalar.agda",
+    "sha256": "0558136d5ef4e46867a025b77e92d311b2600cc7001a05aab4bf73f8f3f1a7a1"
+  },
+  "PowerThirdUnit": {
+    "path": "source/PowerThirdUnit.agda",
+    "sha256": "df0bdb7003783357bc411f22e5e27127e5dc33490cb879a08a8b32d813792ad6"
+  },
+  "LineChart": {
+    "path": "source/LineChart.agda",
+    "sha256": "38984e6c200a84ee0f5801b642a4b24674100729d749bf805ac6df431e1a0185"
+  },
+  "LineFive": {
+    "path": "client/LineFive.agda",
+    "sha256": "ce1cfb9f88924107570da07c0ca502c0b8206e8eb57f6f0e0c8e6c2b4cfd7342"
+  },
+  "PairingPinch": {
+    "path": "source/PairingPinch.agda",
+    "sha256": "1c533f41bf93caa987579a9d6adaab434dfd778428188425246497d36770f56b"
+  },
+  "PairingRestriction": {
+    "path": "source/PairingRestriction.agda",
+    "sha256": "b83b3ab8529cfd90872f3416aa7d17740e6fbda3e242eabfbb84ce7df9240da4"
+  },
+  "ProjectiveThom": {
+    "path": "source/ProjectiveThom.agda",
+    "sha256": "68ba2ea48ae0439b34d2958e4fb73def9a66c9eda278909cdefc0376b8e08c92"
+  },
+  "ThomSixCube": {
+    "path": "source/ThomSixCube.agda",
+    "sha256": "86cc0a0e0647b68e56c2277ae5a8a83f06c6b16ca49290ff6f071a6a85a9b032"
+  },
+  "ThomSixDegree": {
+    "path": "source/ThomSixDegree.agda",
+    "sha256": "ce2beb01af6fda500e22bf56a43747dc2bdd9f61bab6bcdb052934a0a4d96011"
+  },
+  "ThreeLines": {
+    "path": "source/ThreeLines.agda",
+    "sha256": "94b2e7336d70f9aa9b71e954255b8885c5c3b65f9a657612968b96cebb2af48d"
+  },
+  "BS3AtThree": {
+    "path": "source/BS3AtThree.agda",
+    "sha256": "aa3038546ca0553d6b30fb317588c281fc6cc9885e2c1d4e839babb3e09d5309"
+  },
+  "FreeDesuspension": {
+    "path": "source/FreeDesuspension.agda",
+    "sha256": "0a41095203d154e685b8ec87d9fcbd3a727d82b81c1fb5b36ac12e5877dd6b96"
+  },
+  "FreeScalar": {
+    "path": "source/FreeScalar.agda",
+    "sha256": "a9db45478ffffd44e995f8accc68d5b0c80d2d38c5fb2d0d42abd0f4ddaa1019"
+  },
+  "FreeTransfer": {
+    "path": "source/FreeTransfer.agda",
+    "sha256": "6ae22e946fca3c275de9f96ad87b83eabf8aa35e934bec96cf00dad9a5edb002"
+  },
+  "MarkedSeventh": {
+    "path": "client/MarkedSeventh.agda",
+    "sha256": "cbf6687f8f1ceb9e543c101da2f5390a6beb00d084c134258c5441bfeb50c119"
+  },
+  "ProjectionConsequences": {
+    "path": "source/ProjectionConsequences.agda",
+    "sha256": "29d1c89e3df67d157ff5a48a581e5604db83ef6d48bf434c0152005a4df0ea6d"
+  },
+  "StableStemsThroughSeven": {
+    "path": "client/StableStemsThroughSeven.agda",
+    "sha256": "f0bfd48971985003ce27456f052abf2a58f462e78eca62cb98674edde1adae7d"
+  },
+  "ThreeComparison": {
+    "path": "source/ThreeComparison.agda",
+    "sha256": "ce6262aa86943261ba5344a574cde7b86c8eacbd3c38db72134d95c3d2a73fd3"
+  },
+  "ThreeContradiction": {
+    "path": "source/ThreeContradiction.agda",
+    "sha256": "5b90023b554cc7b916d48c41452800d156850ccd17545f14b5d7c830b1d92150"
+  },
+  "ThreeExtension": {
+    "path": "source/ThreeExtension.agda",
+    "sha256": "698f615c317c0e8fb51f8d9a6e05142056738e62ab22d8194170214d3f4103be"
+  },
+  "TransferDegree": {
+    "path": "source/TransferDegree.agda",
+    "sha256": "b39f945b355c927cd0e24cb17e7609c9140699a6cd55fbd2db5621cf3f15e681"
+  },
+  "TransferFrame": {
+    "path": "source/TransferFrame.agda",
+    "sha256": "b851066d342145c4b0eda043bd5d308520561aa0c745b76e78bda8543374b1c3"
+  },
+  "UnstableClient": {
+    "path": "client/UnstableClient.agda",
+    "sha256": "02d03fa42d43c4c0fddb17d65257bd70ec3de2ec276885efe12cbde5f67a252f"
+  },
+  "UnstableEta": {
+    "path": "source/UnstableEta.agda",
+    "sha256": "cff97bae85aaa5850375e73437663079b3451ec00ac77cdf96cd430997ae7340"
+  },
+  "UnstableFibre": {
+    "path": "source/UnstableFibre.agda",
+    "sha256": "df976d0097ab10ff5f3000339b2a505f780970e026f454017e06398b20ff78a0"
+  },
+  "UnstableFive": {
+    "path": "source/UnstableFive.agda",
+    "sha256": "432e5c9739ac411b635d87b3361721292c6fb7d7c1d52551b75f9ea13e880fce"
+  },
+  "UnstableFiveMono": {
+    "path": "source/UnstableFiveMono.agda",
+    "sha256": "51d69fcb35a821fedb1760e6e592623175c92216248d68cd74d0def3dfa21f68"
+  },
+  "UnstableHopf": {
+    "path": "source/UnstableHopf.agda",
+    "sha256": "6aed5bee421d8ee8fa71a80c734002577df94c21f0cd9c45522145789eeb978b"
+  },
+  "UnstableInvolution": {
+    "path": "source/UnstableInvolution.agda",
+    "sha256": "8b3233ef8686a644f011e967d97eb1cc5473329b61ebf4d7180edde9125d82d6"
+  },
+  "UnstableJamesImage": {
+    "path": "source/UnstableJamesImage.agda",
+    "sha256": "c2ec1478e6aae233c2c6759fe4a3119e8038a81a16d2d1f553a429837d2c2dad"
+  },
+  "UnstableJamesNonzero": {
+    "path": "source/UnstableJamesNonzero.agda",
+    "sha256": "01a98547fcebc766d4830e574838d686e33eb42aeb4dd65be47141baa9be35ee"
+  },
+  "UnstableJamesPower": {
+    "path": "source/UnstableJamesPower.agda",
+    "sha256": "b38c17d0ecf2fb0f37cd76ae5b0cb9ba6298add24e738558a6f3ecc20e7aaa60"
+  },
+  "UnstableNineAlgebra": {
+    "path": "source/UnstableNineAlgebra.agda",
+    "sha256": "56e43315743347b82d8741bb12424104dfd6486b57179bc4c8fc19e712bfd50f"
+  },
+  "UnstableNineBoundary": {
+    "path": "source/UnstableNineBoundary.agda",
+    "sha256": "7831c1a19df2755b8a7a235e72771fa9fcfea07609e51321844958b8e69ff11b"
+  },
+  "UnstableNineGenerator": {
+    "path": "source/UnstableNineGenerator.agda",
+    "sha256": "d7b6c17d3c62db1e1443db221ab973e3265cee185db559d898d44ee02c7b29db"
+  },
+  "UnstableNineHalf": {
+    "path": "source/UnstableNineHalf.agda",
+    "sha256": "3158f7839024e3f9e7243867d3dfbe30a1a172fb6f07196c96934ffacfa2263a"
+  },
+  "UnstableNineSize": {
+    "path": "source/UnstableNineSize.agda",
+    "sha256": "6b71b3a4ba015385b0989124dd62ea3a84ba64e0603375ac3451caf9c0031e8f"
+  },
+  "UnstableOctonion": {
+    "path": "source/UnstableOctonion.agda",
+    "sha256": "62f08d64ef7d0cde4a80f5492932179fbd7ea0ae1412221da2297893b6520423"
+  },
+  "UnstableQuaternion": {
+    "path": "source/UnstableQuaternion.agda",
+    "sha256": "c9e091645da4c70f85f86c4d751335f6b4f42a85ab307e434b430016775c68e5"
+  },
+  "UnstableRim": {
+    "path": "source/UnstableRim.agda",
+    "sha256": "b988088cecb43980014e421f5ceaa2b343a254bd63cd70f8cd5632bdabe1e20d"
+  },
+  "UnstableSixImage": {
+    "path": "source/UnstableSixImage.agda",
+    "sha256": "0ecfdbfbe87307c74f05047997daec9df616579351828f960a52b639d180a356"
+  },
+  "UnstableSixMono": {
+    "path": "source/UnstableSixMono.agda",
+    "sha256": "3ea7fa91b2ff1cce3dbd971d115381dae2817baf8de1954b7eb282ec49008f9f"
+  },
+  "UnstableSixty": {
+    "path": "source/UnstableSixty.agda",
+    "sha256": "af6a31d795bc28a1a7cbb977b9e89e957df3b18c57203f3d675d9d1a26beed7e"
+  },
+  "UnstableTen": {
+    "path": "source/UnstableTen.agda",
+    "sha256": "5f11935c8603a360a0cf7f01a5a9785c70ce676f4a5af36f6bc6fa53669cd7af"
+  },
+  "UnstableThirty": {
+    "path": "source/UnstableThirty.agda",
+    "sha256": "594e1cbc7ac23b873177496a96161b0ca4d1faa0e8114f9d25910d8be66ae05e"
+  }
+}

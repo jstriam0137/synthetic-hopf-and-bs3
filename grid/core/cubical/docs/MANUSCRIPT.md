@@ -358,9 +358,9 @@ argument is uniform over symbolic coordinates and cells: it does not enumerate
 all grid points or all products of cell pairs.
 
 `product_variation`, `margin_keeps_sign` and `product_signed_chart64` in
-[Geometry.Cells](../rocq/project/Geometry/Cells.v) implement this chain.
-[Geometry.GridCharts](../rocq/project/Geometry/GridCharts.v) converts it to
-`cell_chart`; [Algebra.FiniteAlgebra](../rocq/project/Algebra/FiniteAlgebra.v)
+[Geometry.Cells](../../ordinary/rocq/project/Geometry/Cells.v) implement this chain.
+[Geometry.GridCharts](../../ordinary/rocq/project/Geometry/GridCharts.v) converts it to
+`cell_chart`; [Algebra.FiniteAlgebra](../../ordinary/rocq/project/Algebra/FiniteAlgebra.v)
 proves that the selected coordinate is active in the chosen algebra block.
 Inactive coordinates of the product are zero by `supported_product`.
 
@@ -374,7 +374,7 @@ monotonicity. The existence of at least one active signed coordinate places the
 rectangle in the target boundary. Its product-box presentation supplies the
 constant-section equivalence. These are respectively `output_monotone`,
 `output_image` and `output_solid` in
-[Carriers.ArithmeticCarrier](../rocq/project/Carriers/ArithmeticCarrier.v).
+[Carriers.ArithmeticCarrier](../../ordinary/rocq/project/Carriers/ArithmeticCarrier.v).
 
 The estimate is an internal finite arithmetic certificate. The proof does not
 normalize vectors by a real square root, assert an analytic approximation
@@ -394,13 +394,13 @@ comparison v, a relation witness w between the current values, and the equation
 
 For the equality relation, this is the compatibility of the comparison with
 both full matching paths. It is built recursively in `rel1`, `rel2`, … of
-[Cochains.GradedSections](../rocq/project/Cochains/GradedSections.v). Restriction
+[Cochains.GradedSections](../../ordinary/rocq/project/Cochains/GradedSections.v). Restriction
 and constant comparisons are defined alongside it, so the next layer receives
 the actual boundary history, not a newly chosen unrelated filler.
 
 The local constant-comparison map is an equivalence on the specified solid
 regions. A compatible joint extension can therefore be recovered from its
-lower data. In [Carriers.JointEvaluation8](../rocq/project/Carriers/JointEvaluation8.v),
+lower data. In [Carriers.JointEvaluation8](../../ordinary/rocq/project/Carriers/JointEvaluation8.v),
 `joint_carried8` performs three explicit steps: invert the joint-base map;
 transport the resulting comparison along the two equations tying the fillings
 to the source sections; invert the repeated-comparison map. Finally the equality
@@ -432,9 +432,9 @@ and its two equations can be lifted merely. Since `isEquiv u` is a proposition,
 those truncated choices can be eliminated to prove that u is an equivalence.
 The code verifies the connectivity inequalities with the libraries' respective
 index conventions. See `detects_by_connected_post` and `high_sphere_probe_detects`
-in [Rocq SphereProbes](../rocq/project/Homotopy/SphereProbes.v), and
+in [Rocq SphereProbes](../../ordinary/rocq/project/Homotopy/SphereProbes.v), and
 `Higher.unitConnected` and `Higher.detects` in
-[Agda SphereProbes](../agda/src/Hopf/Homotopy/SphereProbes.agda).
+[Agda SphereProbes](../../../shared/src/Hopf/Homotopy/SphereProbes.agda).
 
 The low-dimensional probes use the two-point type and circle directly; their
 based loop descriptions are standard library results. The real Hopf instance
@@ -484,10 +484,10 @@ about μ. The code supplies the requisite higher paths rather than treating
 these calculations as strict equalities.
 
 The declarations `homotopyNatural`, `homotopySelf` and `Coherence.corner` in
-[HSpaceNormalization](../agda/src/Hopf/Homotopy/HSpaceNormalization.agda)
+[HSpaceNormalization](../../../shared/src/Hopf/Homotopy/HSpaceNormalization.agda)
 implement that calculation. Rocq instead uses the adjoint triangle for its
 chosen R-inverse in
-[SphericalCoherence](../rocq/project/Homotopy/SphericalCoherence.v), then
+[SphericalCoherence](../../ordinary/rocq/project/Homotopy/SphericalCoherence.v), then
 transports the same normalized structure to the preferred sphere point.
 The two implementations need not choose identical unit paths to establish
 the stated endpoint contracts.
@@ -520,7 +520,7 @@ directions, while needing neither connectedness nor associativity of μ.
 Connectedness is used earlier to obtain division in the positive-dimensional
 instances. The disconnected real instance enters this same assembly after
 its finite division proof. The source is
-[TranslationHopf](../agda/src/Hopf/Homotopy/TranslationHopf.agda), factored
+[TranslationHopf](../../../shared/src/Hopf/Homotopy/TranslationHopf.agda), factored
 with attribution from the pinned Cubical Hopf development; the broader
 synthetic construction is the one discussed in §8 above.
 
@@ -533,7 +533,7 @@ round trips. This is the generic fibre-of-a-dependent-sum projection argument,
 applied after the total-space equivalence.
 
 `projectionTotal` and `fiberChart` in
-[SphericalTranslationHopf](../agda/src/Hopf/Homotopy/SphericalTranslationHopf.agda)
+[SphericalTranslationHopf](../../../shared/src/Hopf/Homotopy/SphericalTranslationHopf.agda)
 record the resulting equations. The final statement about arbitrary spherical
 fibres is obtained by proposition-valued elimination on the suspension. It
 does not choose a global family trivialization. The small sign-multiplication

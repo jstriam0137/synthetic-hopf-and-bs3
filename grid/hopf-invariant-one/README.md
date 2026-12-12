@@ -17,6 +17,8 @@ The client uses the standard sphere and H-space record. The unit is the distingu
 
 ## Reproduce the check
 
+Use the [optimization checker](../../OPTIMIZATION.md) for this checkout, including the [shared Hopf package](../shared/README.md). The commands below reproduce the original release from its archived directory and intentionally check its frozen source hashes.
+
 Run `python3 -B verify_release.py` to verify the shipped sources, receipts and dependency graphs using Python alone.
 
 Set `AGDA_RUNTIME` to the directory containing the pinned Linux `agda` executable and its configured `data/` directory. From this supplement directory, use Python 3.12 on Linux or WSL2. [Toolchain setup](TOOLCHAIN.md)

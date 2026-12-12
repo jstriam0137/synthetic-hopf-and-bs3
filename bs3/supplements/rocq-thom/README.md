@@ -14,11 +14,10 @@ The checked sources are available in the [source tree](source/). The three publi
 
 ## Build from source
 
-Use Linux or WSL with Python 3.11 or later, bash, opam, the pinned Rocq 9.0.1 toolchain and OCaml 4.14.2. The core release documents the exact binary and dependency pins. Download the companion release asset `bs3-ordinary-rocq-9.0.1-20261129-verified.zip`. Extract its member `bs3-rocq-source.zip` into the same directory as this README, `build.py`, `replay.py` and `sources.zip`.
+Use Linux or WSL with Python 3.11 or later, bash, opam, the pinned Rocq 9.0.1 toolchain and OCaml 4.14.2. The core release documents the exact binary and dependency pins. The repository includes the [pinned core source archive](../../rocq/bs3-rocq-source.zip). From this directory run
 
 ```sh
-unzip -p /path/to/bs3-ordinary-rocq-9.0.1-20261129-verified.zip bs3-rocq-source.zip > bs3-rocq-source.zip
-python3 -B build.py bs3-rocq-source.zip ./fresh-build
+python3 -B build.py ../../rocq/bs3-rocq-source.zip ./fresh-build
 ```
 
 Choose a fresh build directory. The driver uses the active opam switch. To select a particular installed switch, append `--switch NAME`. To verify the compiler and archive pins first, append `--preflight`. The full command compiles the core and all 38 supplemental sources and runs both stock recursive kernel checks. For browsing, extract `sources.zip` into a separate directory and open the three files above. All third-party notices from the supplementary sources are in its `notices/` directory.

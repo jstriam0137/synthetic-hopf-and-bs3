@@ -5,17 +5,31 @@ open import Cubical.Foundations.Prelude
 open import Cubical.Foundations.Equiv
 open import Cubical.Foundations.Univalence using (ua; pathToEquiv)
 open import Cubical.Data.Sigma using (Σ-cong-equiv-snd)
-open import Cubical.HITs.S1 using (S¹; _·_; rotIsEquiv)
+open import Cubical.HITs.S1 using (S¹; base; _·_; rotIsEquiv)
 open import Cubical.HITs.Sn.Base using (S₊)
 open import Cubical.HITs.Susp.Base using (Susp; north; south; merid)
 import Cubical.Homotopy.Hopf as Standard
 import Hopf.Spheres.Complex as C
-import Hopf.Comparisons.Complex as Comparison
+open import Cubical.Homotopy.HSpace using (S1-HSpace)
+import Hopf.Comparisons.CircleOperations as Circle
+
+-- Compare the operation in both orders. The clutching uses the reversed one.
+unitPole : C.T.e ≡ base
+unitPole = refl
+
+module Ordered = Circle.Comparison C.hspace S1-HSpace
+module Reversed = Circle.Comparison (Circle.swap C.hspace) S1-HSpace
+
+operation : (x y : S¹) → C.multiply x y ≡ x · y
+operation = Ordered.multiply
+
+clutchingOperation : (x y : S¹) → C.multiply y x ≡ x · y
+clutchingOperation = Reversed.multiply
 
 module F = C.Endpoint.F
 
 rotations : (x : S¹) → F.H.μ-eq x ≡ ((x ·_) , rotIsEquiv x)
-rotations x = equivEq (funExt (Comparison.clutchingOperation x))
+rotations x = equivEq (funExt (clutchingOperation x))
 
 onSuspension : (b : Susp S¹) → F.H.family b ≡ Standard.S¹Hopf.HopfSuspS¹ b
 onSuspension north = refl

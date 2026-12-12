@@ -1,4 +1,4 @@
 name: synthetic-hopf
 include: src
-depend: cubical-0.9
+depend: cubical-0.9 synthetic-hopf-shared
 flags: --safe --cubical

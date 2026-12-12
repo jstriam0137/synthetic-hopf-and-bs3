@@ -6,8 +6,6 @@ module SyntheticGeometry.BS3.Selected.CarrierNorthPlaneDiagram where
 -- in its final cell, and all raw readings retain their chosen witnesses.
 open import Cubical.Foundations.Prelude
 open import Cubical.Foundations.Equiv
-open import Cubical.Foundations.GroupoidLaws
-open import Cubical.Foundations.Path
 open import Cubical.Data.Bool using (true; false; not)
 import Cubical.HITs.Susp as S
 import SyntheticGeometry.BS3.Selected.SignedCarrierMotion as Signed
@@ -47,14 +45,14 @@ module Reading (input : Signed.Info not) (A B : Type₀) (e : A ≃ B) where
   send : T.Fill (I.target i1) → T.Fill target-fixed
   send = T.read L.read2 after
   module Reader = Canonical.At L.read2 I.target after plane-raw
-    using (target; raw; image; sequential; exact)
+    using (target; raw; before; face; reading; image; sequential; exact)
 
   module Diagram = Compose.Diagram Plane.plane L.read2
     {x = I.source i0} {x′ = I.source i1}
     {y = I.target i0} {y′ = I.target i1}
     {z = Reader.target i0} {z′ = target-fixed}
-    I.source I.target Reader.target I.before I.after refl after
-    I.face (refl ∙ lUnit Reader.target)
-    circle-raw plane-raw Reader.raw first-reading (transportRefl Reader.raw)
+    I.source I.target Reader.target I.before I.after Reader.before after
+    I.face Reader.face
+    circle-raw plane-raw Reader.raw first-reading Reader.reading
     using (g₁; first-image; second-image; new; direct-image; composition)
 

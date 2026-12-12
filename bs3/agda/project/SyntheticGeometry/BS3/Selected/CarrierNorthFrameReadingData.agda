@@ -18,6 +18,7 @@ import SyntheticGeometry.BS3.Selected.CarrierPanelImage as Image
 import SyntheticGeometry.BS3.Selected.EulerUniformSquare as U
 import SyntheticGeometry.BS3.Selected.RelativeSquareMap as Square
 import SyntheticGeometry.BS3.Selected.SquareRebaseInterchange as T
+open import SyntheticGeometry.BS3.Selected.ProfileAssemblyQuad using (edge-path)
 import SyntheticGeometry.BS3.Selected.DependentReadingData as Data
 import SyntheticGeometry.BS3.Selected.DependentReadingMapComposition as Compose
 
@@ -54,10 +55,9 @@ module Reading (input : Signed.Info not) (A B : Type₀) (e : A ≃ B) (k : B) w
   last = edges , refl
 
   target : fst source ≡ target-fixed
-  target t T.top = At.north S.north t
-  target t T.bottom = At.south S.north t
-  target t T.outgoing = F.ImageData.outgoing F.equatorial t
-  target t T.incoming = F.ImageData.incoming F.equatorial t
+  target = edge-path
+    (At.north S.north) (At.south S.north)
+    (F.ImageData.outgoing F.equatorial) (F.ImageData.incoming F.equatorial)
   actual : D.Data source finish
   actual = target , F.ImageData.cell F.equatorial
   mapped : D.Data source finish

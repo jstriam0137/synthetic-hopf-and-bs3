@@ -43,10 +43,7 @@ module Construction {ℓ : Level}
         invEq (congEquiv (evaluate1 , evaluationIsEquiv1 eq)) refl
 
     evaluationIso1 : isEquiv (const1 U {X = X}) → Iso (Cochain1 U X) X
-    Iso.fun (evaluationIso1 eq) = evaluate1
-    Iso.inv (evaluationIso1 eq) = const1 U
-    Iso.sec (evaluationIso1 eq) = evaluateConstant1
-    Iso.ret (evaluationIso1 eq) = constantEvaluation1 eq
+    evaluationIso1 eq = iso evaluate1 (const1 U) evaluateConstant1 (constantEvaluation1 eq)
 
     abstract
       evaluationFiberContr1 : isEquiv (const1 U {X = X})
@@ -54,7 +51,7 @@ module Construction {ℓ : Level}
       evaluationFiberContr1 eq x = evaluationIsEquiv1 eq .equiv-proof x
 
     evaluate2 : Cochain2 U X → X
-    evaluate2 s = fst (layer1 (lower2 (s)) p zeroRank u)
+    evaluate2 s = evaluate1 (lower2 s)
 
     evaluateConstant2 : (x : X) → evaluate2 (const2 U x) ≡ x
     evaluateConstant2 x = refl
@@ -71,10 +68,7 @@ module Construction {ℓ : Level}
         invEq (congEquiv (evaluate2 , evaluationIsEquiv2 eq)) refl
 
     evaluationIso2 : isEquiv (const2 U {X = X}) → Iso (Cochain2 U X) X
-    Iso.fun (evaluationIso2 eq) = evaluate2
-    Iso.inv (evaluationIso2 eq) = const2 U
-    Iso.sec (evaluationIso2 eq) = evaluateConstant2
-    Iso.ret (evaluationIso2 eq) = constantEvaluation2 eq
+    evaluationIso2 eq = iso evaluate2 (const2 U) evaluateConstant2 (constantEvaluation2 eq)
 
     abstract
       evaluationFiberContr2 : isEquiv (const2 U {X = X})
@@ -82,7 +76,7 @@ module Construction {ℓ : Level}
       evaluationFiberContr2 eq x = evaluationIsEquiv2 eq .equiv-proof x
 
     evaluate3 : Cochain3 U X → X
-    evaluate3 s = fst (layer1 (lower2 (lower3 (s))) p zeroRank u)
+    evaluate3 s = evaluate2 (lower3 s)
 
     evaluateConstant3 : (x : X) → evaluate3 (const3 U x) ≡ x
     evaluateConstant3 x = refl
@@ -99,10 +93,7 @@ module Construction {ℓ : Level}
         invEq (congEquiv (evaluate3 , evaluationIsEquiv3 eq)) refl
 
     evaluationIso3 : isEquiv (const3 U {X = X}) → Iso (Cochain3 U X) X
-    Iso.fun (evaluationIso3 eq) = evaluate3
-    Iso.inv (evaluationIso3 eq) = const3 U
-    Iso.sec (evaluationIso3 eq) = evaluateConstant3
-    Iso.ret (evaluationIso3 eq) = constantEvaluation3 eq
+    evaluationIso3 eq = iso evaluate3 (const3 U) evaluateConstant3 (constantEvaluation3 eq)
 
     abstract
       evaluationFiberContr3 : isEquiv (const3 U {X = X})
@@ -110,7 +101,7 @@ module Construction {ℓ : Level}
       evaluationFiberContr3 eq x = evaluationIsEquiv3 eq .equiv-proof x
 
     evaluate4 : Cochain4 U X → X
-    evaluate4 s = fst (layer1 (lower2 (lower3 (lower4 (s)))) p zeroRank u)
+    evaluate4 s = evaluate3 (lower4 s)
 
     evaluateConstant4 : (x : X) → evaluate4 (const4 U x) ≡ x
     evaluateConstant4 x = refl
@@ -127,10 +118,7 @@ module Construction {ℓ : Level}
         invEq (congEquiv (evaluate4 , evaluationIsEquiv4 eq)) refl
 
     evaluationIso4 : isEquiv (const4 U {X = X}) → Iso (Cochain4 U X) X
-    Iso.fun (evaluationIso4 eq) = evaluate4
-    Iso.inv (evaluationIso4 eq) = const4 U
-    Iso.sec (evaluationIso4 eq) = evaluateConstant4
-    Iso.ret (evaluationIso4 eq) = constantEvaluation4 eq
+    evaluationIso4 eq = iso evaluate4 (const4 U) evaluateConstant4 (constantEvaluation4 eq)
 
     abstract
       evaluationFiberContr4 : isEquiv (const4 U {X = X})
@@ -138,7 +126,7 @@ module Construction {ℓ : Level}
       evaluationFiberContr4 eq x = evaluationIsEquiv4 eq .equiv-proof x
 
     evaluate5 : Cochain5 U X → X
-    evaluate5 s = fst (layer1 (lower2 (lower3 (lower4 (lower5 (s))))) p zeroRank u)
+    evaluate5 s = evaluate4 (lower5 s)
 
     evaluateConstant5 : (x : X) → evaluate5 (const5 U x) ≡ x
     evaluateConstant5 x = refl
@@ -155,10 +143,7 @@ module Construction {ℓ : Level}
         invEq (congEquiv (evaluate5 , evaluationIsEquiv5 eq)) refl
 
     evaluationIso5 : isEquiv (const5 U {X = X}) → Iso (Cochain5 U X) X
-    Iso.fun (evaluationIso5 eq) = evaluate5
-    Iso.inv (evaluationIso5 eq) = const5 U
-    Iso.sec (evaluationIso5 eq) = evaluateConstant5
-    Iso.ret (evaluationIso5 eq) = constantEvaluation5 eq
+    evaluationIso5 eq = iso evaluate5 (const5 U) evaluateConstant5 (constantEvaluation5 eq)
 
     abstract
       evaluationFiberContr5 : isEquiv (const5 U {X = X})
@@ -166,7 +151,7 @@ module Construction {ℓ : Level}
       evaluationFiberContr5 eq x = evaluationIsEquiv5 eq .equiv-proof x
 
     evaluate6 : Cochain6 U X → X
-    evaluate6 s = fst (layer1 (lower2 (lower3 (lower4 (lower5 (lower6 (s)))))) p zeroRank u)
+    evaluate6 s = evaluate5 (lower6 s)
 
     evaluateConstant6 : (x : X) → evaluate6 (const6 U x) ≡ x
     evaluateConstant6 x = refl
@@ -183,10 +168,7 @@ module Construction {ℓ : Level}
         invEq (congEquiv (evaluate6 , evaluationIsEquiv6 eq)) refl
 
     evaluationIso6 : isEquiv (const6 U {X = X}) → Iso (Cochain6 U X) X
-    Iso.fun (evaluationIso6 eq) = evaluate6
-    Iso.inv (evaluationIso6 eq) = const6 U
-    Iso.sec (evaluationIso6 eq) = evaluateConstant6
-    Iso.ret (evaluationIso6 eq) = constantEvaluation6 eq
+    evaluationIso6 eq = iso evaluate6 (const6 U) evaluateConstant6 (constantEvaluation6 eq)
 
     abstract
       evaluationFiberContr6 : isEquiv (const6 U {X = X})
@@ -194,7 +176,7 @@ module Construction {ℓ : Level}
       evaluationFiberContr6 eq x = evaluationIsEquiv6 eq .equiv-proof x
 
     evaluate7 : Cochain7 U X → X
-    evaluate7 s = fst (layer1 (lower2 (lower3 (lower4 (lower5 (lower6 (lower7 (s))))))) p zeroRank u)
+    evaluate7 s = evaluate6 (lower7 s)
 
     evaluateConstant7 : (x : X) → evaluate7 (const7 U x) ≡ x
     evaluateConstant7 x = refl
@@ -211,10 +193,7 @@ module Construction {ℓ : Level}
         invEq (congEquiv (evaluate7 , evaluationIsEquiv7 eq)) refl
 
     evaluationIso7 : isEquiv (const7 U {X = X}) → Iso (Cochain7 U X) X
-    Iso.fun (evaluationIso7 eq) = evaluate7
-    Iso.inv (evaluationIso7 eq) = const7 U
-    Iso.sec (evaluationIso7 eq) = evaluateConstant7
-    Iso.ret (evaluationIso7 eq) = constantEvaluation7 eq
+    evaluationIso7 eq = iso evaluate7 (const7 U) evaluateConstant7 (constantEvaluation7 eq)
 
     abstract
       evaluationFiberContr7 : isEquiv (const7 U {X = X})
@@ -222,7 +201,7 @@ module Construction {ℓ : Level}
       evaluationFiberContr7 eq x = evaluationIsEquiv7 eq .equiv-proof x
 
     evaluate8 : Cochain8 U X → X
-    evaluate8 s = fst (layer1 (lower2 (lower3 (lower4 (lower5 (lower6 (lower7 (lower8 (s)))))))) p zeroRank u)
+    evaluate8 s = evaluate7 (lower8 s)
 
     evaluateConstant8 : (x : X) → evaluate8 (const8 U x) ≡ x
     evaluateConstant8 x = refl
@@ -239,10 +218,7 @@ module Construction {ℓ : Level}
         invEq (congEquiv (evaluate8 , evaluationIsEquiv8 eq)) refl
 
     evaluationIso8 : isEquiv (const8 U {X = X}) → Iso (Cochain8 U X) X
-    Iso.fun (evaluationIso8 eq) = evaluate8
-    Iso.inv (evaluationIso8 eq) = const8 U
-    Iso.sec (evaluationIso8 eq) = evaluateConstant8
-    Iso.ret (evaluationIso8 eq) = constantEvaluation8 eq
+    evaluationIso8 eq = iso evaluate8 (const8 U) evaluateConstant8 (constantEvaluation8 eq)
 
     abstract
       evaluationFiberContr8 : isEquiv (const8 U {X = X})
@@ -250,7 +226,7 @@ module Construction {ℓ : Level}
       evaluationFiberContr8 eq x = evaluationIsEquiv8 eq .equiv-proof x
 
     evaluate9 : Cochain9 U X → X
-    evaluate9 s = fst (layer1 (lower2 (lower3 (lower4 (lower5 (lower6 (lower7 (lower8 (lower9 (s))))))))) p zeroRank u)
+    evaluate9 s = evaluate8 (lower9 s)
 
     evaluateConstant9 : (x : X) → evaluate9 (const9 U x) ≡ x
     evaluateConstant9 x = refl
@@ -267,10 +243,7 @@ module Construction {ℓ : Level}
         invEq (congEquiv (evaluate9 , evaluationIsEquiv9 eq)) refl
 
     evaluationIso9 : isEquiv (const9 U {X = X}) → Iso (Cochain9 U X) X
-    Iso.fun (evaluationIso9 eq) = evaluate9
-    Iso.inv (evaluationIso9 eq) = const9 U
-    Iso.sec (evaluationIso9 eq) = evaluateConstant9
-    Iso.ret (evaluationIso9 eq) = constantEvaluation9 eq
+    evaluationIso9 eq = iso evaluate9 (const9 U) evaluateConstant9 (constantEvaluation9 eq)
 
     abstract
       evaluationFiberContr9 : isEquiv (const9 U {X = X})
@@ -278,7 +251,7 @@ module Construction {ℓ : Level}
       evaluationFiberContr9 eq x = evaluationIsEquiv9 eq .equiv-proof x
 
     evaluate10 : Cochain10 U X → X
-    evaluate10 s = fst (layer1 (lower2 (lower3 (lower4 (lower5 (lower6 (lower7 (lower8 (lower9 (lower10 (s)))))))))) p zeroRank u)
+    evaluate10 s = evaluate9 (lower10 s)
 
     evaluateConstant10 : (x : X) → evaluate10 (const10 U x) ≡ x
     evaluateConstant10 x = refl
@@ -295,10 +268,7 @@ module Construction {ℓ : Level}
         invEq (congEquiv (evaluate10 , evaluationIsEquiv10 eq)) refl
 
     evaluationIso10 : isEquiv (const10 U {X = X}) → Iso (Cochain10 U X) X
-    Iso.fun (evaluationIso10 eq) = evaluate10
-    Iso.inv (evaluationIso10 eq) = const10 U
-    Iso.sec (evaluationIso10 eq) = evaluateConstant10
-    Iso.ret (evaluationIso10 eq) = constantEvaluation10 eq
+    evaluationIso10 eq = iso evaluate10 (const10 U) evaluateConstant10 (constantEvaluation10 eq)
 
     abstract
       evaluationFiberContr10 : isEquiv (const10 U {X = X})
@@ -306,7 +276,7 @@ module Construction {ℓ : Level}
       evaluationFiberContr10 eq x = evaluationIsEquiv10 eq .equiv-proof x
 
     evaluate11 : Cochain11 U X → X
-    evaluate11 s = fst (layer1 (lower2 (lower3 (lower4 (lower5 (lower6 (lower7 (lower8 (lower9 (lower10 (lower11 (s))))))))))) p zeroRank u)
+    evaluate11 s = evaluate10 (lower11 s)
 
     evaluateConstant11 : (x : X) → evaluate11 (const11 U x) ≡ x
     evaluateConstant11 x = refl
@@ -323,10 +293,7 @@ module Construction {ℓ : Level}
         invEq (congEquiv (evaluate11 , evaluationIsEquiv11 eq)) refl
 
     evaluationIso11 : isEquiv (const11 U {X = X}) → Iso (Cochain11 U X) X
-    Iso.fun (evaluationIso11 eq) = evaluate11
-    Iso.inv (evaluationIso11 eq) = const11 U
-    Iso.sec (evaluationIso11 eq) = evaluateConstant11
-    Iso.ret (evaluationIso11 eq) = constantEvaluation11 eq
+    evaluationIso11 eq = iso evaluate11 (const11 U) evaluateConstant11 (constantEvaluation11 eq)
 
     abstract
       evaluationFiberContr11 : isEquiv (const11 U {X = X})
@@ -334,7 +301,7 @@ module Construction {ℓ : Level}
       evaluationFiberContr11 eq x = evaluationIsEquiv11 eq .equiv-proof x
 
     evaluate12 : Cochain12 U X → X
-    evaluate12 s = fst (layer1 (lower2 (lower3 (lower4 (lower5 (lower6 (lower7 (lower8 (lower9 (lower10 (lower11 (lower12 (s)))))))))))) p zeroRank u)
+    evaluate12 s = evaluate11 (lower12 s)
 
     evaluateConstant12 : (x : X) → evaluate12 (const12 U x) ≡ x
     evaluateConstant12 x = refl
@@ -351,10 +318,7 @@ module Construction {ℓ : Level}
         invEq (congEquiv (evaluate12 , evaluationIsEquiv12 eq)) refl
 
     evaluationIso12 : isEquiv (const12 U {X = X}) → Iso (Cochain12 U X) X
-    Iso.fun (evaluationIso12 eq) = evaluate12
-    Iso.inv (evaluationIso12 eq) = const12 U
-    Iso.sec (evaluationIso12 eq) = evaluateConstant12
-    Iso.ret (evaluationIso12 eq) = constantEvaluation12 eq
+    evaluationIso12 eq = iso evaluate12 (const12 U) evaluateConstant12 (constantEvaluation12 eq)
 
     abstract
       evaluationFiberContr12 : isEquiv (const12 U {X = X})
@@ -362,7 +326,7 @@ module Construction {ℓ : Level}
       evaluationFiberContr12 eq x = evaluationIsEquiv12 eq .equiv-proof x
 
     evaluate13 : Cochain13 U X → X
-    evaluate13 s = fst (layer1 (lower2 (lower3 (lower4 (lower5 (lower6 (lower7 (lower8 (lower9 (lower10 (lower11 (lower12 (lower13 (s))))))))))))) p zeroRank u)
+    evaluate13 s = evaluate12 (lower13 s)
 
     evaluateConstant13 : (x : X) → evaluate13 (const13 U x) ≡ x
     evaluateConstant13 x = refl
@@ -379,10 +343,7 @@ module Construction {ℓ : Level}
         invEq (congEquiv (evaluate13 , evaluationIsEquiv13 eq)) refl
 
     evaluationIso13 : isEquiv (const13 U {X = X}) → Iso (Cochain13 U X) X
-    Iso.fun (evaluationIso13 eq) = evaluate13
-    Iso.inv (evaluationIso13 eq) = const13 U
-    Iso.sec (evaluationIso13 eq) = evaluateConstant13
-    Iso.ret (evaluationIso13 eq) = constantEvaluation13 eq
+    evaluationIso13 eq = iso evaluate13 (const13 U) evaluateConstant13 (constantEvaluation13 eq)
 
     abstract
       evaluationFiberContr13 : isEquiv (const13 U {X = X})
@@ -390,7 +351,7 @@ module Construction {ℓ : Level}
       evaluationFiberContr13 eq x = evaluationIsEquiv13 eq .equiv-proof x
 
     evaluate14 : Cochain14 U X → X
-    evaluate14 s = fst (layer1 (lower2 (lower3 (lower4 (lower5 (lower6 (lower7 (lower8 (lower9 (lower10 (lower11 (lower12 (lower13 (lower14 (s)))))))))))))) p zeroRank u)
+    evaluate14 s = evaluate13 (lower14 s)
 
     evaluateConstant14 : (x : X) → evaluate14 (const14 U x) ≡ x
     evaluateConstant14 x = refl
@@ -407,10 +368,7 @@ module Construction {ℓ : Level}
         invEq (congEquiv (evaluate14 , evaluationIsEquiv14 eq)) refl
 
     evaluationIso14 : isEquiv (const14 U {X = X}) → Iso (Cochain14 U X) X
-    Iso.fun (evaluationIso14 eq) = evaluate14
-    Iso.inv (evaluationIso14 eq) = const14 U
-    Iso.sec (evaluationIso14 eq) = evaluateConstant14
-    Iso.ret (evaluationIso14 eq) = constantEvaluation14 eq
+    evaluationIso14 eq = iso evaluate14 (const14 U) evaluateConstant14 (constantEvaluation14 eq)
 
     abstract
       evaluationFiberContr14 : isEquiv (const14 U {X = X})
@@ -418,7 +376,7 @@ module Construction {ℓ : Level}
       evaluationFiberContr14 eq x = evaluationIsEquiv14 eq .equiv-proof x
 
     evaluate15 : Cochain15 U X → X
-    evaluate15 s = fst (layer1 (lower2 (lower3 (lower4 (lower5 (lower6 (lower7 (lower8 (lower9 (lower10 (lower11 (lower12 (lower13 (lower14 (lower15 (s))))))))))))))) p zeroRank u)
+    evaluate15 s = evaluate14 (lower15 s)
 
     evaluateConstant15 : (x : X) → evaluate15 (const15 U x) ≡ x
     evaluateConstant15 x = refl
@@ -435,10 +393,7 @@ module Construction {ℓ : Level}
         invEq (congEquiv (evaluate15 , evaluationIsEquiv15 eq)) refl
 
     evaluationIso15 : isEquiv (const15 U {X = X}) → Iso (Cochain15 U X) X
-    Iso.fun (evaluationIso15 eq) = evaluate15
-    Iso.inv (evaluationIso15 eq) = const15 U
-    Iso.sec (evaluationIso15 eq) = evaluateConstant15
-    Iso.ret (evaluationIso15 eq) = constantEvaluation15 eq
+    evaluationIso15 eq = iso evaluate15 (const15 U) evaluateConstant15 (constantEvaluation15 eq)
 
     abstract
       evaluationFiberContr15 : isEquiv (const15 U {X = X})
@@ -446,7 +401,7 @@ module Construction {ℓ : Level}
       evaluationFiberContr15 eq x = evaluationIsEquiv15 eq .equiv-proof x
 
     evaluate16 : Cochain16 U X → X
-    evaluate16 s = fst (layer1 (lower2 (lower3 (lower4 (lower5 (lower6 (lower7 (lower8 (lower9 (lower10 (lower11 (lower12 (lower13 (lower14 (lower15 (lower16 (s)))))))))))))))) p zeroRank u)
+    evaluate16 s = evaluate15 (lower16 s)
 
     evaluateConstant16 : (x : X) → evaluate16 (const16 U x) ≡ x
     evaluateConstant16 x = refl
@@ -463,10 +418,7 @@ module Construction {ℓ : Level}
         invEq (congEquiv (evaluate16 , evaluationIsEquiv16 eq)) refl
 
     evaluationIso16 : isEquiv (const16 U {X = X}) → Iso (Cochain16 U X) X
-    Iso.fun (evaluationIso16 eq) = evaluate16
-    Iso.inv (evaluationIso16 eq) = const16 U
-    Iso.sec (evaluationIso16 eq) = evaluateConstant16
-    Iso.ret (evaluationIso16 eq) = constantEvaluation16 eq
+    evaluationIso16 eq = iso evaluate16 (const16 U) evaluateConstant16 (constantEvaluation16 eq)
 
     abstract
       evaluationFiberContr16 : isEquiv (const16 U {X = X})
@@ -474,7 +426,7 @@ module Construction {ℓ : Level}
       evaluationFiberContr16 eq x = evaluationIsEquiv16 eq .equiv-proof x
 
     evaluate17 : Cochain17 U X → X
-    evaluate17 s = fst (layer1 (lower2 (lower3 (lower4 (lower5 (lower6 (lower7 (lower8 (lower9 (lower10 (lower11 (lower12 (lower13 (lower14 (lower15 (lower16 (lower17 (s))))))))))))))))) p zeroRank u)
+    evaluate17 s = evaluate16 (lower17 s)
 
     evaluateConstant17 : (x : X) → evaluate17 (const17 U x) ≡ x
     evaluateConstant17 x = refl
@@ -491,10 +443,7 @@ module Construction {ℓ : Level}
         invEq (congEquiv (evaluate17 , evaluationIsEquiv17 eq)) refl
 
     evaluationIso17 : isEquiv (const17 U {X = X}) → Iso (Cochain17 U X) X
-    Iso.fun (evaluationIso17 eq) = evaluate17
-    Iso.inv (evaluationIso17 eq) = const17 U
-    Iso.sec (evaluationIso17 eq) = evaluateConstant17
-    Iso.ret (evaluationIso17 eq) = constantEvaluation17 eq
+    evaluationIso17 eq = iso evaluate17 (const17 U) evaluateConstant17 (constantEvaluation17 eq)
 
     abstract
       evaluationFiberContr17 : isEquiv (const17 U {X = X})

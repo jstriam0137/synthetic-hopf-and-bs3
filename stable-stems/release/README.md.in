@@ -1,0 +1,53 @@
+# Stable and unstable homotopy groups through difference seven
+
+This standalone Cubical Agda package consolidates proofs in `source/StemSeven`. Start with [the stable statements](client/StableStemsThroughSeven.agda), [the marked seventh generator](client/MarkedSeventh.agda) and [the unstable groups](client/UnstableClient.agda). The [primary bounds](source/StemSeven/PrimaryBounds.agda) and the [calculation of the group](source/StemSeven/PrimaryAssembly.agda) share the projection parameters across the argument.
+
+The [source manifest](sources.json) and [parallel schedule](parallel.json) describe this archive. The [change record](consolidation.json) lists retired internal module paths and baseline hashes. The earlier origin and integration records describe the inputs before consolidation. The public theorem statements are unchanged. The table below lists the latest changes to imports. Direct imports of retired helpers require migration.
+
+## Checking all clients together
+
+Use Linux or WSL with the Agda v2.9.0-rc3 runtime used in the integrated release. Set `AGDA_RUNTIME` to the directory containing the pinned `agda` executable and its `data/` directory. From this extracted archive, with the original ZIP at the path indicated and an unused output directory, run
+
+```sh
+python3 -B tools/fast.py ../stable-stems-source.zip --runtime "$AGDA_RUNTIME" --output "$HOME/seven-check"
+```
+
+This checks the entire manifest from zero interfaces and audits the results. The parallel build used a machine with approximately 27 GiB RAM. See [foundations](FOUNDATIONS.md), [license](LICENSE) and [notices](NOTICE.md).
+
+This combined variant also consolidates the algebra of π₉(S³), the two scalar-edge calculations in BS³ and the HIO page sizes and rank estimate. The migration map in consolidation.json names each surviving file. Private lemmas need not be exported under the previous names. The independent uniform grid branch is outside this archive.
+
+## Shared proofs
+
+The [Whitehead square](source/HopfKernel/WhiteheadSquare.agda) now has one argument for all even
+dimensions at least two. The modules Four, Six and Eight use the same maps as the original clients.
+The [new migration record](abstraction.json) follows the earlier consolidation record. It names
+the replacements for the three old internal module paths and all modified sources.
+The BS³ proof changes are included in this archive.
+
+When a priority stage is ready, the runner waits until it fits before starting
+lower-priority work. Mid-sized closures also use a smaller heap growth factor.
+The compiler checks, module groups, job limit and reservation budget are unchanged.
+
+## Marked low stems
+
+The first, second and sixth stems use the common two-class argument in
+[TwoClassGroup](source/TwoClassGroup.agda). The [critical suspension](source/SecondSuspension.agda)
+works for a sphere equipped with a unital multiplication and invertible translations.
+[EvenPart](source/StemSeven/EvenPart.agda) now treats every positive even order.
+The same 19 clients are checked in 49 stages.
+
+## Seventh stem module names
+
+All seven names have the prefix `StemSeven.`. Earlier provenance and consolidation records use the original names.
+
+| Earlier name | Current name |
+|---|---|
+| `CheckpointThree` | [`JamesReductionImports`](source/StemSeven/JamesReductionImports.agda) |
+| `CheckpointFive` | [`TwoPrimaryCriterion`](source/StemSeven/TwoPrimaryCriterion.agda) |
+| `CheckpointSix` | [`BoundsFromThreeSphere`](source/StemSeven/BoundsFromThreeSphere.agda) |
+| `CheckpointSeven` | [`SixfoldSuspension`](source/StemSeven/SixfoldSuspension.agda) |
+| `CheckpointEight` | [`OddTorsionBounds`](source/StemSeven/OddTorsionBounds.agda) |
+| `CheckpointNine` | [`FivePrimaryDecomposition`](source/StemSeven/FivePrimaryDecomposition.agda) |
+| `CheckpointTwenty` | [`PrimaryAssembly`](source/StemSeven/PrimaryAssembly.agda) |
+
+The parameterized module `Calculation₂₀` in the last row is now `FromProjection`.

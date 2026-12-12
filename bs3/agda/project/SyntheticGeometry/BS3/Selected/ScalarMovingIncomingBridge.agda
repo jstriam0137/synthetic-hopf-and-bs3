@@ -13,6 +13,7 @@ import SyntheticGeometry.BS3.Selected.ScalarIncomingMovement as InMove
 import SyntheticGeometry.BS3.Selected.ScalarPastingGaugeTail as Tail
 import SyntheticGeometry.BS3.Selected.SharedIncomingGaugeBridge as Shared
 import SyntheticGeometry.BS3.Selected.SharedIncomingGaugeRecovery as Recover
+import SyntheticGeometry.BS3.Selected.ScalarReaderBridge as Scalar
 
 module Reading {ℓX ℓY} {X : Type ℓX} {Y : Type ℓY} (g : X → Y)
   {a b c d : X} {z : Y}
@@ -49,3 +50,13 @@ module Reading {ℓX ℓY} {X : Type ℓX} {Y : Type ℓY} (g : X → Y)
   comparison = sym (R.Gauge.exact raw₀ gauge₀ O₀.tail T₀.tail)
     ∙ cong₂ R.recover Out.comparison In.comparison
     ∙ R.Gauge.exact common refl O₁.tail T₁.tail
+
+  module Reader = Scalar.Reading g u v before first last₀ last₁ target source-out source-in
+    using (Out; In; bridge)
+
+  opaque
+    recalibrate : (outgoing : Reader.Out) (incoming : Reader.In)
+      → outgoing ≡ out₀ → incoming ≡ in₀
+      → Reader.bridge outgoing incoming ≡ B₁.bridge
+    recalibrate outgoing incoming out-path in-path =
+      cong₂ Reader.bridge out-path in-path ∙ comparison

@@ -8,6 +8,27 @@ open import Cubical.Foundations.Prelude
 open import Cubical.Foundations.GroupoidLaws
 open import Cubical.Foundations.Path
 
+-- One shared path-algebra calculation for variable and constant coordinates.
+opaque
+  composition : ∀ {ℓX ℓY} {X : Type ℓX} {Y : Type ℓY}
+    (f : X → Y) {a b c : X} {u v w : Y}
+    (p : a ≡ b) (q : b ≡ c) (s : a ≡ c) (source : s ≡ p ∙ q)
+    (out : f b ≡ u) (out′ : f c ≡ v) (end : f a ≡ w)
+    (last : u ≡ w) (delta : u ≡ v) (move : w ≡ v)
+    (coordinate : cong f q ∙ out′ ≡ out ∙ delta)
+    (backward : cong f p ∙ out ≡ end ∙ sym last)
+    (tail : sym last ∙ delta ≡ move)
+    → cong f s ∙ out′ ≡ end ∙ move
+  composition f p q s source out out′ end last delta move coordinate backward tail =
+    cong (λ p → cong f p ∙ out′) source
+    ∙ cong (_∙ out′) (congFunct f p q)
+    ∙ sym (assoc (cong f p) (cong f q) out′)
+    ∙ cong (cong f p ∙_) coordinate
+    ∙ assoc (cong f p) out delta
+    ∙ cong (_∙ delta) backward
+    ∙ sym (assoc end (sym last) delta)
+    ∙ cong (end ∙_) tail
+
 module Construction {ℓX ℓY ℓQ} {X : Type ℓX} {Y : Type ℓY} {Q : Type ℓQ}
   (f : X → Y) (arc : Q → Y) {a b : X} {d : Y}
   (v : Q) (c : a ≡ b) (turn : d ≡ arc v) where
@@ -33,14 +54,8 @@ module Construction {ℓX ℓY ℓQ} {X : Type ℓX} {Y : Type ℓY} {Q : Type �
       ∙ cong (_∙ refl) pair
 
     image : mapped ∙ outgoing ≡ ending ∙ move
-    image = cong (λ p → cong f p ∙ outgoing) source
-      ∙ cong (_∙ outgoing) (congFunct f c refl)
-      ∙ sym (assoc (cong f c) refl outgoing)
-      ∙ cong (cong f c ∙_) coordinate
-      ∙ assoc (cong f c) outgoing refl
-      ∙ cong (_∙ refl) undo-last
-      ∙ sym (assoc ending refl refl)
-      ∙ cong (ending ∙_) (sym (congFunct arc refl refl))
+    image = composition f c refl s source outgoing outgoing ending refl refl move
+      coordinate undo-last (sym (congFunct arc refl refl))
 
   image : (s : a ≡ b) → s ≡ c ∙ refl → (data′ : Data)
     → cong f s ∙ Data.outgoing data′ ≡ (Data.incoming data′ ∙ turn) ∙ move

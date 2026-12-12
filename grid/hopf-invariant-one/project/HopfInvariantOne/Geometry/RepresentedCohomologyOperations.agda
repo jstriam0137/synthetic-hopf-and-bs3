@@ -7,7 +7,7 @@ module HopfInvariantOne.Geometry.RepresentedCohomologyOperations where
 open import Cubical.Foundations.Prelude
 open import Cubical.Foundations.HLevels using (isPropΠ; isPropΠ2)
 open import Cubical.Foundations.Equiv
-open import Cubical.Foundations.Isomorphism using (Iso; isoToEquiv)
+open import Cubical.Foundations.Isomorphism using (iso; isoToEquiv)
 open import Cubical.Data.Nat using (ℕ)
 open import Cubical.Data.Sigma using (Σ≡Prop)
 open import Cubical.Algebra.AbGroup.Instances.IntMod using (ℤ/2)
@@ -43,10 +43,4 @@ module At (n t : ℕ) where
       (ST.elim {B = λ u → realize (evaluate op) .fst X u ≡ op .fst X u} (λ _ → ST.isSetPathImplicit)
         (λ f → sym (op .snd X U.Space f U.fundamental))))
   classifying : H t U.Space ≃ Operation
-  classifying = isoToEquiv iso
-    where
-    iso : Iso _ _
-    Iso.fun iso = realize
-    Iso.inv iso = evaluate
-    Iso.sec iso = agrees
-    Iso.ret iso = recovery
+  classifying = isoToEquiv (iso realize evaluate agrees recovery)

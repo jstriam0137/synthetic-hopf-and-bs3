@@ -21,16 +21,17 @@ import HopfInvariantOne.Algebra.ExteriorFiniteIndices as Indices
 import HopfInvariantOne.Algebra.ExteriorBarKronecker as Kronecker
 
 module Construction (n : ℕ) where
-  module K = Kronecker.Construction n
-  module I = Indices.Construction n
-  module V = K.V
-  module H = K.H
-  module W = K.W
+  module K = Kronecker.Construction n using (basisClass; basis-diagonal; basis-off-diagonal; class-diagonal; class-off-diagonal)
+  module I = Indices.Construction n using (count-discrete; count-finite)
+  module V = Kronecker.Construction.V n using (Index; count; countIndex; representative; represented-index)
+  module H = Kronecker.Construction.H n using (Cohomology; equivalence)
+  module W = Kronecker.Construction.W n using (Word; class)
 
   module At (q : ℕ) where
     private
-      module S = Selection.Construction (V.Index (suc q)) (λ _ → AC.Scalars)
-      module C = Coordinates.Canonical (V.Index (suc q)) (I.count-discrete (suc q)) AC.Scalars
+      module S = Selection.Construction (V.Index (suc q)) (λ _ → AC.Scalars) using (Total; basis)
+      module C = Coordinates.Canonical (V.Index (suc q)) (I.count-discrete (suc q)) AC.Scalars using
+        (equivalence; forward; basis-diagonal; basis-off-diagonal)
 
     Basis : AbGroup ℓ-zero
     Basis = S.Total

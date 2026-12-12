@@ -28,9 +28,13 @@ module At (range : G.Cutoffs) where
     private
       e = suc a
       r = e + t
+      module B where
+        open G.In.At range (suc s) t public using (lists)
+        module P = G.In.At.P range (suc s) t using (Profile)
+        module Sum = G.In.At.Sum range (suc s) t using (basis)
+      module T where
+        module Sum = G.In.At.Sum range (suc s) r using (basis)
       module P = Prefix.At.Prefix.In range a θ (suc s) t using (profile; prefix)
-      module B = G.In.At range (suc s) t using (module P; module Sum; lists)
-      module T = G.In.At range (suc s) r using (module Sum; lists)
       module C = Ch.At range (suc s) r using (face; module Face)
     module Cell (q : B.P.Profile) where
       private

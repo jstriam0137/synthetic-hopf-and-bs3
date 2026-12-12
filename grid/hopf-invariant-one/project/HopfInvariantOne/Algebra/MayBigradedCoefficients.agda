@@ -25,10 +25,21 @@ import HopfInvariantOne.Algebra.MayQuotientCoefficients as QCoeff
 
 module InWeight (d p : ℕ) where
   module At (q : ℕ) where
-    module B = Basis.Positive d p q
-    module X = B.X
-    module F = B.F
-    module A = B.A
+    module B where
+      open Basis.Positive d p q public using
+        (Index; index-proof; representative; monomial-class; equivalence; on-basis)
+      module P = Basis.Positive.P d p q using (Monomial; monomial-value)
+      module W = Basis.Positive.W d p q using (weight)
+      module N where
+        open Basis.Positive.N d p q public using (coefficient)
+        module Coefficient = Basis.Positive.N.Coefficient d p q using
+          (coefficient; coefficient-self; coefficient-other)
+      module Words = Basis.Positive.Words d p q using (basis)
+    module X = Basis.Positive.X d p q using (forget)
+    module F = Basis.Positive.F d p q using (Filtered; d)
+    module A where
+      module Quotient = Basis.Positive.A.Quotient d p q using (class)
+      open Basis.Positive.A d p q public using (Gr; lowerInclusion; d)
 
     square : (x : F.Filtered p q .fst) →
       NG.lowerInclusion (suc p) q .fst (X.forget p .fst x)

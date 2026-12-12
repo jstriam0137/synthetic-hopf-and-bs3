@@ -20,7 +20,8 @@ import SyntheticGeometry.BS3.Selected.TransportReflNaturality as Hold
 
 module Reading (input : Signed.Info not) (A B : Type₀) (e : A ≃ B) (k : B) where
   module M = Image.Reading input A B e k
-  module I = Induced.Reading input A B e k
+    using (f; module Source; normalized-cell; image-cell)
+  module I = Induced.Reading input A B e k using (reads; image)
 
   private
     north-raw = R.map-square M.f (M.Source.panel .fst S.north)

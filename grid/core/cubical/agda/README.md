@@ -1,5 +1,7 @@
 # Synthetic Hopf fibrations in Cubical Agda
 
+For this optimization checkout, use the [bounded checker](../../../../OPTIMIZATION.md) and register the [shared Hopf library](../../../shared/README.md) with the branch library. The original build command below checks the frozen release layout and hashes.
+
 The public interface is [Hopf.Spheres.HopfSpheres](src/Hopf/Spheres/HopfSpheres.agda).
 Five clients under `client/Hopf/Tests/` check the real, complex, quaternionic and
 octonionic cases and combined interface. The disconnected real case uses the same

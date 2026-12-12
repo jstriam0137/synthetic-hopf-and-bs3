@@ -9,6 +9,7 @@ The ordinary HoTT and Cubical constructions give a connected pointed type with a
 | Three successive doublings and marked projection | | [Third projection client](agda/client/ThirdProjectionClient.agda) |
 | Lower projective and signed Hopf comparisons | [Tower and doubling client](supplements/lower-rocq/sources/supplement/TowerCayleyClient.v) | [Standard projective spaces](supplements/lower-agda/client/StandardProjectiveClient.agda) and [loop products](supplements/lower-agda/client/LoopProductClient.agda) |
 | Thom cup-squares and critical suspension kernels | [Rocq supplements](supplements/rocq-thom/README.md) | [Cubical supplements](supplements/agda-thom/README.md) |
+| First two stable stems with marked generators | [Rocq statements](supplements/rocq-stems/LowStems.v) | [Agda statements](../stable-stems/client/StableStemsThroughSeven.agda) |
 | Maximal torus of BS³, its marked S² fibre and the quaternionic projective cell quotients | [Torus and cells supplement](supplements/torus-cells/README.md) | — |
 
 ## Reproduce a core build

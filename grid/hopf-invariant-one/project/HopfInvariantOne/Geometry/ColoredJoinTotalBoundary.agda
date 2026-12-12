@@ -62,8 +62,10 @@ module At (B : Type₀) (ps : B → Colors) (s : ℕ)
   restriction-on-face i u h = cong (λ z → S.inl (base u , z)) (Faces.attaching-face (ps (base u)) s i (l u) h)
 
   module AtDegree (G : AbGroup ℓ-zero) (d : ℕ) where
-    module T = LES.Sequence upper G d
-    module L = LES.Sequence local-step G d
+    -- Specialize the two connecting maps. The rest of the long exact
+    -- sequences stays at its generic parameters.
+    module T = LES.Sequence upper G d using (connecting)
+    module L = LES.Sequence local-step G d using (connecting)
     module S' = LES.Suspension G d
     module F' = H.Functor G (suc d)
     prev = C.PointedArrow.quotient predecessor
