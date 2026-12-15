@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use these formal developments, please cite the version you used and acknowledge the relevant underlying libraries."
-title: "Synthetic Hopf fibrations and the first seven stable stems"
+title: "Synthetic Hopf fibrations and the stable stems through degree nine"
 type: software
 authors:
   - name: "Hopf library contributors"

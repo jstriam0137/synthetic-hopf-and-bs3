@@ -1,0 +1,45 @@
+{
+  "status": "verified",
+  "entry": "SphereLaws",
+  "compiler_sha256": "bc92eacf772bb0a937aff5650c5ce0d12bd1c603716fb129be157e4f0e9c1b49",
+  "input_pool_sha256": "38c002860230ec99093fcc135ce07cb8b2fee93b4598202ce3f8e97622a222de",
+  "initial_interfaces": 3132,
+  "checked_modules": 3151,
+  "fresh_modules": 34,
+  "fresh_outside_primitives": [
+    "HopfInvariantOne.Continuation.SphericalDimensionReadback",
+    "HopfInvariantOne.Continuation.SphericalHopfInvariantOne",
+    "HopfKernel.JamesStage",
+    "HopfKernel.WhiteheadSquare",
+    "JoinDegree",
+    "SphereLaws",
+    "SquareOrder",
+    "StableStems.JoinSwap",
+    "StableStems.ReflectionTorsion",
+    "StemSeven.JamesJoin",
+    "SyntheticGeometry.BS3.Polar.JoinMaps",
+    "SyntheticGeometry.BS3.Selected.JoinAssociatorNaturality",
+    "Taylor",
+    "TaylorSphere",
+    "WhiteheadDegrees"
+  ],
+  "local_sha256": {
+    "Taylor": "d52681defcd6ae7ce2b629ceb721057f9f042847049f165c88af3773e0e13373",
+    "TaylorSphere": "50f5092bee1ba9f5a6dcf9c9c42bc2d2b97470d4b1d6c64b36a634252dccb3de",
+    "WhiteheadDegrees": "3e0ec30670ccb932ce48c45d70780d2e2c81ad0c8a984ab8848874821564ee9c",
+    "SquareOrder": "b06eb848546f15666408e4178ae7e6d640d41d09e1938317568f3c0b7d3bf161",
+    "SphereLaws": "db11b743e94bf807cef592ccd3e489f529ac499b846ab218c068536e57299e29"
+  },
+  "local_warnings": [],
+  "upstream_warning_locations_by_file_and_span": {
+    "UnsupportedIndexedMatch": 488,
+    "ModuleDoesntExport": 24,
+    "UselessPrivate": 3
+  },
+  "source_inventory_sha256": "202936c02d4c1266d6c1f39064d948654df6084548ca52ba9a0ad1f86bd3d9e9",
+  "elapsed_seconds": 29.245,
+  "peak_rss_kib": 11308156,
+  "allocated_bytes": 69235290800,
+  "maximum_residency_bytes": 7614986936,
+  "local_interface_bytes": 1261497
+}

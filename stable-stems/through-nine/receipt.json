@@ -1,0 +1,1379 @@
+{
+  "status": "verified",
+  "entry": "NinthStemPackage",
+  "package_sha256": "bf529a4e4fab34bac7a866ade5f4d3a4bd5fb97c9d14f7056598220e38a580e4",
+  "compiler_sha256": "bc92eacf772bb0a937aff5650c5ce0d12bd1c603716fb129be157e4f0e9c1b49",
+  "profile": "large-block",
+  "rts": [
+    "-F1.22",
+    "-A32M"
+  ],
+  "cached": {
+    "elapsed_seconds": 20.261,
+    "cpu_seconds": 20.289,
+    "peak_rss_kib": 9122736,
+    "allocated_bytes": 50671565192,
+    "dependency_nodes": 3333,
+    "fresh_proof_modules": 0,
+    "local_warnings": []
+  },
+  "interface_bytes": 46488852,
+  "source_lines": 33360,
+  "audit_violations": [],
+  "modules": {
+    "BinaryQuotient": {
+      "sha256": "e0e501cc04be032ee515ed31e6d89ab8e26b07b8d411106a74ffc946858cba6e",
+      "lines": 93,
+      "interface_bytes": 100400
+    },
+    "BottomConnectivity": {
+      "sha256": "d7c589725b4b5e5338b1d95109e89c885cd38be40ce23eab7ad0201deb1b53d7",
+      "lines": 33,
+      "interface_bytes": 67071
+    },
+    "BottomCoordinate": {
+      "sha256": "8348f10f2f0a808f8a47be731c90ffcf56d76d5b94fa6af92878738e20679765",
+      "lines": 52,
+      "interface_bytes": 111431
+    },
+    "BottomPower": {
+      "sha256": "1ab922bee4b6d1fb0a214a24e35753ab17c34c5c8f20e7d605ffdb6121d04701",
+      "lines": 67,
+      "interface_bytes": 94294
+    },
+    "BottomTen": {
+      "sha256": "114dd54d6a71cc9a0aa0f70e60a387649febfd2499f67b4e63b2b1695d3dde2d",
+      "lines": 66,
+      "interface_bytes": 86208
+    },
+    "BoundaryHalves": {
+      "sha256": "79eeb6592df532939e73beb7e172b4502224a62847f7f09e950e1e27194ef84b",
+      "lines": 100,
+      "interface_bytes": 170631
+    },
+    "BouquetCohomology": {
+      "sha256": "de686ffb3dfe2087aa6f37dc7898a99dd83cb29294189c3e2b01c1bdcaea856b",
+      "lines": 149,
+      "interface_bytes": 163453
+    },
+    "BouquetComparison": {
+      "sha256": "7386f0df7df581bdee2754c87093fb3265d74f87b709d86718bcb25a1a20cabc",
+      "lines": 98,
+      "interface_bytes": 132577
+    },
+    "CellImage": {
+      "sha256": "ba7943fe0e28385ecd0293f5c3780b0da4ceb18d670ff9025dac49bc43c2e8e5",
+      "lines": 189,
+      "interface_bytes": 232770
+    },
+    "ChangeCoefficients": {
+      "sha256": "ef5f529791d34848dd6441b77c69d3ad7c233baa5fea335ad8ce7a3151c9b5f6",
+      "lines": 85,
+      "interface_bytes": 133910
+    },
+    "CoefficientShift": {
+      "sha256": "11bc0b1a712a915fa9f75363313badd18c49f4a8ffedb4293f9bc53d51523c92",
+      "lines": 120,
+      "interface_bytes": 164734
+    },
+    "CohomologyCoordinates": {
+      "sha256": "23d2b4803a7f460c7a0d129a27067abbe39e032fc9f1ae1bcb1b4248f1db00ca",
+      "lines": 88,
+      "interface_bytes": 138416
+    },
+    "CohomologyEmbedding": {
+      "sha256": "966511d7a85c64f5e288f4f75346d4867998c52d85d328dac1aabcdbd0014828",
+      "lines": 105,
+      "interface_bytes": 128085
+    },
+    "ColumnComparison": {
+      "sha256": "06189519fd9b0e62d66c857de1b1ae1d8e3d521caf82c350a3c35886db895009",
+      "lines": 103,
+      "interface_bytes": 135234
+    },
+    "ConeClass": {
+      "sha256": "138141755cabd9ea1e09b8225c96b08e7346df2471abae291d124cde576ae164",
+      "lines": 140,
+      "interface_bytes": 135059
+    },
+    "ConeComparison": {
+      "sha256": "61c095d7858e76084bfa80ceba82e859fbc500bfb81733acb2cc17b6f1a19feb",
+      "lines": 271,
+      "interface_bytes": 279786
+    },
+    "ConeDifference": {
+      "sha256": "7f27f16ab30dbfb123ced676420f6d2ef2f6f0ce35b241386642cac8c3bd946e",
+      "lines": 257,
+      "interface_bytes": 281006
+    },
+    "ConeDouble": {
+      "sha256": "f9955990d6e8e43845b19a751136c8ca8aef9dcb24fe165856084bc676933a03",
+      "lines": 194,
+      "interface_bytes": 337600
+    },
+    "ConeEta": {
+      "sha256": "f05e6ea6e264c0acf6ea2593edcbcf32b09c987400156e810d84aac19b763d4b",
+      "lines": 280,
+      "interface_bytes": 404088
+    },
+    "ConeMarked": {
+      "sha256": "3eb91717c20d2c9fbee7a9cdc2129184d3f3a0e54721aae9343f0e576c564226",
+      "lines": 90,
+      "interface_bytes": 145920
+    },
+    "ConePrimary": {
+      "sha256": "6e83fbef85e8fa5ed705daa86b6a06492c41a9249032f24e523640400c869307",
+      "lines": 269,
+      "interface_bytes": 783891
+    },
+    "ConeRepresentatives": {
+      "sha256": "013a4bda06dd999ffeef7750a00e3d4b122187f2814e3aa17ac77aab7ebb4401",
+      "lines": 179,
+      "interface_bytes": 222313
+    },
+    "ConeSecondary": {
+      "sha256": "ef41810355d34e43183811b24ab98710a370d5a03c904e3d31cc3de781e257f4",
+      "lines": 501,
+      "interface_bytes": 467698
+    },
+    "ConeSuspension": {
+      "sha256": "a508d97125ae5c9d5eaec89525c5c07db72ae2c8047868d08a1f9ee2e34e770f",
+      "lines": 233,
+      "interface_bytes": 214432
+    },
+    "ConeTestEta": {
+      "sha256": "5ea659f968d704516067e7aa1c6fa5bd3066dfe1712604c3c0040b9e3481c46d",
+      "lines": 257,
+      "interface_bytes": 305088
+    },
+    "CriticalEleven": {
+      "sha256": "f6b83e947c3cd504f69242cf807b83bf4bf553c2af26debf25633ff30292bf66",
+      "lines": 143,
+      "interface_bytes": 224009
+    },
+    "CriticalSuspension": {
+      "sha256": "6977a1eab9de2b9d62d712c8b7b2780e12a3f0a05f942acc0047dbdab8784ba9",
+      "lines": 325,
+      "interface_bytes": 406203
+    },
+    "DividedCoordinates": {
+      "sha256": "68cfbc4016db78168c8f87322ff00281600ff978bb593607543c513eb4ad934c",
+      "lines": 88,
+      "interface_bytes": 126514
+    },
+    "EightDescent": {
+      "sha256": "7a2426c7261a7f204ac190c09150609d2cb1f79b247f05618303e992d3c784a8",
+      "lines": 415,
+      "interface_bytes": 462520
+    },
+    "EightProduct": {
+      "sha256": "2668d554d8bba7a322194d2a5fe94cf563df0352dd4c13cbe325a28c5cd47e38",
+      "lines": 236,
+      "interface_bytes": 262518
+    },
+    "EighthClassification": {
+      "sha256": "670e3419784bcc67e8559028c2c57fb18533d6eb7dadc10bbee183afe1611406",
+      "lines": 126,
+      "interface_bytes": 162598
+    },
+    "EighthStem": {
+      "sha256": "b5288a743ece049ce6882888f4aadc7268d8035600aff5a8ee167b0594c378b9",
+      "lines": 364,
+      "interface_bytes": 361367
+    },
+    "EleventhCoset": {
+      "sha256": "7c43e1df514c1bc56afc1de1be9d990e80440bd22019211411d60c30cdcefc86",
+      "lines": 85,
+      "interface_bytes": 185094
+    },
+    "EleventhProducts": {
+      "sha256": "8347c6049c0c1c5c2be5abeaac58d0ee7d74a8ccf68ef335c44e4616504c342b",
+      "lines": 91,
+      "interface_bytes": 109080
+    },
+    "EleventhStemCandidate": {
+      "sha256": "498745906aef8684b7fa08a81191a5ecc6676dc12d3b9d3559981c343b845866",
+      "lines": 42,
+      "interface_bytes": 110686
+    },
+    "Epsilon": {
+      "sha256": "9420174c513489407bc51fa7913f26c261a8798abc4ecab7f416101297354b2c",
+      "lines": 246,
+      "interface_bytes": 257073
+    },
+    "EtaSigma": {
+      "sha256": "674f722f913ef677fdadf9ea8cbc01324d4148113cd91837ef69cf1e1a81ce3c",
+      "lines": 212,
+      "interface_bytes": 214956
+    },
+    "FibreCohomology": {
+      "sha256": "e3aeb99f9f7b904d5f2e9d2d18f7fcacfb322b71f52b75352e86b88632f7a8d0",
+      "lines": 91,
+      "interface_bytes": 111949
+    },
+    "FibrewiseEmbedding": {
+      "sha256": "0545700a07548e02701f93208faa6a9709f43ecf55fa8e0f0c3d7f9f4634ab86",
+      "lines": 70,
+      "interface_bytes": 88330
+    },
+    "FifteenthStemCandidate": {
+      "sha256": "81184d3bb9b3f1ebcc9c572955ebcb29778dfb159fba5b28b913eabab629488c",
+      "lines": 18,
+      "interface_bytes": 15634
+    },
+    "FiniteStem": {
+      "sha256": "a77218c07fdf1af6e59391dcfa011564d5c65b39547028cd838b7fd9f3f3f464",
+      "lines": 332,
+      "interface_bytes": 289289
+    },
+    "FirstDetection": {
+      "sha256": "d4e7c6d84522fbf05d9faf638ba7ca6284b9f7a944665e51891038d0bd148043",
+      "lines": 109,
+      "interface_bytes": 163333
+    },
+    "FiveClasses": {
+      "sha256": "344c6fed63557c253c7608d0463810a974f8d0ffb28852eba7a2371652c654ce",
+      "lines": 51,
+      "interface_bytes": 85915
+    },
+    "FiveClassification": {
+      "sha256": "b19e29c0634db9b57068610772c82e7c7be11f695a0f8a94252b6a8d54f8a88b",
+      "lines": 47,
+      "interface_bytes": 63110
+    },
+    "FiveCoextension": {
+      "sha256": "f6c7c0d8ac2271cc9a5fab09cfe43759f1ade86c1cde5bebc72990da1dea543e",
+      "lines": 74,
+      "interface_bytes": 128904
+    },
+    "FiveCoextensionCell": {
+      "sha256": "df483559e111cdad5ece5081da9825ce3ab4a56281cef50508b2a706e61f73cc",
+      "lines": 85,
+      "interface_bytes": 233884
+    },
+    "FiveCoextensionNu": {
+      "sha256": "fd9813457efcf7be6459d52bfa063ac1b3664130d20e93f39d71c9b46b525870",
+      "lines": 96,
+      "interface_bytes": 138492
+    },
+    "FiveCoextensionSquare": {
+      "sha256": "873a7504b6848843c98a85f194247fff2b6c20ad5976b5fe28a7b1d8ea569a82",
+      "lines": 86,
+      "interface_bytes": 215082
+    },
+    "FiveColumns": {
+      "sha256": "f9a670111de725258648c34d236103eee843021a74862abe94ded10c15af17b2",
+      "lines": 135,
+      "interface_bytes": 173024
+    },
+    "FiveColumnsCoefficient": {
+      "sha256": "4911628a5370b7af16947f8ee7061fc1f088625875c730b2d2f7792c2e69ecf4",
+      "lines": 116,
+      "interface_bytes": 147093
+    },
+    "FiveColumnsExtension": {
+      "sha256": "6db8b5d56a88f91c930c1db650554d956b7f07c4ccb71bce52d7d8c20842a8c6",
+      "lines": 90,
+      "interface_bytes": 128486
+    },
+    "FiveComparison": {
+      "sha256": "9a2b6761b5b814ef76862ee10b6def2235ad25379690a7aab6e1e23961457825",
+      "lines": 37,
+      "interface_bytes": 86182
+    },
+    "FiveFibre": {
+      "sha256": "0362e6525208a47a331376a655678925b612b453e2167bdb2b5d88d1bc6acaac",
+      "lines": 45,
+      "interface_bytes": 123020
+    },
+    "FiveFibreCore": {
+      "sha256": "c129d7b7b5e45ad12182ce49be315c43bc675c2e381d3e64c7c2e769b031c3e0",
+      "lines": 104,
+      "interface_bytes": 165941
+    },
+    "FiveJames": {
+      "sha256": "f43b52bf7eb375f53c0f7967a606c90a071bd8057a0c4b3b59692d7d46afc6a5",
+      "lines": 129,
+      "interface_bytes": 154500
+    },
+    "FiveRange": {
+      "sha256": "6261dc2a5894a53a39faadc66c7b7ee82436095314fa32b251c5a9f63ca01d53",
+      "lines": 55,
+      "interface_bytes": 80702
+    },
+    "FiveRestriction": {
+      "sha256": "787dca316a7e8ca15234c5def1fcf167e06dcea0bd572e0720c0f08f4ba9bf26",
+      "lines": 12,
+      "interface_bytes": 27883
+    },
+    "FiveVanish": {
+      "sha256": "1d2ebc098776823b5090dbaf848bb5735468efa70f51783f6f61f3b4c0d9af2b",
+      "lines": 53,
+      "interface_bytes": 88712
+    },
+    "FiveVanishNine": {
+      "sha256": "7a2a4fa8b4113edb42ff0beec3939971224c6f9e6a6cae5fbc403378241a6222",
+      "lines": 21,
+      "interface_bytes": 40149
+    },
+    "FourCell": {
+      "sha256": "b84973ba91a0bf7739293e0ac816812c51889b394f851e3350ce1631501ccced",
+      "lines": 223,
+      "interface_bytes": 285478
+    },
+    "HigherStems.CompanionMoore": {
+      "sha256": "389f60baa260f26c82b196ea11b182b35776c9aadb41683f14ad25e81bf4fb49",
+      "lines": 166,
+      "interface_bytes": 158370
+    },
+    "HigherStems.CompanionOrder": {
+      "sha256": "697c92f8a4c55b9d276b49d7eb323d67ac98a9a4443026a3465de976e22569a9",
+      "lines": 152,
+      "interface_bytes": 157111
+    },
+    "HigherStems.CompanionReadout": {
+      "sha256": "509e8167b256713c3f175e87763448588e18dfdbec129e6a7bb329d1094e26b8",
+      "lines": 208,
+      "interface_bytes": 562805
+    },
+    "HigherStems.Eleventh": {
+      "sha256": "00cfb6c8e1b6edd9327afc67f95c10b997357b0f45ec42e06fb6861203d9202f",
+      "lines": 57,
+      "interface_bytes": 68636
+    },
+    "HigherStems.EleventhChoices": {
+      "sha256": "63d4eb85e91ae61662fbf3aa3c07166fa161ee9e7e769bd0b6334d1ac491ad5f",
+      "lines": 24,
+      "interface_bytes": 35912
+    },
+    "HigherStems.EleventhEtaFactor": {
+      "sha256": "09044298d8c0d8b7aa83461b5d1413b9397e7d394e2f2805b996498055195acb",
+      "lines": 93,
+      "interface_bytes": 114690
+    },
+    "HigherStems.EleventhOrder": {
+      "sha256": "f83a396ebe4f8a6c1c6b4373be595ad7a849b6e86c4981dee2203581eec5830e",
+      "lines": 75,
+      "interface_bytes": 91361
+    },
+    "HigherStems.EtaCube": {
+      "sha256": "750aa4619c319e68ab9176dac3046bc83f7fdeec5cc3204b05e04780545441fe",
+      "lines": 146,
+      "interface_bytes": 121170
+    },
+    "HigherStems.EtaPrimary": {
+      "sha256": "7cd4f3d7dd35f10f6a93ddc7cfc4dbcbf5b323efc4beeb39593cd6e7daf15260",
+      "lines": 33,
+      "interface_bytes": 51971
+    },
+    "HigherStems.EtaReadout": {
+      "sha256": "7e8de3ba2279ce0f0eb7146c6a07a7aed00d9dd8e4be07e8d596715e844a8ec6",
+      "lines": 125,
+      "interface_bytes": 333142
+    },
+    "HigherStems.EtaWitness": {
+      "sha256": "b510087094e4d476e34f5dc0163771bcd6752637a272a8e19486a843fa0b05e0",
+      "lines": 96,
+      "interface_bytes": 161417
+    },
+    "HigherStems.ExistingHopfOrders": {
+      "sha256": "c717ba4213f00665d8d6f09a7f95af55876d88f0c97320bbc81fb3b00cf1d0ae",
+      "lines": 42,
+      "interface_bytes": 471594
+    },
+    "HigherStems.Fifteenth": {
+      "sha256": "5dc5d609498b5c751f634229b0a1af953cfb0009e241b8fc99ae018373cc87b9",
+      "lines": 68,
+      "interface_bytes": 75748
+    },
+    "HigherStems.FourthVanishing": {
+      "sha256": "b99675f6c471de5794a4592fcae8ef8689be21225ba3e90f6ff28cbb0775c24b",
+      "lines": 42,
+      "interface_bytes": 65834
+    },
+    "HigherStems.HopfPrimary": {
+      "sha256": "e03d8cba17dfa7c8f826116363742b58b6ea30649288a3a91976cb6fbd20cc80",
+      "lines": 83,
+      "interface_bytes": 84036
+    },
+    "HigherStems.JoinComposition": {
+      "sha256": "64185cf4537ef7d619688461c615ecea8484ad20d6c27ff76a85c10e04cefe7c",
+      "lines": 100,
+      "interface_bytes": 101423
+    },
+    "HigherStems.JoinCompositionClass": {
+      "sha256": "f84ea36ceeeea3bccfe611342522bd7615547f482e7777f80b3577b57e97e727",
+      "lines": 52,
+      "interface_bytes": 92098
+    },
+    "HigherStems.JoinSquare": {
+      "sha256": "3e7e007171f2fecd93fda40a0c2e2cce4ed9496cd235b1483904a606e6166722",
+      "lines": 63,
+      "interface_bytes": 81634
+    },
+    "HigherStems.Ninth": {
+      "sha256": "95ceeb5be1d13c4eef14558656af8bb684d7b246f2f0d9274ba014efbb2afa5a",
+      "lines": 141,
+      "interface_bytes": 96622
+    },
+    "HigherStems.NullhomotopyUniqueness": {
+      "sha256": "37f49f22a810b0414cfc31fe7afb34723659b2c5b02143d1f5f1994e9670e310",
+      "lines": 43,
+      "interface_bytes": 69541
+    },
+    "HigherStems.OrderTwoSubgroup": {
+      "sha256": "f58d9b2d951d0ceb54f6d5c55beb7008f31f8cb90389a22b534c92d54760031f",
+      "lines": 39,
+      "interface_bytes": 56556
+    },
+    "HigherStems.PrimaryDetectionObstruction": {
+      "sha256": "5d8dc4a2e346bb7152972b5494660291244b265bc429623913ff5749c9cbdcda",
+      "lines": 117,
+      "interface_bytes": 172347
+    },
+    "HigherStems.ScalarComposition": {
+      "sha256": "779f0b3217114cc66b7e709fbd0b556f296051af532f316850e15f75bfd61717",
+      "lines": 44,
+      "interface_bytes": 63660
+    },
+    "HigherStems.SigmaSquare": {
+      "sha256": "52a58366dd0ec799427f5b950136549ccc503bcd0a206145d597b82b82cb048b",
+      "lines": 76,
+      "interface_bytes": 73968
+    },
+    "HigherStems.SigmaSquareDetection": {
+      "sha256": "bd10579c4d6ae23ee557fda4981e8a9dfe402a3200c64145edda63764024aca8",
+      "lines": 42,
+      "interface_bytes": 84070
+    },
+    "HigherStems.SquareAdem": {
+      "sha256": "37a07a9da61a27648c4cf749b86ceff9dbfdc6daab19e8f9e8e7d0c1a7fa7641",
+      "lines": 63,
+      "interface_bytes": 136563
+    },
+    "HigherStems.SquareFromSeven": {
+      "sha256": "215fbf29f57bca070352eff14001fe2c93e11a384b40a1e21687a534da97ee56",
+      "lines": 90,
+      "interface_bytes": 96988
+    },
+    "HigherStems.SuspendedDegree": {
+      "sha256": "84aa56d7320a180106c6d8a25813d0ce60fe8cc747d4c1175bc4b29ddae5d5a1",
+      "lines": 80,
+      "interface_bytes": 87742
+    },
+    "HigherStems.ThreeCellSquare": {
+      "sha256": "3ff165d05b975d7dc7804f6859cc0329f264f29c0ad3856a760f1453e4b13217",
+      "lines": 136,
+      "interface_bytes": 248311
+    },
+    "HigherStems.Toda": {
+      "sha256": "7c0c1a75575186d250820fdff07fc83f11faced4a4ef54346373c9605d266643",
+      "lines": 81,
+      "interface_bytes": 77257
+    },
+    "HigherStems.TodaCofiber": {
+      "sha256": "c439114784c8f71e48a6116c678495c4f504ddd188f185b705a8cc48ba4e3013",
+      "lines": 131,
+      "interface_bytes": 156175
+    },
+    "HigherStems.TodaFactorization": {
+      "sha256": "fb3b62caf9823de156f1dcf843e93def9da43ad2e8a57a02e9caeb70dfb3f85a",
+      "lines": 74,
+      "interface_bytes": 96821
+    },
+    "HigherStems.TodaNaturality": {
+      "sha256": "6b8777d01aef1db7decb496644a0f387e7b2b174c29f4fea7b5ef90e562f645c",
+      "lines": 211,
+      "interface_bytes": 165393
+    },
+    "HigherStems.TodaNullVariation": {
+      "sha256": "702318130e3d975253f9b653fc9f410f2ceb143a23c386891080944021b83f41",
+      "lines": 246,
+      "interface_bytes": 184603
+    },
+    "HigherStems.TodaShuffle": {
+      "sha256": "e616372cf6ddfb57bb1ca6cb6170f856a116635456ffdb62968400dcebb5c91a",
+      "lines": 144,
+      "interface_bytes": 108970
+    },
+    "HopfCoordinates": {
+      "sha256": "640020a7bf3c4fa9c75173063da2f6fb6fb9491eeecdf330fcc5a32a6aebab0b",
+      "lines": 101,
+      "interface_bytes": 114432
+    },
+    "HopfProducts": {
+      "sha256": "d307177d576797c449e845c0f0ea1bd81ea3374a4ed0fdf9ee1a28766db2670f",
+      "lines": 193,
+      "interface_bytes": 349784
+    },
+    "JamesCoefficients": {
+      "sha256": "a00039ecb44003c0d842ec8ff68ee29174b2cdd547eeb2cc32544a28c6d900bb",
+      "lines": 142,
+      "interface_bytes": 140238
+    },
+    "JamesConnectivity": {
+      "sha256": "fb147042ff6a128a0302df001f8c707882c15273f156f2b594ca64bdd7ae955d",
+      "lines": 97,
+      "interface_bytes": 150271
+    },
+    "JamesCupLift": {
+      "sha256": "f112d2d670de7f8bfb9c279a3e9b3f74434aa08116a0248dea2e752e22ace2f4",
+      "lines": 104,
+      "interface_bytes": 121332
+    },
+    "JamesExact": {
+      "sha256": "af54a5f099b9a334c57aa1f34d9b72648249093000d6d9cf63fedd4c8db216a8",
+      "lines": 182,
+      "interface_bytes": 267383
+    },
+    "JamesFibreComparison": {
+      "sha256": "ccf257a41c042b36648eeec82860d91846651ab76ff25ba100a4f0f641298be0",
+      "lines": 80,
+      "interface_bytes": 143771
+    },
+    "JamesRestriction": {
+      "sha256": "07bf716a7eb606db33803253da0375fe6d4575620235665505e7e0a9fc084207",
+      "lines": 108,
+      "interface_bytes": 136170
+    },
+    "JamesTest": {
+      "sha256": "c383413402040b2fd3cdf1fe5d9dc08f3e4b89157cede64daa0e94276f367b9f",
+      "lines": 79,
+      "interface_bytes": 114163
+    },
+    "JamesWordClasses": {
+      "sha256": "8d59aceaf87ed4d1aa6e4be42d037fb82e0a52461c620df4f4e855fd63ff02d9",
+      "lines": 61,
+      "interface_bytes": 73923
+    },
+    "JoinComparison": {
+      "sha256": "d981112ff981adff41279ebc7c7f9503a911068b282e388a3b33abaf8156fb7b",
+      "lines": 294,
+      "interface_bytes": 233699
+    },
+    "LargeFamily": {
+      "sha256": "5b0d307506cfe1282da9fad3e5f808456b7b48f15205f5f04ec5f72ea4d9542b",
+      "lines": 191,
+      "interface_bytes": 185962
+    },
+    "LoopDetection": {
+      "sha256": "d654aa4bf59de2e34a4a7b82c10ad1433d907431e1f2d46b8445471e04c93ace",
+      "lines": 104,
+      "interface_bytes": 145578
+    },
+    "LoopSphereClasses": {
+      "sha256": "32bd75be87469967185dcf8a89e068c7f3d6a16e8911744f2d55f367b8cc62d3",
+      "lines": 90,
+      "interface_bytes": 119048
+    },
+    "LoopSquare": {
+      "sha256": "555523183e8fc049b5ecab48698ba922850965934c0ac0072165a28403951e64",
+      "lines": 118,
+      "interface_bytes": 146315
+    },
+    "LoopTen": {
+      "sha256": "ee4ec26dc5dd91e52d706bd8c8bf55fe5eac811a3f29010b3eac17534d3a6ab3",
+      "lines": 177,
+      "interface_bytes": 212555
+    },
+    "LowClassification": {
+      "sha256": "93d4d7b55811156075aee26e8c781ee6ee84bf97017d75ea736f8dd927ce4419",
+      "lines": 90,
+      "interface_bytes": 101420
+    },
+    "LowDescent": {
+      "sha256": "695f29ad56213e7d3e29f3bfcd16f51678e5acbe50cb38623c425361cd3dd25c",
+      "lines": 309,
+      "interface_bytes": 322508
+    },
+    "LowMoore": {
+      "sha256": "64551d3ff7132ff503c9bdf47ca4acc83d7df520e36ab2351dfbf05f42eb6137",
+      "lines": 114,
+      "interface_bytes": 149781
+    },
+    "LowMooreAdjoint": {
+      "sha256": "cffeeafdce3f8f971a6dd7ffb9b09a3e1e7b0f66a34792dcf7c4cf1269eaaa3d",
+      "lines": 83,
+      "interface_bytes": 110354
+    },
+    "LowMooreAttach": {
+      "sha256": "db48fb5886848e3b155cbbeca047d33e375472d81f5af7ade6a242c9e06fedae",
+      "lines": 115,
+      "interface_bytes": 239920
+    },
+    "LowMooreBracket": {
+      "sha256": "dda4dd39eb10c8f15e79723fd54a7f1dd605f9c9176f40819e2bb2eaf2729bb1",
+      "lines": 134,
+      "interface_bytes": 255383
+    },
+    "LowMooreChange": {
+      "sha256": "fd443411da5757ec4c6c1051733e0dbec58ebaaa04d50c2ab6fcb195e9bdf860",
+      "lines": 96,
+      "interface_bytes": 256225
+    },
+    "LowMooreFamily": {
+      "sha256": "5a9798800a4a31250e810060cc40f12fcdc13f7d946b6ba7facc77f7a681c24e",
+      "lines": 46,
+      "interface_bytes": 121663
+    },
+    "LowMooreMu": {
+      "sha256": "26030d6881c6cc015ccd72ef5ded0b02a4c560f63aa524ade21cda51f29cec46",
+      "lines": 41,
+      "interface_bytes": 173384
+    },
+    "LowMooreSource": {
+      "sha256": "4cf49cd2eeb725bbefbc7ee17a697279e7ed452aabcfcbdb32ce9b3711998258",
+      "lines": 87,
+      "interface_bytes": 156350
+    },
+    "LowMooreSplit": {
+      "sha256": "ae8794f142c5d34e3f57955aa6233c32c5e20f7f383c6503c967df6b26b38c0b",
+      "lines": 85,
+      "interface_bytes": 126413
+    },
+    "LowProducts": {
+      "sha256": "248dfeafa9553426eb219ca8fbd0a5030ce909b0433b2ecb21639029d8bc9263",
+      "lines": 298,
+      "interface_bytes": 232184
+    },
+    "MarkedCompanionMoore": {
+      "sha256": "4fc30354eca43d229a58c2e3254e94ef4f305f958d04fb3489f72b537a39bab4",
+      "lines": 28,
+      "interface_bytes": 36493
+    },
+    "MarkedProducts": {
+      "sha256": "34b0eba24e0a772f0bd24cd9f3cd851a6b4a5b078e6f18f24490b0e0ffa0952a",
+      "lines": 86,
+      "interface_bytes": 101318
+    },
+    "MarkedSigmaSquare": {
+      "sha256": "bbf2d5a0fe0d41881fbc8e577cabddf52705c5571b0e1b13f5fd6fffd1aee813",
+      "lines": 28,
+      "interface_bytes": 38369
+    },
+    "MiddlePair": {
+      "sha256": "d18ede1b4ad93923d5d30b36671463a945c97ba0219a0f2b9d72695c6a1788a3",
+      "lines": 68,
+      "interface_bytes": 133260
+    },
+    "MixedExtension": {
+      "sha256": "275744855b8797650774dd78c7ba6a438b0b8cf3e20862d47ac1f92adffd71e0",
+      "lines": 114,
+      "interface_bytes": 151554
+    },
+    "MixedProduct": {
+      "sha256": "f602427b82573d55006726d32902cc82475c45b42ed2a4f77f5bc392cdc370dd",
+      "lines": 98,
+      "interface_bytes": 123222
+    },
+    "ModTwoStem": {
+      "sha256": "bf5c9d9f84fe139d10fa4eb2a3d05159e70981c7d1ce59b50b185b7100e5f052",
+      "lines": 80,
+      "interface_bytes": 173614
+    },
+    "MooreDescent": {
+      "sha256": "b64b89757e1e948f58a53f61c4c8966df5f97bfa09c566e14967f9de232210db",
+      "lines": 309,
+      "interface_bytes": 460528
+    },
+    "MooreStems": {
+      "sha256": "5d8a3418da687a399c88602d6c98c76ea785b7e2bde599cb9ef1454cbb8fdb9d",
+      "lines": 24,
+      "interface_bytes": 336108
+    },
+    "MooreToda": {
+      "sha256": "189f31008217b9983feea8689bb3c8eb972dd6a808586333c32fcc3bbfb73e6b",
+      "lines": 310,
+      "interface_bytes": 370814
+    },
+    "MuAnnihilate": {
+      "sha256": "356374339b4229b282b7a28c7fe05d777256eaf464ad2479cf04af960fea2157",
+      "lines": 45,
+      "interface_bytes": 104876
+    },
+    "MuBoundary": {
+      "sha256": "296f70d275569fcf0231b7462f317b899fb1e1ed1529f9796bbde55cbaf0e427",
+      "lines": 127,
+      "interface_bytes": 208010
+    },
+    "MuClassification": {
+      "sha256": "41a3bf4c3abe703bf378715d287a5db6a501c0a1d23f851e35fe39dbd80de867",
+      "lines": 81,
+      "interface_bytes": 365412
+    },
+    "MuCoset": {
+      "sha256": "c33a9c3ec9f21575bbbee98a22ea14040616fa611a47771b44aeb11065d70200",
+      "lines": 94,
+      "interface_bytes": 149901
+    },
+    "MuDetect": {
+      "sha256": "8bf16f6ec5c9978a6a33f2c23535087860da8f47c0b8f0f8acbaa39bcc3f9a2d",
+      "lines": 68,
+      "interface_bytes": 128134
+    },
+    "MuDetectBottom": {
+      "sha256": "9a30f662e81c58847238ac365f706b39821a66be469fd4ff761af07d96c531df",
+      "lines": 88,
+      "interface_bytes": 149990
+    },
+    "MuDetectDegree": {
+      "sha256": "892088ca4c64454b0dd40e34a08166961bf4a139cd8f6920a7042a784e914293",
+      "lines": 103,
+      "interface_bytes": 118185
+    },
+    "MuDetectHigher": {
+      "sha256": "85a0416d6292643c7db5d52046558f23a7799961b5c563d2298b45a06581bb78",
+      "lines": 78,
+      "interface_bytes": 153838
+    },
+    "MuDetectLift": {
+      "sha256": "2b52cbffda218d8b9e442b50a5df1fd2975fc38fb32750562c674bec211b8b0c",
+      "lines": 63,
+      "interface_bytes": 121774
+    },
+    "MuDetection": {
+      "sha256": "860a5a78eb61cbe20b080a6f740a86cfc7b7f59ec3a05faa41f7bf535250a537",
+      "lines": 46,
+      "interface_bytes": 86050
+    },
+    "MuEta": {
+      "sha256": "6e21c733075899a803c96702b733a6888cd18a3a474821b89ca99857b7d79bba",
+      "lines": 21,
+      "interface_bytes": 61900
+    },
+    "MuJames": {
+      "sha256": "39eaa1459d3fb8673c00fd40c48621f318982e2ab5b254643cf7c0f9620df716",
+      "lines": 170,
+      "interface_bytes": 248562
+    },
+    "MuJamesOrder": {
+      "sha256": "6091849c42504ee0a0c5a65392f7e8eea36b873552df78a8c2e3ba0314bcd200",
+      "lines": 54,
+      "interface_bytes": 86740
+    },
+    "MuJamesTest": {
+      "sha256": "700ccac5dd029b94e0bd28ffd7ea9e4bc6f10576f387c7362ba91920f374c1ca",
+      "lines": 89,
+      "interface_bytes": 209366
+    },
+    "MuPeriod": {
+      "sha256": "2c87b06fe9dc1921801d3b031b9e8da697d4553470f2f73a3f57b0228d71807b",
+      "lines": 101,
+      "interface_bytes": 165141
+    },
+    "MuReadout": {
+      "sha256": "c98ced03761f4b75cc8a4f6b65225fbf4bd05e9b3152f8b5d4d6a24a4ea14eda",
+      "lines": 73,
+      "interface_bytes": 181210
+    },
+    "MuRestriction": {
+      "sha256": "0f5d9cf49c971e8049fc7d81180a2479b475a4ba4ce5096d8787c2fd084307b0",
+      "lines": 112,
+      "interface_bytes": 255851
+    },
+    "MuSuspension": {
+      "sha256": "6623ffa9340633a9a5dcef522c73dd0fe9af38b85c6c0e1b72b65e55eb6f3f30",
+      "lines": 179,
+      "interface_bytes": 227219
+    },
+    "MuTransport": {
+      "sha256": "46eabbcd228ff5608f84ac7cfd8b3a0c90f197ce668bdd53aef3e0ad817c5506",
+      "lines": 74,
+      "interface_bytes": 105887
+    },
+    "MuValue": {
+      "sha256": "8f947f7e29f3546f3069ea3107f88ba34ec2bedbb1a264c943ad1b63a3454355",
+      "lines": 65,
+      "interface_bytes": 125734
+    },
+    "MuVariation": {
+      "sha256": "af21d2a11e6df8c9298b8d92c48d6a3b783a110624503400f2ab032d457707b7",
+      "lines": 91,
+      "interface_bytes": 141723
+    },
+    "NextTargets": {
+      "sha256": "fa12015b722a1af327bd2236b9070bb8c6e3fc6bae5d0d50d815fd9cd2c94aca",
+      "lines": 48,
+      "interface_bytes": 313769
+    },
+    "NineCellBound": {
+      "sha256": "d78d3d8c82a9b6f04f5abcb2a0edfc2d19812b421c7b38e894c1250d36d010b7",
+      "lines": 145,
+      "interface_bytes": 206592
+    },
+    "NineCellCompress": {
+      "sha256": "bf4c4951b101933ce4b8e713eee1ce62c95d45fcd51caa96005ae42df3db7d7f",
+      "lines": 114,
+      "interface_bytes": 194432
+    },
+    "NineCellExponent": {
+      "sha256": "bf08e43f9f396c78e25d2c2082c9a664c3144c83ce0b19f44701949bf79d6706",
+      "lines": 131,
+      "interface_bytes": 197164
+    },
+    "NineCellInversion": {
+      "sha256": "6e6a1dd59a791851f611ea8ab3909358f7c0979867ba445df048baa7da263169",
+      "lines": 102,
+      "interface_bytes": 159609
+    },
+    "NineCellPairs": {
+      "sha256": "7b49b622e256322a89762254d156b836aca6cc191819567e656e44bc4dc3740b",
+      "lines": 114,
+      "interface_bytes": 202155
+    },
+    "NineCellReflection": {
+      "sha256": "75342e2f75f1eeb0d776aec2500921ee809de3dc1c01bf523041aa2863fc29d7",
+      "lines": 127,
+      "interface_bytes": 205477
+    },
+    "NineCellSign": {
+      "sha256": "32b9562e8771b4176f3668125ad660c389cdabe43b4e92b541c22f3853b4360b",
+      "lines": 108,
+      "interface_bytes": 179463
+    },
+    "NineCellThom": {
+      "sha256": "0e8264a86782a11799b846bce64674f765f62057dc4133a7139bdb8a24485c82",
+      "lines": 154,
+      "interface_bytes": 174004
+    },
+    "NineClassification": {
+      "sha256": "36b1b0f3377c2a6d4ff3f1daf178f0f192d485e1e6751088fe2768766d9fd4a2",
+      "lines": 222,
+      "interface_bytes": 220220
+    },
+    "NineDecomposables": {
+      "sha256": "0fa51f91b16f72c9dca79db6c684390dc19d2496936fd0ddf17018b9bca0b819",
+      "lines": 241,
+      "interface_bytes": 194814
+    },
+    "NineGeometric": {
+      "sha256": "8f10f80e1bcdca7d9830f806654b69bab65d6132ea93db5a3c3730f1f800aa49",
+      "lines": 131,
+      "interface_bytes": 169757
+    },
+    "NineGeometricCover": {
+      "sha256": "022832157b1eb1cbb00b453a592ba7be71e3577840920a2764d5b3afefff5621",
+      "lines": 323,
+      "interface_bytes": 289838
+    },
+    "NineGeometricDescent": {
+      "sha256": "904864e7989b716636ce02f1835133910bc9377b19573cbd8e1d5081ae3b6181",
+      "lines": 295,
+      "interface_bytes": 308819
+    },
+    "NineGeometricKernel": {
+      "sha256": "66fe463f9fea72a09705a8eaae25c803efa50955666602804974bdefb862ed6e",
+      "lines": 147,
+      "interface_bytes": 209179
+    },
+    "NineGeometricLift": {
+      "sha256": "b741eaf841405b5c223cdb206dd7f85813a1446aa388847787865f773ede4238",
+      "lines": 202,
+      "interface_bytes": 240101
+    },
+    "NineHopfRim": {
+      "sha256": "7605a217c8cc7b4a5e5e2946d869a9698ae93597786dd35c98d61bc626bfe935",
+      "lines": 43,
+      "interface_bytes": 126993
+    },
+    "NineJamesBound": {
+      "sha256": "15be9c73ce81bb219a3aed719f82f70ac51c89b39ebab015a44e921fb6530c6b",
+      "lines": 101,
+      "interface_bytes": 154732
+    },
+    "NineJamesBouquet": {
+      "sha256": "51e808bb7e284b3cb805d429243f5843d4787cb34c0a0a9173e5a4e23111028b",
+      "lines": 73,
+      "interface_bytes": 108645
+    },
+    "NineJamesCases": {
+      "sha256": "1ac46a4c858d820a1f7e1751e3ec340d93ebb65701699f60101b7d661d06dc51",
+      "lines": 132,
+      "interface_bytes": 394236
+    },
+    "NineJamesCoefficient": {
+      "sha256": "7dd237b78a81f40819b458198b73b2a5ea1e25925cb61c7374341bc94363e9b8",
+      "lines": 121,
+      "interface_bytes": 154624
+    },
+    "NineJamesComparison": {
+      "sha256": "07ebdae66eda1f438cf963ee2363007768b3da22b3803a8a3ac5eacc3dcc5ee7",
+      "lines": 64,
+      "interface_bytes": 89984
+    },
+    "NineJamesCoordinates": {
+      "sha256": "8deb35012ce8bb32ddbfa9e62903eabb0bb24e9a5ab638960dddddbca9c6ab36",
+      "lines": 76,
+      "interface_bytes": 95597
+    },
+    "NineJamesDetection": {
+      "sha256": "10dffcca1ea93babf4e645319fb39293bf70b34efc4756b146869f25bc3b8e33",
+      "lines": 91,
+      "interface_bytes": 141596
+    },
+    "NineJamesFour": {
+      "sha256": "e9c42e24b3b7108762335caeb8381830606f65ec0176128ddc36c8521f34841a",
+      "lines": 143,
+      "interface_bytes": 146548
+    },
+    "NineJamesHalves": {
+      "sha256": "e4fc577cb70ef9ddc73b9ccbff1e3a603636805db73db8de15f78c0176da2ccc",
+      "lines": 81,
+      "interface_bytes": 169135
+    },
+    "NineJamesPowers": {
+      "sha256": "5b2ab9505f8810f32fb385b7b6dca487a63d9b2839427db81cbabcc9cf1b49e1",
+      "lines": 85,
+      "interface_bytes": 108939
+    },
+    "NineJamesRange": {
+      "sha256": "b2df7a03a746a7c2174d07944645ddc0059ee3b0b9d1cd4a550ceb68e5ab8a46",
+      "lines": 76,
+      "interface_bytes": 96821
+    },
+    "NineKernel": {
+      "sha256": "cd9d861bfc873de63fcdeeb89a364f419943e77e72dbe790b60aa9d0a7d69331",
+      "lines": 221,
+      "interface_bytes": 422738
+    },
+    "NineProducts": {
+      "sha256": "42549510903a21785d27077992a19c836e05ab8b93f639298d51e2406d9e8d4d",
+      "lines": 262,
+      "interface_bytes": 275655
+    },
+    "NineQuotient": {
+      "sha256": "27e43926be26086d86cf41ecb3ae42e2298c2bc447b84461c7c6c2d6f09275ba",
+      "lines": 130,
+      "interface_bytes": 170889
+    },
+    "NineSpectrum": {
+      "sha256": "a389dfe4fee964945a40f185824d219ef845f7e52cebb225b1cef2e6dbe00cb9",
+      "lines": 173,
+      "interface_bytes": 155409
+    },
+    "NineSpectrumCone": {
+      "sha256": "d1e8ace2525bd92e598a92cbddafc3fcc22ef0e5d6653412d8684561c26d122d",
+      "lines": 142,
+      "interface_bytes": 233664
+    },
+    "NineSpectrumEta": {
+      "sha256": "18814e6362b29e8a4f78c8045ea08ab833e582de3887c8129b8a697a7fe36521",
+      "lines": 227,
+      "interface_bytes": 310938
+    },
+    "NineSpectrumImage": {
+      "sha256": "32e89f9b9d3ce222673bfe78ffd8b2a1d12083dd7e11673359d4c489a878464e",
+      "lines": 91,
+      "interface_bytes": 83877
+    },
+    "NineSpectrumShuffle": {
+      "sha256": "0fc9837d9d422f174b92318a5b332933d9ef545876b9d3ff0b0d775c754ad248",
+      "lines": 101,
+      "interface_bytes": 147241
+    },
+    "NineSpectrumTest": {
+      "sha256": "b8ee013e37428722e7b36c01ebc4c075305c4b4b92f977b0082d4630406d7fed",
+      "lines": 205,
+      "interface_bytes": 264415
+    },
+    "NineSpectrumToda": {
+      "sha256": "01e202610035a4275d2ffa1404682a100ae6a755721323fb2e3c9e0877d76528",
+      "lines": 174,
+      "interface_bytes": 325519
+    },
+    "NineWhitehead": {
+      "sha256": "68eb3cdb0d9596631b5b61114b8f3916da62ad998e136fa0cb4e3db7017fac84",
+      "lines": 124,
+      "interface_bytes": 192427
+    },
+    "NinthHopf": {
+      "sha256": "13662dd7045471039a8104491f64ed77f77436041e93e4ddef1af4536e2dc278",
+      "lines": 36,
+      "interface_bytes": 368166
+    },
+    "NinthStem": {
+      "sha256": "dda4e34d0b80a43ac4e188d3ae7035a0692938a999409f735cdd491c9e1d6907",
+      "lines": 134,
+      "interface_bytes": 219255
+    },
+    "NinthStemCandidate": {
+      "sha256": "45eeab2d6eecdd704565694ae7493421da8cad508cb503127d78e810dbee2acc",
+      "lines": 20,
+      "interface_bytes": 17211
+    },
+    "NinthStemPackage": {
+      "sha256": "113c30a2ffeca9e17535333388fbb582b576e646719cd5c2c82b3b5acd6772d0",
+      "lines": 38,
+      "interface_bytes": 409422
+    },
+    "NinthSuspensions": {
+      "sha256": "3419c2d2f39942f1781609a8fb8c8e682a87969886b6052174a9a8346dd029c9",
+      "lines": 40,
+      "interface_bytes": 356191
+    },
+    "NuBar": {
+      "sha256": "412f1a3172bcf6ef806e21f3526d391a820ffca4077885f9998551fcf367d84e",
+      "lines": 192,
+      "interface_bytes": 391135
+    },
+    "OctonionicBoundary": {
+      "sha256": "36726e356e1030a01e7e22681b62a958d2f63b0572b55ca8d5323b2511a9d81e",
+      "lines": 216,
+      "interface_bytes": 201443
+    },
+    "OctonionicSplitting": {
+      "sha256": "40c7456a41b62a5525fe98a17fdd29e83869605beb90b96cadf25d4812551575",
+      "lines": 26,
+      "interface_bytes": 49671
+    },
+    "OddFibre": {
+      "sha256": "9d8f0afb30a080d968f6a6dd998cbc743fea6be5db1986bfd7205b70fd59f6a5",
+      "lines": 82,
+      "interface_bytes": 134883
+    },
+    "OddJames": {
+      "sha256": "ee845bbe2be3f65830efacd7f26afff329da298ea201e315885e6dcd3001ba81",
+      "lines": 104,
+      "interface_bytes": 146222
+    },
+    "OddKernel": {
+      "sha256": "c073f48c16c549746dbd65a701408401f90f7a12a3809b0c7606b9448791f61f",
+      "lines": 77,
+      "interface_bytes": 100617
+    },
+    "OddProduct": {
+      "sha256": "23b93b6326fccd10f6fa33caf1a831b7ee2d49eb594345122fcce91a1a784bfe",
+      "lines": 70,
+      "interface_bytes": 105609
+    },
+    "OddSquare": {
+      "sha256": "d40bf7cc2a56eb3f69fa1dc54b215a4483f02d380353a676938ebcc65e04a421",
+      "lines": 129,
+      "interface_bytes": 135806
+    },
+    "PairExcision": {
+      "sha256": "585f3958f9a3cdc8d7613c890d5e1fa3c7948e6cea9b1cb2a4a10c437fa46377",
+      "lines": 110,
+      "interface_bytes": 159851
+    },
+    "PointedEmbedding": {
+      "sha256": "f3851aa5bb995f80934d947f6688a0e2f2551e02a1356598dc51cb148563f3d3",
+      "lines": 32,
+      "interface_bytes": 60735
+    },
+    "Puppe": {
+      "sha256": "1af770d9fb77573ab867e39b27c22bb51909afee8b4cf42962779002d87b220c",
+      "lines": 318,
+      "interface_bytes": 349102
+    },
+    "SectionDescent": {
+      "sha256": "e155f324994c4fd66a6d2452111198616bcef3f17699a79287fbf7015e5dc64b",
+      "lines": 36,
+      "interface_bytes": 47065
+    },
+    "SevenAlgebra": {
+      "sha256": "f8164cba1854ec70ba763e2b60239a4209bc1f2244633416c5f3420695803f7c",
+      "lines": 95,
+      "interface_bytes": 119523
+    },
+    "SevenClassification": {
+      "sha256": "7fbe4cef4bb63741a1a1c60355dee566a728c506714d61cbd3f3b232d23beeed",
+      "lines": 59,
+      "interface_bytes": 95261
+    },
+    "SevenColumns": {
+      "sha256": "74f7394e7b947e574b8e8f84a9aba86bde80ff93771eba7cae3b8ed01e2d2e25",
+      "lines": 105,
+      "interface_bytes": 136886
+    },
+    "SevenColumnsTest": {
+      "sha256": "d29d62d6d26f109e6c67cd1a0264169e1251d32ad6abe4d2c1c202420d127c37",
+      "lines": 97,
+      "interface_bytes": 131090
+    },
+    "SevenComparison": {
+      "sha256": "a421dba7444623782b85b363871fb8f08f06e995bc328771738f32b4d338a241",
+      "lines": 53,
+      "interface_bytes": 98680
+    },
+    "SevenDescent": {
+      "sha256": "f788cd20c430a05244809ebb20c32c9c03ea932641eb75cfcd5936ba562a6f68",
+      "lines": 202,
+      "interface_bytes": 234347
+    },
+    "SevenFibre": {
+      "sha256": "3c9607102f939abb9fa0cc814998226dfea858c4a327119600d8642ec6f7efe8",
+      "lines": 108,
+      "interface_bytes": 147129
+    },
+    "SevenFibreExact": {
+      "sha256": "53412e3cb960dad44b71381e0ec2847227674671f0350665744d112128fc4b48",
+      "lines": 86,
+      "interface_bytes": 115796
+    },
+    "SevenFibreHopf": {
+      "sha256": "8354c66ecbe086e7e88720959065e8b2a0b0a37048bff0810d213a217652a159",
+      "lines": 40,
+      "interface_bytes": 69067
+    },
+    "SevenLift": {
+      "sha256": "c9cd3bb0b5a5eeda23344c61dc53435e2308f44daa03d88bf5111800c6c84b52",
+      "lines": 39,
+      "interface_bytes": 92144
+    },
+    "SevenLiftClass": {
+      "sha256": "5f28ff569eb2fed59356e9fe12d9a4016fe09933c27f5a03d1af7202e271b0fa",
+      "lines": 100,
+      "interface_bytes": 123613
+    },
+    "SevenLiftCompose": {
+      "sha256": "029bc762e2886e768ec633b2d219f64fd3fabdfa06a7c5c8d9fea582dd03912b",
+      "lines": 54,
+      "interface_bytes": 106359
+    },
+    "SevenLiftDeath": {
+      "sha256": "2a14baa8d408eb4a727ef152874645701e144f8975101c27ffc540a52e37a3c7",
+      "lines": 37,
+      "interface_bytes": 55259
+    },
+    "SevenRestriction": {
+      "sha256": "1bb09620e2e9f32f98a8241aff388fcce1648c1ac84e5871b3c1f07b2fa5a9df",
+      "lines": 23,
+      "interface_bytes": 46479
+    },
+    "SevenSplit": {
+      "sha256": "b2951cff9fb6cba4bd657712476185a01f60c03f343c4ed622c02bef18142d8f",
+      "lines": 118,
+      "interface_bytes": 138046
+    },
+    "SixAxes": {
+      "sha256": "e8ec2baa3b6e86962edc4f5cf260ec2a0c72f8f94e1d9ef92204a1066555c3a9",
+      "lines": 165,
+      "interface_bytes": 179024
+    },
+    "SixClassification": {
+      "sha256": "fc63d07e5127a1ffe248ace1e4a9b66bb4522eb5ccb94b2ede8f5f0c81f67668",
+      "lines": 68,
+      "interface_bytes": 97617
+    },
+    "SixColumns": {
+      "sha256": "3b284dca09db31859e668185bb3936622b9427d825d51647711c2bb7c0464afa",
+      "lines": 96,
+      "interface_bytes": 102925
+    },
+    "SixColumnsExtension": {
+      "sha256": "789a524f58ebfe296a3f412aa6b26f0be228ac6bbdba09224c6385fc0976ce51",
+      "lines": 93,
+      "interface_bytes": 130196
+    },
+    "SixColumnsProduct": {
+      "sha256": "eeca1b84cad418f821c39aaa4d065c40b511ed79b4ca3d0d0bf169cd5fdebdfe",
+      "lines": 117,
+      "interface_bytes": 122982
+    },
+    "SixColumnsTest": {
+      "sha256": "37203693fcfb0b24192e5a1edd8e0122f8136e841cbf5a085afbc26c0874b504",
+      "lines": 107,
+      "interface_bytes": 138759
+    },
+    "SixColumnsWords": {
+      "sha256": "3eee429ae1b7ac7b1c3ac5a37cfd55fc22c159639d3e153316f4e8dc5de84763",
+      "lines": 6,
+      "interface_bytes": 7128
+    },
+    "SixDescent": {
+      "sha256": "2e0d334f65249df8588c554430cdf544476fc4c7118e6e80ef347d392a825c37",
+      "lines": 199,
+      "interface_bytes": 227179
+    },
+    "SixFibre": {
+      "sha256": "fdabea76527d817a06a51613504a4a370625777e6155ec3e67adc42f19575ce5",
+      "lines": 126,
+      "interface_bytes": 180635
+    },
+    "SixFibreDetection": {
+      "sha256": "e3c5a3d7cbe425594ec1f6c9e386b0b2a88b8c06f5413def9aded9a4a3f31647",
+      "lines": 57,
+      "interface_bytes": 87779
+    },
+    "SixJames": {
+      "sha256": "c1ef1625d0a2a8d54d2e84b68307edaf136fdc4aef261b5a3fd585b9edb600a2",
+      "lines": 18,
+      "interface_bytes": 32735
+    },
+    "SixRange": {
+      "sha256": "bb1cdec4a35ce8c7fffac2b481180658e0d2a8a9d99036346b4e5f5a7dd919a7",
+      "lines": 50,
+      "interface_bytes": 79726
+    },
+    "SixRestriction": {
+      "sha256": "189e23f506ac26011466bd618f0f674bc8c931da8696c1e052b494b0c05de774",
+      "lines": 26,
+      "interface_bytes": 46897
+    },
+    "SmallImage": {
+      "sha256": "c8f1f7fae4853feaac21e076fae7fa2d73404ed5398680f96c9f93516a15810b",
+      "lines": 286,
+      "interface_bytes": 228968
+    },
+    "SourceExponent": {
+      "sha256": "b25e8576dd238a0b9532abcbce0a7ecb034ca2d8804feeafc6cc8698b84695e9",
+      "lines": 95,
+      "interface_bytes": 153012
+    },
+    "SourceHalves": {
+      "sha256": "60674b0006fe4b52db022750aae9c642a4e196fdca003f0fc2d750f8865d8f9d",
+      "lines": 94,
+      "interface_bytes": 136255
+    },
+    "SpectrumCharts": {
+      "sha256": "52d0c3f85cca58b87ed5e00165717701b38643c83093df0aa3f1633e0a5bba07",
+      "lines": 167,
+      "interface_bytes": 137609
+    },
+    "SpectrumPairings": {
+      "sha256": "d242f20305dbb88a9de73aacf78128fef7271da0fcc769e07b55561390d18e8e",
+      "lines": 90,
+      "interface_bytes": 100695
+    },
+    "SphereSections": {
+      "sha256": "e306d5b1ca02b29f0e45c6cc4cf34b3aa1958be7ed965bc5f305ab63a02624e5",
+      "lines": 247,
+      "interface_bytes": 195397
+    },
+    "SphereThroughNine": {
+      "sha256": "40fbcf78c6b9a2b75793ec5abce6c6a86e4af428e56f412c79057416e27d0ac1",
+      "lines": 115,
+      "interface_bytes": 110749
+    },
+    "SplitKernel": {
+      "sha256": "fd54d874cf8628bf149c6788961610f1016e3d4141f22454654aa42412e06e75",
+      "lines": 203,
+      "interface_bytes": 184402
+    },
+    "SquareOrder": {
+      "sha256": "b06eb848546f15666408e4178ae7e6d640d41d09e1938317568f3c0b7d3bf161",
+      "lines": 302,
+      "interface_bytes": 248673
+    },
+    "StableComparison": {
+      "sha256": "0821183ffb6ce75d3133d79d524154ea6e81d86ef57ae7a3190fe5d000238dd4",
+      "lines": 216,
+      "interface_bytes": 231656
+    },
+    "StableProducts": {
+      "sha256": "0d260f80baff9faa8e4c474e9f280965a181275c6b0ffa00eacb2ab8db05fdaf",
+      "lines": 178,
+      "interface_bytes": 166546
+    },
+    "StemEight": {
+      "sha256": "0a135232633bd4c32b4daf096f6053db0879281da774c0ec5b3de6ebc3551e88",
+      "lines": 258,
+      "interface_bytes": 259895
+    },
+    "StemEightBound": {
+      "sha256": "57028624c39cb3ede3bc025a113528495aa4eb778b37e09c1e8c5321cbfb2cd7",
+      "lines": 127,
+      "interface_bytes": 173901
+    },
+    "StemEightFiltration": {
+      "sha256": "606b4c3e52d3bea7385779b67a447463d93df0c40a07c1fd368099bd7dd7c294",
+      "lines": 98,
+      "interface_bytes": 112736
+    },
+    "SuspendedClasses": {
+      "sha256": "6c7e002ce2d2d4fef48510c3375d7b71e44148be5a02846396a1d7905acaf921",
+      "lines": 148,
+      "interface_bytes": 163250
+    },
+    "SuspendedCofiber": {
+      "sha256": "e129ec6b610da39cf42d9b5c3d583c87791021d27c92a7227b1900e35c4a686d",
+      "lines": 272,
+      "interface_bytes": 318331
+    },
+    "SuspensionColumns": {
+      "sha256": "121852f66bd01b5fe38fbf0993513d50323d5c411f61d4c1cf061bf2071c0cc0",
+      "lines": 214,
+      "interface_bytes": 218472
+    },
+    "SuspensionComposition": {
+      "sha256": "f76491699594e48e046666d5a5a7cecc72a7883e50a839c59fe159e46dff748d",
+      "lines": 111,
+      "interface_bytes": 117417
+    },
+    "SuspensionImage": {
+      "sha256": "ca332a50dcbc43a745a5ec39dd70cf8d36b092705942dda35871b02f08e16844",
+      "lines": 206,
+      "interface_bytes": 229202
+    },
+    "SuspensionRestriction": {
+      "sha256": "d9eb267a7004385ba60defe2ca4ab8c8a2d32c306e25bad18d653bfd71135b8c",
+      "lines": 107,
+      "interface_bytes": 137078
+    },
+    "TenImage": {
+      "sha256": "db017c7eeb2ef0a8f8cc020fd2b1e137f3ad748ba24b71414bcabc23d86b4db5",
+      "lines": 292,
+      "interface_bytes": 287576
+    },
+    "TenImageCone": {
+      "sha256": "cb2f19439fac3217e5784f0b82cdaab70bac16cabe5f3b57b06487da53eabb54",
+      "lines": 376,
+      "interface_bytes": 351386
+    },
+    "TenToEight": {
+      "sha256": "22e0e2b212422f58849cfb7798116c38a63b7138ee7b936911f5ae9d20dfc9e6",
+      "lines": 207,
+      "interface_bytes": 259848
+    },
+    "ThreeCell": {
+      "sha256": "c9e04fdde1e9e0b687961313d43f31abc66e08b0c97d8788b0d97729ec5f2cf7",
+      "lines": 153,
+      "interface_bytes": 281357
+    },
+    "Toda": {
+      "sha256": "f9c8beed717e169ea6386db496ecb282b22a1b2d854da48a7309433e13408620",
+      "lines": 261,
+      "interface_bytes": 246575
+    },
+    "TodaCoset": {
+      "sha256": "78f16decefcaf55e261f1b39737b90849203722df87a8d03a55fd2b51945717f",
+      "lines": 99,
+      "interface_bytes": 130869
+    },
+    "TodaIndeterminacy": {
+      "sha256": "b238ee195ce56b0d17f482af714290e620cd56379b359e941703a3f5e3398134",
+      "lines": 95,
+      "interface_bytes": 153419
+    },
+    "TodaTranslation": {
+      "sha256": "47c4fa9c5d20aab66aae535c393a1891a328a0ec0656d81be6aaaa827791bdcd",
+      "lines": 112,
+      "interface_bytes": 124075
+    },
+    "TopMoore": {
+      "sha256": "a1418835449646687f8abc576fe7e939e13a0ee91434252145bca056561c5d50",
+      "lines": 81,
+      "interface_bytes": 149416
+    },
+    "TopPair": {
+      "sha256": "95d145ebefb05b38373058f7e222e75bcb37911ada80f514bc38ad75f6055053",
+      "lines": 72,
+      "interface_bytes": 128311
+    },
+    "WordClasses": {
+      "sha256": "967ebe6b6c7cacada07cc367589f189e8cd861ebd86a38a5ec6c322a59e56c17",
+      "lines": 94,
+      "interface_bytes": 140780
+    }
+  },
+  "fresh_over_release": {
+    "elapsed_seconds": 232.618,
+    "cpu_seconds": 232.96,
+    "peak_rss_kib": 12567812,
+    "allocated_bytes": 726898475264,
+    "dependency_nodes": 3333,
+    "fresh_proof_modules": 269,
+    "local_warnings": []
+  }
+}

@@ -21,7 +21,7 @@ The [migration map](stable-stems/consolidation.json) records the destination of 
 * In the uniform grid, unit sections at two and four and the real wall calculation are now internal to the endpoints. The comparison modules `Hopf.Comparisons.Real` and `Hopf.Comparisons.Complex` have moved into [RealFamily](grid/cubical-comparisons/supplement/src/Hopf/Comparisons/RealFamily.agda) and [ComplexFamily](grid/cubical-comparisons/supplement/src/Hopf/Comparisons/ComplexFamily.agda). Some large parameterized aliases including `T`, `Read`, `Axes`, `Raw`, `R` and `G` now expose fewer fields. For other fields, instantiate the underlying generic module directly.
 * The [shared grid](grid/shared/README.md) includes the six source changes of the December 10 uniform review, covering a retained carrier calculation and bounded cochain sections. In Hopf invariant one, [the page sizes](grid/hopf-invariant-one/project/HopfInvariantOne/Geometry/ColoredJoinPageSizes.agda) and [the interior estimate](grid/hopf-invariant-one/project/HopfInvariantOne/Geometry/AdmissibleJoinInteriorProduct.agda) stay in separate files. The first retains the proof for arbitrary finiteness witnesses. The second applies the normalized comparison in the same context as the row product estimate.
 
-For the other public branches see [the scope-specific build guide](OPTIMIZATION.md). Its default probes have time and memory limits. Full branch checks can require considerably larger limits. The comparison supplement also needs its pinned Cubical tree. The stem package includes the dependencies of its clients. Check the uniform grid, comparison, BS³ and Hopf-invariant-one clients separately when changing shared proofs.
+For the other public branches see [the scope-specific build guide](OPTIMIZATION.md). Its default probes have time and memory limits. Full branch checks can require considerably larger limits. The [comparison checker](OPTIMIZATION.md#grid-comparison-supplement) finds all its pinned Cubical inputs in a complete checkout. The stem package includes the dependencies of its clients. Check the uniform grid, comparison, BS³ and Hopf-invariant-one clients separately when changing shared proofs.
 
 ## Seventh stem module names
 
@@ -36,3 +36,7 @@ For imports under `StemSeven`, the following names replace the numbered checkpoi
 | `CheckpointEight` | [OddTorsionBounds](stable-stems/src/StemSeven/OddTorsionBounds.agda) |
 | `CheckpointNine` | [FivePrimaryDecomposition](stable-stems/src/StemSeven/FivePrimaryDecomposition.agda) |
 | `CheckpointTwenty` | [PrimaryAssembly](stable-stems/src/StemSeven/PrimaryAssembly.agda) |
+
+## Degrees eight and nine
+
+The [additional stem package](stable-stems/through-nine/README.md) has one import root. The [migration table](stable-stems/through-nine/README.md#moving-from-the-earlier-ninth-stem-package) maps earlier helper modules into the current proof files. The [unstable table](stable-stems/through-nine/UNSTABLE.md) includes the two additional columns.

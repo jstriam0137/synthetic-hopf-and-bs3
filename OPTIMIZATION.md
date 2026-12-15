@@ -84,27 +84,15 @@ from an earlier run.
 
 ## Grid comparison supplement
 
-The independent comparison supplement consumes the accepted uniform-grid core.
-It is a separate scope from the BS³ selected quaternionic/loop comparison:
+The [grid comparison supplement](grid/cubical-comparisons) consumes the uniform grid core. Use the following command for a bounded check.
 
 ```sh
-python3 check_optimized.py --scope comparisons --clean --compact \
-  --cubical-root /absolute/path/to/cubical-0.9 --timeout 300 --heap 4096
+python3 check_optimized.py --scope comparisons --clean --compact --timeout 300 --heap 4096
 ```
 
-`--cubical-root` denotes a source tree containing `Cubical/` at the pinned
-commit above. The checker uses only the listed additional files from that tree
-and verifies each file's exact SHA-256 and size against
-`comparison-cubical-pins.json`. It does not trust a version string, Git metadata,
-or the tree's other source files, interfaces, or library configuration.
+The complete checkout includes all 33 additional Cubical files required by the comparison supplement. The checker looks first in the grid, Hopf-invariant-one and BS³ subsets, then in `bs3/supplements/lower-agda/cubical` and `stable-stems/vendor`. Those last two directories supply two and nine files respectively. Each selected file must match the SHA-256 and size recorded in [the pin manifest](comparison-cubical-pins.json). The manifest also pins the grid, shared-package and Cubical library configurations.
 
-The grid's vendor subset needs 33 additional Cubical files for this supplement.
-The checker first looks in the grid, HIO and BS³ vendor subsets; 22 currently
-exist in HIO/BS³ with the required hashes. The other 11 need `--cubical-root`.
-The option can be omitted if every required file is already available in those
-subsets. Missing files and any chosen file's hash mismatch stop staging before
-the compiler starts. The pin manifest also protects the native grid, shared-package and Cubical
-library configurations.
+For a partial checkout, pass `--cubical-root /absolute/path/to/cubical-0.9` to supply missing files from a tree containing `Cubical/` at the pinned commit above. The checker copies only the listed files from that tree. Missing inputs or a hash or size mismatch stop staging before the compiler starts.
 
 Every comparison run creates a temporary snapshot of the exact accepted grid
 scope under its run directory. The submitted positive modules and supplement
@@ -164,3 +152,18 @@ warm target, sum overlapping dependency checks as if they were independent, or
 interpret the last printed module as the unfinished module without checking
 its interface timestamp. These distinctions are essential when assessing the
 few-minute goal and the tradeoffs in memory, allocation and source size.
+
+## Measurements for the earlier proof changes
+
+The following paired checks cover the [consolidation](CONSOLIDATION.md) and [shared proofs](SHARED-PROOFS.md) already included in v0.3.0. The v0.4.0 update keeps these proof sources unchanged. Each row used prepared dependencies and invalidated the affected interfaces. The scopes overlap. Use each row with its own control. RSS is the largest process peak in the indicated check. Allocation is cumulative in decimal GB.
+
+| Agda scope | Before → after, s | Peak RSS, GiB | Allocation, GB |
+|---|---:|---:|---:|
+| Grid and supplements, four stages | 118.77 → 93.39 | 4.98 → 4.52 | 233.74 → 207.72 |
+| BS³ scalar targets and four consumers | 104.09 → 81.28 | 1.87 → 1.82 | 296.13 → 184.92 |
+| BS³ cap comparison and direct users, 41 modules | 440.73 → 387.67 | 2.31 → 2.23 | 1,184.27 → 1,005.20 |
+| Hopf invariant one, page sizes and rank estimate | 9.90 → 8.08 | 2.61 → 2.54 | 20.67 → 17.25 |
+
+The grid check rebuilt 109 modules before consolidation and 104 afterwards. The BS³ cap comparison alternated variants at each command. A separate run in blocks took 474.38 → 513.17 s, while allocation fell by about 15% in both trials. The HIO row uses the medians of three checks per variant. A separate check rebuilt all 498 modules affected by the grid and HIO changes through `SphericalDimensionClient` with no new warnings or foundations audit violations.
+
+For the later calculations, see the [degree eight and nine measurements](stable-stems/through-nine/PERFORMANCE.md) and [Taylor verification](taylor/README.md#verification-and-replay).

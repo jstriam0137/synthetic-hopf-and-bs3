@@ -1,8 +1,8 @@
 # Stable and unstable homotopy groups of spheres
 
-[Stable statements](client/StableStemsThroughSeven.agda) · [Unstable table](docs/unstable.md) · [Unstable statements](client/UnstableClient.agda) · [Source layout](docs/dependencies.md)
+[Degrees 0–7](client/StableStemsThroughSeven.agda) · [Degrees 8–9](through-nine/README.md) · [All unstable groups in this range](through-nine/UNSTABLE.md) · [Sphere spectrum](through-nine/src/SphereThroughNine.agda) · [Base layout](docs/dependencies.md)
 
-This development in safe Cubical Agda computes πₙ₊ₛ(Sⁿ) for n ≥ 1 and 0 ≤ s ≤ 7. The stable range starts at n = s + 2. In the statements below k counts further suspensions. Cubical's `π'Gr j` uses maps from Sʲ⁺¹.
+This development in safe Cubical Agda computes πₙ₊ₛ(Sⁿ) for n ≥ 1 and 0 ≤ s ≤ 9. The stable range starts at n = s + 2. In the statements below k counts further suspensions. Cubical's `π'Gr j` uses maps from Sʲ⁺¹.
 
 | s | Stable group | Coordinate | Declarations |
 |---|---|---|---|
@@ -14,6 +14,10 @@ This development in safe Cubical Agda computes πₙ₊ₛ(Sⁿ) for n ≥ 1 and
 | 5 | 0 | | `fifth-stem` |
 | 6 | ℤ/2 | ν² | `sixth-stem`, `sixth-stem-at-one` |
 | 7 | ℤ/240 | σ | `seventh-stem`, `seventh-stem-at-one` |
+| 8 | (ℤ/2)² | ν̄, ση | [`eighth-stem`](through-nine/src/EighthClassification.agda) |
+| 9 | (ℤ/2)³ | ν³, ση², μ | [`ninth-stem`, `classified`](through-nine/src/NineClassification.agda) |
+
+The last row uses any low Moore representative μ₃ to specify μ. The theorem `classified` gives the existence of an isomorphism under propositional truncation. The [Toda membership criterion](through-nine/src/MooreToda.agda) makes no such choice. See the [proof guide and Agda example](through-nine/README.md) for the comparison with multiplication by η.
 
 ## The marked generators
 
@@ -21,11 +25,13 @@ The third stem uses the [specified quaternionic projection](src/CayleyDicksonPoi
 
 Write h for the [BS³-induced octonionic projection](src/BS3OctonionicProjection.agda) S¹⁵ → S⁸. The [seventh-stem chart](client/MarkedSeventh.agda) sends 1 to σ = stabilize h. The tests [at 3](src/BS3AtThree.agda) and [at 5](src/BS3AtFive.agda) establish 80σ ≠ 0 and 48σ ≠ 0. Together with the two-primary calculation these prove that σ has order 240. The marking begins at Eh in π₁₆(S⁹) and persists through suspension. The [cofiber criterion](src/ProjectionConsequences.agda) characterizes the exponents for which a power of the unit extends over the cofiber. The earlier chart sending 1 to 225σ + ρ + z is retained in [SeventhStemClient](client/SeventhStemClient.agda) and the unstable client. See the [notation guide](../NOTATION.md) for the distinction.
 
-The [unstable client](client/UnstableClient.agda) gives the low-dimensional exceptions, vanishing in positive degrees below the diagonal, and selected suspension maps. For example, each map ℤ/30 → ℤ/60 → ℤ/120 in π₁₂(S⁵) → π₁₃(S⁶) → π₁₄(S⁷) sends 1 to 2.
+For degrees zero through seven the [unstable client](client/UnstableClient.agda) gives the low-dimensional exceptions, vanishing in positive degrees below the diagonal, and selected suspension maps. For example, each map ℤ/30 → ℤ/60 → ℤ/120 in π₁₂(S⁵) → π₁₃(S⁶) → π₁₄(S⁷) sends 1 to 2.
+
+The [later unstable calculations](through-nine/UNSTABLE.md) start with the low groups and follow their generators under suspension. For the last two suspension maps in the ninth stem, see [NineClassification.Coordinates](through-nine/src/NineClassification.agda).
 
 ## Reproduce the stem calculation
 
-Use Linux or WSL with the [pinned Agda runtime](../OPTIMIZATION.md) and a native Linux output directory. Set `AGDA_RUNTIME` to the directory containing `agda` and `data/`. From the repository root, choose unused output paths and run
+Use Linux or WSL with the [pinned Agda runtime](../TOOLCHAINS.md#cubical-agda) and a native Linux output directory. Set `AGDA_RUNTIME` to the directory containing `agda` and `data/`. From the repository root, choose unused output paths and run
 
 ```sh
 python3 -B stable-stems/tools/pack.py "$HOME/stable-stems-source.zip"
@@ -33,13 +39,25 @@ python3 -B stable-stems/tools/fast.py "$HOME/stable-stems-source.zip" \
   --runtime "$AGDA_RUNTIME" --output "$HOME/stable-stems-build"
 ```
 
-The first command verifies the selected files and recreates the source-only package. The second runs a cold build with up to seven concurrent Agda processes, each using one runtime capability. It checks every source and the actual dependency graph of the combined client. See [parallel settings and reproducibility](docs/dependencies.md) and [foundations](FOUNDATIONS.md). The build directory receives the log files, dependency graphs, audit and run status.
+These commands cover the base through degree seven. The first command verifies the selected files and recreates the source-only package. The second runs a cold build with up to seven concurrent Agda processes, each using one runtime capability. It checks every source and the actual dependency graph of the combined client. See [parallel settings and reproducibility](docs/dependencies.md) and [foundations](FOUNDATIONS.md). The build directory receives the log files, dependency graphs, audit and run status.
 
 The [recorded cold build](docs/cold-summary.json) checked all 3,074 modules from zero initial interfaces in 858.35 seconds. Peak sampled process-tree RSS was 13.20 GiB. The foundations audit passed. See the [shared proofs](../SHARED-PROOFS.md) and [marked low stems in Rocq](../bs3/supplements/rocq-stems/README.md).
+
+Use the same archive and build directory to check the eighth and ninth stems. The [extension](through-nine/src/NinthStemPackage.agda) imports the base. Its checker stages a private copy and rechecks every additional proof.
+
+~~~sh
+python3 -B stable-stems/through-nine/replay.py --runtime "$AGDA_RUNTIME" \
+  --package "$HOME/stable-stems-source.zip" --base "$HOME/stable-stems-build" \
+  --profile large-block --output "$HOME/stems-nine-build"
+~~~
+
+The [extension check](through-nine/receipt.json) rebuilt 269 modules in 232.62 s over the cached base. See [measurements and scope](through-nine/PERFORMANCE.md). The [Taylor proof](../taylor/README.md) has its own build. Keep their import roots separate because the two developments use different modules named `SquareOrder`.
 
 [Notices](NOTICE.md) · [License](LICENSE) · [Module provenance](provenance.json) · [Changes from the marked package](integration.json)
 
 ## Check a local edit
+
+For changes in `through-nine/src`, follow the [extension recheck instructions](through-nine/README.md#recheck-a-local-edit). The commands below concern the pinned base.
 
 After a verified cold build, edit an existing proof in this repository. Run the following from the repository root with a fresh output directory on Linux or WSL.
 
@@ -50,7 +68,7 @@ python3 -B stable-stems/tools/recheck.py --base "$HOME/stable-stems-build" \
 
 By default the [incremental checker](tools/recheck.py) finds changed sources and the stem clients that depend on them. To check a narrower selection, append one or more module names such as `MarkedSeventh`. The output receipt lists any affected clients or edited modules outside that selection. See [the scope of incremental checks](docs/dependencies.md).
 
-## Checked entry points
+## Base entry points
 
 * [LowerStemClient](client/LowerStemClient.agda)
 * [QuaternionicCellClient](client/QuaternionicCellClient.agda)

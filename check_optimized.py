@@ -122,8 +122,10 @@ def stage_comparisons(repo, source, destination, cubical_root, clean, shared):
             for path in sorted(root.rglob('*.agdai')):
                 copy_file(path, prefix + str(path.relative_to(root)), 'core-interface')
 
+    # Reuse the repository's Cubical subsets. Only the pinned files are copied.
     candidates = [source / 'dependencies/cubical',
-                  repo / 'grid/hopf-invariant-one/cubical', repo / 'bs3/agda/cubical']
+                  repo / 'grid/hopf-invariant-one/cubical', repo / 'bs3/agda/cubical',
+                  repo / 'bs3/supplements/lower-agda/cubical', repo / 'stable-stems/vendor']
     if cubical_root is not None:
         candidates.append(cubical_root.resolve(strict=True))
     missing = []

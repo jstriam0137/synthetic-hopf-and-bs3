@@ -1,17 +1,19 @@
-# Synthetic Hopf fibrations and the first seven stable stems
+# Synthetic Hopf fibrations and the stable stems through degree nine
 
-The [Cubical Agda development](stable-stems/README.md) computes πₙ₊ₛ(Sⁿ) for n ≥ 1 and 0 ≤ s ≤ 7. The [Rocq supplement to BS³](bs3/supplements/rocq-stems/README.md) independently computes the first and second stable stems and identifies the images of their generators.
+The [Cubical Agda proofs](stable-stems/README.md) compute the groups πₙ₊ₛ(Sⁿ) for n ≥ 1 and 0 ≤ s ≤ 9. The [table of groups](stable-stems/through-nine/UNSTABLE.md) includes the unstable values. The [sphere spectrum through degree nine](stable-stems/through-nine/src/SphereThroughNine.agda) places all ten stable groups in a single truncated Ω-spectrum.
 
-| Stem s | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
-|---|---|---|---|---|---|---|---|---|
-| Stable group | ℤ | ℤ/2 | ℤ/2 | ℤ/24 | 0 | 0 | ℤ/2 | ℤ/240 |
-| Marking | degree | η | η² | ν | — | — | ν² | σ |
+| Stem s | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Stable group | ℤ | ℤ/2 | ℤ/2 | ℤ/24 | 0 | 0 | ℤ/2 | ℤ/240 | (ℤ/2)² | (ℤ/2)³ |
+| Generators | degree | η | η² | ν | — | — | ν² | σ | ν̄, ση | ν³, ση², μ |
 
-The stable range here begins at n = s + 2. The markings specify the images of 1 under the group isomorphisms. In degree seven, σ is the stabilization of the octonionic projection S¹⁵ → S⁸ obtained from BS³.
+The stable range starts at n = s + 2. In [degrees zero through seven](stable-stems/client/StableStemsThroughSeven.agda), σ comes from the octonionic projection S¹⁵ → S⁸ constructed from BS³. The [Rocq supplement to BS³](bs3/supplements/rocq-stems/README.md) independently computes the first two stable stems with their marked generators.
 
-* [Stable statements in Agda](stable-stems/client/StableStemsThroughSeven.agda) and [theorems in Rocq](bs3/supplements/rocq-stems/LowStems.v) give the group calculations and marked classes.
-* [Unstable table](stable-stems/docs/unstable.md) lists the exceptions to the stable values and links to the [unstable statements](stable-stems/client/UnstableClient.agda).
-* [Notation and proof guide](NOTATION.md) explains the indexing conventions, the two seventh-stem coordinates and the proof modules. For changes to imports see [consolidation](CONSOLIDATION.md) and [shared proofs](SHARED-PROOFS.md).
+In [degree eight](stable-stems/through-nine/src/EighthClassification.agda), ν̄ is the unique member of ⟨ν, η, ν⟩. In [degree nine](stable-stems/through-nine/README.md), any low Moore representative μ₃ gives μ = E⁸μ₃ and a marked isomorphism. The existence of such a representative is proved under propositional truncation. The [Toda bracket ⟨η, 2, 8σ₂⟩](stable-stems/through-nine/src/MooreToda.agda) consists of all four indecomposable classes. This description is independent of the choice of μ₃.
+
+## Equational theories on spheres
+
+[Taylor’s theorem](taylor/README.md) concerns all systems of finitary equations, including infinite families. If the equations hold up to homotopy on Sⁿ with n outside {0, 1, 3, 7}, then they admit a two-element model in which each operation is a projection or the same constant. The [Agda theorem](taylor/SphereLaws.agda) constructs this model from the sphere operations.
 
 ## Hopf fibrations
 
@@ -28,6 +30,7 @@ In the uniform construction the family has specified polar fibre equivalences an
 
 ## Explore the proofs
 
+- [Notation and proof guide](NOTATION.md) explains the sphere indices, the two seventh-stem coordinates and the Toda brackets. See [consolidation](CONSOLIDATION.md) and [shared proofs](SHARED-PROOFS.md) for changes to earlier imports.
 - [Read the manuscripts](manuscripts/README.md) gives the two short research articles, their LaTeX sources and the extended technical exposition.
 - [Finite-grid constructions and supplements](grid/README.md) gives the endpoints, producer traces, and checked cohomological, projective and comparison results.
 - [BS³, the projective towers and octonionic Hopf projection](bs3/README.md) links directly to the public Rocq and Cubical clients and the build commands.
@@ -37,7 +40,7 @@ In the uniform construction the family has specified polar fibre equivalences an
 
 ## Verification and reuse
 
-For the stems, follow the [Agda build instructions](stable-stems/README.md#reproduce-the-stem-calculation) or the [Rocq replay instructions](bs3/supplements/rocq-stems/README.md#replay). The [Agda cold build](stable-stems/docs/cold-summary.json) and the [Rocq kernel checks](bs3/supplements/rocq-stems/receipt.json) record the sources and the scope of each run.
+Start with the [Agda build instructions](stable-stems/README.md#reproduce-the-stem-calculation), [Taylor replay](taylor/README.md#verification-and-replay) or [Rocq replay](bs3/supplements/rocq-stems/README.md#replay). The verification records distinguish the [cold stem base](stable-stems/docs/cold-summary.json) from the [extension through degree nine](stable-stems/through-nine/receipt.json) and [Taylor check](taylor/receipt.json), which reused checked dependencies. See also the [Rocq kernel checks](bs3/supplements/rocq-stems/receipt.json).
 
 The [optimization guide](OPTIMIZATION.md) covers the earlier grid, delooping and Hopf-invariant-one developments. The [toolchain notes](TOOLCHAINS.md), [earlier release notes](RELEASE-NOTES.md) and [asset hashes](SHA256SUMS) describe those archived inputs. Some archived manuscripts and verification records preserve relative links into their original source trees. Use the guides above to navigate the current sources.
 
