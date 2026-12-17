@@ -110,11 +110,15 @@ private
         ∙ C.period (fst stabilize x))) ∙ rUnitℤ· A (pos 2)
 
 abstract
+  -- Doubled classes at the prime two desuspend at least once.
+  reaches-four : (x : fst A) → isInIm J.E (pos 2 ℤ[ A ]· (pos 63 ℤ[ A ]· x))
+  reaches-four x = lift-four _ (power x)
+
   reaches-three : (x : fst A) → isInIm E² (pos 252 ℤ[ A ]· x)
   reaches-three x = T.rec T.squash₁ (λ { (v , t) → T.map
     (λ { (u , e) → u , cong (fst J.E) e ∙ homPresℤ· J.E v (pos 2)
       ∙ cong (pos 2 ℤ[ A ]·_) (t ∙ sym (multiply A x 2 63))
-      ∙ sym (multiply A x 2 126) }) (lift-three v) }) (lift-four _ (power x))
+      ∙ sym (multiply A x 2 126) }) (lift-three v) }) (reaches-four x)
 
   five : (x : fst A) → Period 504 A x
   five x = T.rec (U.is-set _ _) (λ { (u , t) →

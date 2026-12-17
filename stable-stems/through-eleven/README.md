@@ -39,6 +39,9 @@ module B = H.UnstableEleven
 stem-ten    = H.Ten.stable 0
 stem-eleven = H.Eleven.Stable.cyclic 0
 low-three   = A.thirteen-three
+fourteen    = B.fourteen-three
+fifteen     = B.fifteen-four
+hopf-image  = H.UnstableTwelve.fourteen-two
 critical    = B.Critical.coordinates
 ~~~
 

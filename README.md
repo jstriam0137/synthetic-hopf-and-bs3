@@ -1,6 +1,8 @@
 # Synthetic Hopf fibrations and the stable stems through degree eleven
 
-The [Cubical Agda proofs](stable-stems/README.md) compute the first twelve stable homotopy groups of spheres in a single [truncated sphere spectrum](stable-stems/through-eleven/src/SphereThroughEleven.agda). The unstable tables cover [degrees 0 through 9](stable-stems/through-nine/UNSTABLE.md) and [degrees 10 and 11](stable-stems/through-eleven/UNSTABLE.md). For n ≥ 1 and 0 ≤ s ≤ 11 the only partial entries for πₙ₊ₛ(Sⁿ) are π₁₄(S³) and π₁₅(S⁴).
+The [Cubical Agda proofs](stable-stems/README.md) compute the first twelve stable homotopy groups of spheres in a single [truncated sphere spectrum](stable-stems/through-eleven/src/SphereThroughEleven.agda). The unstable tables cover [degrees 0 through 9](stable-stems/through-nine/UNSTABLE.md) and [degrees 10 and 11](stable-stems/through-eleven/UNSTABLE.md). Together they give **πₙ₊ₛ(Sⁿ) for every n ≥ 1 and 0 ≤ s ≤ 11**. The [calculation on S³ and S⁴](stable-stems/through-eleven/UNSTABLE.md#the-low-spheres) also gives π₁₄(S²) by the complex Hopf fibration.
+
+[Summary.agda](Summary.agda) states the four H-space constructions, the H-space classification of spheres, the delooping of S³, the octonionic fibration and the group calculations using only Cubical library imports. [Verification.agda](Verification.agda) supplies the proofs. See [how to check both files](SUMMARY.md).
 
 | Stem s | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|

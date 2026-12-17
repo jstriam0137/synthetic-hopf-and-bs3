@@ -18,6 +18,8 @@ import ElevenComplete
 import ElevenAtTwo as E
 import CriticalTwelve
 import ThirteenThree
+import ElevenUnstable
+import ElevenIntegral
 import ElevenFive
 import SixthSplitting
 
@@ -49,6 +51,8 @@ module UnstableTen where
       (GroupEquivDirProd idGroupEquiv e) NextTargets.fourteen-four) thirteen-three
 
 module UnstableEleven where
+  open ElevenUnstable public using (fourteen-three; fifteen-four)
+
   module Five where
     open ElevenFive public
   module Six where
@@ -113,3 +117,8 @@ module UnstableEleven where
 
     twenty-three-twelve : T.∥ GroupEquiv Critical.Factors (π'Gr 22 (S₊∙ 12)) ∥₁
     twenty-three-twelve = Critical.classified
+
+-- The first consequence on the following diagonal.
+module UnstableTwelve where
+  fourteen-two : T.∥ GroupEquiv ElevenIntegral.Three (π'Gr 13 (S₊∙ 2)) ∥₁
+  fourteen-two = T.map (λ e → compGroupEquiv e (hopf 11)) UnstableEleven.fourteen-three

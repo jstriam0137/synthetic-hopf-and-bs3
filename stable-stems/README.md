@@ -2,7 +2,7 @@
 
 [Degrees 0–7](client/StableStemsThroughSeven.agda) · [Degrees 8–9](through-nine/README.md) · [Degrees 10–11](through-eleven/README.md) · [Unstable groups 0–9](through-nine/UNSTABLE.md) · [Unstable groups 10–11](through-eleven/UNSTABLE.md) · [Sphere spectrum](through-eleven/src/SphereThroughEleven.agda) · [Base layout](docs/dependencies.md)
 
-This development in safe Cubical Agda computes πₙ₊ₛ(Sⁿ) for n ≥ 1 and 0 ≤ s ≤ 10. For s = 11 it gives the stable group, most unstable groups and [partial calculations](through-eleven/UNSTABLE.md) in the remaining cases. The stable range starts at n = s + 2. In the statements below k counts further suspensions. Cubical's `π'Gr j` uses maps from Sʲ⁺¹.
+This development in safe Cubical Agda computes πₙ₊ₛ(Sⁿ) for n ≥ 1 and 0 ≤ s ≤ 11. The [low spheres](through-eleven/UNSTABLE.md#the-low-spheres) also give π₁₄(S²) on the next diagonal. The stable range starts at n = s + 2. In the statements below k counts further suspensions. Cubical's `π'Gr j` uses maps from Sʲ⁺¹.
 
 | s | Stable group | Coordinate | Declarations |
 |---|---|---|---|

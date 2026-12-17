@@ -274,3 +274,16 @@ giving B₅ ≃ C₂² × C₅₀₄ and B₆ ≃ C₄ × C₅₀₄.
 * [`MultipleLift`](src/MultipleLift.agda) composes lifting properties of homomorphisms F. Given m·y = F(x), one seeks t with F(t) = y and m·t = x. [`PrimeTransfer`](src/PrimeTransfer.agda) uses this to compare torsion subgroups.
 * [`JointImage`](src/FourJoint.agda#L5) counts simultaneous values of homomorphisms. [`CyclicStabilization`](src/CyclicStabilization.agda) combines cyclic kernel bounds with lifts of stable charts.
 * [`EvenHopfSplitting`](src/EvenHopfSplitting.agda) abstracts the splitting by half an even invariant and a suspension coordinate used in [`CriticalTwelve`](src/CriticalTwelve.agda).
+
+## The extension on the three-sphere
+
+Write B = π₁₄(S³), and let f = E¹⁰ land in π₂₄(S¹³). Choose a stable 2-primary generator d as in the eleventh-stem calculation. The restriction of f to B[8] gives a split exact sequence
+
+~~~text
+0 → C₂ × C₂ → B[8] → ⟨2d⟩ → 0.
+~~~
+
+1. **Kernel.** [PrimaryAtEight](src/PrimaryAtEight.agda) extends the calculation of the kernel on involutions to all elements of 2-power order. The kernel consists of values of the [Whitehead construction](src/PrimaryImage.agda) on π₁₄(S⁶). [ThirdAxes](src/ThirdAxes.agda) uses ε₆ and a class v with E³v = η₉σ₁₀. Their images span the kernel. The James invariant with values in π₁₄(S⁵) separates the four sums.
+2. **Image.** On π₁₆(S⁵) a different [James invariant](src/FourthJamesLive.agda) vanishes on suspensions from S⁴ and takes equal values on classes with equal stabilization. It detects some 63-fold multiple. Such multiples stabilize into the subgroup killed by eight. If d lifted from B, all these stable values would be represented by suspensions from S⁴, a [contradiction](src/ThirdObstruction.agda). Every odd residue modulo eight is a unit. [StableParity](src/StableParity.agda) therefore gives a half modulo four for each image residue.
+3. **Section.** [ElevenLowLift](src/ElevenLowLift.agda) lifts 126 times any stable class to B[8]. Taking 3d gives 378d = 2d. If l is this lift, then 4l is in the kernel. Its James invariant in π₁₄(S⁵) vanishes since this target has exponent two. Detection on the kernel gives 4l = 0, and 2d has order four. [ThirdSection](src/ThirdSection.agda) constructs the section.
+4. **Assembly.** [ProductLift](src/ProductLift.agda) gives the product chart by adding the section and the kernel map. [ElevenIntegral](src/ElevenIntegral.agda) proves that 168 annihilates B and combines the chart with the factors of orders three and seven. [ElevenUnstable](src/ElevenUnstable.agda) eliminates the choices into the truncated classification. The [low-sphere table](UNSTABLE.md#the-low-spheres) lists the consequences of the two Hopf fibrations.

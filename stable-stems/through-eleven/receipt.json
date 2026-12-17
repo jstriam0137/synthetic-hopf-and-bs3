@@ -9,16 +9,16 @@
     "-A32M"
   ],
   "cached": {
-    "elapsed_seconds": 23.234,
-    "cpu_seconds": 23.279,
-    "peak_rss_kib": 10501384,
-    "allocated_bytes": 58923809720,
-    "dependency_nodes": 3699,
+    "elapsed_seconds": 25.365,
+    "cpu_seconds": 25.411,
+    "peak_rss_kib": 10372228,
+    "allocated_bytes": 59148504856,
+    "dependency_nodes": 3709,
     "fresh_proof_modules": 0,
     "local_warnings": []
   },
-  "interface_bytes": 75570103,
-  "source_lines": 51715,
+  "interface_bytes": 77323861,
+  "source_lines": 52711,
   "audit_violations": [],
   "modules": {
     "ActionCancellation": {
@@ -364,7 +364,7 @@
     "ElevenFive": {
       "sha256": "6841bc9bd95efbb9f7680c6f689deee53bcf6b1491ab1c5e1388fff3b5661c5e",
       "lines": 75,
-      "interface_bytes": 93689
+      "interface_bytes": 93737
     },
     "ElevenGenerator": {
       "sha256": "8ea654bd941af9888d5e7c96314ada7e60c46c09fc7b1d7b05587cf18fefa351",
@@ -376,10 +376,20 @@
       "lines": 256,
       "interface_bytes": 584737
     },
+    "ElevenIntegral": {
+      "sha256": "7867cf672f7eec8e02d7228384705e52b021ae514d32dc3e6338e4ec341d59af",
+      "lines": 76,
+      "interface_bytes": 125900
+    },
     "ElevenLowExponent": {
-      "sha256": "1ec2480496f5d63a8dfa576e5f837ed5043bf372637fb56bdb5f954f14e20e14",
-      "lines": 148,
-      "interface_bytes": 241279
+      "sha256": "cd884a6d6ab4d5c42ba091253a6188f7890185eea0051d7182a7b4090e3176e7",
+      "lines": 152,
+      "interface_bytes": 241430
+    },
+    "ElevenLowLift": {
+      "sha256": "d2c4a8d98bdd2a6ba2f13cee1f4f10280b688749ce812addaa210f979eb82f2c",
+      "lines": 84,
+      "interface_bytes": 163822
     },
     "ElevenLower": {
       "sha256": "fe292f6379f0a4e4cb20a4df2b89bfe427b2916e51487b79aabba36aa901d3b0",
@@ -445,6 +455,11 @@
       "sha256": "5cf659c6b02cb7e7d8ea9d0a262562a98e631b50f9fb7305115ca57b676bc8e5",
       "lines": 156,
       "interface_bytes": 263714
+    },
+    "ElevenUnstable": {
+      "sha256": "8cb4ea27535359d9eef04cb50627c89ecf951928c14a0aaac756b1576bab03ce",
+      "lines": 58,
+      "interface_bytes": 177638
     },
     "EleventhCubic": {
       "sha256": "0c8afffad637d4f7d6f62d5cf1eac597fc9db27ef8b267e633378376381599d5",
@@ -686,6 +701,11 @@
       "lines": 110,
       "interface_bytes": 124080
     },
+    "FourthJamesLive": {
+      "sha256": "2384ce8731e2f7ea86139bef080f1eded1c735136b3730eb7b89b64041fbde30",
+      "lines": 167,
+      "interface_bytes": 232000
+    },
     "FourthTest": {
       "sha256": "245999603950dfc468c252ac38f8f9b4545c88a4e5bd2dabc79aa3425249cd30",
       "lines": 106,
@@ -697,9 +717,9 @@
       "interface_bytes": 129725
     },
     "HigherStems": {
-      "sha256": "3ed3d3998198983c3014a1c7adcabfdfc0f20da32f94b09beb4bb7f094f50115",
-      "lines": 115,
-      "interface_bytes": 599015
+      "sha256": "2bec90a61fd22e158d11a35a46413fbbee0a05b827c09f38a2351ebdcb123c4b",
+      "lines": 124,
+      "interface_bytes": 608564
     },
     "HopfAction": {
       "sha256": "726e06936c467e59fc215e29ac7e1bb69def6a5c9bbb5506b86ba018c181bdab",
@@ -1056,6 +1076,11 @@
       "lines": 224,
       "interface_bytes": 313831
     },
+    "PrimaryAtEight": {
+      "sha256": "c1629ee36337111b0cfc793db70559ad9da5cbee83ab3960fa1edd16445874b5",
+      "lines": 171,
+      "interface_bytes": 278175
+    },
     "PrimaryBoundary": {
       "sha256": "b0cdc0f38d521ec6e36c232ec3061371ad46d98f92a4a6f56dab24c31b916323",
       "lines": 115,
@@ -1115,6 +1140,11 @@
       "sha256": "d00a475d009f7e63b3cf901b07ec0a09344166e3b337697028bc09a75af32b9c",
       "lines": 69,
       "interface_bytes": 99886
+    },
+    "ProductLift": {
+      "sha256": "edcbafd291ef4f3673c69f1fb4d7fd951557b958ae510f58a65b2b276ed3eaa9",
+      "lines": 54,
+      "interface_bytes": 67780
     },
     "QuaternionicAction": {
       "sha256": "f4e0ec96a5fec97f97d1bac5ba6f7732ff3ceacd47731c8a47548535f6031c47",
@@ -1389,7 +1419,7 @@
     "SixthSplitting": {
       "sha256": "112c48f248816a5d1ad37148377d1470e01349618371d6f865970870b14a89e3",
       "lines": 116,
-      "interface_bytes": 133184
+      "interface_bytes": 133183
     },
     "SixthSquare": {
       "sha256": "dbd00cb3411a0210062a2c56ec5177778b1f34457347838165459e690d9855bc",
@@ -1455,6 +1485,11 @@
       "sha256": "30c65a2d2fab5eaaf20be7f7ce37940f1f9d978aaf8123d41fee9873b23aee97",
       "lines": 168,
       "interface_bytes": 264822
+    },
+    "StableParity": {
+      "sha256": "7eb5f4d1889da2d8bd34c96ab3a301a3f7b115f64c72eb0ddd4a77d1124db044",
+      "lines": 80,
+      "interface_bytes": 130594
     },
     "StableThird": {
       "sha256": "7075470062044900721fe7ddc8a60356035807ab22fc345ef9b5bd6a72804d92",
@@ -1586,6 +1621,11 @@
       "lines": 103,
       "interface_bytes": 155011
     },
+    "ThirdAxes": {
+      "sha256": "e34168e52b8f9f0eccc7ca2c11161d74f31eb9ceb6155ccc5b551a5ce16112c5",
+      "lines": 115,
+      "interface_bytes": 223940
+    },
     "ThirdCellTest": {
       "sha256": "ce1b618c86651e69063d1acf72f9982a3e8551936f93ce73b33b0131e5a431fd",
       "lines": 147,
@@ -1626,6 +1666,11 @@
       "lines": 149,
       "interface_bytes": 293686
     },
+    "ThirdObstruction": {
+      "sha256": "960cdbcd30229ce768fba86aff311188623c757ee97b823f82446ae7bfbff36c",
+      "lines": 65,
+      "interface_bytes": 124733
+    },
     "ThirdPrimitive": {
       "sha256": "3bea5fab4addeae71c1a1efa49d4067ce826d38713f3465e88dc35d18246603d",
       "lines": 76,
@@ -1635,6 +1680,11 @@
       "sha256": "461899e849fc21b29ba843adb47db2e12ec7ca7afed4472bf04a481bc3960de8",
       "lines": 113,
       "interface_bytes": 155893
+    },
+    "ThirdSection": {
+      "sha256": "b2fe623915b523a3bc384aabcc568f8bbd50fb2fe60b378afde24b75d8d77bf3",
+      "lines": 113,
+      "interface_bytes": 219429
     },
     "ThirdShuffle": {
       "sha256": "f31939d4bdbf71c2ee6167bed03f16e78a6185d9c3d3418fd3df610a8277aa78",
@@ -1944,12 +1994,12 @@
   },
   "base_inventory_sha256": "2222472f91a24546e5aff1272c71321fa4f9b18ccfc073da5420a95fd9ebad49",
   "fresh_over_through_nine": {
-    "elapsed_seconds": 216.736,
-    "cpu_seconds": 217.025,
-    "peak_rss_kib": 12502008,
-    "allocated_bytes": 692092781816,
-    "dependency_nodes": 3699,
-    "fresh_proof_modules": 384,
+    "elapsed_seconds": 214.328,
+    "cpu_seconds": 214.57,
+    "peak_rss_kib": 12568800,
+    "allocated_bytes": 698818090744,
+    "dependency_nodes": 3709,
+    "fresh_proof_modules": 394,
     "local_warnings": []
   }
 }
