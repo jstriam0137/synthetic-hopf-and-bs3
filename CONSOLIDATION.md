@@ -40,3 +40,7 @@ For imports under `StemSeven`, the following names replace the numbered checkpoi
 ## Degrees eight and nine
 
 The [additional stem package](stable-stems/through-nine/README.md) has one import root. The [migration table](stable-stems/through-nine/README.md#moving-from-the-earlier-ninth-stem-package) maps earlier helper modules into the current proof files. The [unstable table](stable-stems/through-nine/UNSTABLE.md) includes the two additional columns.
+
+## Degrees ten and eleven
+
+The [entry point](stable-stems/through-eleven/src/HigherStems.agda) separates the stable charts, unstable charts and spectrum. Private lemmas used by a single proof live in named submodules of that proof. Shared arguments such as [Toda reversal](stable-stems/through-eleven/src/TodaReversal.agda) and the [splitting by an even Hopf invariant](stable-stems/through-eleven/src/EvenHopfSplitting.agda) remain independently importable. The [proof guide](stable-stems/through-eleven/PROOFS.md) links to the files containing the constructions.

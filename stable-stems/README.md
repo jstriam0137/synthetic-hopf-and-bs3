@@ -1,8 +1,8 @@
 # Stable and unstable homotopy groups of spheres
 
-[Degrees 0–7](client/StableStemsThroughSeven.agda) · [Degrees 8–9](through-nine/README.md) · [All unstable groups in this range](through-nine/UNSTABLE.md) · [Sphere spectrum](through-nine/src/SphereThroughNine.agda) · [Base layout](docs/dependencies.md)
+[Degrees 0–7](client/StableStemsThroughSeven.agda) · [Degrees 8–9](through-nine/README.md) · [Degrees 10–11](through-eleven/README.md) · [Unstable groups 0–9](through-nine/UNSTABLE.md) · [Unstable groups 10–11](through-eleven/UNSTABLE.md) · [Sphere spectrum](through-eleven/src/SphereThroughEleven.agda) · [Base layout](docs/dependencies.md)
 
-This development in safe Cubical Agda computes πₙ₊ₛ(Sⁿ) for n ≥ 1 and 0 ≤ s ≤ 9. The stable range starts at n = s + 2. In the statements below k counts further suspensions. Cubical's `π'Gr j` uses maps from Sʲ⁺¹.
+This development in safe Cubical Agda computes πₙ₊ₛ(Sⁿ) for n ≥ 1 and 0 ≤ s ≤ 10. For s = 11 it gives the stable group, most unstable groups and [partial calculations](through-eleven/UNSTABLE.md) in the remaining cases. The stable range starts at n = s + 2. In the statements below k counts further suspensions. Cubical's `π'Gr j` uses maps from Sʲ⁺¹.
 
 | s | Stable group | Coordinate | Declarations |
 |---|---|---|---|
@@ -16,8 +16,12 @@ This development in safe Cubical Agda computes πₙ₊ₛ(Sⁿ) for n ≥ 1 and
 | 7 | ℤ/240 | σ | `seventh-stem`, `seventh-stem-at-one` |
 | 8 | (ℤ/2)² | ν̄, ση | [`eighth-stem`](through-nine/src/EighthClassification.agda) |
 | 9 | (ℤ/2)³ | ν³, ση², μ | [`ninth-stem`, `classified`](through-nine/src/NineClassification.agda) |
+| 10 | ℤ/6 | μη + β₁ | [`stable`](through-eleven/src/TenthComplete.agda) |
+| 11 | ℤ/504 | d + E⁸x(w) + t | [`Stable.marked`, `Stable.cyclic`](through-eleven/src/ElevenComplete.agda) |
 
-The last row uses any low Moore representative μ₃ to specify μ. The theorem `classified` gives the existence of an isomorphism under propositional truncation. The [Toda membership criterion](through-nine/src/MooreToda.agda) makes no such choice. See the [proof guide and Agda example](through-nine/README.md) for the comparison with multiplication by η.
+The ninth stem uses any low Moore representative μ₃ to specify μ. The theorem `classified` gives the existence of an isomorphism under propositional truncation. The [Toda membership criterion](through-nine/src/MooreToda.agda) makes no such choice. See the [proof guide and Agda example](through-nine/README.md) for the comparison with multiplication by η.
+
+In degree ten the marked equivalence is independent of the Moore representative. In degree eleven `marked` accepts a member d of ⟨225σ, 16, 9ν⟩ and a corrected lift w. The class t is the projective obstruction at seven. The theorem `cyclic` gives the truncated equivalence. See the [generator coordinates](through-eleven/README.md#the-generators) and [proofs](through-eleven/PROOFS.md).
 
 ## The marked generators
 
@@ -27,7 +31,7 @@ Write h for the [BS³-induced octonionic projection](src/BS3OctonionicProjection
 
 For degrees zero through seven the [unstable client](client/UnstableClient.agda) gives the low-dimensional exceptions, vanishing in positive degrees below the diagonal, and selected suspension maps. For example, each map ℤ/30 → ℤ/60 → ℤ/120 in π₁₂(S⁵) → π₁₃(S⁶) → π₁₄(S⁷) sends 1 to 2.
 
-The [later unstable calculations](through-nine/UNSTABLE.md) start with the low groups and follow their generators under suspension. For the last two suspension maps in the ninth stem, see [NineClassification.Coordinates](through-nine/src/NineClassification.agda).
+The [unstable calculations in degrees eight and nine](through-nine/UNSTABLE.md) start with the low groups and follow their generators under suspension. For the last two suspension maps in the ninth stem, see [NineClassification.Coordinates](through-nine/src/NineClassification.agda).
 
 ## Reproduce the stem calculation
 
@@ -53,11 +57,21 @@ python3 -B stable-stems/through-nine/replay.py --runtime "$AGDA_RUNTIME" \
 
 The [extension check](through-nine/receipt.json) rebuilt 269 modules in 232.62 s over the cached base. See [measurements and scope](through-nine/PERFORMANCE.md). The [Taylor proof](../taylor/README.md) has its own build. Keep their import roots separate because the two developments use different modules named `SquareOrder`.
 
+To check degrees ten and eleven, pass the verified output of the preceding command as the new base.
+
+~~~sh
+python3 -B stable-stems/through-eleven/replay.py --runtime "$AGDA_RUNTIME" \
+  --package "$HOME/stable-stems-source.zip" --base "$HOME/stems-nine-build" \
+  --output "$HOME/stems-eleven-build"
+~~~
+
+The [combined client](through-eleven/src/HigherStems.agda) includes both diagonals. The [receipt](through-eleven/receipt.json) and [performance report](through-eleven/PERFORMANCE.md) cover the extension over the cached through-nine build.
+
 [Notices](NOTICE.md) · [License](LICENSE) · [Module provenance](provenance.json) · [Changes from the marked package](integration.json)
 
 ## Check a local edit
 
-For changes in `through-nine/src`, follow the [extension recheck instructions](through-nine/README.md#recheck-a-local-edit). The commands below concern the pinned base.
+For changes in `through-eleven/src` see the [degree 10–11 replay](through-eleven/README.md#replay). For changes in `through-nine/src`, follow the [extension recheck instructions](through-nine/README.md#recheck-a-local-edit). The commands below concern the pinned base.
 
 After a verified cold build, edit an existing proof in this repository. Run the following from the repository root with a fresh output directory on Linux or WSL.
 

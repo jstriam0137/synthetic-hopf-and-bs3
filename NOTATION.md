@@ -1,6 +1,6 @@
 # Notation and proof guide
 
-Start with [the statements through degree seven](stable-stems/client/StableStemsThroughSeven.agda) or [the table through degree nine](stable-stems/through-nine/UNSTABLE.md). For the first two stems, compare [the Rocq statements](bs3/supplements/rocq-stems/LowStems.v). Each development fixes its own sphere coordinates.
+Start with [the statements through degree seven](stable-stems/client/StableStemsThroughSeven.agda) and the tables [through degree nine](stable-stems/through-nine/UNSTABLE.md) and [for degrees ten and eleven](stable-stems/through-eleven/UNSTABLE.md). For the first two stems, compare [the Rocq statements](bs3/supplements/rocq-stems/LowStems.v). Each development fixes its own sphere coordinates.
 
 ## Degrees and generators
 
@@ -27,11 +27,15 @@ Write E for suspension. Starting with the complex Hopf map η₂ ∶ S³ → S²
 
 In [Projection](stable-stems/src/StemSeven/Projection.agda), `A`, `G` and `D₇` are π₁₅(S⁸), π₁₆(S⁹) and π₁₄(S⁷). The [comparison](stable-stems/src/StemSeven/Stable.agda) `bridge` identifies `G` with the spectrum group `K`. In [JamesFibre](stable-stems/src/StemSeven/JamesFibre.agda), `q` of type `Map` is a pointed map S⁷ → S⁴ and `Chart q` asserts a mere pointed equivalence of its fibre with S³.
 
-### The two Toda brackets
+### Toda brackets and primary coordinates
 
 In [stem eight](stable-stems/through-nine/src/EighthClassification.agda), ν̄ denotes the single element of ⟨ν, η, ν⟩ and ση denotes composition with η on the right. The coordinates on the first stable sphere S¹⁰ are ordered (ν̄, ση). The [product calculation](stable-stems/through-nine/src/NineProducts.agda) gives ε = ν̄ + ση and identifies ν̄η with ν³.
 
 In [stem nine](stable-stems/through-nine/src/NineClassification.agda), μ denotes E⁸μ₃ for a low Moore representative μ₃. The ordered basis on S¹¹ is (ν³, ση², μ). Write σ₂ = 225σ for the 2-primary component of σ in ℤ/240. Then 8σ₂ = 120σ. The [bracket](stable-stems/through-nine/src/MooreToda.agda) ⟨η, 2, 8σ₂⟩ is the coset of μ modulo the span of ν³ and ση². The theorem `indecomposables` characterizes the same coset without choosing μ₃.
+
+In [stem ten](stable-stems/through-eleven/src/TenthComplete.agda), β₁ is the unique value of ⟨16ν, 16ν, 16ν⟩. The coordinate of μη is 3 and that of β₁ is 4 modulo 6. In the [spectrum](stable-stems/through-eleven/src/SphereThroughEleven.agda), right multiplication by η sends (i,j,k) in the ninth-stem basis to 3k modulo 6.
+
+In [stem eleven](stable-stems/through-eleven/src/ElevenCoordinates.agda), d ∈ ⟨225σ, 16, 9ν⟩, x(w) ∈ π₁₆(S⁵) has order nine, and t has order seven. The images of 441, 280 and 288 modulo 504 are d, E⁸x(w) and t respectively. Their sum is the image of 1. The equality 4d = μη² holds for every d.
 
 ## Reading the 41 Run modules
 

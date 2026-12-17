@@ -1,15 +1,17 @@
-# Synthetic Hopf fibrations and the stable stems through degree nine
+# Synthetic Hopf fibrations and the stable stems through degree eleven
 
-The [Cubical Agda proofs](stable-stems/README.md) compute the groups πₙ₊ₛ(Sⁿ) for n ≥ 1 and 0 ≤ s ≤ 9. The [table of groups](stable-stems/through-nine/UNSTABLE.md) includes the unstable values. The [sphere spectrum through degree nine](stable-stems/through-nine/src/SphereThroughNine.agda) places all ten stable groups in a single truncated Ω-spectrum.
+The [Cubical Agda proofs](stable-stems/README.md) compute the first twelve stable homotopy groups of spheres in a single [truncated sphere spectrum](stable-stems/through-eleven/src/SphereThroughEleven.agda). The unstable tables cover [degrees 0 through 9](stable-stems/through-nine/UNSTABLE.md) and [degrees 10 and 11](stable-stems/through-eleven/UNSTABLE.md). For n ≥ 1 and 0 ≤ s ≤ 11 the only partial entries for πₙ₊ₛ(Sⁿ) are π₁₄(S³) and π₁₅(S⁴).
 
-| Stem s | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Stable group | ℤ | ℤ/2 | ℤ/2 | ℤ/24 | 0 | 0 | ℤ/2 | ℤ/240 | (ℤ/2)² | (ℤ/2)³ |
-| Generators | degree | η | η² | ν | — | — | ν² | σ | ν̄, ση | ν³, ση², μ |
+| Stem s | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Stable group | ℤ | ℤ/2 | ℤ/2 | ℤ/24 | 0 | 0 | ℤ/2 | ℤ/240 | (ℤ/2)² | (ℤ/2)³ | ℤ/6 | ℤ/504 |
+| Generators | degree | η | η² | ν | — | — | ν² | σ | ν̄, ση | ν³, ση², μ | μη + β₁ | d + E⁸x(w) + t |
 
 The stable range starts at n = s + 2. In [degrees zero through seven](stable-stems/client/StableStemsThroughSeven.agda), σ comes from the octonionic projection S¹⁵ → S⁸ constructed from BS³. The [Rocq supplement to BS³](bs3/supplements/rocq-stems/README.md) independently computes the first two stable stems with their marked generators.
 
 In [degree eight](stable-stems/through-nine/src/EighthClassification.agda), ν̄ is the unique member of ⟨ν, η, ν⟩. In [degree nine](stable-stems/through-nine/README.md), any low Moore representative μ₃ gives μ = E⁸μ₃ and a marked isomorphism. The existence of such a representative is proved under propositional truncation. The [Toda bracket ⟨η, 2, 8σ₂⟩](stable-stems/through-nine/src/MooreToda.agda) consists of all four indecomposable classes. This description is independent of the choice of μ₃.
+
+In [degree ten](stable-stems/through-eleven/src/TenthComplete.agda), μη and β₁ have coordinates 3 and 4 modulo 6. The [eleventh stem](stable-stems/through-eleven/README.md) combines classes of orders 8, 9 and 7. A choice of Toda member d and corrected cubic lift w specifies a generator. For every choice, 252 times this generator equals μη². The proof gives the existence of the chart under propositional truncation.
 
 ## Equational theories on spheres
 
@@ -40,7 +42,7 @@ In the uniform construction the family has specified polar fibre equivalences an
 
 ## Verification and reuse
 
-Start with the [Agda build instructions](stable-stems/README.md#reproduce-the-stem-calculation), [Taylor replay](taylor/README.md#verification-and-replay) or [Rocq replay](bs3/supplements/rocq-stems/README.md#replay). The verification records distinguish the [cold stem base](stable-stems/docs/cold-summary.json) from the [extension through degree nine](stable-stems/through-nine/receipt.json) and [Taylor check](taylor/receipt.json), which reused checked dependencies. See also the [Rocq kernel checks](bs3/supplements/rocq-stems/receipt.json).
+Start with the [Agda build instructions](stable-stems/README.md#reproduce-the-stem-calculation), [Taylor replay](taylor/README.md#verification-and-replay) or [Rocq replay](bs3/supplements/rocq-stems/README.md#replay). The verification records distinguish the [cold stem base](stable-stems/docs/cold-summary.json) from the [degree 8–9 check](stable-stems/through-nine/receipt.json), [degree 10–11 check](stable-stems/through-eleven/receipt.json) and [Taylor check](taylor/receipt.json), which reused checked dependencies. See also the [Rocq kernel checks](bs3/supplements/rocq-stems/receipt.json).
 
 The [optimization guide](OPTIMIZATION.md) covers the earlier grid, delooping and Hopf-invariant-one developments. The [toolchain notes](TOOLCHAINS.md), [earlier release notes](RELEASE-NOTES.md) and [asset hashes](SHA256SUMS) describe those archived inputs. Some archived manuscripts and verification records preserve relative links into their original source trees. Use the guides above to navigate the current sources.
 

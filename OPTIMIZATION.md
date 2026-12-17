@@ -166,4 +166,4 @@ The following paired checks cover the [consolidation](CONSOLIDATION.md) and [sha
 
 The grid check rebuilt 109 modules before consolidation and 104 afterwards. The BS³ cap comparison alternated variants at each command. A separate run in blocks took 474.38 → 513.17 s, while allocation fell by about 15% in both trials. The HIO row uses the medians of three checks per variant. A separate check rebuilt all 498 modules affected by the grid and HIO changes through `SphericalDimensionClient` with no new warnings or foundations audit violations.
 
-For the later calculations, see the [degree eight and nine measurements](stable-stems/through-nine/PERFORMANCE.md) and [Taylor verification](taylor/README.md#verification-and-replay).
+For the later calculations, see the [degree eight and nine measurements](stable-stems/through-nine/PERFORMANCE.md), [degree ten and eleven measurements](stable-stems/through-eleven/PERFORMANCE.md) and [Taylor verification](taylor/README.md#verification-and-replay).
