@@ -12,6 +12,7 @@ import time
 HERE = Path(__file__).resolve().parent
 COMPILER = "bc92eacf772bb0a937aff5650c5ce0d12bd1c603716fb129be157e4f0e9c1b49"
 POOL = "0478733239dcc541b1d1ab16a08314495c4c574161400d1beb56d26dc3c84029"
+EXTENSION = "f24e846b5483d170744a9b2b63096dfcce83217e09248319acfd32846c7cf7e1"
 ROOTS = ("extra", "local", "client", "source", "cubical", "data")
 
 
@@ -22,6 +23,24 @@ def sha(p):
 def require(ok, message):
     if not ok:
         raise ValueError(message)
+
+
+def stage_extension(build, out):
+    manifest = HERE / "stable-stems/through-thirteen/sources.json"
+    require(sha(manifest) == EXTENSION, "Unexpected extension manifest")
+    sources = json.loads(manifest.read_bytes())
+    receipt = json.loads((build / "receipt.json").read_bytes())
+    require(receipt["status"] == "verified" and receipt["compiler_sha256"] == COMPILER
+            and receipt["entry"] in ("ThroughThirteen", "AllThroughThirteen")
+            and receipt["manifest_sha256"] == EXTENSION, "Expected verified through-thirteen build")
+    (out / "extension").mkdir()
+    for name in sources["core"]:
+        src = build / "src" / name
+        require(sha(src) == sources["modules"][name] == sha(manifest.parent / "src" / name),
+                "Changed extension source " + name)
+        dest = out / "extension" / name
+        shutil.copy2(src, dest)
+        shutil.copy2(src.with_suffix(".agdai"), dest.with_suffix(".agdai"))
 
 
 def stage(stems, taylor, out):
@@ -65,6 +84,8 @@ def check(name, agda, out, env):
     log = out / (name + ".log")
     cmd = [str(agda), "--safe", "--guardedness", "--no-default-libraries",
            "--library-file=" + str(out / "config/libraries"), "-i", "statements"]
+    if name == "Verification":
+        cmd.extend(["-i", "extension"])
     for folder in ROOTS[:-1]:
         cmd.extend(["-i", folder])
     cmd.extend(["--dependency-graph=" + str(dot), str(src), "+RTS", "-N1",
@@ -84,7 +105,8 @@ def check(name, agda, out, env):
         require(all(n == name or n.startswith(("Cubical.", "Agda.")) for n in nodes),
                 "Project dependency in summary")
     else:
-        require("HigherStems" in nodes and "ElevenUnstable" in nodes,
+        require({"HigherStems", "RimProjection", "ChosenCharts", "TwelfthSummary",
+                 "ThirteenComplete", "ThirteenBottomComplete", "ThirteenOctonionic"} <= nodes,
                 "Missing stem calculations")
     require(not any("/statements/" in l and "warning:" in l for l in text.splitlines()),
             "Local warning, see " + str(log))
@@ -96,7 +118,7 @@ def check(name, agda, out, env):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for key in ("runtime", "stems", "taylor", "output"):
+    for key in ("runtime", "stems", "thirteen", "taylor", "output"):
         parser.add_argument("--" + key, type=Path, required=True)
     args = parser.parse_args()
     agda = args.runtime.resolve() / "agda"
@@ -107,14 +129,16 @@ def main():
         require(result["status"] == "verified" and result["entry"] == entry
                 and result["compiler_sha256"] == COMPILER, "Expected verified " + entry)
         require(not out.is_relative_to(path.resolve()), "Output must be outside the inputs")
+    require(not out.is_relative_to(args.thirteen.resolve()), "Output must be outside the inputs")
     out.mkdir(parents=True, exist_ok=False)
     stage(args.stems.resolve(), args.taylor.resolve(), out)
+    stage_extension(args.thirteen.resolve(), out)
     env = dict(os.environ, XDG_DATA_HOME=str(out / "data"), AGDA_DIR=str(out / "config"))
     for key in ("Agda_datadir", "AGDA_DATA", "AGDA_DATADIR", "GHCRTS"):
         env.pop(key, None)
     checks = {name: check(name, agda, out, env) for name in ("Summary", "Verification")}
     report = dict(status="verified", compiler_sha256=COMPILER,
-                  dependency_sources_sha256=POOL, checks=checks)
+                  dependency_sources_sha256=POOL, extension_manifest_sha256=EXTENSION, checks=checks)
     (out / "receipt.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=2))
 

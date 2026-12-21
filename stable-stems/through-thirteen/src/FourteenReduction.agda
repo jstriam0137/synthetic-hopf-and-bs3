@@ -1,0 +1,227 @@
+{-# OPTIONS --safe --cubical --guardedness --lossy-unification --syntactic-equality=1 #-}
+module FourteenReduction where
+
+private
+  module FourteenAdem where
+    open import Cubical.Foundations.Prelude
+
+    private
+      module ConeGap where
+        -- The intermediate cohomology groups needed for Sq² Sq¹² vanish.
+        open import Cubical.Foundations.HLevels
+        open import Cubical.Data.Nat using (ℕ)
+        open import Cubical.Data.Unit using (tt)
+        open import Cubical.HITs.Sn using (S₊; ptSn; sphereConnected)
+        import Cubical.HITs.Pushout as P
+        import Cubical.HITs.SetTruncation as ST
+        import Cubical.HITs.PropositionalTruncation as T
+        import Cubical.HITs.Truncation as Tr
+        open import Cubical.Homotopy.Connected
+        open import Cubical.Algebra.AbGroup.Instances.IntMod using (ℤ/2)
+        open import Cubical.Homotopy.EilenbergMacLane.Base
+        open import Cubical.Cohomology.EilenbergMacLane.Base using (coHom; 0ₕ)
+        open import Cubical.Homotopy.EilenbergMacLane.Properties using (isConnectedEM)
+        import SyntheticGeometry.Cellular.HomotopyDimension as Dim
+
+        module On (f : S₊ 27 → S₊ 14) where
+          C = P.cofib f
+
+          private
+            abstract
+              null : (n : ℕ) → isConnected 16 (EM ℤ/2 n) → isOfHLevel 29 (EM ℤ/2 n) →
+                (u : coHom n ℤ/2 C) → u ≡ 0ₕ n
+              null n c l = ST.elim (λ _ → ST.isSetPathImplicit) λ v →
+                T.rec (ST.squash₂ _ _) (λ p → cong ST.∣_∣₂ (funExt (go v p)))
+                  (Dim.sphere 14 (λ x → v (P.inr x) ≡ 0ₖ n)
+                    (λ x → isConnectedPath 15 c _ _))
+                where
+                go : (v : C → EM ℤ/2 n) → ((x : S₊ 14) → v (P.inr x) ≡ 0ₖ n) →
+                  (y : C) → v y ≡ 0ₖ n
+                go v p = h
+                  where
+                  w : S₊ 27 → v (P.inl tt) ≡ 0ₖ n
+                  w x = cong v (P.push x) ∙ p (f x)
+                  r : (x : S₊ 27) → w (ptSn 27) ≡ w x
+                  r x = cong (Tr.rec (isOfHLevelPath' 28 l _ _) w)
+                    (isContr→isProp (sphereConnected 27) Tr.∣ ptSn 27 ∣ₕ Tr.∣ x ∣ₕ)
+                  h : (y : C) → v y ≡ 0ₖ n
+                  h (P.inl _) = w (ptSn 27)
+                  h (P.inr x) = p x
+                  h (P.push x i) = (_◁_ {A = λ j → v (P.push x j) ≡ 0ₖ n} (r x)
+                    (λ j → compPath-filler' (cong v (P.push x)) (p (f x)) (~ j))) i
+
+          abstract
+            gap15 : (u : coHom 15 ℤ/2 C) → u ≡ 0ₕ 15
+            gap15 = null 15 (isConnectedSubtr 16 0 (isConnectedEM {G' = ℤ/2} 15))
+              (isOfHLevelPlus 12 (hLevelEM ℤ/2 15))
+            gap26 : (u : coHom 26 ℤ/2 C) → u ≡ 0ₕ 26
+            gap26 = null 26 (isConnectedSubtr 16 11 (isConnectedEM {G' = ℤ/2} 26))
+              (isOfHLevelPlus 1 (hLevelEM ℤ/2 26))
+
+    -- Sq² Sq¹² = Sq¹⁴ + Sq¹³ Sq¹.
+    open import Cubical.Data.List.Base using ([]; _∷_)
+    open import Cubical.Data.Nat.Order using (≤-refl)
+    open import Cubical.HITs.Sn using (S₊)
+    open import Cubical.Algebra.AbGroup.Instances.IntMod using (ℤ/2)
+    open import Cubical.Algebra.CommRing.Instances.IntMod using (ℤ/2Ring)
+    open import Cubical.Algebra.AbGroup.Base using (AbGroupStr)
+    open import Cubical.Algebra.Group.Morphisms using (IsGroupHom)
+    open import Cubical.Cohomology.EilenbergMacLane.Base using (coHom; 0ₕ)
+    open import Cubical.Cohomology.EilenbergMacLane.CupProduct using (_⌣_)
+    open import HopfInvariantOne.SteenrodSource.BasicLaws using (SqH-top)
+    import HopfInvariantOne.SteenrodSource.TotalSquares as Total
+    import HopfInvariantOne.SteenrodSource.TotalAdem as Laws
+    import HopfInvariantOne.Geometry.TotalModTwoExponent as Exp
+    import HopfInvariantOne.Algebra.AdemWordCancellation as Adem
+
+    module On (f : S₊ 27 → S₊ 14) where
+      open ConeGap.On f
+      module T = Total.Construction C
+      module A = AbGroupStr (snd T.total)
+      module Read (u : coHom 14 ℤ/2 C) where
+        module R = Adem.At.With T.total (Laws.Construction.action C)
+          (Exp.At.double-zero C) (T.ι 14 u)
+        abstract
+          vanishes : _⌣_ {G'' = ℤ/2Ring} u u ≡ 0ₕ 28
+          vanishes = T.ι-injective 28
+            (sym (T.Sq-below 14 14 ≤-refl u ∙ cong (T.ι 28) (SqH-top 14 ≤-refl u))
+              ∙ sym (A.+IdR _) ∙ cong (R.value (14 ∷ []) A.+_) (sym rest)
+              ∙ R.cancels 2 ((14 ∷ []) ∷ (2 ∷ 12 ∷ []) ∷ (13 ∷ 1 ∷ []) ∷ []) refl
+              ∙ sym (T.ι-zero 28))
+            where
+            left : R.value (2 ∷ 12 ∷ []) ≡ A.0g
+            left = cong (fst (T.Sq 2))
+              (T.Sq-lifts-zero 14 12 (2 , refl) u (gap26 _))
+              ∙ IsGroupHom.pres1 (snd (T.Sq 2))
+            right : R.value (13 ∷ 1 ∷ []) ≡ A.0g
+            right = cong (fst (T.Sq 13))
+              (T.Sq-lifts-zero 14 1 (13 , refl) u (gap15 _))
+              ∙ IsGroupHom.pres1 (snd (T.Sq 13))
+            rest : R.read ((2 ∷ 12 ∷ []) ∷ (13 ∷ 1 ∷ []) ∷ []) ≡ A.0g
+            rest = cong₂ A._+_ left (A.+IdR _ ∙ right) ∙ A.+IdL _
+
+open import Cubical.Foundations.Prelude
+
+private
+  module Top where
+    -- The top integral generator detects every coefficient operation
+    -- of degree twenty-eight on the cone. The codomain need only be sufficiently
+    -- connected. It is not necessary to choose an orientation on its sphere.
+    open import Cubical.Foundations.Pointed
+    open import Cubical.Foundations.Function using (_∘_)
+    open import Cubical.Foundations.Isomorphism using (Iso; isoFunInjective)
+    open import Cubical.Data.Unit using (tt)
+    open import Cubical.Data.Int using (pos)
+    open import Cubical.Data.Nat using (isSetℕ)
+    open import Cubical.HITs.Sn using (S₊; S₊∙; ptSn)
+    open import Cubical.HITs.Susp using (north; south; merid)
+    import Cubical.HITs.Pushout as P
+    import Cubical.HITs.SetTruncation as ST
+    import Cubical.HITs.PropositionalTruncation as T
+    import Cubical.HITs.Truncation as Tr
+    open import Cubical.Homotopy.Connected
+    open import Cubical.Homotopy.HopfInvariant.Base
+    open import Cubical.ZCohomology.Base
+    open import Cubical.ZCohomology.RingStructure.CupProduct
+    import SyntheticGeometry.Cellular.HomotopyDimension as Dim
+    import StemSeven.TopQuotient as Q
+    open import StemSeven.CellCollapse using (collapse)
+
+    module For (f : S₊∙ 27 →∙ S₊∙ 14) where
+      C = P.cofib (fst f)
+      α = Hopfα 12 f
+      β = Hopfβ 12 f
+      private
+        module A = Q.Cell 14 (S₊ 14) (S₊ 27) (fst f) (Dim.sphere 14)
+        swap : S₊ 28 → S₊ 28
+        swap north = south
+        swap south = north
+        swap (merid a i) = merid a (~ i)
+        involutive : (x : S₊ 28) → swap (swap x) ≡ x
+        involutive north = refl
+        involutive south = refl
+        involutive (merid a i) = refl
+        v : C → coHomK 28
+        v z = Tr.∣ collapse z ∣ₕ
+        rev : A.C → C
+        rev (P.inl a) = P.inr a
+        rev (P.inr _) = P.inl tt
+        rev (P.push a i) = P.push a (~ i)
+        eq : (u : A.C) → Tr.∣ swap (A.Q u) ∣ₕ ≡ v (rev u)
+        eq (P.inl a) = refl
+        eq (P.inr _) = refl
+        eq (P.push a i) = refl
+
+      abstract
+        orientation : ST.∣ v ∣₂ ≡ β
+        orientation = cong ST.∣_∣₂ (funExt λ
+          { (P.inl _) → refl
+          ; (P.inr _) → λ j → Tr.∣ merid (ptSn 27) (~ j) ∣ₕ
+          ; (P.push a i) → λ j → Tr.∣ compPath-filler (merid a) (sym (merid (ptSn 27))) j i ∣ₕ })
+
+        square : HopfInvariant 12 f ≡ pos 1 → α ⌣ α ≡ β
+        square p = isoFunInjective (fst (Hopfβ-Iso 12 f)) _ _
+          (sym (cong (Iso.fun (fst (Hopfβ-Iso 12 f)))
+            (cong (λ k → subst (λ n → coHom n C) k (α ⌣ α))
+              (isSetℕ 28 28 _ refl) ∙ transportRefl (α ⌣ α))) ∙ p ∙ sym (Hopfβ↦1 12 f))
+
+        reflect : (Y : Type₀) → isConnected 17 Y → (h : coHomK 28 → Y) (o : Y) →
+          ST.map (h ∘_) β ≡ ST.∣ (λ _ → o) ∣₂ →
+          T.∥ ((x : S₊ 28) → h Tr.∣ x ∣ₕ ≡ o) ∥₁
+        reflect Y c h o p = T.rec T.squash₁ (λ r →
+          T.map (λ e x → cong (λ z → h Tr.∣ z ∣ₕ) (sym (involutive x)) ∙ e (swap x))
+            (A.In.detect Y c (λ z → h Tr.∣ swap z ∣ₕ) (λ _ → o) (λ z → cong h (eq z) ∙ funExt⁻ r (rev z))))
+          (Iso.fun (ST.PathIdTrunc₀Iso {a = h ∘ v} {b = λ _ → o})
+            (cong (ST.map (h ∘_)) orientation ∙ p))
+
+-- A single change-of-coefficients identity now suffices. No
+-- naturality assumption on a Steenrod operation occurs here.
+open import Cubical.Foundations.Pointed
+open import Cubical.Foundations.Function using (_∘_)
+open import Cubical.Foundations.HLevels using (isPropΠ)
+open import Cubical.Data.Int using (pos)
+open import Cubical.Data.Empty using (⊥; isProp⊥)
+open import Cubical.Relation.Nullary using (¬_; isProp¬)
+open import Cubical.HITs.Sn using (S₊; S₊∙)
+import Cubical.HITs.SetTruncation as ST
+import Cubical.HITs.Truncation as Tr
+import Cubical.HITs.PropositionalTruncation as T
+open import Cubical.Homotopy.Connected using (isConnectedSubtr)
+open import Cubical.Homotopy.HopfInvariant.Base using (HopfInvariant)
+open import Cubical.ZCohomology.Base
+open import Cubical.ZCohomology.RingStructure.CupProduct
+open import Cubical.Algebra.AbGroup.Instances.IntMod using (ℤ/2)
+open import Cubical.Algebra.CommRing.Instances.IntMod using (ℤ/2Ring)
+open import Cubical.Homotopy.EilenbergMacLane.Base using (EM)
+open import Cubical.Homotopy.EilenbergMacLane.Properties using (isConnectedEM)
+import Cubical.Homotopy.EilenbergMacLane.Base as F
+import Cubical.Homotopy.EilenbergMacLane.CupProduct as Cup
+import Cubical.Cohomology.EilenbergMacLane.CupProduct as CupH
+
+open import FourteenParity using (NoOne)
+
+Low = coHomK 14 → EM ℤ/2 14
+High = coHomK 28 → EM ℤ/2 28
+
+Essential : High → Type₀
+Essential h = ¬ ((s : S₊ 28) → h Tr.∣ s ∣ₕ ≡ F.0ₖ 28)
+
+Compatible : Low → High → Type₀
+Compatible l h = (x y : coHomK 14) → h (x ⌣ₖ y) ≡ Cup._⌣ₖ_ {G'' = ℤ/2Ring} {n = 14} {m = 14} (l x) (l y)
+
+module On (l : Low) (h : High) (e : Essential h) (p : Compatible l h) where
+  private
+    abstract
+      zero : (f : S₊∙ 27 →∙ S₊∙ 14) (a : coHom 14 (Top.For.C f)) →
+        ST.map (h ∘_) (a ⌣ a) ≡ ST.∣ (λ _ → F.0ₖ 28) ∣₂
+      zero f = ST.elim (λ _ → ST.isSetPathImplicit) λ u →
+        cong ST.∣_∣₂ (funExt λ x → p (u x) (u x)) ∙ FourteenAdem.On.Read.vanishes (fst f) ST.∣ l ∘ u ∣₂
+
+      no : (f : S₊∙ 27 →∙ S₊∙ 14) → ¬ HopfInvariant 12 f ≡ pos 1
+      no f r = T.rec isProp⊥ e (Top.For.reflect f (EM ℤ/2 28)
+        (isConnectedSubtr 17 12 (isConnectedEM {G' = ℤ/2} 28)) h (F.0ₖ 28)
+        (sym (cong (ST.map (h ∘_)) (Top.For.square f r)) ∙ zero f (Top.For.α f)))
+
+  abstract
+    result : NoOne
+    result = ST.elim (λ _ → isProp→isSet (isProp¬ _)) no

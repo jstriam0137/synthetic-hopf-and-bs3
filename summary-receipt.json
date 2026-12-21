@@ -2,21 +2,22 @@
   "status": "verified",
   "compiler_sha256": "bc92eacf772bb0a937aff5650c5ce0d12bd1c603716fb129be157e4f0e9c1b49",
   "dependency_sources_sha256": "0478733239dcc541b1d1ab16a08314495c4c574161400d1beb56d26dc3c84029",
+  "extension_manifest_sha256": "f24e846b5483d170744a9b2b63096dfcce83217e09248319acfd32846c7cf7e1",
   "checks": {
     "Summary": {
-      "sha256": "5f68005de7df7d3d1bb6cad90c7d0676140bce240a755e30c8448a285c55bd5f",
+      "sha256": "5a1b72acea87ac036773574714bcc39e499b83a7bf600c1988551e7a8df4abd5",
       "dependency_nodes": 221,
-      "elapsed_seconds": 1.065,
-      "peak_rss_kib": 425812,
+      "elapsed_seconds": 1.157,
+      "peak_rss_kib": 459856,
       "freshly_checked": [
         "Summary"
       ]
     },
     "Verification": {
-      "sha256": "b8fac1f57c15078e30cbebb1846a2a5fbe81625c492db87e543f0bcad76e694a",
-      "dependency_nodes": 5668,
-      "elapsed_seconds": 55.615,
-      "peak_rss_kib": 18633988,
+      "sha256": "d1cbb589500f8d2f45fa02f6d0eeafd355d2e3e915722251b8047a090d376e9f",
+      "dependency_nodes": 6137,
+      "elapsed_seconds": 61.216,
+      "peak_rss_kib": 20516884,
       "freshly_checked": [
         "Verification"
       ]

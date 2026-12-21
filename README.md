@@ -1,19 +1,21 @@
-# Synthetic Hopf fibrations and the stable stems through degree eleven
+# Synthetic Hopf fibrations and the stable stems through degree thirteen
 
-The [Cubical Agda proofs](stable-stems/README.md) compute the first twelve stable homotopy groups of spheres in a single [truncated sphere spectrum](stable-stems/through-eleven/src/SphereThroughEleven.agda). The unstable tables cover [degrees 0 through 9](stable-stems/through-nine/UNSTABLE.md) and [degrees 10 and 11](stable-stems/through-eleven/UNSTABLE.md). Together they give **πₙ₊ₛ(Sⁿ) for every n ≥ 1 and 0 ≤ s ≤ 11**. The [calculation on S³ and S⁴](stable-stems/through-eleven/UNSTABLE.md#the-low-spheres) also gives π₁₄(S²) by the complex Hopf fibration.
+The [Cubical Agda proofs](stable-stems/README.md) compute **πₙ₊ₛ(Sⁿ) for every n ≥ 1 and 0 ≤ s ≤ 13**. The tables cover [degrees 0–9](stable-stems/through-nine/UNSTABLE.md), [10–11](stable-stems/through-eleven/UNSTABLE.md) and [12–13](stable-stems/through-thirteen/UNSTABLE.md). The last table also gives π₁₆(S²). The stable calculations extend to the [sphere spectrum](stable-stems/through-thirteen/README.md).
 
-[Summary.agda](Summary.agda) states the four H-space constructions, the H-space classification of spheres, the delooping of S³, the octonionic fibration and the group calculations using only Cubical library imports. [Verification.agda](Verification.agda) supplies the proofs. See [how to check both files](SUMMARY.md).
+[Summary.agda](Summary.agda) states the four H-space constructions, the H-space classification of spheres, the delooping of S³, the octonionic fibration and the group calculations using only Cubical library imports. [Verification.agda](Verification.agda) supplies the proofs. Every group equivalence in the summary is now given explicitly, including the 32 previously stated under propositional truncation. See [how to check both files](SUMMARY.md).
 
-| Stem s | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Stable group | ℤ | ℤ/2 | ℤ/2 | ℤ/24 | 0 | 0 | ℤ/2 | ℤ/240 | (ℤ/2)² | (ℤ/2)³ | ℤ/6 | ℤ/504 |
-| Generators | degree | η | η² | ν | — | — | ν² | σ | ν̄, ση | ν³, ση², μ | μη + β₁ | d + E⁸x(w) + t |
+| Stem s | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Stable group | ℤ | ℤ/2 | ℤ/2 | ℤ/24 | 0 | 0 | ℤ/2 | ℤ/240 | (ℤ/2)² | (ℤ/2)³ | ℤ/6 | ℤ/504 | 0 | ℤ/3 |
+| Generators | degree | η | η² | ν | — | — | ν² | σ | ν̄, ση | ν³, ση², μ | μη + β₁ | d + E⁸x(w) + t | — | α₁β₁ |
 
 The stable range starts at n = s + 2. In [degrees zero through seven](stable-stems/client/StableStemsThroughSeven.agda), σ comes from the octonionic projection S¹⁵ → S⁸ constructed from BS³. The [Rocq supplement to BS³](bs3/supplements/rocq-stems/README.md) independently computes the first two stable stems with their marked generators.
 
-In [degree eight](stable-stems/through-nine/src/EighthClassification.agda), ν̄ is the unique member of ⟨ν, η, ν⟩. In [degree nine](stable-stems/through-nine/README.md), any low Moore representative μ₃ gives μ = E⁸μ₃ and a marked isomorphism. The existence of such a representative is proved under propositional truncation. The [Toda bracket ⟨η, 2, 8σ₂⟩](stable-stems/through-nine/src/MooreToda.agda) consists of all four indecomposable classes. This description is independent of the choice of μ₃.
+In [degree eight](stable-stems/through-nine/src/EighthClassification.agda), ν̄ is the unique member of ⟨ν, η, ν⟩. In [degree nine](stable-stems/through-nine/README.md), any low Moore representative μ₃ gives μ = E⁸μ₃ and a marked isomorphism. The [Toda bracket ⟨η, 2, 8σ₂⟩](stable-stems/through-nine/src/MooreToda.agda) consists of all four indecomposable classes. This description is independent of the choice of μ₃.
 
-In [degree ten](stable-stems/through-eleven/src/TenthComplete.agda), μη and β₁ have coordinates 3 and 4 modulo 6. The [eleventh stem](stable-stems/through-eleven/README.md) combines classes of orders 8, 9 and 7. A choice of Toda member d and corrected cubic lift w specifies a generator. For every choice, 252 times this generator equals μη². The proof gives the existence of the chart under propositional truncation.
+In [degree ten](stable-stems/through-eleven/src/TenthComplete.agda), μη and β₁ have coordinates 3 and 4 modulo 6. The [eleventh stem](stable-stems/through-eleven/README.md) combines classes of orders 8, 9 and 7. A choice of Toda member d and corrected cubic lift w specifies a generator. For every choice, 252 times this generator equals μη². [The simultaneous construction](stable-stems/through-thirteen/src/RimProjection.agda) now supplies actual group equivalences in degrees nine and eleven.
+
+[Stem twelve](stable-stems/through-thirteen/src/StemComplete.agda) vanishes. In [stem thirteen](stable-stems/through-thirteen/src/ThirteenComplete.agda) the generator α₁β₁ has order three. In [stem fourteen](stable-stems/through-thirteen/FOURTEEN.md), the residues of σ² and a fourfold Toda bracket are independent modulo doubles. The full fourteenth group remains open.
 
 ## Equational theories on spheres
 
@@ -44,7 +46,7 @@ In the uniform construction the family has specified polar fibre equivalences an
 
 ## Verification and reuse
 
-Start with the [Agda build instructions](stable-stems/README.md#reproduce-the-stem-calculation), [Taylor replay](taylor/README.md#verification-and-replay) or [Rocq replay](bs3/supplements/rocq-stems/README.md#replay). The verification records distinguish the [cold stem base](stable-stems/docs/cold-summary.json) from the [degree 8–9 check](stable-stems/through-nine/receipt.json), [degree 10–11 check](stable-stems/through-eleven/receipt.json) and [Taylor check](taylor/receipt.json), which reused checked dependencies. See also the [Rocq kernel checks](bs3/supplements/rocq-stems/receipt.json).
+Start with the [Agda build instructions](stable-stems/README.md#reproduce-the-stem-calculation), [Taylor replay](taylor/README.md#verification-and-replay) or [Rocq replay](bs3/supplements/rocq-stems/README.md#replay). The verification records distinguish the [cold stem base](stable-stems/docs/cold-summary.json) from the [degree 8–9 check](stable-stems/through-nine/receipt.json), [degree 10–11 check](stable-stems/through-eleven/receipt.json), [degree 12–13 and partial degree 14 check](stable-stems/through-thirteen/receipt.json) and [Taylor check](taylor/receipt.json), which reused checked dependencies. See also the [Rocq kernel checks](bs3/supplements/rocq-stems/receipt.json).
 
 The [optimization guide](OPTIMIZATION.md) covers the earlier grid, delooping and Hopf-invariant-one developments. The [toolchain notes](TOOLCHAINS.md), [earlier release notes](RELEASE-NOTES.md) and [asset hashes](SHA256SUMS) describe those archived inputs. Some archived manuscripts and verification records preserve relative links into their original source trees. Use the guides above to navigate the current sources.
 

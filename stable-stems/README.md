@@ -1,8 +1,8 @@
 # Stable and unstable homotopy groups of spheres
 
-[Degrees 0–7](client/StableStemsThroughSeven.agda) · [Degrees 8–9](through-nine/README.md) · [Degrees 10–11](through-eleven/README.md) · [Unstable groups 0–9](through-nine/UNSTABLE.md) · [Unstable groups 10–11](through-eleven/UNSTABLE.md) · [Sphere spectrum](through-eleven/src/SphereThroughEleven.agda) · [Base layout](docs/dependencies.md)
+[Degrees 0–7](client/StableStemsThroughSeven.agda) · [Degrees 8–9](through-nine/README.md) · [Degrees 10–11](through-eleven/README.md) · [Unstable groups 0–9](through-nine/UNSTABLE.md) · [Unstable groups 10–11](through-eleven/UNSTABLE.md) · [Degrees 12–13](through-thirteen/README.md) · [Unstable groups 12–13](through-thirteen/UNSTABLE.md) · [Stem fourteen](through-thirteen/FOURTEEN.md) · [Spectrum through eleven](through-eleven/src/SphereThroughEleven.agda) · [Base layout](docs/dependencies.md)
 
-This development in safe Cubical Agda computes πₙ₊ₛ(Sⁿ) for n ≥ 1 and 0 ≤ s ≤ 11. The [low spheres](through-eleven/UNSTABLE.md#the-low-spheres) also give π₁₄(S²) on the next diagonal. The stable range starts at n = s + 2. In the statements below k counts further suspensions. Cubical's `π'Gr j` uses maps from Sʲ⁺¹.
+This development in safe Cubical Agda computes πₙ₊ₛ(Sⁿ) for n ≥ 1 and 0 ≤ s ≤ 13, and also π₁₆(S²). The earlier tables describe the original proof stages. The [new charts](through-thirteen/README.md) supply explicit equivalences for every group in the [summary](../Summary.agda). The stable range starts at n = s + 2. In the statements below k counts further suspensions. Cubical's `π'Gr j` uses maps from Sʲ⁺¹.
 
 | s | Stable group | Coordinate | Declarations |
 |---|---|---|---|
@@ -18,6 +18,8 @@ This development in safe Cubical Agda computes πₙ₊ₛ(Sⁿ) for n ≥ 1 and
 | 9 | (ℤ/2)³ | ν³, ση², μ | [`ninth-stem`, `classified`](through-nine/src/NineClassification.agda) |
 | 10 | ℤ/6 | μη + β₁ | [`stable`](through-eleven/src/TenthComplete.agda) |
 | 11 | ℤ/504 | d + E⁸x(w) + t | [`Stable.marked`, `Stable.cyclic`](through-eleven/src/ElevenComplete.agda) |
+| 12 | 0 | | [stable vanishing](through-thirteen/src/StemComplete.agda) |
+| 13 | ℤ/3 | α₁β₁ | [`stable`, `spectrum`](through-thirteen/src/ThirteenComplete.agda) |
 
 The ninth stem uses any low Moore representative μ₃ to specify μ. The theorem `classified` gives the existence of an isomorphism under propositional truncation. The [Toda membership criterion](through-nine/src/MooreToda.agda) makes no such choice. See the [proof guide and Agda example](through-nine/README.md) for the comparison with multiplication by η.
 
@@ -66,6 +68,13 @@ python3 -B stable-stems/through-eleven/replay.py --runtime "$AGDA_RUNTIME" \
 ~~~
 
 The [combined client](through-eleven/src/HigherStems.agda) includes both diagonals. The [receipt](through-eleven/receipt.json) and [performance report](through-eleven/PERFORMANCE.md) cover the extension over the cached through-nine build.
+
+To check the last two complete diagonals and the bounds in degree fourteen, use the through-eleven output. Omit `--full` to skip the independent supplements. Both modes suffice for the [summary verification](../SUMMARY.md).
+
+~~~sh
+python3 -B stable-stems/through-thirteen/replay.py --runtime "$AGDA_RUNTIME" \
+  --base "$HOME/stems-eleven-build" --output "$HOME/stems-thirteen-build" --full
+~~~
 
 [Notices](NOTICE.md) · [License](LICENSE) · [Module provenance](provenance.json) · [Changes from the marked package](integration.json)
 

@@ -1,0 +1,43 @@
+{
+  "status": "verified",
+  "entry": "AllThroughThirteen",
+  "compiler_sha256": "bc92eacf772bb0a937aff5650c5ce0d12bd1c603716fb129be157e4f0e9c1b49",
+  "manifest_sha256": "f24e846b5483d170744a9b2b63096dfcce83217e09248319acfd32846c7cf7e1",
+  "flags": [
+    "--safe",
+    "--guardedness",
+    "--no-default-libraries"
+  ],
+  "runtime": [
+    "-N1",
+    "-F1.22",
+    "-A32M",
+    "-c",
+    "-M19600M",
+    "-s"
+  ],
+  "checks": [
+    {
+      "entry": "ThroughThirteen",
+      "modules": 555,
+      "fresh_modules": 555,
+      "source_lines": 58449,
+      "elapsed_seconds": 204.576,
+      "peak_rss_kib": 13329540,
+      "cpu_seconds": 201.569,
+      "allocated_bytes": 602848669184,
+      "max_residency_bytes": 11080883408
+    },
+    {
+      "entry": "AllThroughThirteen",
+      "modules": 621,
+      "fresh_modules": 66,
+      "source_lines": 63235,
+      "elapsed_seconds": 47.296,
+      "peak_rss_kib": 14016248,
+      "cpu_seconds": 47.384,
+      "allocated_bytes": 111847530160,
+      "max_residency_bytes": 12035744232
+    }
+  ]
+}

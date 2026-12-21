@@ -8,7 +8,6 @@ open import Cubical.Data.Nat using (ℕ; suc; _+_)
 open import Cubical.Data.Sigma using (_×_)
 open import Cubical.Data.Sum.Base using (_⊎_)
 open import Cubical.HITs.Sn.Base using (S₊∙)
-open import Cubical.HITs.PropositionalTruncation using (∥_∥₁)
 open import Cubical.Homotopy.HSpace using (HSpace)
 open import Cubical.Homotopy.Connected using (isConnected)
 open import Cubical.Homotopy.Loopspace using (Ω)
@@ -51,24 +50,26 @@ Stable : ℕ → ℕ → Group₀
 Stable s k = π'Gr (suc (k + (s + s))) (S₊∙ (2 + (k + s)))
 
 -- Each chart runs from the displayed group to the homotopy group.
--- ∥_∥₁ records mere existence where no choice of chart is specified.
+-- All equivalences here are supplied without propositional truncation.
 record StableStems : Type₁ where
   field
     zero : (k : ℕ) → GroupEquiv (ℤGroup) (Stable 0 k)
     one : (k : ℕ) → GroupEquiv (C 2) (Stable 1 k)
-    two : (k : ℕ) → GroupEquiv (C 2) (π'Gr (5 + k) (S₊∙ (4 + k)))
+    two : (k : ℕ) → GroupEquiv (C 2) (Stable 2 k)
     three : (k : ℕ) → GroupEquiv (C 24) (Stable 3 k)
     four : (k : ℕ) → isContr (fst (Stable 4 k))
     five : (k : ℕ) → isContr (fst (Stable 5 k))
     six : (k : ℕ) → GroupEquiv (C 2) (Stable 6 k)
     seven : (k : ℕ) → GroupEquiv (C 240) (Stable 7 k)
     eight : (k : ℕ) → GroupEquiv (K) (Stable 8 k)
-    nine : (k : ℕ) → ∥ GroupEquiv (P) (Stable 9 k) ∥₁
+    nine : (k : ℕ) → GroupEquiv (P) (Stable 9 k)
     ten : (k : ℕ) → GroupEquiv (C 6) (Stable 10 k)
-    eleven : (k : ℕ) → ∥ GroupEquiv (C 504) (Stable 11 k) ∥₁
+    eleven : (k : ℕ) → GroupEquiv (C 504) (Stable 11 k)
+    twelve : (k : ℕ) → isContr (fst (Stable 12 k))
+    thirteen : (k : ℕ) → GroupEquiv (C 3) (Stable 13 k)
 
 -- In the field names the two numbers give the degree and sphere.
--- The table includes the next diagonal's first entry via the circle fibration.
+-- This covers the remaining entries through stem thirteen and π₁₆(S²).
 record Unstable : Type₁ where
   field
     diagonal : (m : ℕ) → GroupEquiv (π'Gr m (S₊∙ (suc m))) ℤGroup
@@ -85,9 +86,11 @@ record Unstable : Type₁ where
     nine-two : GroupEquiv (C 3) (π'Gr 8 (S₊∙ 2))
     ten-two : GroupEquiv (C 15) (π'Gr 9 (S₊∙ 2))
     eleven-two : GroupEquiv (C 2) (π'Gr 10 (S₊∙ 2))
-    twelve-two : ∥ GroupEquiv (K) (π'Gr 11 (S₊∙ 2)) ∥₁
-    thirteen-two : ∥ GroupEquiv (C 4 ⊕ C 2 ⊕ C 3) (π'Gr 12 (S₊∙ 2)) ∥₁
-    fourteen-two : ∥ GroupEquiv ((C 4 ⊕ K) ⊕ C 3 ⊕ C 7) (π'Gr 13 (S₊∙ 2)) ∥₁
+    twelve-two : GroupEquiv (K) (π'Gr 11 (S₊∙ 2))
+    thirteen-two : GroupEquiv (C 4 ⊕ C 2 ⊕ C 3) (π'Gr 12 (S₊∙ 2))
+    fourteen-two : GroupEquiv ((C 4 ⊕ K) ⊕ C 3 ⊕ C 7) (π'Gr 13 (S₊∙ 2))
+    fifteen-two : GroupEquiv (K) (π'Gr 14 (S₊∙ 2))
+    sixteen-two : GroupEquiv (C 2 ⊕ C 3) (π'Gr 15 (S₊∙ 2))
 
     -- S^3
     five-three : GroupEquiv (C 2) (π'Gr 4 (S₊∙ 3))
@@ -97,9 +100,11 @@ record Unstable : Type₁ where
     nine-three : GroupEquiv (C 3) (π'Gr 8 (S₊∙ 3))
     ten-three : GroupEquiv (C 15) (π'Gr 9 (S₊∙ 3))
     eleven-three : GroupEquiv (C 2) (π'Gr 10 (S₊∙ 3))
-    twelve-three : ∥ GroupEquiv (K) (π'Gr 11 (S₊∙ 3)) ∥₁
-    thirteen-three : ∥ GroupEquiv (C 4 ⊕ C 2 ⊕ C 3) (π'Gr 12 (S₊∙ 3)) ∥₁
-    fourteen-three : ∥ GroupEquiv ((C 4 ⊕ K) ⊕ C 3 ⊕ C 7) (π'Gr 13 (S₊∙ 3)) ∥₁
+    twelve-three : GroupEquiv (K) (π'Gr 11 (S₊∙ 3))
+    thirteen-three : GroupEquiv (C 4 ⊕ C 2 ⊕ C 3) (π'Gr 12 (S₊∙ 3))
+    fourteen-three : GroupEquiv ((C 4 ⊕ K) ⊕ C 3 ⊕ C 7) (π'Gr 13 (S₊∙ 3))
+    fifteen-three : GroupEquiv (K) (π'Gr 14 (S₊∙ 3))
+    sixteen-three : GroupEquiv (C 2 ⊕ C 3) (π'Gr 15 (S₊∙ 3))
 
     -- S^4
     seven-four : GroupEquiv (ℤGroup ⊕ C 12) (π'Gr 6 (S₊∙ 4))
@@ -108,9 +113,11 @@ record Unstable : Type₁ where
     ten-four : GroupEquiv (C 24 ⊕ C 3) (π'Gr 9 (S₊∙ 4))
     eleven-four : GroupEquiv (C 15) (π'Gr 10 (S₊∙ 4))
     twelve-four : GroupEquiv (C 2) (π'Gr 11 (S₊∙ 4))
-    thirteen-four : ∥ GroupEquiv (P) (π'Gr 12 (S₊∙ 4)) ∥₁
-    fourteen-four : ∥ GroupEquiv (C 120 ⊕ C 4 ⊕ C 2 ⊕ C 3) (π'Gr 13 (S₊∙ 4)) ∥₁
-    fifteen-four : ∥ GroupEquiv (P ⊕ (C 4 ⊕ K) ⊕ C 3 ⊕ C 7) (π'Gr 14 (S₊∙ 4)) ∥₁
+    thirteen-four : GroupEquiv (P) (π'Gr 12 (S₊∙ 4))
+    fourteen-four : GroupEquiv (C 120 ⊕ C 4 ⊕ C 2 ⊕ C 3) (π'Gr 13 (S₊∙ 4))
+    fifteen-four : GroupEquiv (P ⊕ (C 4 ⊕ K) ⊕ C 3 ⊕ C 7) (π'Gr 14 (S₊∙ 4))
+    sixteen-four : GroupEquiv ((P ⊕ C 2) ⊕ K) (π'Gr 15 (S₊∙ 4))
+    seventeen-four : GroupEquiv ((C 8 ⊕ C 2 ⊕ C 3) ⊕ C 2 ⊕ C 3) (π'Gr 16 (S₊∙ 4))
 
     -- S^5
     nine-five : GroupEquiv (C 2) (π'Gr 8 (S₊∙ 5))
@@ -118,48 +125,71 @@ record Unstable : Type₁ where
     eleven-five : GroupEquiv (C 2) (π'Gr 10 (S₊∙ 5))
     twelve-five : GroupEquiv (C 30) (π'Gr 11 (S₊∙ 5))
     thirteen-five : GroupEquiv (C 2) (π'Gr 12 (S₊∙ 5))
-    fourteen-five : ∥ GroupEquiv (P) (π'Gr 13 (S₊∙ 5)) ∥₁
-    fifteen-five : ∥ GroupEquiv ((C 8 ⊕ C 2) ⊕ C 9) (π'Gr 14 (S₊∙ 5)) ∥₁
-    sixteen-five : ∥ GroupEquiv (K ⊕ C 504) (π'Gr 15 (S₊∙ 5)) ∥₁
+    fourteen-five : GroupEquiv (P) (π'Gr 13 (S₊∙ 5))
+    fifteen-five : GroupEquiv ((C 8 ⊕ C 2) ⊕ C 9) (π'Gr 14 (S₊∙ 5))
+    sixteen-five : GroupEquiv (K ⊕ C 504) (π'Gr 15 (S₊∙ 5))
+    seventeen-five : GroupEquiv (P) (π'Gr 16 (S₊∙ 5))
+    eighteen-five : GroupEquiv ((C 3 ⊕ C 2) ⊕ C 2) (π'Gr 17 (S₊∙ 5))
 
     -- S^6
     eleven-six : GroupEquiv (ℤGroup) (π'Gr 10 (S₊∙ 6))
     twelve-six : GroupEquiv (C 2) (π'Gr 11 (S₊∙ 6))
     thirteen-six : GroupEquiv (C 60) (π'Gr 12 (S₊∙ 6))
     fourteen-six : GroupEquiv (C 24 ⊕ C 2) (π'Gr 13 (S₊∙ 6))
-    fifteen-six : ∥ GroupEquiv (P) (π'Gr 14 (S₊∙ 6)) ∥₁
-    sixteen-six : ∥ GroupEquiv ((C 8 ⊕ C 2) ⊕ C 9) (π'Gr 15 (S₊∙ 6)) ∥₁
-    seventeen-six : ∥ GroupEquiv (C 4 ⊕ C 504) (π'Gr 16 (S₊∙ 6)) ∥₁
+    fifteen-six : GroupEquiv (P) (π'Gr 14 (S₊∙ 6))
+    sixteen-six : GroupEquiv ((C 8 ⊕ C 2) ⊕ C 9) (π'Gr 15 (S₊∙ 6))
+    seventeen-six : GroupEquiv (C 4 ⊕ C 504) (π'Gr 16 (S₊∙ 6))
+    eighteen-six : GroupEquiv (C 240) (π'Gr 17 (S₊∙ 6))
+    nineteen-six : GroupEquiv (C 3 ⊕ C 2) (π'Gr 18 (S₊∙ 6))
 
     -- S^7
     thirteen-seven : GroupEquiv (C 2) (π'Gr 12 (S₊∙ 7))
     fourteen-seven : GroupEquiv (C 120) (π'Gr 13 (S₊∙ 7))
     fifteen-seven : GroupEquiv (P) (π'Gr 14 (S₊∙ 7))
-    sixteen-seven : ∥ GroupEquiv (P ⊕ C 2) (π'Gr 15 (S₊∙ 7)) ∥₁
-    seventeen-seven : ∥ GroupEquiv (C 8 ⊕ C 2 ⊕ C 3) (π'Gr 16 (S₊∙ 7)) ∥₁
-    eighteen-seven : ∥ GroupEquiv (C 2 ⊕ C 504) (π'Gr 17 (S₊∙ 7)) ∥₁
+    sixteen-seven : GroupEquiv (P ⊕ C 2) (π'Gr 15 (S₊∙ 7))
+    seventeen-seven : GroupEquiv (C 8 ⊕ C 2 ⊕ C 3) (π'Gr 16 (S₊∙ 7))
+    eighteen-seven : GroupEquiv (C 2 ⊕ C 504) (π'Gr 17 (S₊∙ 7))
+    nineteen-seven : isContr (π' 19 (S₊∙ 7))
+    twenty-seven : GroupEquiv (C 3 ⊕ C 2) (π'Gr 19 (S₊∙ 7))
 
     -- S^8
     fifteen-eight : GroupEquiv (ℤGroup ⊕ C 120) (π'Gr 14 (S₊∙ 8))
     sixteen-eight : GroupEquiv (P ⊕ C 2) (π'Gr 15 (S₊∙ 8))
-    seventeen-eight : ∥ GroupEquiv ((C 2 ⊕ P) ⊕ C 2) (π'Gr 16 (S₊∙ 8)) ∥₁
-    eighteen-eight : ∥ GroupEquiv (C 24 ⊕ C 8 ⊕ C 2 ⊕ C 3) (π'Gr 17 (S₊∙ 8)) ∥₁
-    nineteen-eight : ∥ GroupEquiv (C 2 ⊕ C 504) (π'Gr 18 (S₊∙ 8)) ∥₁
+    seventeen-eight : GroupEquiv ((C 2 ⊕ P) ⊕ C 2) (π'Gr 16 (S₊∙ 8))
+    eighteen-eight : GroupEquiv (C 24 ⊕ C 8 ⊕ C 2 ⊕ C 3) (π'Gr 17 (S₊∙ 8))
+    nineteen-eight : GroupEquiv (C 2 ⊕ C 504) (π'Gr 18 (S₊∙ 8))
+    twenty-eight : isContr (π' 20 (S₊∙ 8))
+    twenty-one-eight : GroupEquiv (C 2 ⊕ C 3 ⊕ C 2) (π'Gr 20 (S₊∙ 8))
 
     -- S^9
     seventeen-nine : GroupEquiv (P) (π'Gr 16 (S₊∙ 9))
-    eighteen-nine : ∥ GroupEquiv (C 2 ⊕ P) (π'Gr 17 (S₊∙ 9)) ∥₁
-    nineteen-nine : ∥ GroupEquiv (C 8 ⊕ C 2 ⊕ C 3) (π'Gr 18 (S₊∙ 9)) ∥₁
-    twenty-nine : ∥ GroupEquiv (C 2 ⊕ C 504) (π'Gr 19 (S₊∙ 9)) ∥₁
+    eighteen-nine : GroupEquiv (C 2 ⊕ P) (π'Gr 17 (S₊∙ 9))
+    nineteen-nine : GroupEquiv (C 8 ⊕ C 2 ⊕ C 3) (π'Gr 18 (S₊∙ 9))
+    twenty-nine : GroupEquiv (C 2 ⊕ C 504) (π'Gr 19 (S₊∙ 9))
+    twenty-one-nine : isContr (π' 21 (S₊∙ 9))
+    twenty-two-nine : GroupEquiv (C 2 ⊕ C 3) (π'Gr 21 (S₊∙ 9))
 
     -- S^10
-    nineteen-ten : ∥ GroupEquiv (ℤGroup ⊕ P) (π'Gr 18 (S₊∙ 10)) ∥₁
-    twenty-ten : ∥ GroupEquiv (C 4 ⊕ C 2 ⊕ C 3) (π'Gr 19 (S₊∙ 10)) ∥₁
-    twenty-one-ten : ∥ GroupEquiv (C 504) (π'Gr 20 (S₊∙ 10)) ∥₁
+    nineteen-ten : GroupEquiv (ℤGroup ⊕ P) (π'Gr 18 (S₊∙ 10))
+    twenty-ten : GroupEquiv (C 4 ⊕ C 2 ⊕ C 3) (π'Gr 19 (S₊∙ 10))
+    twenty-one-ten : GroupEquiv (C 504) (π'Gr 20 (S₊∙ 10))
+    twenty-two-ten : GroupEquiv (C 12) (π'Gr 21 (S₊∙ 10))
+    twenty-three-ten : GroupEquiv (C 2 ⊕ C 3) (π'Gr 22 (S₊∙ 10))
 
     -- S^11
-    twenty-one-eleven : ∥ GroupEquiv (C 2 ⊕ C 2 ⊕ C 3) (π'Gr 20 (S₊∙ 11)) ∥₁
-    twenty-two-eleven : ∥ GroupEquiv (C 504) (π'Gr 21 (S₊∙ 11)) ∥₁
+    twenty-one-eleven : GroupEquiv (C 2 ⊕ C 2 ⊕ C 3) (π'Gr 20 (S₊∙ 11))
+    twenty-two-eleven : GroupEquiv (C 504) (π'Gr 21 (S₊∙ 11))
+    twenty-three-eleven : GroupEquiv (C 2) (π'Gr 22 (S₊∙ 11))
+    twenty-four-eleven : GroupEquiv ((C 2 ⊕ C 3) ⊕ C 2) (π'Gr 23 (S₊∙ 11))
 
     -- S^12
-    twenty-three-twelve : ∥ GroupEquiv (ℤGroup ⊕ C 504) (π'Gr 22 (S₊∙ 12)) ∥₁
+    twenty-three-twelve : GroupEquiv (ℤGroup ⊕ C 504) (π'Gr 22 (S₊∙ 12))
+    twenty-four-twelve : GroupEquiv (K) (π'Gr 23 (S₊∙ 12))
+    twenty-five-twelve : GroupEquiv ((C 3 ⊕ C 2) ⊕ C 2) (π'Gr 24 (S₊∙ 12))
+
+    -- S^13
+    twenty-five-thirteen : GroupEquiv (C 2) (π'Gr 24 (S₊∙ 13))
+    twenty-six-thirteen : GroupEquiv (C 3 ⊕ C 2) (π'Gr 25 (S₊∙ 13))
+
+    -- S^14
+    twenty-seven-fourteen : GroupEquiv (ℤGroup ⊕ C 3) (π'Gr 26 (S₊∙ 14))
