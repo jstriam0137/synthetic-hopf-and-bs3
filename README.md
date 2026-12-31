@@ -1,3 +1,13 @@
+# Note from the maintainer (31/12/2026)
+
+The original goal of this experiment was a formalized synthetic computation of the third and seventh stable homotopy groups of spheres in homotopy type theory, with specified generators.
+
+A desired prerequisite was a synthetic construction of the octonionic Hopf fibration, which was completed in the first release from 29/11/2026 through two different routes: one of them based on a uniform grid construction, and the other one based on a delooping of S^3. Both of them were achieved by respective single prompts in /goal mode. An earlier account is [here](https://github.com/jstriam0137/synthetic-hopf-and-bs3/blob/cffe8b913f27b013c029a92903ef7008e784ae6a/README.md). As an interesting spin-off, the Hopf invariant one theorem was proven synthetically in the second release from 3/12/2026, following three such prompts to the same model and an organizational session in chat.
+
+The original goal was finally achieved 12/12/2026 by heavy use of GPT Pro 6 in chat; the other stable stems from 2 to 7 and all corresponding unstable groups were then obtained almost "for free". Further sessions with Astra 6.3 in Codex have extended the constructions to stems up to 20 (just detruncating of the group equivalence in that 20th stem has been an order of magnitude more difficult than everything else), as well as their unstable diagonals. All equivalences are constructive; an extension of the grid method that uses Clifford multiplication instead of octonionic multiplication can in theory be used to obtain specified generators of the image of J, but the construction become quite costly as dimension increases so it was ultimately discarded as an approach. Additionally, a cute less-known extension of the Hopf invariant theorem that in a sense covers all equational theories, not just H-spaces, has been proven as a supplement.
+
+At the moment there are no plans to extend the work much further under the current approach. Any next updates will focus on readability and on organizing and separating the work so far into useful mathematical slices, which can then hopefully be reused for other projects.
+
 # Synthetic Hopf fibrations and the stable stems through degree twenty
 
 The [Cubical Agda proofs](stable-stems/README.md) compute **πₙ₊ₛ(Sⁿ) for every n ≥ 1 and 0 ≤ s ≤ 20**. The tables cover stems [0–9](stable-stems/through-nine/UNSTABLE.md), [10–11](stable-stems/through-eleven/UNSTABLE.md), [12–13](stable-stems/through-thirteen/UNSTABLE.md) and [14–20](stable-stems/through-twenty/UNSTABLE.md). The last calculation also gives π₂₃(S²) ≅ (ℤ/2)².
