@@ -1,8 +1,8 @@
 # Stable and unstable homotopy groups of spheres
 
-[Degrees 0–7](client/StableStemsThroughSeven.agda) · [Degrees 8–9](through-nine/README.md) · [Degrees 10–11](through-eleven/README.md) · [Unstable groups 0–9](through-nine/UNSTABLE.md) · [Unstable groups 10–11](through-eleven/UNSTABLE.md) · [Degrees 12–13](through-thirteen/README.md) · [Unstable groups 12–13](through-thirteen/UNSTABLE.md) · [Stem fourteen](through-thirteen/FOURTEEN.md) · [Spectrum through eleven](through-eleven/src/SphereThroughEleven.agda) · [Base layout](docs/dependencies.md)
+[Degrees 0–7](client/StableStemsThroughSeven.agda) · [Degrees 8–9](through-nine/README.md) · [Degrees 10–11](through-eleven/README.md) · [Unstable groups 0–9](through-nine/UNSTABLE.md) · [Unstable groups 10–11](through-eleven/UNSTABLE.md) · [Degrees 12–13](through-thirteen/README.md) · [Unstable groups 12–13](through-thirteen/UNSTABLE.md) · [Degrees 14–20](through-twenty/README.md) · [Unstable groups 14–20](through-twenty/UNSTABLE.md) · [Spectrum through eleven](through-eleven/src/SphereThroughEleven.agda) · [Base layout](docs/dependencies.md)
 
-This development in safe Cubical Agda computes πₙ₊ₛ(Sⁿ) for n ≥ 1 and 0 ≤ s ≤ 13, and also π₁₆(S²). The earlier tables describe the original proof stages. The [new charts](through-thirteen/README.md) supply explicit equivalences for every group in the [summary](../Summary.agda). The stable range starts at n = s + 2. In the statements below k counts further suspensions. Cubical's `π'Gr j` uses maps from Sʲ⁺¹.
+This development in safe Cubical Agda computes πₙ₊ₛ(Sⁿ) for n ≥ 1 and 0 ≤ s ≤ 20, and also π₂₃(S²). Earlier extension guides record the original stages of the proofs. The [summary](../Summary.agda) gives explicit equivalences throughout this range. The stable range starts at n = s + 2. In the statements below k counts further suspensions. Cubical's `π'Gr j` uses maps from Sʲ⁺¹.
 
 | s | Stable group | Coordinate | Declarations |
 |---|---|---|---|
@@ -20,6 +20,15 @@ This development in safe Cubical Agda computes πₙ₊ₛ(Sⁿ) for n ≥ 1 and
 | 11 | ℤ/504 | d + E⁸x(w) + t | [`Stable.marked`, `Stable.cyclic`](through-eleven/src/ElevenComplete.agda) |
 | 12 | 0 | | [stable vanishing](through-thirteen/src/StemComplete.agda) |
 | 13 | ℤ/3 | α₁β₁ | [`stable`, `spectrum`](through-thirteen/src/ThirteenComplete.agda) |
+| 14 | (ℤ/2)² | σ², κ | [FourteenSelected](through-twenty/src/FourteenSelected.agda) |
+| 15 | ℤ/480 × ℤ/2 | ρ₂, ηκ and the odd generators | [FifteenComplete](through-twenty/src/FifteenComplete.agda) |
+| 16 | (ℤ/2)² | η\* and the filtration-seven class | [SixteenMarked](through-twenty/src/SixteenMarked.agda) |
+| 17 | (ℤ/2)⁴ | η\*η, κν and the filtration-eight and filtration-nine classes | [SeventeenMarked](through-twenty/src/SeventeenMarked.agda) |
+| 18 | ℤ/8 × ℤ/2 | ν\*, μη | [EighteenIntegral](through-twenty/src/EighteenIntegral.agda) |
+| 19 | ℤ/264 × ℤ/2 | ξ, σ̄ and generators at 11 and 3 | [NineteenIntegral](through-twenty/src/NineteenIntegral.agda) |
+| 20 | ℤ/24 | g with 12g = κν² | [TwentyExplicit](through-twenty/src/TwentyExplicit.agda) |
+
+The [simultaneous choice](through-thirteen/src/RimProjection.agda) supplies explicit equivalences in stems 9 and 11. The following descriptions explain how the original markings work. The [guide to the twentieth stem](through-twenty/TWENTY.md) explains how the 2-primary generator is chosen.
 
 The ninth stem uses any low Moore representative μ₃ to specify μ. The theorem `classified` gives the existence of an isomorphism under propositional truncation. The [Toda membership criterion](through-nine/src/MooreToda.agda) makes no such choice. See the [proof guide and Agda example](through-nine/README.md) for the comparison with multiplication by η.
 
@@ -69,12 +78,14 @@ python3 -B stable-stems/through-eleven/replay.py --runtime "$AGDA_RUNTIME" \
 
 The [combined client](through-eleven/src/HigherStems.agda) includes both diagonals. The [receipt](through-eleven/receipt.json) and [performance report](through-eleven/PERFORMANCE.md) cover the extension over the cached through-nine build.
 
-To check the last two complete diagonals and the bounds in degree fourteen, use the through-eleven output. Omit `--full` to skip the independent supplements. Both modes suffice for the [summary verification](../SUMMARY.md).
+Use the through-eleven output for stems twelve and thirteen and the initial bounds in degree fourteen. The extension through twenty uses the full build.
 
 ~~~sh
 python3 -B stable-stems/through-thirteen/replay.py --runtime "$AGDA_RUNTIME" \
   --base "$HOME/stems-eleven-build" --output "$HOME/stems-thirteen-build" --full
 ~~~
+
+For stems fourteen through twenty, the [combined check](../SUMMARY.md#reproduce-the-check) uses these outputs and the Taylor build. It also checks the summary and the computational table.
 
 [Notices](NOTICE.md) · [License](LICENSE) · [Module provenance](provenance.json) · [Changes from the marked package](integration.json)
 

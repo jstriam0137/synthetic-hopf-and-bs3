@@ -54,10 +54,10 @@ python3 -B taylor/replay.py --verify-sources
 For the Agda proof, [set up the pinned runtime](../grid/hopf-invariant-one/TOOLCHAIN.md). Set `AGDA_RUNTIME` to the directory containing `agda` and `data/`. Choose a fresh output directory on a native Linux filesystem.
 
 ```sh
-python3 -B taylor/replay.py "$HOME/taylor-build" --runtime "$AGDA_RUNTIME"
+python3 -B taylor/replay.py "$HOME/taylor-build" --runtime "$AGDA_RUNTIME" --heap=22016
 ```
 
-This command checks the whole dependency graph from source and may take several hours. The default GHC heap cap is 15,360 MiB. Use `--heap` to adjust it. To recheck the supplement over a trusted previous build, use a second output directory.
+This command checks the whole dependency graph from source and may take several hours. The 22,016 MiB heap cap above leaves room for the last stages. The default of 15,360 MiB can run out near the end of a clean build. Reserve additional memory for the process and operating system. To recheck the supplement over a trusted previous build, use a second output directory.
 
 ```sh
 python3 -B taylor/replay.py "$HOME/taylor-repeat" --runtime "$AGDA_RUNTIME" \

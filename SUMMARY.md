@@ -1,41 +1,87 @@
 # Reading and checking the main results
 
-[Summary.agda](Summary.agda) uses only imports from the Cubical library. Its three records state the results. [Verification.agda](Verification.agda) constructs a value of each record from the proofs in this repository. Checking both files links every field to its proof.
+[Summary.agda](Summary.agda) states the results using only Cubical library imports. [Verification.agda](Verification.agda) brings the witnesses together. In Cubical Agda, `π'Gr j` uses maps from Sʲ⁺¹. Thus `Stable s k` is πₙ₊ₛ(Sⁿ) at n = s + 2 + k.
 
-| Record | Value | Contents |
+| Statement | Witness in Verification | Contents |
 |---|---|---|
-| `Geometry` | `geometry` | H-spaces on S⁰, S¹, S³ and S⁷, exclusion of other dimensions, a connected BS³ with pointed loop equivalence, and a pointed map S¹⁵ → S⁸ with fibre S⁷ |
-| `StableStems` | `stable` | πₙ₊ₛ(Sⁿ) for 0 ≤ s ≤ 13 and n = s + 2 + k, for all natural numbers k |
-| `Unstable` | `unstable` | The diagonal, the higher groups of the circle, every remaining entry through s = 13 and π₁₆(S²) |
+| `Geometry` | `geometry` | The H-spaces on S⁰, S¹, S³ and S⁷, the classification of H-space spheres, BS³ and the octonionic fibration |
+| `StableStems`, `Unstable` | `stable`, `unstable` | Stems 0–13, the higher groups of S¹ and the initial case on S² in stem 14 |
+| `StemFourteen` through `StemNineteen` | `fourteen` through `nineteen` | Six full diagonals of explicit equivalences |
+| `StemTwenty` | `twenty` | Explicit equivalences on S² through S²¹ and at every stable index |
+| `StemTwentyOne` | `twenty-one` | π₂₃(S²) ≅ (ℤ/2)² |
 
-The Hopf invariant one result is stated in its H-space formulation. For Taylor's theorem on equations see the [separate entry point](taylor/README.md). The [stem guide](stable-stems/README.md) gives marked generators and the [new tables](stable-stems/through-thirteen/UNSTABLE.md) describe the last two complete diagonals. The [bounds for stem fourteen](stable-stems/through-thirteen/FOURTEEN.md) are separate from the group statements.
+The [construction in stem 20](stable-stems/through-twenty/TWENTY.md) chooses a generator in π₆₆(S⁴⁶). The theorem `twenty-at-one` shows that the uniform stable equivalence at k = 24 sends 1 to this generator.
 
-In the Agda notation `π'Gr j` has degree j + 1. In a field such as `fourteen-three`, the first number is the actual degree and the second is the sphere dimension. The symbols `C m`, `K` and `P` stand for ℤ/m, (ℤ/2)² and (ℤ/2)³. The second stable stem now uses the same `Stable 2 k` notation as the other stems.
+## Looking up a group
 
-## Explicit equivalences
+The [computable table](stable-stems/through-twenty/statements/SphereClassification.agda) uses a trivial group, cyclic groups and binary products. Modulus zero means ℤ. For instance, `lookup 20 12` describes π₃₂(S¹²) as the product of ℤ/24 and five copies of ℤ/2. Computing the description requires no choice of generator.
 
-All 32 formerly truncated group statements now have explicit equivalences. The [simultaneous choice](stable-stems/through-thirteen/src/RimProjection.agda) supplies 29 of them, including stable degrees nine and eleven. [TenthUnstable](stable-stems/through-thirteen/src/TenthUnstable.agda) supplies the other three. This removes propositional truncation from the final group statements. It makes no claim that every auxiliary witness or system of generators is canonical.
+The [assembled certificate](stable-stems/through-twenty/statements/VerifyClassification.agda) exports `sphereEquiv s n` and `stableEquiv s k` through `Verification`. For example, `sphereEquiv 20 12` gives the equivalence for π₃₂(S¹²) and `stableEquiv 20 24` gives the stable equivalence on S⁴⁶.
 
-The stable record covers 14 families. The unstable record gives the diagonal, the higher groups of the circle, a splitting of π₁₅(S⁴) and 92 individual low-dimensional groups. The latter consist of all pairs with 1 ≤ s ≤ 13 and 2 ≤ n ≤ s + 1, plus π₁₆(S²). Contractibility gives the trivial groups.
+For proofs uniform in the indices, the following functions take a stem s in `Fin 21` and use **m = n − 1**.
+
+* `certificate s m` gives a group equivalence from the interpretation of the computed description to πₙ₊ₛ(Sⁿ).
+* `classify s m` returns the description and its equivalence as a dependent pair.
+* `classify-stable s k` gives the equivalence at n = s + 2 + k. The lemma `stableRange` in the table identifies the description there with `stableCode s`.
+
+See the [unstable table](stable-stems/through-twenty/UNSTABLE.md) and the [proof guide](stable-stems/through-twenty/README.md) for invariant factors and the choices in stem 20.
+
+## Check just the statements and the table
+
+Use Linux or WSL with Python 3.11 or later. Set `AGDA_RUNTIME` to the directory containing the [pinned Agda executable](TOOLCHAINS.md#cubical-agda) and its `data/` directory. Unpack [stable-stems-through-twenty.zip](https://github.com/jstriam0137/synthetic-hopf-and-bs3/releases/download/v0.7.0/stable-stems-through-twenty.zip), leave its inner ZIP intact and run the following from the directory containing `Summary.agda`. Use a fresh output directory.
+
+~~~sh
+python3 -B check_summary.py --runtime "$AGDA_RUNTIME" \
+  --table-only stable-stems-source.zip --output "$HOME/table-build"
+~~~
+
+The command checks the compiler and source hashes, extracts only Cubical from the inner ZIP and runs Agda on `Summary` and `SphereClassification`. This includes the computations `π₃₂S¹²` and `twentieth` at the end of the table. The result is recorded in `table.json`. A run with fresh Cubical sources took 35 seconds and 0.77 GiB peak resident memory. The proofs of the individual diagonals remain parameters. The [full build](#reproduce-the-check) verifies their witnesses.
+
+### Use a computed equivalence
+
+Save the following as `ReadTable.agda` in the new `table-build/statements/` directory. The arguments `20 12` mean stem 20 on S¹², exactly as in `lookup 20 12`. Agda supplies the proofs that the stem is less than 21 and the dimension is positive. The symbols `K` and `P` stand for two and three copies of ℤ/2.
+
+~~~agda
+{-# OPTIONS --safe --cubical --guardedness --lossy-unification #-}
+module ReadTable where
+
+open import Cubical.Data.Nat using (ℕ)
+open import Cubical.Algebra.Group.Morphisms using (GroupEquiv)
+open import Cubical.HITs.Sn.Base using (S₊∙)
+open import Cubical.Homotopy.Group.Base using (π'Gr)
+open import Summary using (C; K; P; _⊕_; Stable)
+open import SphereClassification using (Diagonals; module From)
+
+stable20 : Diagonals → (k : ℕ) → GroupEquiv (C 24) (Stable 20 k)
+stable20 d = From.stableEquiv d 20
+
+on-twelve : Diagonals → GroupEquiv ((K ⊕ C 24) ⊕ P) (π'Gr 31 (S₊∙ 12))
+on-twelve d = From.sphereEquiv d 20 12
+~~~
+
+Check the example from the build directory.
+
+~~~sh
+cd "$HOME/table-build"
+AGDA_DIR="$PWD/config" XDG_DATA_HOME="$PWD/data" \
+  "$AGDA_RUNTIME/agda" --safe --guardedness --no-default-libraries \
+    -i statements -i cubical statements/ReadTable.agda +RTS -N1 -A16M -M4096M -RTS
+~~~
+
+After the full build, `Verification.stableEquiv 20` and `Verification.sphereEquiv 20 12` supply these two results directly. The example uses `--lossy-unification` to compare the computed group with the displayed product quickly. If you already know the entry, you can also project it directly with `StemTwenty.thirty-two-twelve (Diagonals.twenty d)` after importing `StemTwenty` from `Summary`. The projection checks quickly with just `--safe --cubical --guardedness`.
 
 ## Reproduce the check
 
-Use the full repository on Linux or WSL with the [pinned compiler](TOOLCHAINS.md#cubical-agda) and Python 3.11 or later. Run the [stem build through thirteen](stable-stems/README.md#reproduce-the-stem-calculation) and the [Taylor build](taylor/README.md#verification-and-replay) first. Taylor's build supplies the Hopf invariant one dependencies. The summary uses no theorem about equational theories.
+Use Python 3.11 or later and the [pinned Agda runtime](TOOLCHAINS.md#cubical-agda) on Linux or WSL. Run the [stems through thirteen](stable-stems/README.md#reproduce-the-stem-calculation) with `--full` and the [Taylor build](taylor/README.md#verification-and-replay) first. Taylor supplies the Hopf invariant one dependencies. The summary uses no theorem about equational theories.
 
-From the repository root, use a fresh output directory and set `AGDA_RUNTIME` to the directory containing the pinned `agda` executable and `data/`.
+Set `AGDA_RUNTIME` to the directory containing `agda` and `data/`. From the repository root, choose a fresh output directory on the Linux filesystem.
 
 ~~~sh
 python3 -B check_summary.py --runtime "$AGDA_RUNTIME" \
   --stems "$HOME/stems-eleven-build" --thirteen "$HOME/stems-thirteen-build" \
-  --taylor "$HOME/taylor-build" \
-  --output "$HOME/summary-build"
+  --taylor "$HOME/taylor-build" --output "$HOME/summary-build"
 ~~~
 
-The [checker](check_summary.py) combines copies of the dependencies, rejects conflicting sources and checks the combined source inventory and compiler digest. It reuses interfaces from the verified through-eleven, through-thirteen and Taylor builds and checks both root files from source with `--safe`. It also checks the dependency graph of the statement file for project imports. Use freshly built dependencies for a replay from scratch. Logs, dependency graphs and a receipt stay in the output directory.
+The [driver](check_summary.py) calls the [through-twenty replay](stable-stems/through-twenty/replay.py). It checks the compiler, source inventories and earlier build receipts. It stages the extension without compiled interfaces, checks that the statements and computable table depend only on Cubical and Agda, and verifies all selected modules with `--safe`. It reuses interfaces from the specified prerequisite builds. Rebuild those first for a clean reproduction. The default Agda heap limit is 25,000 MiB. Allow additional memory for the process and system.
 
-| [Recorded check](summary-receipt.json) | Elapsed seconds | Peak RSS (GiB) | Dependency nodes |
-|---|---:|---:|---:|
-| Summary | 1.157 | 0.44 | 221 |
-| Verification | 61.216 | 19.57 | 6,137 |
-
-These measurements exclude dependency builds and file staging. The standalone stem download omits the root files and has its own [replay instructions](stable-stems/through-thirteen/README.md#replay).
+The [verification record](summary-receipt.json) gives the measured results of the combined run and the hashes of the statement files. The [resource report](stable-stems/through-twenty/METRICS.md) explains the measurements. The replay writes a fresh `receipt.json` only after all batches succeed, including `VerifyClassification`, `VerifyGeometry` and the final `Verification`. It also saves logs and resource measurements in the output directory.

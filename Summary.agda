@@ -42,15 +42,18 @@ infixr 6 _⊕_
 _⊕_ : Group₀ → Group₀ → Group₀
 _⊕_ = DirProd
 
+-- Elementary abelian groups of ranks two, three and four.
 K = C 2 ⊕ C 2
 P = C 2 ⊕ K
+E₄ = C 2 ⊕ P
 
 -- π'Gr j denotes π_(j+1). For s fixed, n = s + 2 + k.
 Stable : ℕ → ℕ → Group₀
 Stable s k = π'Gr (suc (k + (s + s))) (S₊∙ (2 + (k + s)))
 
--- Each chart runs from the displayed group to the homotopy group.
--- All equivalences here are supplied without propositional truncation.
+-- Stable charts through stem thirteen. Later stems appear with their
+-- unstable entries below. Each chart starts at the displayed group.
+-- Equivalences through stem twenty are supplied without propositional truncation.
 record StableStems : Type₁ where
   field
     zero : (k : ℕ) → GroupEquiv (ℤGroup) (Stable 0 k)
@@ -69,7 +72,8 @@ record StableStems : Type₁ where
     thirteen : (k : ℕ) → GroupEquiv (C 3) (Stable 13 k)
 
 -- In the field names the two numbers give the degree and sphere.
--- This covers the remaining entries through stem thirteen and π₁₆(S²).
+-- This covers the remaining entries through stem thirteen.
+-- The first entry in stem fourteen is retained here for compatibility.
 record Unstable : Type₁ where
   field
     diagonal : (m : ℕ) → GroupEquiv (π'Gr m (S₊∙ (suc m))) ℤGroup
@@ -130,7 +134,6 @@ record Unstable : Type₁ where
     sixteen-five : GroupEquiv (K ⊕ C 504) (π'Gr 15 (S₊∙ 5))
     seventeen-five : GroupEquiv (P) (π'Gr 16 (S₊∙ 5))
     eighteen-five : GroupEquiv ((C 3 ⊕ C 2) ⊕ C 2) (π'Gr 17 (S₊∙ 5))
-
     -- S^6
     eleven-six : GroupEquiv (ℤGroup) (π'Gr 10 (S₊∙ 6))
     twelve-six : GroupEquiv (C 2) (π'Gr 11 (S₊∙ 6))
@@ -193,3 +196,157 @@ record Unstable : Type₁ where
 
     -- S^14
     twenty-seven-fourteen : GroupEquiv (ℤGroup ⊕ C 3) (π'Gr 26 (S₊∙ 14))
+
+-- Each subsequent record gives a complete diagonal for n ≥ 2.
+-- The stable field starts at n = s + 2. Its argument k counts suspensions.
+
+record StemFourteen : Type₁ where
+  field
+    stable : (k : ℕ) → GroupEquiv K (Stable 14 k)
+    sixteen-two : GroupEquiv (C 2 ⊕ C 3) (π'Gr 15 (S₊∙ 2))
+    seventeen-three : GroupEquiv (C 2 ⊕ C 3 ⊕ C 5) (π'Gr 16 (S₊∙ 3))
+    eighteen-four : GroupEquiv ((C 2 ⊕ C 504) ⊕ C 2 ⊕ C 3 ⊕ C 5) (π'Gr 17 (S₊∙ 4))
+    nineteen-five : GroupEquiv (K ⊕ C 3) (π'Gr 18 (S₊∙ 5))
+    twenty-six : GroupEquiv ((C 2 ⊕ C 4) ⊕ C 3) (π'Gr 19 (S₊∙ 6))
+    twenty-one-seven : GroupEquiv ((C 8 ⊕ C 4) ⊕ C 3) (π'Gr 20 (S₊∙ 7))
+    twenty-two-eight : GroupEquiv (C 240 ⊕ (C 8 ⊕ C 4) ⊕ C 3) (π'Gr 21 (S₊∙ 8))
+    twenty-three-nine : GroupEquiv (C 16 ⊕ C 4) (π'Gr 22 (S₊∙ 9))
+    twenty-four-ten : GroupEquiv (C 16 ⊕ C 2) (π'Gr 23 (S₊∙ 10))
+    twenty-five-eleven : GroupEquiv (C 16 ⊕ C 2) (π'Gr 24 (S₊∙ 11))
+    twenty-six-twelve : GroupEquiv (C 12 ⊕ C 16 ⊕ C 2) (π'Gr 25 (S₊∙ 12))
+    twenty-seven-thirteen : GroupEquiv (C 16 ⊕ C 2) (π'Gr 26 (S₊∙ 13))
+    twenty-eight-fourteen : GroupEquiv (C 8 ⊕ C 2) (π'Gr 27 (S₊∙ 14))
+    twenty-nine-fifteen : GroupEquiv (C 4 ⊕ C 2) (π'Gr 28 (S₊∙ 15))
+
+record StemFifteen : Type₁ where
+  field
+    stable : (k : ℕ) → GroupEquiv ((C 32 ⊕ C 2) ⊕ C 3 ⊕ C 5) (Stable 15 k)
+    seventeen-two : GroupEquiv (C 2 ⊕ C 3 ⊕ C 5) (π'Gr 16 (S₊∙ 2))
+    eighteen-three : GroupEquiv (C 2 ⊕ C 3 ⊕ C 5) (π'Gr 17 (S₊∙ 3))
+    nineteen-four : GroupEquiv (C 2 ⊕ C 3 ⊕ C 5) (π'Gr 18 (S₊∙ 4))
+    twenty-five : GroupEquiv (K ⊕ C 3 ⊕ C 5) (π'Gr 19 (S₊∙ 5))
+    twenty-one-six : GroupEquiv ((C 4 ⊕ C 2) ⊕ C 3 ⊕ C 3 ⊕ C 5) (π'Gr 20 (S₊∙ 6))
+    twenty-two-seven : GroupEquiv (K ⊕ (C 8 ⊕ C 2) ⊕ C 3 ⊕ C 5) (π'Gr 21 (S₊∙ 7))
+    twenty-three-eight : GroupEquiv (K ⊕ K ⊕ (C 8 ⊕ C 2) ⊕ C 3 ⊕ C 5) (π'Gr 22 (S₊∙ 8))
+    twenty-four-nine : GroupEquiv (K ⊕ (C 16 ⊕ C 2) ⊕ C 3 ⊕ C 5) (π'Gr 23 (S₊∙ 9))
+    twenty-five-ten : GroupEquiv (C 2 ⊕ (C 16 ⊕ C 2) ⊕ C 3 ⊕ C 5) (π'Gr 24 (S₊∙ 10))
+    twenty-six-eleven : GroupEquiv ((C 16 ⊕ C 2) ⊕ C 3 ⊕ C 5) (π'Gr 25 (S₊∙ 11))
+    twenty-seven-twelve : GroupEquiv ((C 16 ⊕ C 2) ⊕ C 3 ⊕ C 5) (π'Gr 26 (S₊∙ 12))
+    twenty-eight-thirteen : GroupEquiv ((C 32 ⊕ C 2) ⊕ C 3 ⊕ C 5) (π'Gr 27 (S₊∙ 13))
+    twenty-nine-fourteen : GroupEquiv ((C 32 ⊕ C 2) ⊕ C 3 ⊕ C 5) (π'Gr 28 (S₊∙ 14))
+    thirty-fifteen : GroupEquiv ((C 32 ⊕ C 2) ⊕ C 3 ⊕ C 5) (π'Gr 29 (S₊∙ 15))
+    thirty-one-sixteen : GroupEquiv (ℤGroup ⊕ (C 32 ⊕ C 2) ⊕ C 3 ⊕ C 5) (π'Gr 30 (S₊∙ 16))
+
+record StemSixteen : Type₁ where
+  field
+    stable : (k : ℕ) → GroupEquiv K (Stable 16 k)
+    eighteen-two : GroupEquiv (C 2 ⊕ C 3 ⊕ C 5) (π'Gr 17 (S₊∙ 2))
+    nineteen-three : GroupEquiv (K ⊕ C 3) (π'Gr 18 (S₊∙ 3))
+    twenty-four : GroupEquiv ((C 3 ⊕ C 2) ⊕ K ⊕ C 3) (π'Gr 19 (S₊∙ 4))
+    twenty-one-five : GroupEquiv K (π'Gr 20 (S₊∙ 5))
+    twenty-two-six : GroupEquiv (C 504 ⊕ K) (π'Gr 21 (S₊∙ 6))
+    twenty-three-seven : GroupEquiv E₄ (π'Gr 22 (S₊∙ 7))
+    twenty-four-eight : GroupEquiv (P ⊕ E₄) (π'Gr 23 (S₊∙ 8))
+    twenty-five-nine : GroupEquiv ((K ⊕ C 2) ⊕ C 2) (π'Gr 24 (S₊∙ 9))
+    twenty-six-ten : GroupEquiv (C 240 ⊕ C 2) (π'Gr 25 (S₊∙ 10))
+    twenty-seven-eleven : GroupEquiv (C 2) (π'Gr 26 (S₊∙ 11))
+    twenty-eight-twelve : GroupEquiv (C 2) (π'Gr 27 (S₊∙ 12))
+    twenty-nine-thirteen : GroupEquiv (C 2) (π'Gr 28 (S₊∙ 13))
+    thirty-fourteen : GroupEquiv (C 2 ⊕ C 24) (π'Gr 29 (S₊∙ 14))
+    thirty-one-fifteen : GroupEquiv P (π'Gr 30 (S₊∙ 15))
+    thirty-two-sixteen : GroupEquiv (P ⊕ C 2) (π'Gr 31 (S₊∙ 16))
+    thirty-three-seventeen : GroupEquiv P (π'Gr 32 (S₊∙ 17))
+
+record StemSeventeen : Type₁ where
+  field
+    stable : (k : ℕ) → GroupEquiv E₄ (Stable 17 k)
+    nineteen-two : GroupEquiv (K ⊕ C 3) (π'Gr 18 (S₊∙ 2))
+    twenty-three : GroupEquiv ((C 4 ⊕ K) ⊕ C 3) (π'Gr 19 (S₊∙ 3))
+    twenty-one-four : GroupEquiv (((C 8 ⊕ C 4) ⊕ C 3) ⊕ (C 4 ⊕ K) ⊕ C 3) (π'Gr 20 (S₊∙ 4))
+    twenty-two-five : GroupEquiv (C 4 ⊕ K) (π'Gr 21 (S₊∙ 5))
+    twenty-three-six : GroupEquiv E₄ (π'Gr 22 (S₊∙ 6))
+    twenty-four-seven : GroupEquiv E₄ (π'Gr 23 (S₊∙ 7))
+    twenty-five-eight : GroupEquiv (C 6 ⊕ E₄) (π'Gr 24 (S₊∙ 8))
+    twenty-six-nine : GroupEquiv E₄ (π'Gr 25 (S₊∙ 9))
+    twenty-seven-ten : GroupEquiv P (π'Gr 26 (S₊∙ 10))
+    twenty-eight-eleven : GroupEquiv P (π'Gr 27 (S₊∙ 11))
+    twenty-nine-twelve : GroupEquiv E₄ (π'Gr 28 (S₊∙ 12))
+    thirty-thirteen : GroupEquiv E₄ (π'Gr 29 (S₊∙ 13))
+    thirty-one-fourteen : GroupEquiv E₄ (π'Gr 30 (S₊∙ 14))
+    thirty-two-fifteen : GroupEquiv (C 2 ⊕ E₄) (π'Gr 31 (S₊∙ 15))
+    thirty-three-sixteen : GroupEquiv (C 2 ⊕ C 2 ⊕ E₄) (π'Gr 32 (S₊∙ 16))
+    thirty-four-seventeen : GroupEquiv (C 2 ⊕ E₄) (π'Gr 33 (S₊∙ 17))
+    thirty-five-eighteen : GroupEquiv (ℤGroup ⊕ E₄) (π'Gr 34 (S₊∙ 18))
+
+record StemEighteen : Type₁ where
+  field
+    stable : (k : ℕ) → GroupEquiv (C 8 ⊕ C 2) (Stable 18 k)
+    twenty-two : GroupEquiv ((C 4 ⊕ K) ⊕ C 3) (π'Gr 19 (S₊∙ 2))
+    twenty-one-three : GroupEquiv ((C 4 ⊕ K) ⊕ C 3) (π'Gr 20 (S₊∙ 3))
+    twenty-two-four : GroupEquiv ((K ⊕ (C 8 ⊕ C 2) ⊕ C 3 ⊕ C 5) ⊕ (C 4 ⊕ K) ⊕ C 3) (π'Gr 21 (S₊∙ 4))
+    twenty-three-five : GroupEquiv ((C 8 ⊕ K) ⊕ C 3) (π'Gr 22 (S₊∙ 5))
+    twenty-four-six : GroupEquiv ((C 8 ⊕ K) ⊕ C 3 ⊕ C 3) (π'Gr 23 (S₊∙ 6))
+    twenty-five-seven : GroupEquiv ((C 8 ⊕ C 2) ⊕ C 3) (π'Gr 24 (S₊∙ 7))
+    twenty-six-eight : GroupEquiv (C 504 ⊕ (C 8 ⊕ C 2) ⊕ C 3) (π'Gr 25 (S₊∙ 8))
+    twenty-seven-nine : GroupEquiv ((C 8 ⊕ C 2) ⊕ C 3) (π'Gr 26 (S₊∙ 9))
+    twenty-eight-ten : GroupEquiv (((C 2 ⊕ C 8) ⊕ C 2) ⊕ C 3) (π'Gr 27 (S₊∙ 10))
+    twenty-nine-eleven : GroupEquiv (C 2 ⊕ C 4 ⊕ C 8) (π'Gr 28 (S₊∙ 11))
+    thirty-twelve : GroupEquiv ((C 2 ⊕ C 4 ⊕ C 4 ⊕ C 32) ⊕ C 15) (π'Gr 29 (S₊∙ 12))
+    thirty-one-thirteen : GroupEquiv (C 8 ⊕ C 8 ⊕ C 2) (π'Gr 30 (S₊∙ 13))
+    thirty-two-fourteen : GroupEquiv (C 8 ⊕ C 8 ⊕ C 2) (π'Gr 31 (S₊∙ 14))
+    thirty-three-fifteen : GroupEquiv (C 8 ⊕ C 8 ⊕ C 2) (π'Gr 32 (S₊∙ 15))
+    thirty-four-sixteen : GroupEquiv ((C 8 ⊕ C 8 ⊕ C 2) ⊕ C 24) (π'Gr 33 (S₊∙ 16))
+    thirty-five-seventeen : GroupEquiv (C 8 ⊕ C 8 ⊕ C 2) (π'Gr 34 (S₊∙ 17))
+    thirty-six-eighteen : GroupEquiv (C 4 ⊕ C 8 ⊕ C 2) (π'Gr 35 (S₊∙ 18))
+    thirty-seven-nineteen : GroupEquiv (C 2 ⊕ C 8 ⊕ C 2) (π'Gr 36 (S₊∙ 19))
+
+record StemNineteen : Type₁ where
+  field
+    stable : (k : ℕ) → GroupEquiv ((C 8 ⊕ C 2) ⊕ C 11 ⊕ C 3) (Stable 19 k)
+    twenty-one-two : GroupEquiv ((C 4 ⊕ K) ⊕ C 3) (π'Gr 20 (S₊∙ 2))
+    twenty-two-three : GroupEquiv ((C 2 ⊕ C 4) ⊕ C 11 ⊕ C 3) (π'Gr 21 (S₊∙ 3))
+    twenty-three-four : GroupEquiv (E₄ ⊕ (C 2 ⊕ C 4) ⊕ C 11 ⊕ C 3) (π'Gr 22 (S₊∙ 4))
+    twenty-four-five : GroupEquiv ((C 8 ⊕ C 2) ⊕ C 11 ⊕ C 3) (π'Gr 23 (S₊∙ 5))
+    twenty-five-six : GroupEquiv ((C 32 ⊕ C 8) ⊕ C 11 ⊕ C 3) (π'Gr 24 (S₊∙ 6))
+    twenty-six-seven : GroupEquiv ((C 8 ⊕ C 2) ⊕ C 11 ⊕ C 3) (π'Gr 25 (S₊∙ 7))
+    twenty-seven-eight : GroupEquiv ((C 8 ⊕ C 2) ⊕ C 11 ⊕ C 3) (π'Gr 26 (S₊∙ 8))
+    twenty-eight-nine : GroupEquiv ((C 8 ⊕ C 2) ⊕ C 11 ⊕ C 3) (π'Gr 27 (S₊∙ 9))
+    twenty-nine-ten : GroupEquiv ((C 8 ⊕ C 2) ⊕ C 11 ⊕ C 3 ⊕ C 3) (π'Gr 28 (S₊∙ 10))
+    thirty-eleven : GroupEquiv (K ⊕ (C 8 ⊕ C 2) ⊕ C 11 ⊕ C 3) (π'Gr 29 (S₊∙ 11))
+    thirty-one-twelve : GroupEquiv ((K ⊕ (C 8 ⊕ C 2) ⊕ C 11 ⊕ C 3) ⊕ K) (π'Gr 30 (S₊∙ 12))
+    thirty-two-thirteen : GroupEquiv (K ⊕ (C 8 ⊕ C 2) ⊕ C 11 ⊕ C 3) (π'Gr 31 (S₊∙ 13))
+    thirty-three-fourteen : GroupEquiv (C 4 ⊕ (C 8 ⊕ C 2) ⊕ C 11 ⊕ C 3) (π'Gr 32 (S₊∙ 14))
+    thirty-four-fifteen : GroupEquiv (C 2 ⊕ (C 8 ⊕ C 2) ⊕ C 11 ⊕ C 3) (π'Gr 33 (S₊∙ 15))
+    thirty-five-sixteen : GroupEquiv (C 2 ⊕ (C 8 ⊕ C 2) ⊕ C 11 ⊕ C 3) (π'Gr 34 (S₊∙ 16))
+    thirty-six-seventeen : GroupEquiv (C 2 ⊕ (C 8 ⊕ C 2) ⊕ C 11 ⊕ C 3) (π'Gr 35 (S₊∙ 17))
+    thirty-seven-eighteen : GroupEquiv ((C 8 ⊕ C 2) ⊕ C 11 ⊕ C 3) (π'Gr 36 (S₊∙ 18))
+    thirty-eight-nineteen : GroupEquiv ((C 8 ⊕ C 2) ⊕ C 11 ⊕ C 3) (π'Gr 37 (S₊∙ 19))
+    thirty-nine-twenty : GroupEquiv (ℤGroup ⊕ (C 8 ⊕ C 2) ⊕ C 11 ⊕ C 3) (π'Gr 38 (S₊∙ 20))
+
+record StemTwenty : Type₁ where
+  field
+    stable : (k : ℕ) → GroupEquiv (C 24) (Stable 20 k)
+    twenty-two-two : GroupEquiv ((C 2 ⊕ C 4) ⊕ C 11 ⊕ C 3) (π'Gr 21 (S₊∙ 2))
+    twenty-three-three : GroupEquiv K (π'Gr 22 (S₊∙ 3))
+    twenty-four-four : GroupEquiv (E₄ ⊕ K) (π'Gr 23 (S₊∙ 4))
+    twenty-five-five : GroupEquiv (P ⊕ C 3) (π'Gr 24 (S₊∙ 5))
+    twenty-six-six : GroupEquiv ((C 32 ⊕ C 4) ⊕ C 5 ⊕ C 3 ⊕ C 3) (π'Gr 25 (S₊∙ 6))
+    twenty-seven-seven : GroupEquiv (C 24) (π'Gr 26 (S₊∙ 7))
+    twenty-eight-eight : GroupEquiv (C 24 ⊕ C 3) (π'Gr 27 (S₊∙ 8))
+    twenty-nine-nine : GroupEquiv (C 24) (π'Gr 28 (S₊∙ 9))
+    thirty-ten : GroupEquiv (C 24 ⊕ C 504) (π'Gr 29 (S₊∙ 10))
+    thirty-one-eleven : GroupEquiv (K ⊕ C 24) (π'Gr 30 (S₊∙ 11))
+    thirty-two-twelve : GroupEquiv ((K ⊕ C 24) ⊕ P) (π'Gr 31 (S₊∙ 12))
+    thirty-three-thirteen : GroupEquiv ((K ⊕ C 2) ⊕ C 24) (π'Gr 32 (S₊∙ 13))
+    thirty-four-fourteen : GroupEquiv ((C 16 ⊕ C 8) ⊕ C 5 ⊕ C 3 ⊕ C 3) (π'Gr 33 (S₊∙ 14))
+    thirty-five-fifteen : GroupEquiv (C 24) (π'Gr 34 (S₊∙ 15))
+    thirty-six-sixteen : GroupEquiv (C 24) (π'Gr 35 (S₊∙ 16))
+    thirty-seven-seventeen : GroupEquiv (C 24) (π'Gr 36 (S₊∙ 17))
+    thirty-eight-eighteen : GroupEquiv (C 12 ⊕ C 24) (π'Gr 37 (S₊∙ 18))
+    thirty-nine-nineteen : GroupEquiv (C 2 ⊕ C 24) (π'Gr 38 (S₊∙ 19))
+    forty-twenty : GroupEquiv ((C 2 ⊕ C 24) ⊕ C 2) (π'Gr 39 (S₊∙ 20))
+    forty-one-twenty-one : GroupEquiv (C 2 ⊕ C 24) (π'Gr 40 (S₊∙ 21))
+
+record StemTwentyOne : Type₁ where
+  field
+    twenty-three-two : GroupEquiv K (π'Gr 22 (S₊∙ 2))
